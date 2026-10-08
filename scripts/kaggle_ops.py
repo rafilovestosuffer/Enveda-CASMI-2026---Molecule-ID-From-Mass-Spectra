@@ -124,7 +124,7 @@ def cmd_kernel_push(folder: Path) -> int:
     meta = folder / "kernel-metadata.json"
     if not meta.exists():
         _die(
-            f"missing {meta}. Copy kaggle_kernels/kernel-metadata.json.example "
+            f"missing {meta}. Copy legacy/kaggle_kernels/kernel-metadata.json.example "
             "and fill USERNAME before pushing."
         )
     return run_kaggle(["kernels", "push", "-p", str(folder)])
@@ -192,7 +192,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("download", help="Download competition files into data/raw and unzip")
     sub.add_parser("files", help="List competition files")
     kp = sub.add_parser("kernel-push", help="kaggle kernels push")
-    kp.add_argument("--path", type=Path, default=ROOT / "kaggle_kernels")
+    kp.add_argument("--path", type=Path, default=ROOT / "legacy" / "kaggle_kernels")
     ks = sub.add_parser("kernel-status", help="Poll a kernel")
     ks.add_argument("--kernel", required=True, help="owner/slug")
     ps = sub.add_parser(

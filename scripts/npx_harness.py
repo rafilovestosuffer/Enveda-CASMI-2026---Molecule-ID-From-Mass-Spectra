@@ -260,7 +260,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("mode", choices=["panel", "stages"])
     ap.add_argument("--variants", type=Path, required=True, help='JSON: [{"name": ..., "cfg": {...}}, ...]')
     ap.add_argument("--stage-dir", type=Path, help="stages mode: folder with base.json ... val_labels.csv")
-    ap.add_argument("--fork-src", type=Path, default=ROOT / "external" / "fork_src")
+    ap.add_argument("--fork-src", type=Path, default=ROOT / "vendor" / "fork_src")
     ap.add_argument("--mix", type=str, default=json.dumps(DEFAULT_MIX))
     ap.add_argument("--out", type=Path)
     args = ap.parse_args(argv)

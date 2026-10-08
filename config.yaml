@@ -76,6 +76,7 @@ column_candidates:
     - peaks
     - peaks_json
 
+# ---- legacy/ stack only (public 0.057; superseded 8 Oct 2026 by EXP002). Values unchanged. ----
 formula:
   enabled: true
   ppm: 10
@@ -138,6 +139,7 @@ structure_index:
   max_per_formula: 64
   filename: formula_isomers.parquet
 
+# ---- end legacy-only sections ----
 kaggle:
   # Fill after copying kaggle_kernels/kernel-metadata.json.example
   kernel_id: USERNAME/enveda-casmi-baseline

@@ -40,12 +40,12 @@ def _stage(tmp: Path) -> Path:
 def test_stages_catalogue_bit_promotes_flagged_candidate(tmp_path: Path) -> None:
     stage = _stage(tmp_path)
     np.save(tmp_path / "pool_np.npy", np.array([0, 2], np.uint8))
-    scores = score_stages(stage, [{"NP_BONUS": 0.5}], Path("external/fork_src"))
+    scores = score_stages(stage, [{"NP_BONUS": 0.5}], Path(__file__).resolve().parents[1] / "vendor" / "fork_src")
     assert scores[0]["all"].tolist() == [1.0]
 
 
 def test_stages_popularity_promotes_truth(tmp_path: Path) -> None:
     stage = _stage(tmp_path)
-    scores = score_stages(stage, [{}, {"POP_MU": 5.0}], Path("external/fork_src"))
+    scores = score_stages(stage, [{}, {"POP_MU": 5.0}], Path(__file__).resolve().parents[1] / "vendor" / "fork_src")
     assert scores[0]["all"].tolist() == [0.5]
     assert scores[1]["all"].tolist() == [1.0]

@@ -43,9 +43,12 @@ def find_stage(out: Path) -> Path | None:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--kernel", default=KERNEL)
-    ap.add_argument("--out", type=Path, default=ROOT / "reports" / "val_fold0np")
+    ap.add_argument("--out", type=Path, default=None,
+                    help="default reports/val/<kernel-slug>/ so runs never overwrite or mix")
     ap.add_argument("--variants", type=Path, default=ROOT / "EXP" / "EXP002" / "variants" / "fusion_ladder.json")
     args = ap.parse_args()
+    if args.out is None:
+        args.out = ROOT / "reports" / "val" / args.kernel.split("/")[-1]
     state = status(args.kernel)
     if state != "COMPLETE":
         print("not complete; no download")

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "external" / "fork_src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "vendor" / "fork_src"))
 import fusion_core as fc  # noqa: E402
 
 

@@ -69,7 +69,7 @@ tmp/
 submissions/*
 !submissions/.gitkeep
 /submission.csv
-kaggle_kernels/kernel-metadata.json
+legacy/kaggle_kernels/kernel-metadata.json
 
 # OS / editor
 .DS_Store
