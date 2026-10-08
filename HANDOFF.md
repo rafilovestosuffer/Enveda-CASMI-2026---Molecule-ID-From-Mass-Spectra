@@ -1,0 +1,377 @@
+# Enveda CASMI 2026 — HANDOFF (read this first)
+
+A later agent should be able to resume from **this file alone**.
+
+**Unpaused:** 24 Sep 2026 (Rafi authorization: download, Enveda-only LB, freeze `--confirm` after real-train sanity checks, kernel push, one gated official-CLI submit).  
+**Prior stop:** 17 Sep 2026 ~04:50 UTC+6.  
+**Repo:** `C:\Users\Rafi\Desktop\ENVEDA-CASMI` (NOT DATATHON).  
+**Plan file (do not edit):** `C:\Users\Rafi\.cursor\plans\enveda_gold_loop_bac681ad.plan.md`  
+**Join snapshot:** `reports/join_session.md` (join agent finished; incorporated below).
+
+Do **not** mark the Cursor Goal complete. Gold is not won.
+
+---
+
+## Status 8 Oct 2026 — medal plan pivot
+
+Plan file (do not edit): `C:\Users\Rafi\.cursor\plans\enveda_casmi_medal_plan_5432bc3f.plan.md`. Rafi authorization in the `CLAUDE.md` 8 Oct banner.
+
+| item | state |
+| --- | --- |
+| Field | **2,768** teams (CLI list). Gold = rank 16. Silver = top 5%. Top public **0.481**; rank 16-20 about **0.44** |
+| Us | Best public **0.057** (rank ~2,592) |
+| Public SOTA | ~**0.420** forked lineage (train+COCONUT pool ~712k, PubChem tier, FPNet, analog propagation, fragmentation, LightGBM ranker, popularity prior, ICEBERG/GLACIER rescoring) |
+| Decision | Fork public base (`external/public_nb/`, `NOTICE`), then own levers in `EXP/EXP002/` |
+| Eval | NPX 3-mask harness (`scripts/npx_harness.py`) primary; frozen split untouched |
+| Submits | ≤ 2 gated / day |
+| Compute | Kaggle free GPU only |
+
+---
+
+## Status 3 Oct 2026 (session resume)
+
+| item | state |
+| --- | --- |
+| Entered | Yes. Own public **0.057** (ref **56518476**). Gold line was ~**0.367** / rank 13 on the 24 Sep field. |
+| Freeze | **Confirmed** on real train. Do not edit `splits/FROZEN`. |
+| Best public-GNPS keep | Child-004 MRR@25 **0.263** (not LB). Live isomer index **39,958** / **20,654**. |
+| Frozen OOF | Child-005 **0.004** (15k lib). Child-014 lib25k **0.000 KILL**. |
+| Uncapped ChEBI path | **Closed:** child-010/011/012 ≈0.206, child-013 formula-top3 **0.154**. Side dump stays in `data/external/chebi_uncapped/`. |
+| Bugfix | `find_structure_index_path` now prefers live `data/external/formula_isomers.parquet` and skips `chebi_uncapped/`. |
+| Submit | Do **not** burn another submit on the same stack. Fixture still refused. |
+| Next | Different lever: public spectral DB scale for the kernel, or ranking-safe NP structures — **not** more raw ChEBI isomers / larger novel-holdout train lib. |
+| Goal | **OPEN.** Gold is not won. |
+
+## Status 24 Sep 2026, 15:45 UTC+6 (first cycle, mid-submit)
+
+| item | state |
+| --- | --- |
+| Entered | Yes (CLI). Field **1387**. Top public **0.417**. Featured gold line rank **13** at **0.367**. We are not ranked yet. |
+| Freeze | **Confirmed** on real train. Do not edit `splits/FROZEN`. |
+| Best measured keep | Child-004 public-GNPS MRR@25 **0.263** (not LB). |
+| Frozen OOF | Child-005 predict ran; score join failed; patched rerun in progress. No `local_mrr25` yet. |
+| Submit | Ref **56517901** PENDING is a shape-only kernel (no `src`) and should error. Corrective kernel **v3** `rafiurrahman01/enveda-casmi-baseline` is pushed with `enveda-casmi-src` + public DBs, internet off. Do not submit the fixture CSV. Daily cap still in force. |
+| Next research | `reports/cycle2_research.md` — uncapped ChEBI before COCONUT. |
+| Goal | **OPEN.** Gold is not won. |
+
+## Status at unpause (24 Sep 2026, start of first cycle)
+
+| item | state |
+| --- | --- |
+| Goal | **OPEN** — Enveda CASMI 2026 gold via human-steered agent loop |
+| Pause | **Lifted** 24 Sep 2026 |
+| `userHasEntered` | **True** (CLI confirmed 24 Sep) |
+| CLI username | `rafiurrahman01` |
+| Leaderboard | Enveda-only CLI used; gold line ~**0.366** / rank **13** at n≈1340 |
+| `data/raw/` | **Downloaded.** train 2,539,608×18; test 1,213×12; sample 400 |
+| `splits/FROZEN` | **Confirmed** 24 Sep 2026 (real train, InChIKey14, 41,372 holdout keys) |
+| Submit | Kernel `rafiurrahman01/enveda-casmi-baseline` v1 submitted; own public **0.000** |
+| Best local keep | child-004 public-GNPS OOF **0.263**; frozen real-train OOF child-005 **0.004** |
+| Next | Expand licensed structure index (child-004 11% hole); re-OOF before 2nd submit |
+| Cursor Goal | Still OPEN. Gold not won |
+
+---
+
+## Goal (still OPEN)
+
+Medal target: **Enveda CASMI 2026** gold.
+
+Gold is a **private rank inside the Kaggle gold cutoff**, not a promise. The field grew past 250 teams (`teamCount=268` on the last `competitions list` snapshot, not a rank). Featured gold is then **top 10 + 0.2%**, not “top 10 while the field is &lt;250”.
+
+Playground ≠ medals. BirdCLEF DQ warning: unattended gold-zone submit loops are out. Agent-gold playbook: **human ideas + frozen CV**; agent implements; `EXP_SUMMARY.md` is memory / guardrail, not an idea source. Do not recommend withdrawing.
+
+---
+
+## Contest facts
+
+- **Slug:** `enveda-CASMI26-molecule-id-mass-spectra`
+- **Title:** Enveda CASMI 2026 - Molecule ID From Mass Spectra
+- **Type:** Featured, **notebook-only**, awards Points and Medals. Prize **$50,000**
+- **Metric:** **MRR@25**. Match = RDKit tautomer canonicalization pinned at **2026.03.3** (PyPI `rdkit==2026.3.3`), then **InChIKey14** (connectivity only; stereo ignored)
+- **Submit shape:** `submission.csv` with `molecule_id,smiles`. Up to **25** SMILES, semicolon-separated, best first. One row per test `molecule_id`
+- **Runtime:** CPU/GPU **≤ 9 hours**. **Internet off** at inference. Attach spectral DBs / weights / pretrained models as Kaggle datasets
+- **External data:** Public external data + pretrained models allowed (licenses still checked; GNPS / MassBank / **NIST bar**)
+- **Timeline (UTC):** started 14 Sep 2026; **entry + merger 7 Dec 2026**; **final 14 Dec 2026 23:59 UTC**
+- **Daily submit cap:** treated as 5/day in `config.yaml` until confirmed on the Rules page
+
+Rules URL (human only):  
+https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/rules
+
+---
+
+## Human vs agent
+
+**Human (Rafi) owns:** contest yes/no, accepting rules, every submit, CV/eval design and freeze (`splits/FROZEN`), the Enveda idea, what to try next, the final two submissions, licenses, notebook provenance.
+
+**Agent owns:** code, refactors, EXP folders, OOF tables, writeup summaries, unattended *baseline sweeps that do not submit*, packaging kernels (internet off), printing a prepare-submit command.
+
+**Agent never**
+
+- Auto-submits (`kaggle competitions submit`) or accepts competition rules
+- Changes frozen CV. Missing `splits/FROZEN` → `scripts/submit_gate.py` refuses
+- Sends competition **spectra, labels, or raw rows** to Claude / Codex / Gemini / any LLM API (summaries and code only)
+- HTML-scrapes kaggle.com (including the leaderboard page)
+- Calls **DATATHON** / other contests’ leaderboards unless Rafi authorizes those separately
+- Submits `submissions/submission.csv` while it is the synthetic fixture
+- Marks the Cursor Goal complete because gold is not won
+- Bets on private late, or recommends withdrawing because `EXP_SUMMARY.md` has failures
+
+`scripts/kaggle_ops.py prepare-submit` **prints** the CLI. 24 Sep 2026: after `submit_gate.py` passes, one official-CLI submit (or internet-off kernel push) is authorized for this first cycle.
+
+---
+
+## 17 Sep 2026 leaderboard authorization (Enveda only)
+
+Rafi joined (human claim) and **explicitly allowed** official CLI leaderboard for **this contest only**.
+
+**Use LB for:** CV ↔ own-public calibration, gold-cutoff / field-size math.  
+**Do not use LB for:** “we are 2nd by 0.002” ranking games.
+
+Official CLI (Kaggle 2.2.2; this CLI has **no `--unzip` flag**):
+
+```
+kaggle competitions leaderboard -c enveda-CASMI26-molecule-id-mass-spectra -s
+kaggle competitions leaderboard -c enveda-CASMI26-molecule-id-mass-spectra -v
+kaggle competitions leaderboard -c enveda-CASMI26-molecule-id-mass-spectra -d -p reports
+```
+
+Repo wrapper (same slug injected; other contests refused):
+
+```
+python scripts/kaggle_ops.py leaderboard
+python scripts/kaggle_ops.py leaderboard --csv
+python scripts/kaggle_ops.py leaderboard --download
+```
+
+`--download` writes into `reports/`. Own scores: `python scripts/kaggle_ops.py own-submissions` → `kaggle competitions submissions -c enveda-CASMI26-molecule-id-mass-spectra`.
+
+Policy docs: `reports/leaderboard_policy.md`. 24 Sep 2026: leaderboard commands for this slug are allowed.
+
+DATATHON (`react-2026-datathon` and that repo’s CLAUDE.md) **still forbids** live LB. Do not edit DATATHON.
+
+---
+
+## Join session (17 Sep 2026) — facts to trust
+
+Source: `reports/join_session.md`. Join agent was told to stop before policy writes or CLI. Its **only write** was that snapshot. This HANDOFF persist pass **did** write the leaderboard-allow policy (`CLAUDE.md`, `AGENTS.md`, `JOIN.md`, `reports/leaderboard_policy.md`, `scripts/kaggle_ops.py`) **without running** list / LB / download / freeze / submit.
+
+From the join session:
+
+- No Kaggle/python jobs were started; nothing to kill
+- CLI username not queried
+- `userHasEntered` **not** re-checked
+- Leaderboard / download / freeze / inspect **did not run**
+- `data/raw` empty
+- Cursor terminals: no `status: running` at that snapshot
+- `freeze_cv.py` currently `read_table`s the full train; `src.cv.molecule_table` uses `iterrows`; `_holdout_keys` does per-key `mols.loc` (O(n²)). Fine for the synthetic fixture; likely too slow / too much RAM on ~3 GB train unless freeze loads only id/SMILES/inchikey14 and grouping is vectorized. **Not implemented.** Do not `--confirm` on the fixture
+
+---
+
+## Intended pipeline (human idea)
+
+1. **Formula-from-mass (H01)** — enumerator with **F/Cl/Br** (child-003 keep), not CHNOPS-only
+2. **GNPS public library** + precursor m/z (+ adduct) index (`src/library_index.py`)
+3. **Modified-cosine / entropy MS2** on the indexed shortlist (`src/spectrum_sim.py`)
+4. **CSI:FingerID-lite fill** — indexed MS2 neighbors → consensus Morgan/MACCS → Tanimoto (`src/fingerprint_rank.py`)
+5. **ChEBI formula → isomer index** (`src/structure_index.py`, `data/external/formula_isomers.parquet`)
+6. **Ranking fusion** (`src/ranking_fusion.py`; deployed weights `spectral=1, formula=3, fingerprint=0.5, precursor_delta=0.1`, identity-first)
+7. **Leave-InChIKey14-out public OOF** until real train exists
+
+Cycle (solid + explosive): `docs/Idea_Research/CYCLE.md`. Do not only ensemble variations of the same model.
+
+---
+
+## What exists on disk
+
+```
+ENVEDA-CASMI/
+  HANDOFF.md              ← this file
+  CLAUDE.md / AGENTS.md   ← constitution + pause banner + Enveda LB allow
+  JOIN.md / EXP_SUMMARY.md / config.yaml
+  README.md / requirements.txt / pytest.ini
+  src/                    baseline, formula, spectrum_sim, library_index,
+                          fingerprint_rank, structure_index, ranking_fusion,
+                          denovo, metric, cv, io_utils, public_library
+  scripts/                kaggle_ops, submit_gate, freeze_cv, inspect_schema,
+                          score_mrr, fetch_public_library, build_structure_index
+  notebooks/              submission_baseline.py (internet-off smoke)
+  kaggle_kernels/         train_baseline.py + kernel-metadata.json.example
+  EXP/EXP001/             children 001–004 + results + oof_error_buckets.json
+  docs/Idea_Research/     CYCLE.md, H01, H02, _TEMPLATE.md
+  reports/                join_session, leaderboard_policy, decision_log,
+                          rules, metric, dataset_schema, cv_freeze,
+                          external_data, oof_error_analysis, prior_art
+  splits/cv_v1.json       PROPOSED FREEZE, synthetic fixture, human_audited=false
+  splits/FROZEN           MISSING
+  data/raw/               empty (.gitkeep only)
+  data/external/          public GNPS + ChEBI (gitignored blobs)
+  submissions/            FIXTURE submission.csv
+  tests/                  fixtures casmi_like / public_library / synthetic_*
+  .venv/                  local env (RDKit 2026.3.3)
+```
+
+**Public (non-competition) data**
+
+- GNPS parquet ~**4004** spectra / **22,421,087** bytes (`data/external/public_library.parquet`; 13 type=GNPS slices, CC0 default; not ALL_GNPS; not NIST)
+- Formula isomers expanded ~**39,958** compounds / **20,654** formulas / **1,250,370** parquet bytes (`formula_isomers.parquet`). ChEBI all-star lite **union** 3-star, CC BY 4.0. Child-003 backup: `formula_isomers.parquet.child003_bak`
+- `STRUCTURE_SOURCE.json` matches those counts; all-star parse time-capped 240 s
+
+**Competition files (CLI listing only; not downloaded)**
+
+| name | size (bytes) |
+| --- | --- |
+| sample_submission.csv | 43,619 |
+| test.parquet | 4,848,729 |
+| train.parquet | 3,033,286,496 (~3 GB) |
+
+Schema from the official Data page (unverified until download): `reports/dataset_schema.md`. Do not invent column names. Do not dump spectra/SMILES into chat.
+
+---
+
+## Measured results (not LB)
+
+Public GNPS leave-InChIKey14-out, **stratified 400** queries (polarity × mz quartile, seed 17, one spectrum/compound; 4004 spectra / 1463 InChIKey14):
+
+| step | local MRR@25 |
+| --- | --- |
+| lex fill | **0.049** |
+| fusion (child-002) | **0.172** |
+| halogen H01 F/Cl/Br (child-003) | **0.241** |
+| ChEBI all-star expand (child-004) | **0.263 KEEP** |
+
+Miss analysis (child-002 buckets; see `reports/oof_error_analysis.md`):
+
+- ~**47%** of misses were **wrong formula**
+- **96%** of those exclusive wrong-formula misses were **non-CHNOPS** (Cl/F/Br) — halogen enum helped
+- Formula-OK not in 3-star index fell **17.2% → 11.0%** of 400 after child-004 (exclusive 44 / 22.3% of 197 misses). Hits 203/400
+- **Next hole** after child-004: remaining **formula-OK SMILES not in the ChEBI slice** (11% of 400), plus ppm / bounds / `[M+2H]`. Not extra fusion knobs. Not fixture submit
+
+Other gates that still hold:
+
+- Novel-isomer fixture MRR@25 **0.367** vs **0.000** library-only
+- Identity-in-library rank-1
+- **5/5** GNPS MMV self-queries
+- pytest last known ~**95 passed** (prior session; not re-run at pause except gate tests after this persist)
+
+Fusion weights (tied max that keeps Tanimoto live): `spectral=1, formula=3, fingerprint=0.5, precursor_delta=0.1`. Identity-first on.
+
+---
+
+## Blockers at stop
+
+1. Join/download/LB agent was interrupted; then snapshot-only. Policy allow is now on disk; **CLI confirmation of entry is still pending**
+2. `train.parquet` ~3 GB was **403** until join; still **not on disk**
+3. Freeze never confirmed on real train (and must not be confirmed on the synthetic fixture)
+4. Gold not won. Goal OPEN
+5. Real-train freeze helper likely too slow/RAM-heavy as written (see join_session scale note)
+
+---
+
+## Resume checklist (in order)
+
+Resume order (now unpaused):
+
+1. Read `HANDOFF.md` (this file) + `CLAUDE.md` + `EXP_SUMMARY.md` + `reports/join_session.md` + `reports/leaderboard_policy.md`
+2. Confirm `userHasEntered`:
+
+   ```
+   kaggle competitions list -s CASMI -v
+   ```
+
+   If still False: **stop download**. Tell Rafi to accept rules in the browser (`JOIN.md`). Do not auto-join.
+3. If entered **and** still authorized: official CLI leaderboard **this slug only** (`python scripts/kaggle_ops.py leaderboard` or the `kaggle competitions leaderboard -c enveda-CASMI26-molecule-id-mass-spectra …` forms above). Save csv under `reports/` if useful. Report our rank/score if present, field size, public vs private note. Do not paste hundreds of team names. Do not call DATATHON LB
+4. Download train/test if missing:
+
+   ```
+   python scripts/kaggle_ops.py download
+   ```
+
+   Unzips locally (CLI has no `--unzip`)
+5. Schema inspect (column names, dtypes, row counts **only** — no spectra/SMILES in chat):
+
+   ```
+   python scripts/inspect_schema.py
+   ```
+6. Propose freeze on **real** train (not `--confirm`):
+
+   ```
+   python scripts/freeze_cv.py
+   ```
+
+   Expect to **vectorize / column-subset first** (join_session scale note). Rafi audits `reports/cv_freeze.md` then:
+
+   ```
+   python scripts/freeze_cv.py --confirm
+   ```
+
+   Agent must not treat PROPOSED as frozen.
+7. Continue EXP from **child-004 KEEP 0.263**. Next hole = formula-OK not-in-index. Do **not** submit the fixture. First real submit is one gated official-CLI / kernel push after `submit_gate.py` passes (24 Sep authorization).
+
+Do not mark todo `join-contest` complete until CLI `userHasEntered` is True. Do not mark the Cursor Goal complete.
+
+---
+
+## Commands the agent may run
+
+```
+python scripts/kaggle_ops.py download
+python scripts/kaggle_ops.py files
+python scripts/kaggle_ops.py leaderboard
+python scripts/kaggle_ops.py leaderboard --csv
+python scripts/kaggle_ops.py leaderboard --download
+python scripts/kaggle_ops.py kernel-push
+python scripts/kaggle_ops.py kernel-status --kernel owner/slug
+python scripts/kaggle_ops.py own-submissions
+python scripts/kaggle_ops.py prepare-submit --file PATH --message TEXT
+python scripts/submit_gate.py --file PATH --message TEXT
+python scripts/freeze_cv.py
+python scripts/score_mrr.py --pred PATH --labels PATH
+python scripts/inspect_schema.py
+python scripts/fetch_public_library.py
+python scripts/build_structure_index.py
+```
+
+Windows venv:
+
+```
+cd C:\Users\Rafi\Desktop\ENVEDA-CASMI
+.\.venv\Scripts\python.exe …
+```
+
+`prepare-submit` prints:
+
+```
+kaggle competitions submit -c enveda-CASMI26-molecule-id-mass-spectra -f "PATH" -m "TEXT"
+```
+
+After the 24 Sep authorization, one gated official-CLI submit is allowed when `submit_gate.py` passes.
+
+---
+
+## Naming, CV, kill switch, traps
+
+- `expA00_…` agent trials; `expH00_…` human-directed
+- `EXP/EXPNN/` pipeline family; `config/child-NN.yaml` tweaks
+- Split by **InChIKey14 / scaffold**, never by row. Hold out a novel-molecule slice
+- `splits/cv_v1.json` starts PROPOSED. Frozen only after Rafi `--confirm` writes `splits/FROZEN`. **Agent cannot change frozen CV**
+- Kill switch: if one experiment cannot iterate in **~30 minutes** of useful loop (or the 9h notebook cannot cover test), **stop scaling**
+- Do not reach for: focal loss, class reweighting, inference-time correction, EMA
+- Do not only ensemble the same model (CayleyPy). Each cycle: solid + explosive in `docs/Idea_Research/CYCLE.md`
+- Read `EXP_SUMMARY.md` before proposing work. Failures = “do not retry this trap”
+- Scoring notebook: internet **off**, ≤ 9h, write `submission.csv`
+- Official Kaggle CLI only. No HTML scrape. No unofficial submit tools
+- Do not port the DATATHON / REACT LightGBM fraud pipeline here
+- Do not invent CASMI 2024/2025 winners (series was paused)
+- Do not invent column names
+- Do not put secrets in this repo
+- Do not send competition spectra to LLM APIs
+
+---
+
+## First command (unpause start)
+
+```
+kaggle competitions list -s CASMI -v
+```
+
+Confirm `userHasEntered` for `enveda-CASMI26-molecule-id-mass-spectra` before download or leaderboard.

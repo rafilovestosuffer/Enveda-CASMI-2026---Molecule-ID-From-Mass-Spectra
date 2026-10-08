@@ -1,0 +1,5 @@
+molecule_id,smiles,precursor_mz
+query_ethanol,,47.049
+query_benzene,,79.054
+query_caffeine,,195.088
+query_unknown,,150.000

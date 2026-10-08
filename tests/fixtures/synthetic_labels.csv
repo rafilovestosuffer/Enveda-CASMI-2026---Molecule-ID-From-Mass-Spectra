@@ -1,0 +1,5 @@
+molecule_id,smiles
+query_ethanol,CCO
+query_benzene,c1ccccc1
+query_caffeine,CN1C=NC2=C1C(=O)N(C(=O)N2C)C
+query_unknown,CCN

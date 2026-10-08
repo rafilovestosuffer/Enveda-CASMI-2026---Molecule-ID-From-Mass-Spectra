@@ -1,0 +1,104 @@
+{
+  "parent": "EXP001",
+  "child": "child-002",
+  "experiment_name": "expA06_ranking_fusion_oof",
+  "directed_by": "agent",
+  "solid_or_explosive": "solid",
+  "model": "library_fusion_weights",
+  "k": 25,
+  "uses_test_labels": false,
+  "real_train_downloaded": false,
+  "user_has_entered": false,
+  "score_kind": "public_gnps_leave_inchikey14_out_mrr25",
+  "not_a_leaderboard_score": true,
+  "n_library_spectra": 4004,
+  "n_unique_inchikey14": 1463,
+  "n_oof_queries": 400,
+  "subset_rule": "leave-InChIKey14-out; one query spectrum per compound (most peaks, cap 256); stratified polarity x mz-quartile, seed=17; subset 400/1463 compounds (4004 spectra too many for the loop)",
+  "local_mrr25_lex_before": 0.049365100027438505,
+  "local_mrr25_fusion_after": 0.17177245849265987,
+  "winner_weights": {
+    "spectral": 1.0,
+    "formula": 3.0,
+    "fingerprint": 0.5,
+    "precursor_delta": 0.1
+  },
+  "grid_tied": true,
+  "grid": [
+    {
+      "weights": {
+        "spectral": 1.0,
+        "formula": 3.0,
+        "fingerprint": 0.0,
+        "precursor_delta": 0.1
+      },
+      "local_mrr25": 0.17177245849265987
+    },
+    {
+      "weights": {
+        "spectral": 1.0,
+        "formula": 3.0,
+        "fingerprint": 0.5,
+        "precursor_delta": 0.1
+      },
+      "local_mrr25": 0.17177245849265987
+    },
+    {
+      "weights": {
+        "spectral": 1.0,
+        "formula": 2.0,
+        "fingerprint": 1.0,
+        "precursor_delta": 0.25
+      },
+      "local_mrr25": 0.17177245849265987
+    },
+    {
+      "weights": {
+        "spectral": 2.0,
+        "formula": 2.0,
+        "fingerprint": 0.5,
+        "precursor_delta": 0.25
+      },
+      "local_mrr25": 0.17177245849265987
+    },
+    {
+      "weights": {
+        "spectral": 1.0,
+        "formula": 1.0,
+        "fingerprint": 2.0,
+        "precursor_delta": 0.25
+      },
+      "local_mrr25": 0.17177245849265987
+    },
+    {
+      "weights": {
+        "spectral": 2.0,
+        "formula": 1.0,
+        "fingerprint": 1.0,
+        "precursor_delta": 0.5
+      },
+      "local_mrr25": 0.17177245849265987
+    },
+    {
+      "weights": {
+        "spectral": 0.5,
+        "formula": 2.0,
+        "fingerprint": 2.0,
+        "precursor_delta": 0.5
+      },
+      "local_mrr25": 0.17177245849265987
+    },
+    {
+      "weights": {
+        "spectral": 1.5,
+        "formula": 1.5,
+        "fingerprint": 1.5,
+        "precursor_delta": 0.2
+      },
+      "local_mrr25": 0.17177245849265987
+    }
+  ],
+  "own_public_score": null,
+  "elapsed_sec": 331.6,
+  "notes": "Leave-InChIKey14-out on the public GNPS slice: all spectra of the held-out compound are removed from the searchable spectral library; one query spectrum remains. Match is InChIKey14 via src/metric.py. ChEBI formula-isomer extras are allowed (structure index), spectral identity leak is not. All 8 fusion weightings tied at 0.172; deployed spectral=1, formula=3, fingerprint=0.5, precursor_delta=0.1 so Tanimoto stays live. Lex fill path was 0.049. Not a Kaggle LB number."
+}

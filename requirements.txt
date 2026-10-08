@@ -1,0 +1,9 @@
+pandas>=2.0
+numpy>=1.24
+pyyaml>=6.0
+pytest>=8.0
+pyarrow>=14
+# Competition evaluation pin is RDKit 2026.03.3. PyPI spells it 2026.3.3 (same release).
+rdkit==2026.3.3
+# Optional, not installed by default (keep the local env small):
+# matchms

@@ -1,0 +1,85 @@
+# Secrets and local env
+.env
+.env.*
+kaggle.json
+**/kaggle.json
+*.pem
+*.key
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Data blobs (keep directory placeholders)
+*.zip
+*.7z
+*.gz
+*.bz2
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
+!data/external/README.md
+*.parquet
+!tests/fixtures/**/*.parquet
+*.feather
+*.h5
+*.hdf5
+*.mzML
+*.mgf
+*.msp
+*.sdf
+!tests/fixtures/**/*.sdf
+
+# Model / EXP outputs that get huge
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.joblib
+*.pkl
+EXP/**/oof.csv
+EXP/**/models/
+EXP/**/weights/
+EXP/**/checkpoints/
+EXP/**/wandb/
+EXP/**/outputs/
+EXP/**/*.parquet
+EXP/**/*.log
+
+# Pulled public notebooks and Kaggle kernel outputs
+external/
+reports/kernel_*_out/
+reports/kernel_submitted/
+tmp/
+
+# Local submissions and kernel working copies
+submissions/*
+!submissions/.gitkeep
+/submission.csv
+kaggle_kernels/kernel-metadata.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Large local blobs
+data/kaggle_wheels/
+data/kaggle_public_dbs/
+data/kaggle_src_bundle/
+

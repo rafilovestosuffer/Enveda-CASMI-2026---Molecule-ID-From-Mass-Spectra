@@ -1,0 +1,38 @@
+[
+  {
+    "spectrum_id": "DEMO_PUB_CAFFEINE",
+    "Compound_Name": "Caffeine [M+H]+",
+    "SMILES": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+    "Precursor_MZ": "195.0877",
+    "Adduct": "[M+H]+",
+    "Formula": "C8H10N4O2",
+    "peaks_json": "[[138.066, 100.0], [110.071, 40.0], [195.088, 15.0]]"
+  },
+  {
+    "spectrum_id": "DEMO_PUB_GLUCOSE",
+    "Compound_Name": "Glucose [M+H]+",
+    "SMILES": "C(C1C(C(C(C(O1)O)O)O)O)O",
+    "Precursor_MZ": "181.0707",
+    "Adduct": "[M+H]+",
+    "Formula": "C6H12O6",
+    "peaks_json": "[[163.06, 80.0], [145.05, 40.0], [85.03, 100.0]]"
+  },
+  {
+    "spectrum_id": "DEMO_PUB_CHRYSIN",
+    "Compound_Name": "Chrysin [M+H]+",
+    "SMILES": "O=c1cc(-c2ccccc2)oc2cc(O)cc(O)c12",
+    "Precursor_MZ": "255.0652",
+    "Adduct": "[M+H]+",
+    "Formula": "C15H10O4",
+    "peaks_json": "[[153.018, 100.0], [103.054, 40.0], [255.065, 20.0]]"
+  },
+  {
+    "spectrum_id": "DEMO_PUB_ACETONE",
+    "Compound_Name": "Acetone [M+H]+",
+    "SMILES": "CC(=O)C",
+    "Precursor_MZ": "59.0491",
+    "Adduct": "[M+H]+",
+    "Formula": "C3H6O",
+    "peaks_json": "[[43.018, 100.0], [59.049, 20.0]]"
+  }
+]

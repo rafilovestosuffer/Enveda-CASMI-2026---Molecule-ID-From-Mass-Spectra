@@ -1,0 +1,20 @@
+parent: EXP001
+child: child-002
+experiment_name: expA06_ranking_fusion_oof
+directed_by: agent
+description: Leave-InChIKey14-out fusion-weight sweep on public GNPS (spectral vs
+  formula vs fingerprint vs precursor delta).
+model: library_fusion_weights
+k: 25
+uses_test_labels: false
+h02_denovo: fingerprint_fill
+ranking:
+  mode: fusion
+  identity_first: true
+  fusion:
+    spectral: 1.0
+    formula: 3.0
+    fingerprint: 0.5
+    precursor_delta: 0.1
+notes: Public-library OOF, not a public LB score. Identity MS2 hits stay first. Do
+  not treat this as a contest MRR.

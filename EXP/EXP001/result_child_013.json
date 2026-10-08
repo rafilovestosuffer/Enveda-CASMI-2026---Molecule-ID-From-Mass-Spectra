@@ -1,0 +1,28 @@
+{
+  "parent": "EXP001",
+  "child": "child-013",
+  "experiment_name": "expA13_formula_top3_uncapped_index",
+  "directed_by": "agent",
+  "score_kind": "public_gnps_leave_inchikey14_out_mrr25",
+  "not_a_leaderboard_score": true,
+  "n_oof_queries": 400,
+  "n_library_spectra": 4004,
+  "structure_index_compounds": 127849,
+  "structure_index_formulas": 47897,
+  "formula_max_results": 3,
+  "local_mrr25_child004": 0.263,
+  "local_mrr25_child010": 0.206,
+  "local_mrr25": 0.15366926899424985,
+  "n_hit": 167,
+  "formula_ok_not_in_index": {
+    "n_formula_ok": 186,
+    "n_in_index": 317,
+    "n_formula_ok_not_in_index": 11,
+    "pct_of_400": 2.8
+  },
+  "exclusive_formula_ok_not_in_index_misses": 11,
+  "own_public_score": 0.057,
+  "own_public_ref": "56518476",
+  "elapsed_sec": 1148.4,
+  "notes": "Uncapped ChEBI side-index + formula.max_results=3. Live formula_isomers.parquet stays child-004 (39958). Not submitted."
+}

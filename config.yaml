@@ -1,0 +1,143 @@
+# UNPAUSED 2026-09-24. Resume from HANDOFF.md. Do not submit the fixture.
+# Scripts ignore these flags; they are memory only.
+work_paused: false
+work_paused_at: null
+work_unpaused_at: "2026-09-24T03:17+06:00"
+
+competition: enveda-CASMI26-molecule-id-mass-spectra
+competition_title: Enveda CASMI 2026 - Molecule ID From Mass Spectra
+metric: mrr@25
+k: 25
+rdkit_pypi: "2026.3.3"
+rdkit_competition_pin: "2026.03.3"
+daily_submit_limit: 2  # Rafi 8 Oct 2026 budget (Kaggle cap may be higher)
+kernel_timeout_hours: 9
+internet_in_scoring_notebook: false
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  splits: splits
+  submissions: submissions
+  exp_summary: EXP_SUMMARY.md
+  frozen_marker: splits/FROZEN
+  cv_json: splits/cv_v1.json
+
+cv:
+  version: cv_v1
+  n_folds: 5
+  novel_holdout_frac: 0.15
+  split_unit: inchikey14
+  seed: 17
+
+# Matched against actual file headers. Data-page names first; still only used
+# if that header is present on disk (never invent a missing column).
+column_candidates:
+  id:
+    - molecule_id
+    - id
+    - spectrum_id
+    - scan_id
+    - feature_id
+    - inchikey14
+  smiles:
+    - normalized_smiles
+    - smiles
+    - SMILES
+    - canonical_smiles
+    - structure
+  precursor_mz:
+    - precursor_mz
+    - precursor_mass
+    - PrecursorMZ
+    - pepmass
+    - mz
+    - precursor_m_z
+  adduct:
+    - adduct
+  collision_energy:
+    - collision_energy_ev
+    - collision_energy
+  spectrum_id:
+    - spectrum_id
+  formula:
+    - molecular_formula
+  inchikey14:
+    - inchikey14
+  ingest_lib:
+    - ingest_lib
+  ms2_mzs:
+    - ms2_mzs
+  ms2_intensities:
+    - ms2_normalized_intensities
+    - ms2_intensities
+    - ms2_intensity
+  peaks:
+    - peaks
+    - peaks_json
+
+formula:
+  enabled: true
+  ppm: 10
+  max_results: 15
+
+spectrum:
+  enabled: true
+  mz_tolerance_da: 0.05
+  ppm: 20
+  min_peaks: 1
+  aggregate: max  # max | mean of library spectra per SMILES
+  max_peaks: 256
+  min_rel_intensity: 0.01
+
+# Precursor m/z (+ adduct) shortlist before MS2. Required before the library grows.
+library_index:
+  window_da: 0.5
+  window_ppm: 20
+  bucket_da: 1.0
+  max_candidates: 256
+  n_neighbors: 64
+  prefer_adduct: true
+  # RAM: peaks stored once. 10k spectra × 256 peaks ≈ ~40 MB; 100k ≈ ~0.4 GB.
+# Real train (~2.5e6 rows): keep one highest-peak spectrum per InChIKey14.
+library_sample:
+  one_per_inchikey14: true
+  max_spectra: 15000
+
+# Weighted fusion after exact MS2 identity hits.
+# Public-library OOF (leave-InChIKey14-out), not a competition / LB score.
+ranking:
+  mode: fusion  # fusion | lex
+  identity_first: true
+  fusion:
+    spectral: 1.0
+    formula: 3.0
+    fingerprint: 0.5
+    precursor_delta: 0.1
+
+# CSI:FingerID-lite fill for molecules missing from the spectral library.
+# Consensus Morgan/MACCS from indexed MS2 neighbors; Tanimoto over formula-
+# matched library SMILES + a looser mz window + formula-isomer DB (ChEBI slice).
+fingerprint:
+  enabled: true
+  ms2_identity_min: 0.85
+  n_neighbors: 16
+  min_neighbor_sim: 0.05
+  method: average  # average | vote
+  loose_window_da: 2.0
+  loose_window_ppm: 50.0
+  # Cap new structure-index / extra isomers after Tanimoto score (0 = uncapped).
+  # child-010 uncapped flood: hits↑ MRR↓; child-012 tests a tight fill cap.
+  max_structure_fill: 0
+
+# Public formula → isomer SMILES snapshot (not a spectral library).
+# Built by scripts/build_structure_index.py from ChEBI lite (all-star ∪ 3-star).
+# Notebook loads /kaggle/input or data/external/formula_isomers.parquet if present.
+structure_index:
+  enabled: true
+  max_per_formula: 64
+  filename: formula_isomers.parquet
+
+kaggle:
+  # Fill after copying kaggle_kernels/kernel-metadata.json.example
+  kernel_id: USERNAME/enveda-casmi-baseline

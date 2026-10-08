@@ -1,0 +1,5 @@
+molecule_id,smiles
+query_ethanol,C
+query_benzene,C
+query_caffeine,C
+query_unknown,C

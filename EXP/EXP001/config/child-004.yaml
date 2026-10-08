@@ -1,0 +1,15 @@
+parent: EXP001
+child: child-004
+experiment_name: expA08_chebi_lite_allstar_index
+directed_by: agent
+description: ChEBI all-star lite isomer-index expansion; same 400-query GNPS leave-InChIKey14-out
+  as child-003. Halogen enum unchanged.
+model: library_fusion_chnops_fclbr_chebi_lite_allstar
+k: 25
+uses_test_labels: false
+h02_denovo: fingerprint_fill
+local_mrr25_before: 0.24116242167490243
+local_mrr25_after: 0.26281192494940564
+keep: true
+reverted: false
+notes: Public-library OOF, not a public LB score. Identity MS2 hits stay first. Kept.

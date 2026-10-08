@@ -1,0 +1,13 @@
+parent: EXP001
+child: child-001
+experiment_name: expA00_library_precursor_nn
+directed_by: agent
+description: Precursor-mass + adduct nearest-neighbor library ranking (solid path).
+model: library_precursor_nn
+k: 25
+uses_test_labels: false
+h02_denovo: not-yet-run
+notes: >
+  Fit on a labeled library (normalized_smiles + precursor_mz + adduct).
+  Predict one 25-list per molecule_id. Synthetic parquet until rules+download.
+  Not a public LB score. Do not treat dummy chemistry as a contest claim.

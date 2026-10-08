@@ -1,0 +1,14 @@
+parent: EXP001
+child: child-003
+experiment_name: expA07_halogen_formula_enum
+directed_by: agent
+description: CHNOPS+F/Cl/Br formula enum + rebuilt local ChEBI isomer index; same
+  400-query GNPS leave-InChIKey14-out as child-002.
+model: library_fusion_chnops_fclbr
+k: 25
+uses_test_labels: false
+h02_denovo: fingerprint_fill
+local_mrr25_before: 0.17177245849265987
+local_mrr25_after: 0.24116242167490243
+keep: true
+notes: Public-library OOF, not a public LB score. Identity MS2 hits stay first.

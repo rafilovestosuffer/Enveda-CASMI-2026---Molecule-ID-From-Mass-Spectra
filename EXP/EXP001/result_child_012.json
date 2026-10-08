@@ -1,0 +1,28 @@
+{
+  "parent": "EXP001",
+  "child": "child-012",
+  "experiment_name": "expA12_fp_cap_uncapped_index",
+  "directed_by": "agent",
+  "score_kind": "public_gnps_leave_inchikey14_out_mrr25",
+  "not_a_leaderboard_score": true,
+  "n_oof_queries": 400,
+  "n_library_spectra": 4004,
+  "structure_index_compounds": 127849,
+  "structure_index_formulas": 47897,
+  "max_structure_fill": 32,
+  "local_mrr25_child004": 0.263,
+  "local_mrr25_child010": 0.206,
+  "local_mrr25": 0.20576669138395168,
+  "n_hit": 210,
+  "formula_ok_not_in_index": {
+    "n_formula_ok": 247,
+    "n_in_index": 317,
+    "n_formula_ok_not_in_index": 20,
+    "pct_of_400": 5.0
+  },
+  "exclusive_formula_ok_not_in_index_misses": 20,
+  "own_public_score": 0.057,
+  "own_public_ref": "56518476",
+  "elapsed_sec": 1471.2,
+  "notes": "Uncapped ChEBI side-index + fingerprint.max_structure_fill=32. Live formula_isomers.parquet stays child-004 (39958). Not submitted."
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "EXP001",
+  "child": "child-001",
+  "experiment_name": "expA00_library_precursor_nn",
+  "directed_by": "agent",
+  "solid_or_explosive": "solid",
+  "model": "library_precursor_nn",
+  "k": 25,
+  "uses_test_labels": false,
+  "real_train_downloaded": false,
+  "user_has_entered": false,
+  "local_mrr25_in_library_synthetic": 1.0,
+  "local_mrr25_oof_novel_holdout_synthetic": 0.0,
+  "n_in_library_queries": 8,
+  "n_oof_val_rows": 22,
+  "own_public_score": null,
+  "h02_denovo_status": "not-yet-run",
+  "notes": "In-library MRR is the class-1 ceiling of precursor-mass NN on a synthetic parquet that mirrors the Data-page columns. OOF is the proposed InChIKey14 freeze on the older CSV fixture, where val structures are absent from the library (novel-molecule slice). No public leaderboard number. Explosive H02 de novo is not run."
+}

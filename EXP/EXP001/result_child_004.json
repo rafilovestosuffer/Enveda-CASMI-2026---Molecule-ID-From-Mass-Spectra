@@ -1,0 +1,48 @@
+{
+  "parent": "EXP001",
+  "child": "child-004",
+  "experiment_name": "expA08_chebi_lite_allstar_index",
+  "directed_by": "agent",
+  "solid_or_explosive": "explosive",
+  "model": "library_fusion_chnops_fclbr_chebi_lite_allstar",
+  "k": 25,
+  "uses_test_labels": false,
+  "real_train_downloaded": false,
+  "user_has_entered": false,
+  "score_kind": "public_gnps_leave_inchikey14_out_mrr25",
+  "not_a_leaderboard_score": true,
+  "n_library_spectra": 4004,
+  "n_unique_inchikey14": 1463,
+  "n_oof_queries": 400,
+  "subset_rule": "leave-InChIKey14-out; one query spectrum per compound (most peaks, cap 256); stratified polarity x mz-quartile, seed=17; subset 400/1463 compounds",
+  "local_mrr25_before": 0.24116242167490243,
+  "local_mrr25_after": 0.26281192494940564,
+  "keep": true,
+  "reverted": false,
+  "n_hit": 203,
+  "n_miss": 197,
+  "structure_index_compounds_before": 27461,
+  "structure_index_formulas_before": 15007,
+  "structure_index_compounds_after": 39958,
+  "structure_index_formulas_after": 20654,
+  "formula_ok_not_in_index_overlapping_before": {
+    "n_formula_ok": 247,
+    "n_in_index": 240,
+    "n_formula_ok_not_in_index": 69,
+    "pct_of_400": 17.2
+  },
+  "formula_ok_not_in_index_overlapping_after": {
+    "n_formula_ok": 247,
+    "n_in_index": 278,
+    "n_formula_ok_not_in_index": 44,
+    "pct_of_400": 11.0
+  },
+  "formula_ok_not_in_index_exclusive_miss_after": {
+    "n": 44,
+    "pct_of_400": 11.0,
+    "pct_of_misses": 22.3
+  },
+  "own_public_score": null,
+  "elapsed_sec": 1141.0,
+  "notes": "Same 400-query GNPS OOF as child-003. One fix: expand the structure index from ChEBI 3-star lite to ChEBI all-star lite (CC BY 4.0). No other knobs. Not a Kaggle LB number."
+}

@@ -1,0 +1,20 @@
+{
+  "parent": "EXP001",
+  "child": "child-005",
+  "experiment_name": "expA09_real_train_frozen_oof",
+  "directed_by": "agent",
+  "solid_or_explosive": "solid",
+  "model": "child004_retrieval_stack",
+  "k": 25,
+  "uses_test_labels": false,
+  "real_train_downloaded": true,
+  "score_kind": "frozen_novel_holdout_mrr25",
+  "not_a_leaderboard_score": true,
+  "n_oof_queries": 400,
+  "n_library_spectra": 15000,
+  "n_holdout_keys": 41372,
+  "local_mrr25": 0.004357142857142857,
+  "own_public_score": null,
+  "elapsed_sec": 1363.6,
+  "notes": "Child-004 stack on the confirmed InChIKey14 freeze. Holdout keys removed from the searchable library. One spectrum per key. No SMILES logged."
+}
