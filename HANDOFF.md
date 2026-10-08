@@ -23,7 +23,7 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 | Own public | Both v18 refs **0.433** (56947135, 56953707): deterministic |
 | New facts | `enveda-180` = **1,153,785** timsTOF spectra / **182,941** structures (test instrument), **0/250** overlap with np-examples. Test adducts: [M+H]+ 959, [M-H]- 193, [M+CH2O2-H]- 31, [M+Na]+ 22, other 8 of 1,213. ICE covers only [M+H]+ / [M+Na]+, GLACIER only [M+H]+ → ~19% of test spectra get no forward evidence |
 | Leaky | Panel results expA17–A19 use `fpnet-full1` (trained on np-examples). Not usable for keep/kill (D-2026-10-09-02) |
-| Next | (1) pull fwd run → α replay; (2) one-knob gated submit (fusion α) as calibration pair #1; (3) `scripts/test_mix.py`; (4) fold-safe dbdrop / lib validation kernels; then S1 + E1 |
+| Next | (1) **fwd v1 will error at cell 19** (dedented ICE line; fixed in repo, D-08). As soon as a GPU batch slot frees (max 2; `reteco-v2-rerank` from another project holds one), push `EXP/EXP002/kernels/val_fold0np_nospec_fs`, then `val_fold0np_dbdrop`. (2) Pull each with `scripts/pull_val_and_score.py --kernel ...`, then replay α ∈ {0, 0.2, 0.4, 0.6} (dbdrop with `--drop-truth`). (3) `EXP/EXP002/children/child-001/build.py <alpha>` (α 0.0 already built at `kernels/c001a_alpha0p0`). Gate it, then submit as calibration pair #1. (4) Fit the class mix from the calibration pairs (D-09). Then S1 + E1 |
 
 ---
 

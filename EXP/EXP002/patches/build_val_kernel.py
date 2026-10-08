@@ -82,6 +82,10 @@ def build(mode: str) -> Path:
         # The fold0_np branch hardcodes purge 'all' and lib=None. A library-visible run has to
         # hide only enveda-np-examples spectra and leave other libraries in the search pool.
         patch_cell(nb, CALL_FOLD0, CALL_FOLD0_LIB)
+        # mode='lib' otherwise drops only the sampled InChIKey. Drop every np-examples row that shares the
+        # metric key, and leave spectra from other libraries in the pool.
+        patch_cell(nb, "drop = twin if mode == 'all' else pc.and_(held, in_lib)",
+                   "drop = twin if mode == 'all' else pc.and_(twin, in_lib)")
     slug = f"enveda-exp002-val-fold0np-{mode.replace('_', '-')}"
     out = ROOT / "EXP" / "EXP002" / "kernels" / f"val_fold0np_{mode}"
     out.mkdir(parents=True, exist_ok=True)
