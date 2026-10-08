@@ -12,6 +12,23 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 
 ---
 
+## Live 9 Oct 2026 ~05:10 UTC+6
+
+- **fwd v1:** ERROR at cell 19, as predicted (D-08).
+- **`val_fold0np_nospec_fs` v1:** pushed, on GPU.
+- **CPU smokes:**
+  - The `glacier-ft-smoke` CPU smoke ran end to end. Pre-eval MRR over same-formula decoys:
+    - [M+H]+ 0.972
+    - [M-H]- 0.662
+    - formate 0.354
+  - After 94 CPU steps: +0.009 overall (CI −0.001 to +0.021), smoke only. Output is in `reports/val/enveda-exp002-glacier-ft-smoke/eval.json`.
+  - `pc-dump-smoke` (CPU, 40 molecules) is running.
+- **Queue, as GPU slots free (`reteco-v2-rerank`, another project, holds one):**
+  1. `EXP/EXP002/glacier_ft/kernel_gpu` (E1 full)
+  2. `val_fold0np_dbdrop`
+- **Once `pc-dump-smoke` passes:** push `EXP/EXP002/pc_ranker/kernel_shard{0,1}` (CPU).
+- **Team:** see the `CLAUDE.md` 9 Oct banner. No use of rhrhrhrhrh's account before the official merge.
+
 ## Status 9 Oct 2026 — strategy v2 + folder reorg (Claude Code session)
 
 | item | state |
