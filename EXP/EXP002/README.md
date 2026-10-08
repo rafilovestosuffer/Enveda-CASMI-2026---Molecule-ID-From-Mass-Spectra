@@ -13,6 +13,7 @@ Pipeline code lives in `vendor/fork_src` (tracked); kernels embed their own copy
 | `val_fold0np_fwd` | `enveda-exp002-val-fold0np-fwd` | join50 setup with ICE/GL actually installed (preseed), α 0.6. Main ranker is fold-safe. PubChem channel is still public A+B | v1 pushed 9 Oct, running |
 | `val_fold0np_nospec_fs` | `enveda-exp002-val-fold0np-nospec-fs` | same nospec slice, PubChem channel on the fold-safe checkpoint (`PC_FOLDSAFE`) | built, not pushed |
 | `val_fold0np_dbdrop` | `enveda-exp002-val-fold0np-dbdrop` | same 244 molecules, structure treated as absent from the pool, fold-safe PubChem channel. Replay with `--drop-truth` | built, not pushed |
+| `val_fold0np_lib` | `enveda-exp002-val-fold0np-lib` | same molecules, only `enveda-np-examples` spectra hidden; other libraries stay. Fold-safe PubChem channel | built, not pushed |
 
 ## children/
 
