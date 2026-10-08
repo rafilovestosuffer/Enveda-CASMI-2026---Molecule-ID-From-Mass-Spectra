@@ -1,0 +1,8 @@
+[
+ {"name": "v19 gentle (ref)", "cfg": {}},
+ {"name": "no PubChem insertion", "cfg": {"SLOTS": "none"}},
+ {"name": "promote S>6 pop>=5; early S>5", "cfg": {"PROMOTE_S": 6.0, "PROMOTE_POP": 5.0, "EARLY_S": 5.0}},
+ {"name": "PC pop off", "cfg": {"PC_POP_LAM": 0.0}},
+ {"name": "main POP_MU 0", "cfg": {"POP_MU": 0.0}},
+ {"name": "main POP_MU 0.5", "cfg": {"POP_MU": 0.5}}
+]

@@ -1,0 +1,126 @@
+[{"stream_name":"stderr","time":10.198463133,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":10.198504212,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":11.725871073,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":11.725905133,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":11.725911006,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":11.725915924,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":12.561698129,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.561735802,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.561741355,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.561745394,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":14.615929863,"data":"[     0s] rdkit wheel: ['/kaggle/input/datasets/metric/rdkit-2026-3-3-wheel/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl']\n"}
+,{"stream_name":"stdout","time":19.764775548,"data":" \n"}
+,{"stream_name":"stdout","time":19.764809319,"data":"[     6s] rdkit 2026.03.3\n"}
+,{"stream_name":"stdout","time":36.544696274,"data":"[    22s] V4CODE /kaggle/input/datasets/ahmedberatozer/casmi26-v4b-models/code | V4MOD /kaggle/input/datasets/ahmedberatozer/casmi26-v4b-models | V3CODE /kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code | POOL /kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool | PC /kaggle/input/datasets/ahmedberatozer/casmi26-pubchem-tier | COMP /kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra\n"}
+,{"stream_name":"stdout","time":36.545538659,"data":"[    22s] 64 files match MANIFEST.json; families ['derivation', 'frag2', 'analog_struct', 'model_views', 'fragnet']\n"}
+,{"stream_name":"stdout","time":38.002712857,"data":"[    24s] embedded sources: ['eng/casmi_engine.py', 'eng/eng_runner.py', 'eng/pv.py', 'eng/pv_fp.py', 'frag_rescore.py', 'fusion_core.py', 'pc/pc_runner.py', 'pc/probe_core2.py', 'pc_join.py', 'ranker_infer.py', 'surrogate.py']\n"}
+,{"stream_name":"stdout","time":121.223393224,"data":"[   107s] VALIDATION fold0_np: 244 held-out molecules / 1072 spectra, purge=all (83s)\n"}
+,{"stream_name":"stdout","time":121.22423449,"data":"[   107s] RERUN False | sig 654e030e4173780e945252b4a5adf70b | COMP /kaggle/working/val_comp | ICE_BUDGET 5400 | FULL_ON_COMMIT False | VALIDATION True\n"}
+,{"stream_name":"stdout","time":2090.65281645,"data":"engine fp models ['/kaggle/input/datasets/prvsiyan/casmi26-fp-models-v2/fp_merged_m1.pt', '/kaggle/input/datasets/prvsiyan/casmi26-fp-models-v2/fp_single_s2.pt']\n"}
+,{"stream_name":"stdout","time":2090.652868282,"data":"[    75s] library mass index: formula 100.0%, timsTOF rows 45.6%\n"}
+,{"stream_name":"stdout","time":2090.65287557,"data":"[    75s] library 2,531,351 spectra\n"}
+,{"stream_name":"stdout","time":2090.652880269,"data":"[    80s] + ChEBI/LIPID MAPS 62,744 new structures\n"}
+,{"stream_name":"stdout","time":2090.652884837,"data":"[    81s] COCONUT 499,133; training structures to fingerprint 275,529\n"}
+,{"stream_name":"stdout","time":2090.652907914,"data":"[   333s] pool 774,662 structures\n"}
+,{"stream_name":"stdout","time":2090.652911892,"data":"[   351s] index: 2,531,351 library rows; representatives 275,529\n"}
+,{"stream_name":"stdout","time":2090.652915458,"data":"[   354s] fp models: 1 single + 1 merged on cuda\n"}
+,{"stream_name":"stdout","time":2090.652919008,"data":"[   354s] test: 1,072 spectra / 244 molecules\n"}
+,{"stream_name":"stdout","time":2090.652922528,"data":"[   366s]   channels 0/244\n"}
+,{"stream_name":"stdout","time":2090.652926023,"data":"[   561s]   channels 50/244\n"}
+,{"stream_name":"stdout","time":2090.652929356,"data":"[   765s]   channels 100/244\n"}
+,{"stream_name":"stdout","time":2090.652932636,"data":"[   945s]   channels 150/244\n"}
+,{"stream_name":"stdout","time":2090.652940012,"data":"[  1171s]   channels 200/244\n"}
+,{"stream_name":"stdout","time":2090.652943102,"data":"[  1318s] MetFrag-lite on 18,117 candidates\n"}
+,{"stream_name":"stdout","time":2090.652945429,"data":"[  1517s] our ranker: 4 GBMs on 399,790 rows x 51 features\n"}
+,{"stream_name":"stdout","time":2090.65294777,"data":"[  1597s] prvsiyan ranker: 8 GBMs on 142,762 rows x 31 features\n"}
+,{"stream_name":"stdout","time":2090.652950118,"data":"[  1740s] submissions ready\n"}
+,{"stream_name":"stdout","time":2090.652952464,"data":"engine lists 242 1959s\n"}
+,{"stream_name":"stdout","time":2090.65295472,"data":"\n"}
+,{"stream_name":"stdout","time":2090.652956889,"data":"\n"}
+,{"stream_name":"stdout","time":2090.652959094,"data":"[  2077s] engine-2 lists 242 1969s\n"}
+,{"stream_name":"stdout","time":3781.13354374,"data":"logits for 244 molecules 17s\n"}
+,{"stream_name":"stdout","time":3781.133610272,"data":"  pubchem 25/244 215s\n"}
+,{"stream_name":"stdout","time":3781.133617089,"data":"  pubchem 50/244 410s\n"}
+,{"stream_name":"stdout","time":3781.133621584,"data":"  pubchem 75/244 608s\n"}
+,{"stream_name":"stdout","time":3781.133625692,"data":"  pubchem 100/244 761s\n"}
+,{"stream_name":"stdout","time":3781.133630263,"data":"  pubchem 125/244 999s\n"}
+,{"stream_name":"stdout","time":3781.133635004,"data":"  pubchem 150/244 1134s\n"}
+,{"stream_name":"stdout","time":3781.133639086,"data":"  pubchem 175/244 1291s\n"}
+,{"stream_name":"stdout","time":3781.133643492,"data":"  pubchem 200/244 1465s\n"}
+,{"stream_name":"stdout","time":3781.133648105,"data":"  pubchem 225/244 1564s\n"}
+,{"stream_name":"stdout","time":3781.133652613,"data":"  pubchem 244/244 1687s\n"}
+,{"stream_name":"stdout","time":3781.133656935,"data":"pc_runner done 244 1687s\n"}
+,{"stream_name":"stdout","time":3781.133677817,"data":"\n"}
+,{"stream_name":"stdout","time":3781.133682021,"data":"\n"}
+,{"stream_name":"stdout","time":3781.133686287,"data":"[  3767s] pubchem lists 244 | deep lists for the join 244\n"}
+,{"stream_name":"stdout","time":3790.874692475,"data":"rg 0: 131058 spectra, 8055242 peaks, total peaks 8055242, 9s\n"}
+,{"stream_name":"stdout","time":3795.6565295,"data":"rg 1: 131072 spectra, 7943857 peaks, total peaks 15999099, 14s\n"}
+,{"stream_name":"stdout","time":3800.466704444,"data":"rg 2: 131072 spectra, 7940932 peaks, total peaks 23940031, 19s\n"}
+,{"stream_name":"stdout","time":3805.227058151,"data":"rg 3: 131072 spectra, 7902093 peaks, total peaks 31842124, 24s\n"}
+,{"stream_name":"stdout","time":3809.989415766,"data":"rg 4: 131072 spectra, 7987759 peaks, total peaks 39829883, 29s\n"}
+,{"stream_name":"stdout","time":3814.796035094,"data":"rg 5: 131072 spectra, 7932300 peaks, total peaks 47762183, 33s\n"}
+,{"stream_name":"stdout","time":3819.534168534,"data":"rg 6: 131067 spectra, 7916846 peaks, total peaks 55679029, 38s\n"}
+,{"stream_name":"stdout","time":3824.294279915,"data":"rg 7: 131072 spectra, 7907716 peaks, total peaks 63586745, 43s\n"}
+,{"stream_name":"stdout","time":3828.892688312,"data":"rg 8: 130931 spectra, 8513903 peaks, total peaks 72100648, 47s\n"}
+,{"stream_name":"stdout","time":3832.826997892,"data":"rg 9: 130124 spectra, 10980194 peaks, total peaks 83080842, 51s\n"}
+,{"stream_name":"stdout","time":3835.964151982,"data":"rg 10: 130269 spectra, 6905874 peaks, total peaks 89986716, 55s\n"}
+,{"stream_name":"stdout","time":3841.073717259,"data":"rg 11: 130072 spectra, 10947427 peaks, total peaks 100934143, 60s\n"}
+,{"stream_name":"stdout","time":3843.65633572,"data":"rg 12: 130559 spectra, 4286373 peaks, total peaks 105220516, 62s\n"}
+,{"stream_name":"stdout","time":3846.384039239,"data":"rg 13: 130834 spectra, 4376369 peaks, total peaks 109596885, 65s\n"}
+,{"stream_name":"stdout","time":3849.057424011,"data":"rg 14: 130863 spectra, 4343308 peaks, total peaks 113940193, 68s\n"}
+,{"stream_name":"stdout","time":3851.786035736,"data":"rg 15: 130792 spectra, 4381237 peaks, total peaks 118321430, 70s\n"}
+,{"stream_name":"stdout","time":3854.425249147,"data":"rg 16: 130339 spectra, 3566814 peaks, total peaks 121888244, 73s\n"}
+,{"stream_name":"stdout","time":3857.037397104,"data":"rg 17: 129571 spectra, 3231603 peaks, total peaks 125119847, 76s\n"}
+,{"stream_name":"stdout","time":3859.603073747,"data":"rg 18: 129626 spectra, 3266380 peaks, total peaks 128386227, 78s\n"}
+,{"stream_name":"stdout","time":3860.680449154,"data":"rg 19: 47630 spectra, 4251234 peaks, total peaks 132637461, 79s\n"}
+,{"stream_name":"stdout","time":3860.913597405,"data":"rg 20: 1184 spectra, 152902 peaks, total peaks 132790363, 79s\n"}
+,{"stream_name":"stdout","time":3863.283409,"data":"spectra 2531351 peaks 132790363 sid\u003c0: 0 nm nan: 336\n"}
+,{"stream_name":"stdout","time":3863.283444558,"data":"done 82s\n"}
+,{"stream_name":"stdout","time":3863.283449235,"data":"[  3849s] casmi from /kaggle/input/datasets/ahmedberatozer/casmi26-v4b-models/code/casmi/__init__.py\n"}
+,{"stream_name":"stdout","time":3873.177614903,"data":"[Library] 2,531,351 spectra, 275,810 structures, 132,790,363 peaks (1.3s)\n"}
+,{"stream_name":"stdout","time":3881.872365533,"data":"[Pool] 710,701 structures, nbits 10226, frag yes (8.7s)\n"}
+,{"stream_name":"stdout","time":3886.392647775,"data":"[  3872s] engine FP bank: ['/kaggle/input/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet/fpnet_fold0.pt']\n"}
+,{"stream_name":"stdout","time":3886.886530152,"data":"[Engine] reps 444,798 (0.5s)\n"}
+,{"stream_name":"stdout","time":3894.487951553,"data":"[  3880s] derivation prior self-test mismatches: 0\n"}
+,{"stream_name":"stdout","time":3894.559103341,"data":"[  3880s] engine ready; ranker features 160 boosters 4\n"}
+,{"stream_name":"stdout","time":3894.56715445,"data":"[  3880s] PubChem join: N 50 order first max lib 0.7\n"}
+,{"stream_name":"stdout","time":4037.675048648,"data":"[  4024s]   25/244 molecules\n"}
+,{"stream_name":"stdout","time":4116.905034446,"data":"[  4103s]   50/244 molecules\n"}
+,{"stream_name":"stdout","time":4218.383043932,"data":"[  4204s]   75/244 molecules\n"}
+,{"stream_name":"stdout","time":4640.001751784,"data":"[  4626s]   100/244 molecules\n"}
+,{"stream_name":"stdout","time":4790.765675027,"data":"[  4777s]   125/244 molecules\n"}
+,{"stream_name":"stdout","time":4855.346072346,"data":"[  4841s]   150/244 molecules\n"}
+,{"stream_name":"stdout","time":4988.094479862,"data":"[  4974s]   175/244 molecules\n"}
+,{"stream_name":"stdout","time":5123.270752053,"data":"[  5109s]   200/244 molecules\n"}
+,{"stream_name":"stdout","time":5179.561470252,"data":"[  5165s]   225/244 molecules\n"}
+,{"stream_name":"stdout","time":5325.237462691,"data":"[  5311s]   244/244 molecules\n"}
+,{"stream_name":"stdout","time":5325.238179131,"data":"[  5311s] base lists done, errors 0 | RANKER public gate None fallbacks 0 | ungated top-1 differs from the public ranker (commit runs): 0 | PC join: injected rows 8197 in 165 molecules, failures 0\n"}
+,{"stream_name":"stdout","time":5326.620078416,"data":"[  5312s] ICE_UNION: engine-2 candidates added: 3211\n"}
+,{"stream_name":"stdout","time":5327.369864195,"data":"[  5313s] ICE input molecules 242 candidates 17921\n"}
+,{"stream_name":"stdout","time":5330.582479954,"data":"[ice     0.7s] installing wheels -\u003e /kaggle/working/ice_site\n"}
+,{"stream_name":"stdout","time":5330.582530856,"data":"[ice     2.1s] ERROR RuntimeError('pip install failed: Processing ./ice_site/.wheels/einops-0.8.2-py3-none-any.whl\\nProcessing ./ice_site/.wheels/lightning_utilities-0.15.3-py3-none-any.whl\\nProcessing ./ice_site/.wheels/pytorch_lightning-2.6.6-py3-none-any.whl\\nERROR: rdkit-2025.3.6-cp312-cp312-manylinux_2_28_x86_64.wh\n"}
+,{"stream_name":"stdout","time":5330.582539976,"data":"[ice     2.1s] status error {'n_mols': 242, 'n_mols_covered': 0, 'n_mols_scored': 0, 'n_cands': 17921, 'n_scored': 0}\n"}
+,{"stream_name":"stdout","time":5330.582545572,"data":"\n"}
+,{"stream_name":"stdout","time":5330.5825503,"data":"{'status': 'error', 'n_mols': 242, 'n_mols_covered': 0, 'n_mols_scored': 0, 'n_cands': 17921, 'n_scored': 0, 'seconds': 2.11, 'pred_per_s': None, 'device': None, 'rdkit': None, 'max_mem_gb': None}\n"}
+,{"stream_name":"stdout","time":5330.582557226,"data":"ICE meta {\"status\": \"error\", \"n_mols\": 242, \"n_mols_scored\": 0, \"n_mols_covered\": 0, \"n_cands\": 17921, \"n_scored\": 0, \"errors\": [\"Traceback (most recent call last):\\n  File \\\"/kaggle/input/datasets/ahmedberatozer/casmi26-iceberg/ice_runner.py\\\", line 666, in main\\n    meta['rdkit'] = setup_env(a, log)\\n                    ~~~~~~~~~^^^^^^^^\\n  File \\\"/kaggle/input/datasets/ahmedberatozer/casmi26-iceberg/ice_runner.py\\\", line 139, in setup_env\\n    install_site(pkg, a.site, log)\\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\\n  File \\\"/kaggle/input/datasets/ahmedberatozer/casmi26-iceberg/ice_runner.py\\\", line 83, in install_site\\n    raise RuntimeError('pip install failed: ' + r.stdout[-2000:])\\nRuntimeError: pip install failed: Processing ./ice_site/.wheels/einops-0.8.2-py3-none-any.whl\\nProcessing ./ice_site/.wheels/lightning_utilities-0.15.3-py3-none-any.whl\\nProcessing ./ice_site/.wheels/pytorch_lightning-2.6.6-py3-none-any.whl\\nERROR: rdkit-2025.3.6-cp312-cp312-manylinux_2_28_x86_64.whl is not a supported wheel on this platform.\\n\\n\"], \"seconds\": 2.11, \"log_tail\": [\"[ice     0.7s] installing wheels -\u003e /kaggle/working/ice_site\", \"[ice     2.1s] ERROR RuntimeError('pip install failed: Processing ./ice_site/.wheels/einops-0.8.2-py3-none-any.whl\\\\nProcessing ./ice_site/.wheels/lightning_utilities-0.15.3-py3-none-any.whl\\\\nProcessing ./ice_site/.wheels/pytorch_lightning-2.6.6-py3-none-any.whl\\\\nERROR: rdkit-2025.3.6-cp312-cp312-manylinux_2_28_x86_64.wh\"]}\n"}
+,{"stream_name":"stdout","time":5332.822459433,"data":"[gl     0.2s] installing wheels /kaggle/input/datasets/ahmedberatozer/casmi26-iceberg/wheels -\u003e /kaggle/working/ice_site\n"}
+,{"stream_name":"stdout","time":5332.822513691,"data":"[gl     1.0s] ERROR RuntimeError('pip install failed: Processing ./ice_site/.wheels/einops-0.8.2-py3-none-any.whl\\nProcessing ./ice_site/.wheels/lightning_utilities-0.15.3-py3-none-any.whl\\nProcessing ./ice_site/.wheels/pytorch_lightning-2.6.6-py3-none-any.whl\\nERROR: rdkit-2025.3.6-cp312-cp312-manylinux_2_28_x86_64.wh\n"}
+,{"stream_name":"stdout","time":5332.822522777,"data":"[gl     1.0s] status error {'n_mols': 242, 'n_mols_covered': 0, 'n_mols_scored': 0, 'n_cands': 17921, 'n_scored': 0}\n"}
+,{"stream_name":"stdout","time":5332.822543373,"data":"\n"}
+,{"stream_name":"stdout","time":5332.822547281,"data":"{'status': 'error', 'n_mols': 242, 'n_mols_covered': 0, 'n_mols_scored': 0, 'n_cands': 17921, 'n_scored': 0, 'seconds': 0.95, 'pred_per_s': None, 'device': None, 'rdkit': None, 'max_mem_gb': None}\n"}
+,{"stream_name":"stdout","time":5332.822553635,"data":"GL meta {\"model\": \"glacier\", \"status\": \"error\", \"n_mols\": 242, \"n_mols_scored\": 0, \"n_mols_covered\": 0, \"n_cands\": 17921, \"n_scored\": 0, \"errors\": [\"Traceback (most recent call last):\\n  File \\\"/kaggle/input/datasets/ahmedberatozer/casmi26-glacier/gl_runner.py\\\", line 801, in main\\n    meta['rdkit'] = setup_env(a, log)\\n                    ~~~~~~~~~^^^^^^^^\\n  File \\\"/kaggle/input/datasets/ahmedberatozer/casmi26-glacier/gl_runner.py\\\", line 176, in setup_env\\n    install_site(find_wheels(pkg, a.wheels), a.site, log)\\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/kaggle/input/datasets/ahmedberatozer/casmi26-glacier/gl_runner.py\\\", line 118, in install_site\\n    raise RuntimeError('pip install failed: ' + r.stdout[-2000:])\\nRuntimeError: pip install failed: Processing ./ice_site/.wheels/einops-0.8.2-py3-none-any.whl\\nProcessing ./ice_site/.wheels/lightning_utilities-0.15.3-py3-none-any.whl\\nProcessing ./ice_site/.wheels/pytorch_lightning-2.6.6-py3-none-any.whl\\nERROR: rdkit-2025.3.6-cp312-cp312-manylinux_2_28_x86_64.whl is not a supported wheel on this platform.\\n\\n\"], \"seconds\": 0.95, \"log_tail\": [\"[gl     0.2s] installing wheels /kaggle/input/datasets/ahmedberatozer/casmi26-iceberg/wheels -\u003e /kaggle/working/ice_site\", \"[gl     1.0s] ERROR RuntimeError('pip install failed: Processing ./ice_site/.wheels/einops-0.8.2-py3-none-any.whl\\\\nProcessing ./ice_site/.wheels/lightning_utilities-0.15.3-py3-none-any.whl\\\\nProcessing ./ice_site/.wheels/pytorch_lightning-2.6.6-\n"}
+,{"stream_name":"stdout","time":5372.837056569,"data":"[  5359s] frag scores 244 molecules 40s\n"}
+,{"stream_name":"stdout","time":5372.838018643,"data":"[  5359s] ICE molecules 242 | GL molecules 242 | FRAG molecules 244\n"}
+,{"stream_name":"stdout","time":5373.149511303,"data":"[  5359s] popularity prior loaded /kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior (710701,)\n"}
+,{"stream_name":"stdout","time":5633.099076724,"data":"[  5619s] fusion stats {'ice': {'molecules': 0, 'changed_top25': 0, 'changed_top1': 0, 'pc_changed': 0}, 'gl': {'molecules': 0}, 'merge': {'untouched': 29, 'gentle': 190, 'aggressive': 10, 'no_pc': 15}, 'fuse': {'top1_changed': 108, 'ice_reordered': 0}, 'pop': {'molecules': 242}, 'frag': {'molecules': 484}}\n"}
+,{"stream_name":"stdout","time":5633.100051901,"data":"[  5619s] done (244, 2)\n"}
+,{"stream_name":"stdout","time":5694.353334672,"data":"[  5680s] VALIDATION MRR@25 = 0.5375 | top1 0.332 | hit@25 0.885 | n 244\n"}
+,{"stream_name":"stderr","time":5702.0115647,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5702.011603319,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5702.275229745,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5702.275263303,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5703.216715101,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":5703.321457525,"data":"[NbConvertApp] Writing 212689 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":5706.008980679,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5706.816913061,"data":"[NbConvertApp] Writing 804614 bytes to __results__.html\n"}
+]

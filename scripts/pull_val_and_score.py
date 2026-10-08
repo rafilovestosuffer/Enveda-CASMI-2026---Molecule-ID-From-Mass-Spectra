@@ -1,0 +1,74 @@
+"""Download a finished validation kernel's stage dump and replay the fusion ladder.
+
+Skips the wheel site and other large files. Exits 0 while the kernel is still
+running. Does not submit.
+
+Default kernel is the forward-model rerun (not pushed until the GPU quota
+returns). The finished no-forward dump is
+`rafiurrahman01/enveda-exp002-val-fold0np-join50`, already scored. The ladder
+includes fusion off and ICE weight 0 so one replay separates those from GLACIER.
+"""
+
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+KERNEL = "rafiurrahman01/enveda-exp002-val-fold0np-fwd"
+PATTERN = r"(val_labels\.csv|base\.json|pc\.json|pc_deep\.json|pc_pop\.json|eng\.json|ice\.json|gl\.json|frag\.json|meta\.json|pool_pop\.npy|fuse\.py|gl_fuse\.py|\.log)$"
+
+
+def status(kernel: str) -> str:
+    proc = subprocess.run(["kaggle", "kernels", "status", kernel], capture_output=True, text=True)
+    text = (proc.stdout or "") + (proc.stderr or "")
+    print(text.strip())
+    if "COMPLETE" in text and "RUNNING" not in text and "QUEUED" not in text:
+        return "COMPLETE"
+    if proc.returncode != 0:
+        return "ERROR"
+    return "PENDING"
+
+
+def find_stage(out: Path) -> Path | None:
+    for name in ("val_labels.csv",):
+        hits = list(out.rglob(name))
+        if hits:
+            return hits[0].parent
+    return None
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--kernel", default=KERNEL)
+    ap.add_argument("--out", type=Path, default=ROOT / "reports" / "val_fold0np")
+    ap.add_argument("--variants", type=Path, default=ROOT / "EXP" / "EXP002" / "variants" / "fusion_ladder.json")
+    args = ap.parse_args()
+    state = status(args.kernel)
+    if state != "COMPLETE":
+        print("not complete; no download")
+        return 0
+    args.out.mkdir(parents=True, exist_ok=True)
+    proc = subprocess.run(
+        ["kaggle", "kernels", "output", args.kernel, "-p", str(args.out), "--file-pattern", PATTERN, "-o"],
+        text=True,
+    )
+    if proc.returncode != 0:
+        return proc.returncode
+    stage = find_stage(args.out)
+    if stage is None:
+        print("download finished but val_labels.csv was not in the output")
+        return 1
+    score_out = args.out / "ladder.json"
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "npx_harness.py"), "stages",
+         "--variants", str(args.variants), "--stage-dir", str(stage), "--out", str(score_out)],
+        cwd=str(ROOT),
+    )
+    return proc.returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

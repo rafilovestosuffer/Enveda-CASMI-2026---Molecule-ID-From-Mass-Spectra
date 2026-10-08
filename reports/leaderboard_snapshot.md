@@ -1,5 +1,35 @@
 # Enveda CASMI 2026 leaderboard snapshot
 
+## 8 Oct 2026 evening (official CLI `-d`, after ref 56947135 scored)
+
+| item | value |
+| --- | --- |
+| public LB rows | **2,786** |
+| gold line | rank `10 + ceil(0.002 × 2786)` = **16** → **0.440** |
+| silver line | top 5% = rank **140** → **0.427** |
+| bronze line | top 10% = rank **279** → **0.425** |
+| top | **0.481** |
+| us | **0.433**, rank **76** (ref 56947135). Inside public silver. Short of gold by about **0.007** |
+
+## 8 Oct 2026 morning (official CLI `-d`, file `reports/lb_2026-10-08/leaderboard_full_2026-10-08.csv`)
+
+| item | value |
+| --- | --- |
+| public LB rows | **2,769** (list teamCount 2,768) |
+| gold line | rank `10 + ceil(0.002 × 2769)` = **16** → **0.440** |
+| silver line | top 5% = rank **139** → **0.426** |
+| bronze line | top 10% = rank **277** → **0.425** |
+| top 5 | 0.481, 0.466, 0.459, 0.455, 0.449 |
+| median | 0.329 |
+| teams ≥ 0.420 / ≥ 0.400 | 404 / 817 |
+| largest ties | **0.425 × 161**, 0.328 × 106, 0.411 × 67, 0.417 × 61, 0.413 × 50, 0.421 × 40 |
+| us | best public 0.057 (rank ~2,592) |
+
+Reading: bronze and silver sit on top of a public-notebook copy cluster (0.425 × 161). A pure fork of the 0.421 notebook
+is about rank 350 — **no medal**. Copy clusters will share one private score, so anything that robustly beats the public
+lineage on the hidden set moves past hundreds of teams at once. Gold needs about +0.02 public over the best public
+notebook today, and the line will rise toward December.
+
 **When:** 24 Sep 2026 (unpause first cycle)  
 **Source:** official CLI only (`kaggle competitions list -s CASMI -v` + `python scripts/kaggle_ops.py leaderboard`). No HTML scrape.  
 **Use:** CV ↔ own-public calibration and gold-cutoff / field-size math. Not ranking-chase.

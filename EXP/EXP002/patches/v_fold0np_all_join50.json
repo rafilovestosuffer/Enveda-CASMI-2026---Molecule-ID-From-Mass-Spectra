@@ -1,0 +1,10 @@
+[
+ [
+  "CFG.update({'VERSION': 'v12a-v4b-pcjoin50-lib07', 'POP_MU': 0.25, 'FRAG_LAM': 0.5, 'FRAG_MODE': 'gap', 'ICE_LAM_LIB': 0.0, 'GL_LAM_LIB': 0.0, 'PC_JOIN_N': 50, 'PC_JOIN_MAX_LIB': 0.7})",
+  "CFG.update({'VERSION': 'v12a-v4b-pcjoin50-lib07', 'POP_MU': 0.25, 'FRAG_LAM': 0.5, 'FRAG_MODE': 'gap', 'ICE_LAM_LIB': 0.0, 'GL_LAM_LIB': 0.0, 'PC_JOIN_N': 50, 'PC_JOIN_MAX_LIB': 0.7})\nCFG.update({'VALIDATION': True, 'VAL_SET': 'fold0_np', 'VAL_PURGE': 'all', 'FP_BANK': 'fold0', 'PC_JOIN_N': 50, 'PC_JOIN_MAX_LIB': 0.7 if 50 else None, 'VAL_MAX_SPEC': 6, 'DUMP_STAGES': True, 'VERSION': 'exp002-val-fold0_np-all-fold0-join50'})"
+ ],
+ [
+  "sub.head()",
+  "# EXP002 harness export: forward-model glue + popularity array for local fusion replay\nimport shutil as _sh\nos.makedirs(os.path.join(WORK, 'fwd'), exist_ok=True)\nfor _n in ('fuse.py', 'gl_fuse.py'):\n    try:\n        _sh.copy(find(f'**/{_n}'), os.path.join(WORK, 'fwd', _n))\n    except Exception as _e:\n        print('export', _n, 'failed', repr(_e))\nif POOL_POP is not None:\n    np.save(os.path.join(WORK, 'pool_pop.npy'), POOL_POP.astype(np.float32))\nsub.head()"
+ ]
+]

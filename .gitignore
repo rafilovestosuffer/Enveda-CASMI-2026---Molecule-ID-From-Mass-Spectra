@@ -78,6 +78,14 @@ Thumbs.db
 .vscode/
 *.swp
 
+# Validation stage dumps carry train labels / candidate SMILES: keep metrics json only
+reports/val*/**/stage_cache/
+reports/val*/**/val_labels.csv
+reports/val*/**/*.npy
+reports/val*/**/ice_work/
+reports/val*/**/gl_work/
+*.npy
+
 # Large local blobs
 data/kaggle_wheels/
 data/kaggle_public_dbs/

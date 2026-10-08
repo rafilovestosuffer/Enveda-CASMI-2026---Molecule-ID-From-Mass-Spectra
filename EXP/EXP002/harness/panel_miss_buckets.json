@@ -1,0 +1,58 @@
+{
+ "n_molecules": 250,
+ "note": "counts only; panel proxy, not a public leaderboard score",
+ "variants": {
+  "v19 gentle": {
+   "lib": {
+    "n": 250,
+    "rank1": 241,
+    "in_top25": 250,
+    "buried_but_in_main": 0,
+    "buried_pc_only": 0,
+    "absent_both": 0
+   },
+   "nospec": {
+    "n": 250,
+    "rank1": 245,
+    "in_top25": 250,
+    "buried_but_in_main": 0,
+    "buried_pc_only": 0,
+    "absent_both": 0
+   },
+   "dbdrop": {
+    "n": 250,
+    "rank1": 85,
+    "in_top25": 241,
+    "buried_but_in_main": 0,
+    "buried_pc_only": 6,
+    "absent_both": 3
+   }
+  },
+  "promote S>6 pop>=5": {
+   "lib": {
+    "n": 250,
+    "rank1": 241,
+    "in_top25": 250,
+    "buried_but_in_main": 0,
+    "buried_pc_only": 0,
+    "absent_both": 0
+   },
+   "nospec": {
+    "n": 250,
+    "rank1": 245,
+    "in_top25": 250,
+    "buried_but_in_main": 0,
+    "buried_pc_only": 0,
+    "absent_both": 0
+   },
+   "dbdrop": {
+    "n": 250,
+    "rank1": 143,
+    "in_top25": 241,
+    "buried_but_in_main": 0,
+    "buried_pc_only": 6,
+    "absent_both": 3
+   }
+  }
+ }
+}

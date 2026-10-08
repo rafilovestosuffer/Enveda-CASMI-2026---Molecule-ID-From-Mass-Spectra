@@ -1,0 +1,27 @@
+{
+  "minimum_n": 5,
+  "minimum_rho": 0.8,
+  "status": "not calibrated",
+  "reason": "The v18 fork has a public score and no harness score of that same stack. One public number is not a pair.",
+  "public_anchors": [
+    {
+      "name": "v18 fork",
+      "refs": [56947135, 56953707],
+      "public_lb": 0.433,
+      "harness": null,
+      "same_method": false,
+      "note": "Both refs are kernel v1 and scored the same. Rank 76 of 2786 on the 8 Oct evening board. Not a pair until this exact stack is scored on the harness."
+    }
+  ],
+  "waiting_on": [
+    "A harness run of the v18 stack, then it can pair with public 0.433.",
+    "EXP/EXP002/kernels/val_fold0np_fwd after the GPU quota returns on 2026-10-10 00:00 UTC. Forward models on the 244-molecule fold0 set whose no-forward score is 0.538."
+  ],
+  "not_pairs": [
+    "Panel mix near 0.79 is not a public score near 0.42.",
+    "expA17 and expA19 panel holdouts are not public leaderboard scores.",
+    "expA22 fold0 MRR 0.538 is not a pair for public 0.433. Different stack: fold-safe FPNet, no ICEBERG, no GLACIER, versus the v18 fork.",
+    "Ref 56953707 is the same kernel as 56947135, so it is not a second method."
+  ],
+  "pairs": []
+}

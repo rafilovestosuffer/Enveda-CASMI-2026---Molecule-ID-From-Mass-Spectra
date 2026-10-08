@@ -1,0 +1,16 @@
+{
+ "rule": "published S>6 pop>=5",
+ "mask": "dbdrop",
+ "counts": {
+  "n": 250,
+  "rank1": 143,
+  "outside_top25": 9,
+  "wrong_pubchem_promoted": 0,
+  "main_list_ahead": 98,
+  "main_winner_higher_ranker_score": 10,
+  "main_winner_higher_popularity": 10,
+  "main_winner_higher_both": 10,
+  "truth_not_in_main_list": 88
+ },
+ "note": "counts only; panel proxy, not a public leaderboard score"
+}

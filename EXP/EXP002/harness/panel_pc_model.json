@@ -1,0 +1,92 @@
+{
+ "split_unit": "molecule",
+ "features": [
+  "pc_s",
+  "pc_pop",
+  "pc_patents",
+  "np_flag",
+  "lib_max",
+  "main_head"
+ ],
+ "note": "Train-half threshold. Guard is lib and nospec within 0.005 of the published rule on the train half. Not a public leaderboard score.",
+ "rows": [
+  {
+   "seed": 0,
+   "n_train_rows": 372,
+   "n_pos": 121,
+   "threshold": 0.2,
+   "test_model": {
+    "lib": 0.988,
+    "nospec": 0.9725,
+    "dbdrop": 0.9685
+   },
+   "test_published": {
+    "lib": 0.992,
+    "nospec": 0.9845,
+    "dbdrop": 0.7203
+   }
+  },
+  {
+   "seed": 1,
+   "n_train_rows": 369,
+   "n_pos": 122,
+   "threshold": 0.2,
+   "test_model": {
+    "lib": 0.96,
+    "nospec": 0.9765,
+    "dbdrop": 0.9475
+   },
+   "test_published": {
+    "lib": 0.976,
+    "nospec": 0.9845,
+    "dbdrop": 0.6872
+   }
+  },
+  {
+   "seed": 2,
+   "n_train_rows": 369,
+   "n_pos": 119,
+   "threshold": 0.2,
+   "test_model": {
+    "lib": 0.9816,
+    "nospec": 0.9805,
+    "dbdrop": 0.9785
+   },
+   "test_published": {
+    "lib": 0.9816,
+    "nospec": 0.9845,
+    "dbdrop": 0.7073
+   }
+  }
+ ],
+ "summary": {
+  "test_model": {
+   "lib": {
+    "mean": 0.9765,
+    "std": 0.0147
+   },
+   "nospec": {
+    "mean": 0.9765,
+    "std": 0.004
+   },
+   "dbdrop": {
+    "mean": 0.9648,
+    "std": 0.0158
+   }
+  },
+  "test_published": {
+   "lib": {
+    "mean": 0.9832,
+    "std": 0.0081
+   },
+   "nospec": {
+    "mean": 0.9845,
+    "std": 0.0
+   },
+   "dbdrop": {
+    "mean": 0.7049,
+    "std": 0.0167
+   }
+  }
+ }
+}

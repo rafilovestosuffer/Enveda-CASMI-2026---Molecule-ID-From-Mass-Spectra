@@ -1,0 +1,28 @@
+Enveda CASMI 2026 — rafiurrahman01 working entry
+
+This repository and its Kaggle kernels build on public Kaggle notebooks and datasets
+published for the Enveda CASMI 2026 competition. Notebook code is used under the
+Apache License 2.0 (Kaggle default for public notebooks). Datasets are used under
+the licenses their owners declare (see reports/license_audit.md).
+
+Forked notebook lineage (Apache 2.0):
+- huseyinemreaksoy/casmi26-v4n-fusion-pubchem-on-public-0-421 (PubChem join, fusion_core)
+- huseyinemreaksoy/casmi26-sub-v4b-0-409-on-the-public
+- seyitkaangunes/casmi26-v4n-engine-fusion-union-lb-0-399 (engine fusion + union forward rescoring)
+- ahmedberatozer/casmi26-v4n-inference (v1 engine, fe_v4 families, LightGBM ranker)
+- prvsiyan/analog-propagation-casmi-2026-baseline (engine 2: two rankers, BIO, AFIX)
+- haideptry/enveda-casmi-2026-fast-spectral-cosine-baseline
+
+Datasets (owner/slug, declared license):
+- ahmedberatozer/casmi26-v4b-models, casmi26-v3-models, casmi26-v2-pool, casmi26-fpnet-full1 (other; derived from
+  competition train incl. CC BY-NC parts and COCONUT CC BY 4.0; non-commercial, attribution)
+- ahmedberatozer/casmi26-iceberg, casmi26-glacier (ms-pred, MIT; MassSpecGym checkpoints)
+- ahmedberatozer/casmi26-pubchem-tier (NCBI PubChem public data)
+- dmitriigluzdov/casmi26-pubchem-popularity-prior, casmi26-fold-safe-fpnet (other; attribution)
+- prvsiyan/casmi26-fp-models-v2, casmi26-ranker-features (CC0-1.0)
+- prvsiyan/coconut-casmi26-candidates (CC BY 4.0)
+- prvsiyan/chebi-lipidmaps-casmi26 (CC BY-NC-SA 4.0)
+- megayak/casmi26-simulated-ranker-rows (CC0-1.0)
+- metric/rdkit-2026-3-3-wheel (RDKit, BSD-3-Clause)
+
+Upstream software: ms-pred / ICEBERG / GLACIER (MIT, Coley group), RDKit (BSD-3), LightGBM (MIT), PyTorch (BSD).

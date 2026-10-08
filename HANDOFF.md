@@ -18,13 +18,13 @@ Plan file (do not edit): `C:\Users\Rafi\.cursor\plans\enveda_casmi_medal_plan_54
 
 | item | state |
 | --- | --- |
-| Field | **2,768** teams (CLI list). Gold = rank 16. Silver = top 5%. Top public **0.481**; rank 16-20 about **0.44** |
-| Us | Best public **0.057** (rank ~2,592) |
-| Public SOTA | ~**0.420** forked lineage (train+COCONUT pool ~712k, PubChem tier, FPNet, analog propagation, fragmentation, LightGBM ranker, popularity prior, ICEBERG/GLACIER rescoring) |
+| Field | **2,786** teams (official LB download, 8 Oct evening). Gold = rank **16** at **0.440**. Silver = rank **140** at **0.427**. Bronze = rank **279** at **0.425**. Top **0.481** |
+| Us | Public **0.433**, rank **76** (ref **56947135**). Inside the current public silver cutoff. Gold line is **0.440**. Private score is not out. Previous best was 0.057 |
+| Public SOTA | ~**0.420** forked lineage. This v18 fork scored **0.433** on the public test |
 | Decision | Fork public base (`external/public_nb/`, `NOTICE`), then own levers in `EXP/EXP002/` |
 | Eval | NPX 3-mask harness (`scripts/npx_harness.py`) primary; frozen split untouched |
-| Submits | ≤ 2 gated / day |
-| Compute | Kaggle free GPU only |
+| Submits | ≤ 2 gated / day. Both 8 Oct slots used. **ref 56947135** and **ref 56953707** both scored public **0.433**. Same kernel. Do not pair 0.433 with the fold0 **0.538** |
+| Compute | Kaggle free GPU only. Weekly GPU quota is spent (refreshes **2026-10-10 00:00 UTC**). Do not push another GPU kernel before then. Val kernel `enveda-exp002-val-fold0np-join50` passed the base lists at ~5311s: **244/244** molecules, **0** ranker errors, PubChem join injected **8197** rows into **165** molecules. ICEBERG and GLACIER then both failed at `pip install` of their wheels (`n_mols_scored` 0). The v18 kernel that did run ICE rewrites the bundled RDKit wheel from `cp312` to `cp313`; this validation notebook has no such rewrite, and the Kaggle image is Python 3.13. `ice_runner.install_site` returns immediately when `site/.ice_site_ok` equals the original wheel-name list. The join0 notebook's preseed installs the cp313 wheel, then writes that exact marker, so the next run will not repeat the failing pip. The same preseed is in `EXP/EXP002/kernels/val_fold0np_fwd`, which repeats the 0.538 setup (join 50, popularity 0.25) with forward models actually installed. Push that one first when the GPU quota returns (10 Oct 2026 00:00 UTC). Not pushed. That run finished: MRR@25 **0.538**, top-1 **0.332**, no forward models. Engine-2 fusion cut stored-key top-1 from **0.689** to **0.328** on this no-reference slice (expA23), and it is worse in every `lib_max` bin. Tautomer-metric replay (expA24): alpha 0.6 is **0.538** (matches the kernel), alpha 0.2 is **0.725**, fusion off is **0.765**. The gain for fusion off is **+0.228** (95% CI **+0.195 to +0.262**). Public ref 56947135 scored **0.433** (rank 76). Leave the first ICE kernel at alpha 0.6 so the ICE delta is not mixed with a fusion change. If ICE does not reverse this, replay fusion off. |
 
 ---
 

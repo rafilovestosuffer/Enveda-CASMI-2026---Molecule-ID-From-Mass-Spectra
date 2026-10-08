@@ -1,0 +1,138 @@
+{
+ "mode": "stages",
+ "mix": {},
+ "variants": [
+  {
+   "name": "fusion defaults",
+   "cfg": {}
+  },
+  {
+   "name": "POP_MU 0.15 frag gap 0.5",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap"
+   }
+  },
+  {
+   "name": "same plus ICE/GL off on library hits",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0
+   }
+  },
+  {
+   "name": "POP_MU 0.25 plus library gate",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0
+   }
+  },
+  {
+   "name": "catalogue bit 0.5, no global pop",
+   "cfg": {
+    "POP_MU": 0.0,
+    "NP_BONUS": 0.5
+   }
+  },
+  {
+   "name": "global pop 0.25 plus catalogue bit 0.5",
+   "cfg": {
+    "POP_MU": 0.25,
+    "NP_BONUS": 0.5
+   }
+  }
+ ],
+ "rows": [
+  {
+   "variant": "fusion defaults",
+   "all": {
+    "mrr25": 0.5536,
+    "top1": 0.3402,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "POP_MU 0.15 frag gap 0.5",
+   "all": {
+    "mrr25": 0.5398,
+    "top1": 0.332,
+    "delta": -0.0138,
+    "ci": [
+     -0.0357,
+     0.0089
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "same plus ICE/GL off on library hits",
+   "all": {
+    "mrr25": 0.5398,
+    "top1": 0.332,
+    "delta": -0.0138,
+    "ci": [
+     -0.0357,
+     0.0089
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "POP_MU 0.25 plus library gate",
+   "all": {
+    "mrr25": 0.5375,
+    "top1": 0.332,
+    "delta": -0.0161,
+    "ci": [
+     -0.0402,
+     0.0079
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "catalogue bit 0.5, no global pop",
+   "all": {
+    "mrr25": 0.5506,
+    "top1": 0.3443,
+    "delta": -0.003,
+    "ci": [
+     -0.0163,
+     0.0099
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "global pop 0.25 plus catalogue bit 0.5",
+   "all": {
+    "mrr25": 0.5528,
+    "top1": 0.3525,
+    "delta": -0.0008,
+    "ci": [
+     -0.0218,
+     0.0185
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  }
+ ]
+}
