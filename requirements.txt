@@ -7,3 +7,6 @@ pyarrow>=14
 rdkit==2026.3.3
 # Optional, not installed by default (keep the local env small):
 # matchms
+lightgbm>=4.5
+scipy
+scikit-learn

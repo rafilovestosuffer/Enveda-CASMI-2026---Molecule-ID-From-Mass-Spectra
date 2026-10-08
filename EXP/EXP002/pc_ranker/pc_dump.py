@@ -101,6 +101,7 @@ def probe(task):
     if not idx:
         return g, []
     fz = np.asarray(fz); idx = np.asarray(idx)
+    g['fz_mean'], g['fz_std'] = float(fz.mean()), float(fz.std())   # production z(f.z) uses the whole shortlist
     order = np.argsort(-fz, kind='stable')
     tr = np.where(iks[idx] == truth_ik)[0]
     if len(tr):
