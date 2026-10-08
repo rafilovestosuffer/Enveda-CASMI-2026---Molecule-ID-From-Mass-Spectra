@@ -1,0 +1,37 @@
+[
+  {
+    "name": "kernel with forward models",
+    "cfg": {
+      "POP_MU": 0.25,
+      "FRAG_LAM": 0.5,
+      "FRAG_MODE": "gap",
+      "ICE_LAM_LIB": 0.0,
+      "GL_LAM_LIB": 0.0,
+      "FUSE_ALPHA": 0.6
+    }
+  },
+  {
+    "name": "same with fusion off",
+    "cfg": {
+      "POP_MU": 0.25,
+      "FRAG_LAM": 0.5,
+      "FRAG_MODE": "gap",
+      "ICE_LAM_LIB": 0.0,
+      "GL_LAM_LIB": 0.0,
+      "FUSE_ALPHA": 0.0
+    }
+  },
+  {
+    "name": "same with ICE weight 0",
+    "cfg": {
+      "POP_MU": 0.25,
+      "FRAG_LAM": 0.5,
+      "FRAG_MODE": "gap",
+      "ICE_LAM": 0.0,
+      "POST_ICE_LAM": 0.0,
+      "ICE_LAM_LIB": 0.0,
+      "GL_LAM_LIB": 0.0,
+      "FUSE_ALPHA": 0.6
+    }
+  }
+]

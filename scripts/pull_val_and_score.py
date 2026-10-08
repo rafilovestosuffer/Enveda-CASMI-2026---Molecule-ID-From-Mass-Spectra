@@ -3,10 +3,10 @@
 Skips the wheel site and other large files. Exits 0 while the kernel is still
 running. Does not submit.
 
-Default kernel is the forward-model rerun (not pushed until the GPU quota
-returns). The finished no-forward dump is
-`rafiurrahman01/enveda-exp002-val-fold0np-join50`, already scored. The ladder
-includes fusion off and ICE weight 0 so one replay separates those from GLACIER.
+Default kernel is the forward-model rerun, pushed and running. The finished
+no-forward dump is `rafiurrahman01/enveda-exp002-val-fold0np-join50`, already
+scored at 0.538. The default ladder's first row is that kernel config, then
+fusion off, then ICE weight 0, so the deltas are against the forward-model run.
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ def main() -> int:
     ap.add_argument("--kernel", default=KERNEL)
     ap.add_argument("--out", type=Path, default=None,
                     help="default reports/val/<kernel-slug>/ so runs never overwrite or mix")
-    ap.add_argument("--variants", type=Path, default=ROOT / "EXP" / "EXP002" / "variants" / "fusion_ladder.json")
+    ap.add_argument("--variants", type=Path, default=ROOT / "EXP" / "EXP002" / "variants" / "fwd_decision.json")
     args = ap.parse_args()
     if args.out is None:
         args.out = ROOT / "reports" / "val" / args.kernel.split("/")[-1]
