@@ -1,5 +1,9 @@
 """Estimate the hidden-test class mix (lib / nospec / dbdrop) without labels.
 
+PARKED (D-2026-10-09-09): the visible test.parquet is a placeholder made of enveda-180 train rows, so it is not a
+valid --target. The hidden test only exists inside the scoring rerun. The mix now comes from own-submit calibration
+pairs. Keep this script for any future label-free test-like target.
+
 Inputs are stage dumps (`stage_cache/` folders with base.json and pc.json) written by kernels with DUMP_STAGES on:
   --ref CLASS=DIR   one or more reference dumps whose class is known by construction (validation masks)
   --target DIR      a dump of the visible test run (no labels are read from it)

@@ -51,7 +51,11 @@ Keep the fork as the base and make every decision on a **calibrated, leak-free 3
    - Two populations per class:
      - NPX: the 250 `enveda-np-examples` structures, which are domain-matched.
      - FS: the fold-safe held-out identities (about 12k, mixed libraries), for statistical power. Weight the FS rows by timsTOF and NP flags.
-2. **Test class-mix estimate** in a new `scripts/test_mix.py`, run without labels:
+2. **Test class-mix estimate. Revised 9 Oct (D-2026-10-09-09).**
+   - The visible test is a placeholder made of `enveda-180` train rows, so the mix is fitted from own-submit calibration pairs instead: Δpublic ≈ s·Σ w_k Δharness_k.
+   - Choose submit knobs whose per-class deltas differ, for example fusion α (moves nospec) and PubChem promote (moves dbdrop).
+   - `scripts/test_mix.py` (the label-free estimator below) is parked.
+   Original plan, kept for reference:
    - Compute per-molecule features on the visible test set and on each harness class: `lib_max`, top pool ranker score, top PubChem score, pool window size, and adduct.
    - Fit the mixture weights by NNLS or EM on the binned feature histograms.
    - Report the weights with bootstrap CIs in `reports/test_mix.md`. They replace the guessed `DEFAULT_MIX = 0.3/0.3/0.4`.

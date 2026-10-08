@@ -75,6 +75,9 @@ def init_worker(pc_dir, bits_path, pool_meta_path, code_dir=None):
     _W['sel_e'] = np.where(bits < 4096)[0]
     _W['raw_e'] = bits[_W['sel_e']]
     _W['pool_keys'] = set(pd.read_parquet(pool_meta_path, columns=['key']).key.values.tolist())
+    _drop = os.environ.get('CASMI_DROP_KEYS')      # ours (EXP002 dbdrop validation): these keys count as NOT in the
+    if _drop and os.path.exists(_drop):            # pool, so the PubChem channel may return them; unset = unchanged
+        _W['pool_keys'] -= set(open(_drop).read().split())
     r = chem._rdkit()
     _W['ecfp4'] = r['gen'].GetMorganGenerator(radius=2, fpSize=4096)
     _W['Chem'] = r['Chem']

@@ -167,8 +167,13 @@ class Panel:
 
 # ---------------------------------------------------------------- stages mode
 
-def score_stages(stage_dir: Path, variants: list[dict], fork_src: Path) -> list[dict[str, np.ndarray]]:
-    """Replay fusion_core on one validation run. Returns one {'all': rr-array} per variant."""
+def score_stages(stage_dir: Path, variants: list[dict], fork_src: Path, drop_truth: bool = False,
+                 mask: str = "all") -> list[dict[str, np.ndarray]]:
+    """Replay fusion_core on one validation run. Returns one {mask: rr-array} per variant.
+
+    drop_truth=True removes the true structure (tautomer metric key) from the engine-1 base lists and the engine-2
+    lists before the replay, so only the PubChem channel can return it: the dbdrop class, for a run built with
+    EXP/EXP002/patches/build_val_kernel.py dbdrop (PubChem channel told the held-out keys are not in the pool)."""
     sys.path.insert(0, str(fork_src))
     import fusion_core  # noqa: E402
     from rdkit import Chem
@@ -211,6 +216,8 @@ def score_stages(stage_dir: Path, variants: list[dict], fork_src: Path) -> list[
         pn = ROOT / "data" / "external" / "pop_prior" / "pool_np.npy"
     if pn.exists():
         pool_np = np.load(pn)
+    if drop_truth:
+        base, eng = _drop_truth(base, eng, lab, key)
     order = meta.get("mol_order") or list(lab.index)
     sample = meta.get("sample_ids") or list(lab.index)
     out = []
@@ -223,8 +230,25 @@ def score_stages(stage_dir: Path, variants: list[dict], fork_src: Path) -> list[
         for mid, smiles in zip(sub.molecule_id, sub.smiles):
             t = key(lab.smiles[mid])
             vals.append(next((1.0 / i for i, s in enumerate(smiles.split(";"), 1) if key(s) == t), 0.0))
-        out.append({"all": np.array(vals)})
+        out.append({mask: np.array(vals)})
     return out
+
+
+def _drop_truth(base: dict, eng: dict, lab: pd.DataFrame, key) -> tuple[dict, dict]:
+    """Copy of base / eng with every candidate whose metric key equals the label's removed (all parallel lists)."""
+    nb, ne = {}, {}
+    for mid, v in base.items():
+        t = key(lab.smiles[mid]) if mid in lab.index else None
+        smis = v[0]
+        keep = [i for i, s_ in enumerate(smis) if t is None or key(s_) != t]
+        nb[mid] = [[x[i] for i in keep] if isinstance(x, list) and len(x) == len(smis) else x for x in v]
+    for mid, e in eng.items():
+        t = key(lab.smiles[mid]) if mid in lab.index else None
+        smis = e.get("smiles", [])
+        keep = [i for i, s_ in enumerate(smis) if t is None or key(s_) != t]
+        ne[mid] = {k: ([x[i] for i in keep] if isinstance(x, list) and len(x) == len(smis) else x)
+                   for k, x in e.items()}
+    return nb, ne
 
 
 # ---------------------------------------------------------------- report
@@ -263,6 +287,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--fork-src", type=Path, default=ROOT / "vendor" / "fork_src")
     ap.add_argument("--mix", type=str, default=json.dumps(DEFAULT_MIX))
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--drop-truth", action="store_true",
+                    help="stages mode: remove the truth from engine lists (dbdrop class; needs a dbdrop-built run)")
+    ap.add_argument("--mask", default=None, help="stages mode: result key (default all, or dbdrop with --drop-truth)")
     args = ap.parse_args(argv)
     variants = json.loads(args.variants.read_text(encoding="utf-8"))
     names = [v["name"] for v in variants]
@@ -273,7 +300,8 @@ def main(argv: list[str] | None = None) -> int:
     else:
         if not args.stage_dir:
             ap.error("--stage-dir is required in stages mode")
-        scores = score_stages(args.stage_dir, [v.get("cfg", {}) for v in variants], args.fork_src)
+        scores = score_stages(args.stage_dir, [v.get("cfg", {}) for v in variants], args.fork_src,
+                              drop_truth=args.drop_truth, mask=args.mask or ("dbdrop" if args.drop_truth else "all"))
         mix = {}
     rows = report(names, scores, mix)
     print_table(rows)

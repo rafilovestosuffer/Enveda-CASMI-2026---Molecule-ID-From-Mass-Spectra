@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +25,7 @@ PATTERN = r"(val_labels\.csv|base\.json|pc\.json|pc_deep\.json|pc_pop\.json|eng\
 def status(kernel: str) -> str:
     proc = subprocess.run(["kaggle", "kernels", "status", kernel], capture_output=True, text=True)
     text = (proc.stdout or "") + (proc.stderr or "")
-    print(text.strip())
+    print(text.strip(), flush=True)
     if "COMPLETE" in text and "RUNNING" not in text and "QUEUED" not in text:
         return "COMPLETE"
     if proc.returncode != 0:
@@ -46,13 +47,20 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=None,
                     help="default reports/val/<kernel-slug>/ so runs never overwrite or mix")
     ap.add_argument("--variants", type=Path, default=ROOT / "EXP" / "EXP002" / "variants" / "fwd_decision.json")
+    ap.add_argument("--wait-min", type=float, default=0,
+                    help="poll until the kernel finishes, then score. 0 = check once")
     args = ap.parse_args()
     if args.out is None:
         args.out = ROOT / "reports" / "val" / args.kernel.split("/")[-1]
-    state = status(args.kernel)
-    if state != "COMPLETE":
-        print("not complete; no download")
-        return 0
+    deadline = time.time() + args.wait_min * 60
+    while True:
+        state = status(args.kernel)
+        if state == "COMPLETE":
+            break
+        if state == "ERROR" or time.time() >= deadline:
+            print("not complete; no download", flush=True)
+            return 0 if state != "ERROR" else 1
+        time.sleep(180)
     args.out.mkdir(parents=True, exist_ok=True)
     proc = subprocess.run(
         ["kaggle", "kernels", "output", args.kernel, "-p", str(args.out), "--file-pattern", PATTERN, "-o"],

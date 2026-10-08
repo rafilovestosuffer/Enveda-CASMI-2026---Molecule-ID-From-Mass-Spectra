@@ -21,12 +21,22 @@ if __name__ == '__main__':
     T0 = time.time()
     models = sorted(glob.glob(os.path.join(V3MOD, 'fpnet_*.pt')))
     assert len(models) == 2, models
+    if os.environ.get('CASMI_PC_MODELS'):          # ours (EXP002 validation): fold-safe checkpoint instead of A+B,
+        models = sorted(glob.glob(os.environ['CASMI_PC_MODELS']))   # which saw almost every train structure
+        assert models, os.environ['CASMI_PC_MODELS']
+        print('PubChem channel models override:', models, flush=True)
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'
     bank = fpnet.ModelBank(models, device=dev)
     bits = np.load(os.path.join(POOL_DIR, 'fp_bits.npy')); nbits = len(bits)
     pmass = pd.read_parquet(os.path.join(POOL_DIR, 'pool_meta.parquet'), columns=['mass']).mass.values.astype(np.float64)
     assert np.all(np.diff(pmass) >= 0), 'pool not mass-sorted'
     pfp = np.load(os.path.join(POOL_DIR, 'pool_fp.npy'), mmap_mode='r')
+    _drop = os.environ.get('CASMI_DROP_KEYS')      # ours (EXP002 dbdrop validation): best_pool_fz ignores these keys
+    pdrop = None
+    if _drop and os.path.exists(_drop):
+        _dk = set(open(_drop).read().split())
+        pdrop = pd.read_parquet(os.path.join(POOL_DIR, 'pool_meta.parquet'), columns=['key']).key.isin(_dk).values
+        print('dbdrop: pool rows treated as absent', int(pdrop.sum()), flush=True)
     te = pd.read_parquet(TEST)
     te['nm'] = chem.neutral_mass(te.precursor_mz.values.astype(np.float64), te.adduct.values)
     tasks, extra = [], {}
@@ -58,8 +68,11 @@ if __name__ == '__main__':
         if b <= a:
             tol = target * 30e-6
             a = np.searchsorted(pmass, target - tol, 'left'); b = np.searchsorted(pmass, target + tol, 'right')
-        if b > a:
+        keep = ~pdrop[a:b] if pdrop is not None and b > a else None
+        if b > a and (keep is None or keep.any()):
             F = np.unpackbits(np.asarray(pfp[a:b]), axis=1)[:, :nbits].astype(np.float64)
+            if keep is not None:
+                F = F[keep]
             best = float((F @ z.astype(np.float64)).max())
         else:
             best = float('nan')

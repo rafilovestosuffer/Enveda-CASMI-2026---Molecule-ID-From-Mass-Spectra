@@ -1,0 +1,99 @@
+"""Build a fold-safe validation kernel for one harness class from the val_fold0np_fwd notebook.
+
+    python EXP/EXP002/patches/build_val_kernel.py dbdrop      # -> EXP/EXP002/kernels/val_fold0np_dbdrop/
+    python EXP/EXP002/patches/build_val_kernel.py nospec_fs   # -> EXP/EXP002/kernels/val_fold0np_nospec_fs/
+    python EXP/EXP002/patches/build_val_kernel.py lib         # -> EXP/EXP002/kernels/val_fold0np_lib/
+
+Both modes:
+  * sync pc/pc_runner.py and pc/probe_core2.py into EMBED from vendor/fork_src (env-gated changes, inert when unset)
+  * PubChem channel runs on the fold-safe FPNet checkpoint (CASMI_PC_MODELS) instead of public A+B, which saw almost
+    every training structure (leak found 9 Oct 2026, D-2026-10-09-02)
+dbdrop only:
+  * build_validation writes the held-out metric keys to WORK/val_drop_keys.txt
+  * the PubChem channel treats those keys as absent from the pool (CASMI_DROP_KEYS): the truth can come back from
+    PubChem, and best_pool_fz ignores it
+  * engine 1 / engine 2 still see the structure; `npx_harness.py stages --drop-truth` removes it from those lists
+    in replay, which is the pool-absent (dbdrop) class
+Everything else (fold0_np slice, seed, VAL_MAX_SPEC 6, join 50, ICE/GL preseed, alpha 0.6) is unchanged, so the three
+classes are paired on the same 244 molecules. Not a submission kernel.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from scripts.embed_tools import patch_cell, read_embed, write_embed  # noqa: E402
+
+BASE = ROOT / "EXP" / "EXP002" / "kernels" / "val_fold0np_fwd"
+VENDOR = ROOT / "vendor" / "fork_src"
+SYNC = ["pc/pc_runner.py", "pc/probe_core2.py"]
+OLD_UPDATE = ("'VAL_PURGE': 'all', 'FP_BANK': 'fold0', 'PC_JOIN_N': 50, 'PC_JOIN_MAX_LIB': 0.7 if 50 else None, "
+              "'VAL_MAX_SPEC': 6, 'DUMP_STAGES': True, 'VERSION': 'exp002-val-fold0_np-all-fold0-join50-icefix'")
+PC_ENV = "_pc_env = dict(os.environ, CASMI_PC_N1=str(CFG['PC_N1']), CASMI_PC_K=str(max(25, CFG['PC_JOIN_N'])))"
+PC_ENV_NEW = PC_ENV + """
+if CFG['VALIDATION'] and CFG.get('PC_FOLDSAFE') and not IS_RERUN:   # ours: leak-free PubChem channel in validation
+    _pc_env['CASMI_PC_MODELS'] = find('casmi26-fold-safe-fpnet/**/fpnet_fold0.pt')
+    log('PubChem channel on the fold-safe checkpoint', _pc_env['CASMI_PC_MODELS'])
+if CFG['VALIDATION'] and CFG['VAL_PURGE'] == 'dbdrop' and not IS_RERUN:   # ours: held-out keys absent from the pool
+    _pc_env['CASMI_DROP_KEYS'] = os.path.join(WORK, 'val_drop_keys.txt')
+    log('dbdrop keys', sum(1 for _ in open(_pc_env['CASMI_DROP_KEYS'])))"""
+RET = "    return len(lab), len(q)"
+RET_NEW = """    with open(os.path.join(WORK, 'val_drop_keys.txt'), 'w') as _fh:   # ours: metric keys of the held-out set
+        _fh.write('\\n'.join(sorted(seen)) + '\\n')
+    return len(lab), len(q)"""
+CALL = "CFG['VAL_MAX_SPEC'], CFG['VAL_PURGE'])"
+CALL_NEW = "CFG['VAL_MAX_SPEC'], 'all' if CFG['VAL_PURGE'] == 'dbdrop' else CFG['VAL_PURGE'])"
+
+CALL_FOLD0 = ("build_validation(COMP, os.path.join(WORK, 'val_comp'), None, CFG['VAL_N'], CFG['VAL_SEED'],\n"
+              "                                    CFG['VAL_MAX_SPEC'], 'all', only=fold0_np_keys())")
+CALL_FOLD0_LIB = ("build_validation(COMP, os.path.join(WORK, 'val_comp'), 'enveda-np-examples', CFG['VAL_N'], "
+                  "CFG['VAL_SEED'],\n"
+                  "                                    CFG['VAL_MAX_SPEC'], 'lib', only=fold0_np_keys())")
+
+MODES = {
+    "dbdrop": ("'VAL_PURGE': 'dbdrop'", "exp002-val-fold0_np-dbdrop-pcfs-fold0-join50"),
+    "nospec_fs": ("'VAL_PURGE': 'all'", "exp002-val-fold0_np-all-pcfs-fold0-join50"),
+    "lib": ("'VAL_PURGE': 'lib'", "exp002-val-fold0_np-lib-pcfs-fold0-join50"),
+}
+
+
+def build(mode: str) -> Path:
+    purge, version = MODES[mode]
+    meta = json.loads((BASE / "kernel-metadata.json").read_text(encoding="utf-8"))
+    nb = json.loads((BASE / meta["code_file"]).read_text(encoding="utf-8"))
+    for cell in nb["cells"]:
+        if cell["cell_type"] == "code":
+            cell.update(outputs=[], execution_count=None)
+    emb = read_embed(nb)
+    for f in SYNC:
+        emb[f] = (VENDOR / f).read_text(encoding="utf-8").replace("\r\n", "\n")
+    write_embed(nb, emb)
+    new_update = (purge + ", 'PC_FOLDSAFE': True, 'FP_BANK': 'fold0', 'PC_JOIN_N': 50, 'PC_JOIN_MAX_LIB': 0.7 if 50 "
+                  f"else None, 'VAL_MAX_SPEC': 6, 'DUMP_STAGES': True, 'VERSION': '{version}'")
+    patch_cell(nb, OLD_UPDATE, new_update)
+    patch_cell(nb, PC_ENV, PC_ENV_NEW)
+    patch_cell(nb, RET, RET_NEW)
+    patch_cell(nb, CALL, CALL_NEW)
+    if mode == "lib":
+        # The fold0_np branch hardcodes purge 'all' and lib=None. A library-visible run has to
+        # hide only enveda-np-examples spectra and leave other libraries in the search pool.
+        patch_cell(nb, CALL_FOLD0, CALL_FOLD0_LIB)
+    slug = f"enveda-exp002-val-fold0np-{mode.replace('_', '-')}"
+    out = ROOT / "EXP" / "EXP002" / "kernels" / f"val_fold0np_{mode}"
+    out.mkdir(parents=True, exist_ok=True)
+    code_file = f"{slug}.ipynb"
+    (out / code_file).write_text(json.dumps(nb, indent=1), encoding="utf-8")
+    meta.update(id=f"rafiurrahman01/{slug}", title=slug.replace("-", " "), code_file=code_file,
+                enable_internet=False, is_private=True)
+    (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    return out
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2 or sys.argv[1] not in MODES:
+        raise SystemExit(f"usage: build_val_kernel.py {{{'|'.join(MODES)}}}")
+    print("built", build(sys.argv[1]))
