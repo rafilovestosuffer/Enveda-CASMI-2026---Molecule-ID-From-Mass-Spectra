@@ -4,6 +4,24 @@ Local operating repo for [Enveda CASMI 2026 – Molecule ID From Mass Spectra](h
 
 Gold is a rank target, not a promise. This is not a port of the DATATHON fraud LightGBM pipeline.
 
+## Layout (9 Oct 2026)
+
+| path | what |
+| --- | --- |
+| `HANDOFF.md`, `CLAUDE.md`, `AGENTS.md` | resume state + operating rules (read first) |
+| `docs/STRATEGY.md` | locked strategy v2. `DECISION_LOG.md` = locked decisions, `GLOSSARY.md` = terms |
+| `EXP_SUMMARY.md` | every experiment, keep/kill, scores |
+| `EXP/EXP002/` | live pipeline work: kernels, children, variants, patches (index in its README) |
+| `vendor/` | tracked copy of the forked pipeline code (fusion_core, pc_join, ICE/GLACIER runners) |
+| `scripts/` | harness (`npx_harness.py`), kernel tools, `submit_gate.py`, `kaggle_ops.py`, `score_mrr.py`, `freeze_cv.py` |
+| `src/` | core shared code: `metric.py`, `io_utils.py`, `cv.py` |
+| `reports/` | leaderboard snapshots, license audit, calibration, validation dumps (`reports/val/<kernel>/`) |
+| `splits/` | frozen CV (`FROZEN` exists; never edit) |
+| `legacy/` | the closed in-house retrieval stack (public 0.057): modules, EXP001, old kernel bundle, its tests |
+| `external/`, `data/` | gitignored: pulled public notebooks, competition data, external DBs |
+
+The sections below describe the legacy setup and are kept for history; legacy commands now live under `legacy/`.
+
 ## Setup (Windows, Python 3.11)
 
 ```powershell

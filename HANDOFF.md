@@ -12,6 +12,21 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 
 ---
 
+## Status 9 Oct 2026 — strategy v2 + folder reorg (Claude Code session)
+
+| item | state |
+| --- | --- |
+| Strategy | **`docs/STRATEGY.md`** (locked v2; Rafi approved). Decisions in **`DECISION_LOG.md`**, terms in **`GLOSSARY.md`**, EXP002 index in `EXP/EXP002/README.md` |
+| Layout | Legacy stack is now in `legacy/` (src modules as the `legacy` package, notebooks, EXP001, kaggle_kernels bundle, legacy scripts and tests). `src/` keeps core `metric.py`, `io_utils.py`, `cv.py`. Fork code is tracked in **`vendor/`** (source of truth; `external/fork_src` is an old copy) |
+| Git | Branch **`medal-v2`**, local commits only, never push. pytest **116 passed, 1 pre-existing failure** (`test_real_repo_gate_refuses_without_frozen` assumes no FROZEN; FROZEN exists since 24 Sep) |
+| Kernel | `rafiurrahman01/enveda-exp002-val-fold0np-fwd` v1 **RUNNING** (pushed ~03:10 UTC+6 by a concurrent session). Pull with `python scripts/pull_val_and_score.py --kernel rafiurrahman01/enveda-exp002-val-fold0np-fwd`. Output now defaults to `reports/val/<slug>/`, so the join50 dump in `reports/val_fold0np/` is safe |
+| Own public | Both v18 refs **0.433** (56947135, 56953707): deterministic |
+| New facts | `enveda-180` = **1,153,785** timsTOF spectra / **182,941** structures (test instrument), **0/250** overlap with np-examples. Test adducts: [M+H]+ 959, [M-H]- 193, [M+CH2O2-H]- 31, [M+Na]+ 22, other 8 of 1,213. ICE covers only [M+H]+ / [M+Na]+, GLACIER only [M+H]+ → ~19% of test spectra get no forward evidence |
+| Leaky | Panel results expA17–A19 use `fpnet-full1` (trained on np-examples). Not usable for keep/kill (D-2026-10-09-02) |
+| Next | (1) pull fwd run → α replay; (2) one-knob gated submit (fusion α) as calibration pair #1; (3) `scripts/test_mix.py`; (4) fold-safe dbdrop / lib validation kernels; then S1 + E1 |
+
+---
+
 ## Status 8 Oct 2026 — medal plan pivot
 
 Plan file (do not edit): `C:\Users\Rafi\.cursor\plans\enveda_casmi_medal_plan_5432bc3f.plan.md`. Rafi authorization in the `CLAUDE.md` 8 Oct banner.

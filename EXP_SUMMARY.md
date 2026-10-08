@@ -1,5 +1,13 @@
 # Experiment summary
 
+**9 Oct 2026 — strategy v2** (`docs/STRATEGY.md`). Two rules for reading this table:
+- The panel rows **expA17–A19 are leaky**: they use `fpnet-full1`, which was trained on the np-examples spectra. Do not keep or kill anything on them (D-2026-10-09-02).
+- New children go in `EXP/EXP002/children/child-NNN/`. Each is scored on all three classes plus the mix.
+
+**Domain fact (measured 9 Oct):**
+- `enveda-180` holds 1,153,785 timsTOF spectra / 182,941 structures. That is the test instrument, with 0/250 structure overlap with np-examples.
+- About 19% of test spectra are adducts that no public forward model covers.
+
 **8 Oct 2026 medal pivot.** Scoring path is the forked public pipeline (`EXP/EXP002/`), not the EXP001 isomer index. Child-004 **0.263** stays the legacy public-GNPS keep. Do not submit the fixture. Do not submit a smoke CSV.
 
 **Latest keep:** EXP001 **child-004** / `expA08_chebi_lite_allstar_index` public-GNPS leave-InChIKey14-out MRR@25 **0.263** (400 queries; **not LB**). Isomer index **39,958** / **20,654**. Real baseline: child-005 frozen OOF **0.004**. Own public is now **0.433** (ref 56947135, rank 76). **Killed this session:** uncapped index (010–013), FP fill-cap, formula-top3, train-lib 15k→25k (014 → **0.000**). Fixed `find_structure_index_path` so `chebi_uncapped/` cannot shadow the keep file. **Next:** do not grow the isomer list or the novel-holdout train library; open a different lever (public spectral DB scale for the kernel, or licensed NP structures only with a ranking fix).

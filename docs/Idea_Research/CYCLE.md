@@ -1,4 +1,15 @@
-# Cycle 1 — solid + explosive
+# Cycle 2 — solid + explosive (from 9 Oct 2026, EXP002, `docs/STRATEGY.md`)
+
+| path | name | hypothesis | status |
+| --- | --- | --- | --- |
+| **Solid** | S1 PubChem-tier ranker | A lambdarank over PubChem candidates, trained on simulated dbdrop groups from the FS held-out identities, lifts the pool-absent class (~40% of test). Features: fold-safe FPNet, popularity, NP bit, formula plausibility, forward cosine, scaffold overlap. It also learns promote and slots | not started. First needs the fold-safe dbdrop stage dump |
+| **Explosive** | E1 timsTOF forward model | Fine-tuning GLACIER on `enveda-180` timsTOF spectra (same instrument as test, 1.15M spectra) beats the MassSpecGym checkpoint on same-formula isomers. A negative-mode head closes the 19% of test spectra with no forward evidence | not started. Budget probe first: 1 epoch on 100k spectra |
+
+Before either: B1 measure ICE/GL on fold0_np (`val_fold0np_fwd`, running), B2 fusion-α replay, B3 one-knob gated submit.
+
+---
+
+# Cycle 1 — solid + explosive (legacy stack, closed 8 Oct 2026; code in `legacy/`)
 
 One pair. Do not only ensemble variations of the same model.
 
