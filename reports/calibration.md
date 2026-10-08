@@ -1,6 +1,6 @@
 # Harness calibration
 
-Status: **not calibrated**. The gate needs at least 5 same-method pairs and Spearman ≥ 0.8. Usable pairs: **0**.
+Status: **not calibrated**. The gate needs at least 5 same-method pairs, the same sign on harness and public moves for at least 80% of comparisons whose public gap exceeds 0.01, and a positive slope. Usable pairs: **0**. Spearman is reported and is not the pass rule.
 
 ## Public anchor
 

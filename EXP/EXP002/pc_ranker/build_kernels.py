@@ -1,0 +1,42 @@
+"""Build the S1 dump kernels (CPU, one per shard) from pc_dump.py.
+
+    python EXP/EXP002/pc_ranker/build_kernels.py [NSHARD]
+
+Each kernel script = constants (shard, inlined vendor probe_core2.py source, fold0_np exclusion InChIKey14 list read
+from the local validation labels) + pc_dump.py. The exclusion list is written straight into the kernel file and is not
+printed.
+"""
+
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[3]
+HERE = Path(__file__).resolve().parent
+LABELS = ROOT / "reports" / "val_fold0np" / "stage_cache" / "val_labels.csv"
+DATASETS = ["ahmedberatozer/casmi26-v3-models", "ahmedberatozer/casmi26-v2-pool", "ahmedberatozer/casmi26-pubchem-tier",
+            "dmitriigluzdov/casmi26-pubchem-popularity-prior", "dmitriigluzdov/casmi26-fold-safe-fpnet"]
+
+
+def main(nshard: int) -> None:
+    excl = sorted(set(pd.read_csv(LABELS).inchikey14.astype(str)))
+    probe = (ROOT / "vendor" / "fork_src" / "pc" / "probe_core2.py").read_text(encoding="utf-8").replace("\r\n", "\n")
+    body = (HERE / "pc_dump.py").read_text(encoding="utf-8").replace("\r\n", "\n")
+    for shard in range(nshard):
+        out = HERE / f"kernel_shard{shard}"
+        out.mkdir(exist_ok=True)
+        head = (f"_SHARD = {shard}\n_NSHARD = {nshard}\nPROBE_CORE2_SRC = {probe!r}\nEXCLUDE_IK14 = {excl!r}\n")
+        code = f"pc-dump-s{shard}"
+        (out / "pc_dump_kernel.py").write_text(head + body, encoding="utf-8")
+        meta = dict(id=f"rafiurrahman01/enveda-exp002-{code}", title=f"enveda exp002 {code.replace('-', ' ')}",
+                    code_file="pc_dump_kernel.py", language="python", kernel_type="script", is_private=True,
+                    enable_gpu=False, enable_tpu=False, enable_internet=False, dataset_sources=DATASETS,
+                    competition_sources=["enveda-CASMI26-molecule-id-mass-spectra"], kernel_sources=[], model_sources=[])
+        (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+        print("built", out.name, "| excluded", len(excl))
+
+
+if __name__ == "__main__":
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 2)

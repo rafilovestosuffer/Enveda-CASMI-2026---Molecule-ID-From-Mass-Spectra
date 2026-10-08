@@ -91,3 +91,6 @@ data/kaggle_wheels/
 data/kaggle_public_dbs/
 data/kaggle_src_bundle/
 
+
+# built kernels that inline train labels (regenerate with the builder)
+EXP/EXP002/pc_ranker/kernel_*/

@@ -9,7 +9,7 @@
 - **α is picked by** the stages replay of `val_fold0np_nospec_fs`, which has forward models and a fold-safe PubChem channel, over α ∈ {0, 0.2, 0.4, 0.6}.
   - If ICE/GLACIER reverse the expA24 result, this child is not submitted.
 - **Calibration role:** this is a one-knob pair against 0.433, and the first point for the class-mix fit (D-2026-10-09-09).
-- **Build:** `python EXP/EXP002/children/child-001/build.py <alpha>`.
-- **Submit:** only after `scripts/submit_gate.py` passes.
+- **Build:** `python EXP/EXP002/children/child-001/build.py <alpha>`. Built, not pushed: `kernels/c001a_alpha0p0` and `kernels/c001a_alpha0p2`.
+- **Submit:** only after the forward-model replay and `scripts/submit_gate.py`. The forward kernel is still running, so this is not submitted yet.
 
 Result: (pending)
