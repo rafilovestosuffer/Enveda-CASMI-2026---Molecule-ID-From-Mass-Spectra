@@ -28,7 +28,7 @@ def status(kernel: str) -> str:
     print(text.strip(), flush=True)
     if "COMPLETE" in text and "RUNNING" not in text and "QUEUED" not in text:
         return "COMPLETE"
-    if proc.returncode != 0:
+    if "ERROR" in text or "CANCEL" in text or proc.returncode != 0:
         return "ERROR"
     return "PENDING"
 

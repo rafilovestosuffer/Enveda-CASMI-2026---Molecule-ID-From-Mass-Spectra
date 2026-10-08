@@ -1,3 +1,12 @@
+# 9 Oct 2026 — Team (Rafi)
+
+- **Team:** rafiurrahman01 plus Kaggle user `rhrhrhrhrh`. The official merge must happen on the Kaggle Team page by **7 Dec 2026**.
+- **Before the merge:** no private code, data or kernels go to rhrhrhrhrh, and nothing runs on that account. Kaggle forbids private sharing outside a team, and breaking that risks disqualifying both accounts. Recommendation: merge as early as possible, not the day before the deadline.
+- **After the merge:** the agent builds kernel folders with `"id": "rhrhrhrhrh/<slug>"` and a run sheet. rhrhrhrhrh pushes them with their own Kaggle CLI.
+  - The agent never handles rhrhrhrhrh's API token, and never runs as that account.
+  - Long GPU jobs (E1 training, validation kernels) go to rhrhrhrhrh's quota first. Submits stay on one account, at ≤ 2 gated per day for the team.
+- **Shared quota:** rafiurrahman01's 30 h/week GPU is shared with Rafi's other projects, and at most 2 GPU batch sessions can run at once. Check `kaggle kernels list --mine` before every GPU push. CPU kernels are free; use them for CPU-bound work.
+
 # 8 Oct 2026 — Rafi authorization (medal plan, supersedes the 24 Sep submit budget)
 
 Plan: `C:\Users\Rafi\.cursor\plans\enveda_casmi_medal_plan_5432bc3f.plan.md` (do not edit). Goal: private-LB medal, gold target, silver floor. Goal stays **OPEN** until the final private result.

@@ -94,3 +94,8 @@ data/kaggle_src_bundle/
 
 # built kernels that inline train labels (regenerate with the builder)
 EXP/EXP002/pc_ranker/kernel_*/
+
+# kernel output wheel sites / checkpoints pulled back from Kaggle
+reports/val/**/gl_site/
+reports/val/**/ice_site/
+reports/val/**/*.pt
