@@ -29,7 +29,19 @@ def main(nshard: int) -> None:
         out.mkdir(exist_ok=True)
         head = (f"_SHARD = {shard}\n_NSHARD = {nshard}\nPROBE_CORE2_SRC = {probe!r}\nEXCLUDE_IK14 = {excl!r}\n")
         code = f"pc-dump-s{shard}"
-        (out / "pc_dump_kernel.py").write_text(head + body, encoding="utf-8")
+        full = head + body
+        # Kaggle runs script kernels inside a Jupyter kernel (papermill); forking a worker Pool from there can
+        # deadlock on ipykernel's threads. Like production pc_runner, run the dump as a plain-Python subprocess.
+        launcher = "".join([
+            "import os, subprocess, sys\n",
+            f"SRC = {full!r}\n",
+            "p = '/kaggle/working/pc_dump_run.py'\n",
+            "open(p, 'w').write(SRC)\n",
+            "r = subprocess.run([sys.executable, '-u', p])\n",
+            "print('pc_dump subprocess exit', r.returncode, flush=True)\n",
+            "assert r.returncode == 0\n",
+        ])
+        (out / "pc_dump_kernel.py").write_text(launcher, encoding="utf-8")
         meta = dict(id=f"rafiurrahman01/enveda-exp002-{code}", title=f"enveda exp002 {code.replace('-', ' ')}",
                     code_file="pc_dump_kernel.py", language="python", kernel_type="script", is_private=True,
                     enable_gpu=False, enable_tpu=False, enable_internet=False, dataset_sources=DATASETS,
