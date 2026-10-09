@@ -19,9 +19,14 @@ PIN_NEW = ("import rdkit; print('rdkit', rdkit.__version__)\n"
            "assert rdkit.__version__ == '2026.03.3', 'metric is pinned to RDKit 2026.03.3'   # ours")
 
 
-def build(slug: str, patches: list[tuple[str, str]], extra_datasets: list[str] = ()) -> Path:
+def build(slug: str, patches: list[tuple[str, str]], extra_datasets: list[str] = (),
+          append_cells: list[str] = ()) -> Path:
+    """append_cells: code cells added at the very end (after submission.csv is written), e.g. a post-processing step."""
     meta = json.loads((BASE / "kernel-metadata.json").read_text(encoding="utf-8"))
     nb = json.loads((BASE / meta["code_file"]).read_text(encoding="utf-8"))
+    for src in append_cells:
+        nb["cells"].append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
+                            "source": [src]})
     for old, new in [(WHL_OLD, WHL_NEW), (PIN_OLD, PIN_NEW)] + list(patches):
         hits = 0
         for cell in nb["cells"]:
