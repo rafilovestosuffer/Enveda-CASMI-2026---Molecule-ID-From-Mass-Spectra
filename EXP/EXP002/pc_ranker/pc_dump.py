@@ -228,14 +228,15 @@ def main():
                           n_timstof=int((sub.ingest_lib == 'enveda-180').sum()),
                           adducts=';'.join(sorted(set(sub.adduct))))
         tasks.append((mid, target, z, ik, ik2key[ik]))
-        if time.time() - T0 > 1800 and len(tasks) % 200 == 0:
+        if len(tasks) % 50 == 0:
             log('logits', len(tasks))
     log('logits done', len(tasks))
     del bank
     import multiprocessing as mp
     rows, metas = [], []
     deadline = T0 + CFG['BUDGET_S']
-    with mp.get_context('fork').Pool(CFG['WORKERS'], initializer=init,
+    # fork, as production pc_runner does (Kaggle scripts run inside Jupyter, so spawn cannot pickle __main__ functions)
+    with mp.get_context(os.environ.get('PC_DUMP_MP', 'fork')).Pool(CFG['WORKERS'], initializer=init,
                                      initargs=(pc_dir, os.path.join(pool_dir, 'fp_bits.npy'),
                                                os.path.join(pool_dir, 'pool_meta.parquet'), v3code, pop_dir,
                                                drop_path)) as P:
