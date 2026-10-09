@@ -35,8 +35,9 @@ import numpy as np
 T0 = time.time()
 CFG = dict(
     SEED=0,
-    N_TRAIN={'[M+H]+': 70000, '[M-H]-': 50000, '[M+CH2O2-H]-': 15000, '[M+Na]+': 8000, '[M+NH4]+': 4000,
-             '[M+Cl]-': 2000, '[M+K]+': 1000},
+    N_TRAIN={'[M+H]+': 60000, '[M-H]-': 60000, '[M+CH2O2-H]-': 20000, '[M+Na]+': 8000, '[M+NH4]+': 4000,
+             '[M+Cl]-': 2000, '[M+K]+': 1000},  # [M+H]+ is 79% of test spectra; the smoke's 0.97 was on random decoys
+    HARD_POOL=400,           # hard decoys: top N_DECOY by ECFP4 Tanimoto among up to HARD_POOL same-formula structures
     N_EVAL={'[M+H]+': 600, '[M-H]-': 600, '[M+CH2O2-H]-': 150, '[M+Na]+': 75, '[M+NH4]+': 75},
     N_DECOY=19,
     MAX_HEAVY=60,
@@ -196,18 +197,37 @@ def load_rows(gl):
     by_f = structs.groupby('molecular_formula')
     ev_f = set(r['formula'] for r in rows['ev'])
     pools = {f: list(zip(g.inchikey14, g.normalized_smiles)) for f, g in by_f if f in ev_f}
+    from rdkit import DataStructs
+    from rdkit.Chem import rdFingerprintGenerator
+    mg = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
+
+    def fp(smi):
+        m = Chem.MolFromSmiles(smi)
+        return mg.GetFingerprint(m) if m is not None else None
+
     for r in rows['ev']:
         cands = [s for k, s in pools.get(r['formula'], []) if k != r['ik']]
         random.Random(zlib.crc32(r['ik'].encode())).shuffle(cands)
-        dec = []
+        ok_c = []
         for s in cands:
             ok, _ = gl.smiles_ok(s)
             if ok and gl._CANON[s][1] <= CFG['MAX_HEAVY']:
-                dec.append(s)
-            if len(dec) >= CFG['N_DECOY']:
+                ok_c.append(s)
+            if len(ok_c) >= CFG['HARD_POOL']:
                 break
-        r['decoys'] = dec
+        r['decoys_rand'] = ok_c[:CFG['N_DECOY']]
+        ft = fp(r['canon'])
+        sims = []
+        for s in ok_c:
+            f2 = fp(s)
+            if ft is not None and f2 is not None:
+                sims.append((DataStructs.TanimotoSimilarity(ft, f2), s))
+        sims.sort(key=lambda x: -x[0])
+        r['decoys'] = [s for _, s in sims[:CFG['N_DECOY']]]       # hard: the close same-formula isomers
+        r['hard_tanimoto'] = float(np.mean([t for t, _ in sims[:CFG['N_DECOY']]])) if sims else 0.0
     rows['ev'] = [r for r in rows['ev'] if len(r['decoys']) >= 4]
+    log('hard decoys: mean Tanimoto to truth', round(float(np.mean([r['hard_tanimoto'] for r in rows['ev']])), 3)
+        if rows['ev'] else None)
     log('eval queries with >= 4 same-formula decoys', len(rows['ev']),
         'mean decoys', round(float(np.mean([len(r['decoys']) for r in rows['ev']])), 1) if rows['ev'] else 0)
     return rows
@@ -223,7 +243,7 @@ def target_peaks(r):
 
 
 # ------------------------------------------------------------------------------------------------- eval -----------
-def evaluate(gl, model, rows, dev, tag):
+def evaluate(gl, model, rows, dev, tag, dkey='decoys'):
     """Rank the truth among same-formula decoys with gl_runner's own GLACIER score."""
     gl.COV = tuple(set(ADDUCT_MAP.values()))           # cover negative mode / other adducts too
     gl.is_covered = lambda sp: sp.get('adduct') in gl.COV   # gl_runner's version also requires positive mode
@@ -234,7 +254,7 @@ def evaluate(gl, model, rows, dev, tag):
         sp = dict(mz=r['mz'], it=r['it'], prec=r['prec'], adduct=r['adduct'], mode=1 if r['adduct'].endswith('+') else -1,
                   instr=CFG['INSTR'], ce=r['ce'])
         plan = gl.molecule_plan({'spectra': [sp]})
-        cands = [r['canon']] + [gl._CANON[d][0] for d in r['decoys']]
+        cands = [r['canon']] + [gl._CANON[d][0] for d in r[dkey]]
         plans.append((qi, r, plan, cands))
         jobs |= gl.molecule_jobs(plan, cands)
     t = time.time()
@@ -377,26 +397,31 @@ def main():
     res = dict(cfg={k: v for k, v in CFG.items()}, n_train=len(rows['tr']), n_eval=len(rows['ev']))
     base_model = gl.load_model(gl_pkg, dev, log)
     res['eval_pre'], rr_pre = evaluate(gl, base_model, rows['ev'], dev, 'pre')
+    res['eval_pre_rand'], rr_pre_rand = evaluate(gl, base_model, rows['ev'], dev, 'pre-rand', 'decoys_rand')
     del base_model
     torch.cuda.empty_cache()
     json.dump(res, open(os.path.join(WORK, 'eval.json'), 'w'), indent=1)
     model, hist, steps = train(gl, gl_pkg, rows['tr'], dev)
     res['steps'] = steps
     res['eval_post'], rr_post = evaluate(gl, model, rows['ev'], dev, 'post')
-    # paired bootstrap on the shared queries (same order within each adduct)
-    rng = np.random.default_rng(0)
-    deltas = {}
-    shared = sorted(set(rr_pre) & set(rr_post))
-    groups = {}
-    for q in shared:
-        groups.setdefault(rr_pre[q][0], []).append(q)
-        groups.setdefault('all', []).append(q)
-    for ad, qs in groups.items():
-        d = np.asarray([rr_post[q][1] - rr_pre[q][1] for q in qs])
-        bs = d[rng.integers(0, len(d), (2000, len(d)))].mean(1)
-        deltas[ad] = dict(delta=round(float(d.mean()), 4), ci=[round(float(np.quantile(bs, .025)), 4),
-                                                               round(float(np.quantile(bs, .975)), 4)], n=len(d))
+    res['eval_post_rand'], rr_post_rand = evaluate(gl, model, rows['ev'], dev, 'post-rand', 'decoys_rand')
+    # paired bootstrap on the shared queries, per adduct and overall, for hard and random decoys
+    def paired(pre, post):
+        rng = np.random.default_rng(0)
+        groups = {}
+        for q in sorted(set(pre) & set(post)):
+            groups.setdefault(pre[q][0], []).append(q)
+            groups.setdefault('all', []).append(q)
+        out = {}
+        for ad, qs in groups.items():
+            d = np.asarray([post[q][1] - pre[q][1] for q in qs])
+            bs = d[rng.integers(0, len(d), (2000, len(d)))].mean(1)
+            out[ad] = dict(delta=round(float(d.mean()), 4), ci=[round(float(np.quantile(bs, .025)), 4),
+                                                                round(float(np.quantile(bs, .975)), 4)], n=len(d))
+        return out
+    deltas = paired(rr_pre, rr_post)
     res['delta_post_minus_pre'] = deltas
+    res['delta_post_minus_pre_rand'] = paired(rr_pre_rand, rr_post_rand)
     json.dump(res, open(os.path.join(WORK, 'eval.json'), 'w'), indent=1)
     json.dump(dict(hist=hist, log=LOG[-400:]), open(os.path.join(WORK, 'train_log.json'), 'w'), indent=1)
     log('DONE', json.dumps(deltas))
