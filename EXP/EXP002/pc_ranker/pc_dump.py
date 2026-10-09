@@ -160,7 +160,8 @@ def main():
     pool_np = np.load(os.path.join(pop_dir, 'pool_np.npy'))
     nat = set(pm.key.values[pool_np > 0])
     h = split[(split.fold == 'hold') & split.key.isin(nat) & ~split.inchikey14.isin(excl)]
-    h = h[[zlib.crc32(k.encode()) % NSHARD == SHARD for k in h.inchikey14]]
+    shard = pd.Series([zlib.crc32(str(k).encode()) % NSHARD == SHARD for k in h.inchikey14], index=h.index)
+    h = h.loc[shard]
     ik2key = dict(zip(h.inchikey14, h.key))
     log('shard', SHARD, '/', NSHARD, 'structures', len(h), '| excluded val', len(excl))
     # spectra of those structures (test adducts, base peak >= 1000), <= MAX_SPEC per structure

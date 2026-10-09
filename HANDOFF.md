@@ -12,22 +12,16 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 
 ---
 
-## Live 9 Oct 2026 ~05:10 UTC+6
+## Live 9 Oct 2026 ~05:40 UTC+6
 
-- **fwd v1:** ERROR at cell 19, as predicted (D-08).
-- **`val_fold0np_nospec_fs` v1:** pushed, on GPU.
-- **CPU smokes:**
-  - The `glacier-ft-smoke` CPU smoke ran end to end. Pre-eval MRR over same-formula decoys:
-    - [M+H]+ 0.972
-    - [M-H]- 0.662
-    - formate 0.354
-  - After 94 CPU steps: +0.009 overall (CI −0.001 to +0.021), smoke only. Output is in `reports/val/enveda-exp002-glacier-ft-smoke/eval.json`.
-  - `pc-dump-smoke` (CPU, 40 molecules) is running.
-- **Queue, as GPU slots free (`reteco-v2-rerank`, another project, holds one):**
-  1. `EXP/EXP002/glacier_ft/kernel_gpu` (E1 full)
-  2. `val_fold0np_dbdrop`
-- **Once `pc-dump-smoke` passes:** push `EXP/EXP002/pc_ranker/kernel_shard{0,1}` (CPU).
-- **Team:** see the `CLAUDE.md` 9 Oct banner. No use of rhrhrhrhrh's account before the official merge.
+- **Do not push another GPU kernel.** Two batch slots. `val_fold0np_nospec_fs` is the Enveda GPU job (RUNNING, notebook compiles, fold-safe PubChem, ICE preseed). `reteco-v2-rerank` is the other project's slot. `pc-dump-smoke` is CPU.
+- **Cursor is already waiting** on `val_fold0np_nospec_fs`. When it finishes, `scripts/pull_val_and_score.py` will replay fusion weights **0.6, 0.4, 0.2, and 0**, then ICE weight 0, into `reports/val/enveda-exp002-val-fold0np-nospec-fs/ladder.json`. That file's `decision` is `submit` only when a built alpha kernel beats alpha 0.6 and the paired CI is entirely above 0; otherwise `hold`. Do not start a second waiter. Do not submit from the `decision.command` until `submit_gate.py` passes, and fill in the pushed version.
+- **fwd v1:** ERROR at the unindented `ICE_SCORES = ice_fuse.run_ice` line, after base lists 244/244. Local notebook compiles. Do not repush it ahead of Claude's queue (glacier GPU, then dbdrop).
+- **child-001:** `kernels/c001a_alpha0p0` compiles. One change, `ALPHA = 0.0`. Not pushed, not submitted. Submit only after the nospec-fs replay and `submit_gate.py`.
+- **CPU:** `glacier-ft-smoke` finished. Same-formula decoy MRR before training: [M+H]+ **0.972** (unchanged after 94 steps, delta **0**), [M-H]- **0.662 → 0.673**, formate **0.354 → 0.406**. Overall **+0.009** (CI −0.001 to +0.021). Every adduct CI includes 0. The full GPU script now trains **30k** [M+H]+, **70k** [M-H]-, and **20k** formate. `reports/val/enveda-exp002-glacier-ft-smoke/eval.json`. `pc-dump-smoke` (40 molecules) is still running. Local `pc_dump.py` now uses `h.loc[shard]`; the running smoke still has the old bool-list index. If it errors there, rebuild from this file before the full shards.
+- **Queue, as GPU slots free:** (1) `EXP/EXP002/glacier_ft/kernel_gpu` now trains **30k** [M+H]+, **70k** [M-H]-, **20k** formate (the smoke left [M+H]+ at 0.972 and did not move it). (2) `val_fold0np_dbdrop`. Both compile, internet off, account `rafiurrahman01`. Then CPU shards `pc_ranker/kernel_shard{0,1}` after the smoke passes.
+- **Team:** `CLAUDE.md` 9 Oct banner. Nothing on `rhrhrhrhrh` before the official merge.
+- **Public:** **0.433**. Gold line was rank 16 at **0.440**. Private score is not out.
 
 ## Status 9 Oct 2026 — strategy v2 + folder reorg (Claude Code session)
 
@@ -36,7 +30,7 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 | Strategy | **`docs/STRATEGY.md`** (locked v2; Rafi approved). Decisions in **`DECISION_LOG.md`**, terms in **`GLOSSARY.md`**, EXP002 index in `EXP/EXP002/README.md` |
 | Layout | Legacy stack is now in `legacy/` (src modules as the `legacy` package, notebooks, EXP001, kaggle_kernels bundle, legacy scripts and tests). `src/` keeps core `metric.py`, `io_utils.py`, `cv.py`. Fork code is tracked in **`vendor/`** (source of truth; `external/fork_src` is an old copy) |
 | Git | Branch **`medal-v2`**, local commits only, never push. pytest **116 passed, 1 pre-existing failure** (`test_real_repo_gate_refuses_without_frozen` assumes no FROZEN; FROZEN exists since 24 Sep) |
-| Kernel | `rafiurrahman01/enveda-exp002-val-fold0np-fwd` v1 **RUNNING** (pushed ~03:10 UTC+6 by a concurrent session). Pull with `python scripts/pull_val_and_score.py --kernel rafiurrahman01/enveda-exp002-val-fold0np-fwd`. Output now defaults to `reports/val/<slug>/`, so the join50 dump in `reports/val_fold0np/` is safe |
+| Kernel | `rafiurrahman01/enveda-exp002-val-fold0np-fwd` v1 **ERROR** after base lists (244/244, 0 ranker errors, PubChem join 8197 rows). Cell 9 died with `IndentationError` before ICEBERG: the pushed notebook had `ICE_SCORES = ice_fuse.run_ice(...)` unindented. The local notebook is indented correctly and compiles. Repush is blocked: Kaggle says the account is already at the maximum of 2 batch GPU sessions. Not a leaderboard submit. |
 | Own public | Both v18 refs **0.433** (56947135, 56953707): deterministic |
 | New facts | `enveda-180` = **1,153,785** timsTOF spectra / **182,941** structures (test instrument), **0/250** overlap with np-examples. Test adducts: [M+H]+ 959, [M-H]- 193, [M+CH2O2-H]- 31, [M+Na]+ 22, other 8 of 1,213. ICE covers only [M+H]+ / [M+Na]+, GLACIER only [M+H]+ → ~19% of test spectra get no forward evidence |
 | Leaky | Panel results expA17–A19 use `fpnet-full1` (trained on np-examples). Not usable for keep/kill (D-2026-10-09-02) |

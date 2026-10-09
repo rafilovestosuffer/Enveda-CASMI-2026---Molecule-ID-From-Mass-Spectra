@@ -11,6 +11,28 @@
     }
   },
   {
+    "name": "same alpha 0.4",
+    "cfg": {
+      "POP_MU": 0.25,
+      "FRAG_LAM": 0.5,
+      "FRAG_MODE": "gap",
+      "ICE_LAM_LIB": 0.0,
+      "GL_LAM_LIB": 0.0,
+      "FUSE_ALPHA": 0.4
+    }
+  },
+  {
+    "name": "same alpha 0.2",
+    "cfg": {
+      "POP_MU": 0.25,
+      "FRAG_LAM": 0.5,
+      "FRAG_MODE": "gap",
+      "ICE_LAM_LIB": 0.0,
+      "GL_LAM_LIB": 0.0,
+      "FUSE_ALPHA": 0.2
+    }
+  },
+  {
     "name": "same with fusion off",
     "cfg": {
       "POP_MU": 0.25,

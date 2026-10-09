@@ -279,6 +279,46 @@ def print_table(rows: list[dict]) -> None:
         print(f"{r['variant']:<34}{cells}" + (f"  {r['mix']:.4f}" if "mix" in r else ""))
 
 
+# One-knob children of the v18 fork. The reference (alpha 0.6) is already public at 0.433.
+_ALPHA_KERNEL = {
+    "same with fusion off": "rafiurrahman01/enveda-exp002-c001a-alpha0p0",
+    "same alpha 0.2": "rafiurrahman01/enveda-exp002-c001a-alpha0p2",
+    "same alpha 0.4": "rafiurrahman01/enveda-exp002-c001a-alpha0p4",
+}
+
+
+def decide(rows: list[dict]) -> dict:
+    """Pick a submit only when some variant beats row 0 and the paired CI excludes 0.
+
+    A higher point estimate whose interval includes 0 is a hold: the public board moves by about 0.02
+    by chance, and this slice is the evidence we have. Variants without a built kernel are named, not submitted.
+    """
+    if not rows:
+        return {"action": "hold", "reason": "no rows", "kernel": None, "variant": None}
+    mask = "all" if "all" in rows[0] else next(k for k in rows[0] if k not in ("variant", "mix"))
+    ref = rows[0]
+    beats = [r for r in rows[1:] if r.get(mask, {}).get("ci", [0, 0])[0] > 0]
+    if not beats:
+        return {"action": "hold", "reason": "no variant beats the reference with a CI above 0",
+                "kernel": None, "variant": ref["variant"], "mask": mask,
+                "mrr25": ref[mask]["mrr25"]}
+    winner = max(beats, key=lambda r: (r[mask]["mrr25"], r[mask]["top1"]))
+    kernel = _ALPHA_KERNEL.get(winner["variant"])
+    cell = winner[mask]
+    base = {"variant": winner["variant"], "mask": mask, "mrr25": cell["mrr25"], "top1": cell["top1"],
+            "delta": cell["delta"], "ci": cell["ci"], "kernel": kernel}
+    if kernel is None:
+        return {**base, "action": "hold",
+                "reason": "best variant has no built kernel; do not submit the reference again"}
+    return {**base, "action": "submit",
+            "reason": "paired CI vs the reference is entirely above 0",
+            "command": (
+                "kaggle competitions submit -c enveda-CASMI26-molecule-id-mass-spectra "
+                f"-k {kernel} -f submission.csv -v <pushed version> "
+                f"-m \"exp002 child-001 {winner['variant']}\""
+            )}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("mode", choices=["panel", "stages"])
@@ -305,9 +345,12 @@ def main(argv: list[str] | None = None) -> int:
         mix = {}
     rows = report(names, scores, mix)
     print_table(rows)
+    decision = decide(rows)
+    print("DECISION", decision["action"], decision.get("variant"), decision.get("kernel") or "", flush=True)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps(dict(mode=args.mode, mix=mix, variants=variants, rows=rows), indent=1),
+        args.out.write_text(json.dumps(dict(mode=args.mode, mix=mix, variants=variants, rows=rows,
+                                            decision=decision), indent=1),
                             encoding="utf-8")
     return 0
 

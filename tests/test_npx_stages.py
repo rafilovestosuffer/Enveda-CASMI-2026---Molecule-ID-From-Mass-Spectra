@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from scripts.npx_harness import score_stages
+from scripts.npx_harness import decide, score_stages
 
 CAFFEINE = "CN1C=NC2=C1C(=O)N(C(=O)N2C)C"
 DECOY = "CCO"
@@ -57,6 +57,45 @@ def test_stages_drop_truth_removes_pool_answer(tmp_path: Path) -> None:
                           drop_truth=True, mask="dbdrop")
     assert list(scores[0]) == ["dbdrop"]
     assert scores[0]["dbdrop"].tolist() == [0.0]
+
+
+def _row(name, mrr, lo, hi, top1=0.0):
+    return {"variant": name, "all": {"mrr25": mrr, "top1": top1, "delta": mrr - 0.5,
+                                    "ci": [lo, hi], "n": 10}}
+
+
+def test_decide_names_the_built_kernel_when_the_interval_is_above_zero():
+    rows = [
+        _row("kernel with forward models", 0.50, 0.0, 0.0, 0.3),
+        _row("same alpha 0.2", 0.60, 0.01, 0.15, 0.4),
+        _row("same with fusion off", 0.70, 0.10, 0.30, 0.6),
+    ]
+    d = decide(rows)
+    assert d["action"] == "submit"
+    assert d["kernel"] == "rafiurrahman01/enveda-exp002-c001a-alpha0p0"
+    assert d["variant"] == "same with fusion off"
+    assert "-v <pushed version>" in d["command"]
+
+
+def test_decide_holds_when_the_interval_includes_zero():
+    rows = [
+        _row("kernel with forward models", 0.50, 0.0, 0.0),
+        _row("same with fusion off", 0.52, -0.01, 0.05, 0.4),
+    ]
+    d = decide(rows)
+    assert d["action"] == "hold"
+    assert d["kernel"] is None
+
+
+def test_decide_holds_a_winner_that_has_no_kernel():
+    rows = [
+        _row("kernel with forward models", 0.50, 0.0, 0.0),
+        _row("same with ICE weight 0", 0.80, 0.10, 0.30, 0.7),
+    ]
+    d = decide(rows)
+    assert d["action"] == "hold"
+    assert d["kernel"] is None
+    assert d["variant"] == "same with ICE weight 0"
 
 
 def test_stages_drop_truth_recovers_answer_from_pubchem(tmp_path: Path) -> None:

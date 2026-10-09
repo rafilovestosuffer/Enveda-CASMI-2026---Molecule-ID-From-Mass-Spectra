@@ -35,8 +35,8 @@ import numpy as np
 T0 = time.time()
 CFG = dict(
     SEED=0,
-    N_TRAIN={'[M+H]+': 70000, '[M-H]-': 50000, '[M+CH2O2-H]-': 15000, '[M+Na]+': 8000, '[M+NH4]+': 4000,
-             '[M+Cl]-': 2000, '[M+K]+': 1000},
+    N_TRAIN={'[M+H]+': 30000, '[M-H]-': 70000, '[M+CH2O2-H]-': 20000, '[M+Na]+': 8000, '[M+NH4]+': 4000,
+             '[M+Cl]-': 2000, '[M+K]+': 1000},  # [M+H]+ already 0.97 on the smoke and did not move; negative mode is the gap
     N_EVAL={'[M+H]+': 600, '[M-H]-': 600, '[M+CH2O2-H]-': 150, '[M+Na]+': 75, '[M+NH4]+': 75},
     N_DECOY=19,
     MAX_HEAVY=60,
