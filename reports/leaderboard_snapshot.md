@@ -1,5 +1,19 @@
 # Enveda CASMI 2026 leaderboard snapshot
 
+## 9 Oct 2026 evening (official CLI `-d`, `reports/lb_2026-10-09/`)
+
+| item | value |
+| --- | --- |
+| public LB rows | **2,903** |
+| gold line | rank 16 → **0.442** |
+| silver line | rank 146 → **0.433** (v18 copy cluster sits exactly on it) |
+| bronze line | rank 291 → **0.425** |
+| top | **0.484** |
+| us | best **0.433** (rank about 68 on score; 189 teams at ≥ 0.433). Today's submits: 0.374 (α 0), 0.424 (E1 GLACIER-FT) |
+
+Reading: v18 is public and copied widely, so 0.433 is now a silver-line cluster. Gold needs ≥ +0.009 public, and private
+needs levers the copies lack (PubChem join, NP prior, S1 PubChem ranker).
+
 ## 8 Oct 2026 evening (official CLI `-d`, after ref 56947135 scored)
 
 | item | value |
