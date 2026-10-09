@@ -18,7 +18,9 @@ patches = [
     ("GL_PKG = os.path.dirname(find('casmi26-glacier/**/gl_runner.py'))",
      "GL_PKG = os.path.dirname(find('enveda-glacier-ft/**/gl_runner.py'))   # child-002: E1 timsTOF fine-tune"),
     ("gl_items = [dict(it, spectra=[s for s in it['spectra'] if s.get('adduct') == '[M+H]+']) for it in items]   # v29: GLACIER on [M+H]+ only (v27: +0.006)",
-     "gl_items = [dict(it) for it in items]   # child-002: the fine-tuned runner scores every test adduct"),
+     "_all_sp = {it['mid']: it['spectra'] for it in ice_fuse.build_ice_input(te, {m: [] for m in cands}, covered_only=False)}\n"
+     "    gl_items = [dict(it, spectra=_all_sp.get(it['mid'], it['spectra'])) for it in items]   "
+     "# child-002: every test adduct (ICE input keeps only positive [M+H]+/[M+Na]+), candidates incl. ICE_UNION kept"),
 ]
 if alpha != 0.6:
     patches.append(("ALPHA, KRR = 0.6, 3.0", f"ALPHA, KRR = {alpha!r}, 3.0   # child-002 (parent 0.6)"))

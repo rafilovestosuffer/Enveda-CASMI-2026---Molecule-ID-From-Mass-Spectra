@@ -1,0 +1,176 @@
+{
+ "mode": "stages",
+ "mix": {},
+ "variants": [
+  {
+   "name": "alpha 0.6 (v18)",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "alpha 0",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.0
+   }
+  },
+  {
+   "name": "alpha 0.8",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.8
+   }
+  },
+  {
+   "name": "alpha 1.0",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 1.0
+   }
+  },
+  {
+   "name": "alpha 1.5",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 1.5
+   }
+  },
+  {
+   "name": "alpha 0.6 forward off",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "ICE_LAM": 0.0,
+    "GL_LAM": 0.0,
+    "POST_ICE_LAM": 0.0,
+    "POST_GL_LAM": 0.0
+   }
+  }
+ ],
+ "rows": [
+  {
+   "variant": "alpha 0.6 (v18)",
+   "all": {
+    "mrr25": 0.537,
+    "top1": 0.3402,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "alpha 0",
+   "all": {
+    "mrr25": 0.727,
+    "top1": 0.6393,
+    "delta": 0.19,
+    "ci": [
+     0.1569,
+     0.2231
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "alpha 0.8",
+   "all": {
+    "mrr25": 0.4923,
+    "top1": 0.3033,
+    "delta": -0.0447,
+    "ci": [
+     -0.0599,
+     -0.0318
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "alpha 1.0",
+   "all": {
+    "mrr25": 0.4568,
+    "top1": 0.2746,
+    "delta": -0.0802,
+    "ci": [
+     -0.1,
+     -0.0626
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "alpha 1.5",
+   "all": {
+    "mrr25": 0.3435,
+    "top1": 0.1557,
+    "delta": -0.1935,
+    "ci": [
+     -0.2262,
+     -0.1631
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "alpha 0.6 forward off",
+   "all": {
+    "mrr25": 0.5443,
+    "top1": 0.3279,
+    "delta": 0.0073,
+    "ci": [
+     -0.0256,
+     0.0394
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  }
+ ],
+ "decision": {
+  "variant": "alpha 0",
+  "mask": "all",
+  "mrr25": 0.727,
+  "top1": 0.6393,
+  "delta": 0.19,
+  "ci": [
+   0.1569,
+   0.2231
+  ],
+  "kernel": null,
+  "action": "hold",
+  "reason": "best variant has no built kernel; do not submit the reference again"
+ }
+}

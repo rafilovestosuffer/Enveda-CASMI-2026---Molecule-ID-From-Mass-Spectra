@@ -99,3 +99,6 @@ EXP/EXP002/pc_ranker/kernel_*/
 reports/val/**/gl_site/
 reports/val/**/ice_site/
 reports/val/**/*.pt
+
+# pulled pc_dump kernel outputs (drop keys, inlined exclusion lists, candidate groups)
+reports/val/pc_dump*/
