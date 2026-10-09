@@ -104,6 +104,14 @@ def build(mode: str, glft: bool = False) -> Path:
                                    "CFG['VAL_SEED'], CFG['VAL_MAX_SPEC'], only=fold0_np_keys())")
     if glft:                                      # E1: fine-tuned GLACIER package (patched runner + ckpt)
         patch_cell(nb, GL_OLD, GL_NEW)
+        # ICE's build_ice_input keeps only positive [M+H]+/[M+Na]+ spectra; the fine-tuned runner covers every test
+        # adduct, so GLACIER gets the full spectra (candidates unchanged). Found 9 Oct (expA35 was positive-only).
+        gi = "gl_items = items if CFG['GL_SURROGATE'] else items_native    # surrogate spectra are untested with GLACIER"
+        patch_cell(nb, gi, gi + "\n"
+                   "        _all_sp = {it['mid']: it['spectra'] for it in "
+                   "ice_fuse.build_ice_input(te, {m: [] for m in cands}, covered_only=False)}\n"
+                   "        gl_items = [dict(it, spectra=_all_sp.get(it['mid'], it['spectra'])) for it in gl_items]"
+                   "   # ours: all adducts")
         mode = mode + "_glft"
         meta["dataset_sources"] = list(dict.fromkeys(list(meta.get("dataset_sources", [])) + [GL_DATASET]))
     slug = f"enveda-exp002-val-fold0np-{mode.replace('_', '-')}"
