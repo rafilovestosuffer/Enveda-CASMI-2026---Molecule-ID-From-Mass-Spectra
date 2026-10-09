@@ -1,0 +1,124 @@
+{
+ "mode": "stages",
+ "mix": {},
+ "variants": [
+  {
+   "name": "kernel alpha 0.6",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "alpha 0.6 + FILL_25",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "FILL_25": true
+   }
+  },
+  {
+   "name": "fusion off",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.0
+   }
+  },
+  {
+   "name": "fusion off + FILL_25",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.0,
+    "FILL_25": true
+   }
+  }
+ ],
+ "rows": [
+  {
+   "variant": "kernel alpha 0.6",
+   "all": {
+    "mrr25": 0.5375,
+    "top1": 0.332,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "alpha 0.6 + FILL_25",
+   "all": {
+    "mrr25": 0.5375,
+    "top1": 0.332,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "fusion off",
+   "all": {
+    "mrr25": 0.7653,
+    "top1": 0.6885,
+    "delta": 0.2278,
+    "ci": [
+     0.1952,
+     0.2619
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "fusion off + FILL_25",
+   "all": {
+    "mrr25": 0.7653,
+    "top1": 0.6885,
+    "delta": 0.2278,
+    "ci": [
+     0.1952,
+     0.2619
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  }
+ ],
+ "decision": {
+  "variant": "fusion off",
+  "mask": "all",
+  "mrr25": 0.7653,
+  "top1": 0.6885,
+  "delta": 0.2278,
+  "ci": [
+   0.1952,
+   0.2619
+  ],
+  "kernel": null,
+  "action": "hold",
+  "reason": "best variant has no built kernel; do not submit the reference again"
+ }
+}

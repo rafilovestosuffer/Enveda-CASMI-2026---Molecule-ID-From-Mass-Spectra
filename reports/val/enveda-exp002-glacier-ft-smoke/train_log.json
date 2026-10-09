@@ -1,0 +1,28 @@
+{
+ "hist": [],
+ "log": [
+  "[     11s] site ready rdkit-2025.3.6-cp313-cp313-manylinux_2_28_x86_64.whl",
+  "[     13s] site ready (marker matches): /kaggle/working/gl_site",
+  "[     13s] stubbed (absent) modules: ['pygmtools']",
+  "[     13s] rdkit 2025.03.6",
+  "[     13s] device cpu 2.11.0+cpu",
+  "[     16s] withheld structures 55367 | hold 55102",
+  "[     19s] train rows 1550 {'[M+H]+': 600, '[M-H]-': 600, '[M+CH2O2-H]-': 200, '[M+Na]+': 80, '[M+NH4]+': 40, '[M+Cl]-': 20, '[M+K]+': 10}",
+  "[     19s] eval rows 149 {'[M+H]+': 60, '[M-H]-': 60, '[M+CH2O2-H]-': 15, '[M+Na]+': 7, '[M+NH4]+': 7}",
+  "[     91s] after canon/heavy filter: train 1550 eval 149",
+  "[     99s] hard decoys: mean Tanimoto to truth 0.243",
+  "[     99s] eval queries with >= 4 same-formula decoys 129 mean decoys 16.5",
+  "[    101s] GLACIER loaded: 15,108,154 params ",
+  "[    275s] eval[pre] 2259 jobs in 170s, complete True, fails 0",
+  "[    276s] eval[pre] {\"[M+H]+\": {\"n\": 54, \"mrr\": 0.929, \"top1\": 0.8704, \"sim_true\": 0.5428}, \"[M-H]-\": {\"n\": 52, \"mrr\": 0.5962, \"top1\": 0.4231, \"sim_true\": 0.2024}, \"[M+CHO2]-\": {\"n\": 12, \"mrr\": 0.4446, \"top1\": 0.25, \"sim_true\": 0.041}, \"[M+Na]+\": {\"n\": 6, \"mrr\": 0.4321, \"top1\": 0.3333, \"sim_true\": 0.1136}, \"[M+NH4]+\": {\"n\": 5, \"mrr\": 0.3864, \"top1\": 0.2, \"sim_true\": 0.1801}, \"all\": {\"n\": 129, \"mrr\": 0.7056}}",
+  "[    434s] eval[pre-rand] 2259 jobs in 159s, complete True, fails 0",
+  "[    435s] eval[pre-rand] {\"[M+H]+\": {\"n\": 54, \"mrr\": 0.9722, \"top1\": 0.9444, \"sim_true\": 0.5428}, \"[M-H]-\": {\"n\": 52, \"mrr\": 0.662, \"top1\": 0.5, \"sim_true\": 0.2024}, \"[M+CHO2]-\": {\"n\": 12, \"mrr\": 0.3541, \"top1\": 0.0833, \"sim_true\": 0.0409}, \"[M+Na]+\": {\"n\": 6, \"mrr\": 0.5432, \"top1\": 0.5, \"sim_true\": 0.1136}, \"[M+NH4]+\": {\"n\": 5, \"mrr\": 0.3233, \"top1\": 0.2, \"sim_true\": 0.1801}, \"all\": {\"n\": 129, \"mrr\": 0.7446}}",
+  "[    435s] GLACIER loaded: 15,108,154 params ",
+  "[    702s] epoch done at step 97",
+  "[    702s] saved /kaggle/working/glacier_ft.pt steps 97",
+  "[    842s] eval[post] 2259 jobs in 140s, complete True, fails 0",
+  "[    842s] eval[post] {\"[M+H]+\": {\"n\": 54, \"mrr\": 0.929, \"top1\": 0.8704, \"sim_true\": 0.5544}, \"[M-H]-\": {\"n\": 52, \"mrr\": 0.5935, \"top1\": 0.4038, \"sim_true\": 0.2137}, \"[M+CHO2]-\": {\"n\": 12, \"mrr\": 0.3769, \"top1\": 0.1667, \"sim_true\": 0.0428}, \"[M+Na]+\": {\"n\": 6, \"mrr\": 0.4591, \"top1\": 0.3333, \"sim_true\": 0.1149}, \"[M+NH4]+\": {\"n\": 5, \"mrr\": 0.3821, \"top1\": 0.2, \"sim_true\": 0.1865}, \"all\": {\"n\": 129, \"mrr\": 0.6993}}",
+  "[    982s] eval[post-rand] 2259 jobs in 140s, complete True, fails 0",
+  "[    982s] eval[post-rand] {\"[M+H]+\": {\"n\": 54, \"mrr\": 0.9722, \"top1\": 0.9444, \"sim_true\": 0.5544}, \"[M-H]-\": {\"n\": 52, \"mrr\": 0.6715, \"top1\": 0.5, \"sim_true\": 0.2137}, \"[M+CHO2]-\": {\"n\": 12, \"mrr\": 0.4057, \"top1\": 0.1667, \"sim_true\": 0.0428}, \"[M+Na]+\": {\"n\": 6, \"mrr\": 0.5428, \"top1\": 0.5, \"sim_true\": 0.1149}, \"[M+NH4]+\": {\"n\": 5, \"mrr\": 0.33, \"top1\": 0.2, \"sim_true\": 0.1865}, \"all\": {\"n\": 129, \"mrr\": 0.7534}}"
+ ]
+}

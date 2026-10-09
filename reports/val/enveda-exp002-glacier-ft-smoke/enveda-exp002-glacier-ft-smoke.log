@@ -1,0 +1,36 @@
+[{"stream_name":"stdout","time":12.261961736,"data":"[     11s] site ready rdkit-2025.3.6-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":14.256339839,"data":"[     13s] site ready (marker matches): /kaggle/working/gl_site\n"}
+,{"stream_name":"stdout","time":14.540246946,"data":"[     13s] stubbed (absent) modules: ['pygmtools']\n"}
+,{"stream_name":"stdout","time":14.553318695,"data":"[     13s] rdkit 2025.03.6\n"}
+,{"stream_name":"stdout","time":14.553351425,"data":"[     13s] device cpu 2.11.0+cpu\n"}
+,{"stream_name":"stdout","time":17.061190071,"data":"[     16s] withheld structures 55367 | hold 55102\n"}
+,{"stream_name":"stdout","time":20.4680679,"data":"[     19s] train rows 1550 {'[M+H]+': 600, '[M-H]-': 600, '[M+CH2O2-H]-': 200, '[M+Na]+': 80, '[M+NH4]+': 40, '[M+Cl]-': 20, '[M+K]+': 10}\n"}
+,{"stream_name":"stdout","time":20.46877413,"data":"[     19s] eval rows 149 {'[M+H]+': 60, '[M-H]-': 60, '[M+CH2O2-H]-': 15, '[M+Na]+': 7, '[M+NH4]+': 7}\n"}
+,{"stream_name":"stdout","time":92.137804477,"data":"[     91s] after canon/heavy filter: train 1550 eval 149\n"}
+,{"stream_name":"stdout","time":99.679929027,"data":"[     99s] hard decoys: mean Tanimoto to truth 0.243\n"}
+,{"stream_name":"stdout","time":99.679965107,"data":"[     99s] eval queries with \u003e= 4 same-formula decoys 129 mean decoys 16.5\n"}
+,{"stream_name":"stdout","time":102.133182686,"data":"[    101s] GLACIER loaded: 15,108,154 params \n"}
+,{"stream_name":"stderr","time":107.970303616,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/transformer.py:531: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)\n"}
+,{"stream_name":"stderr","time":107.970342156,"data":"  output = torch._nested_tensor_from_mask(\n"}
+,{"stream_name":"stdout","time":276.45312054,"data":"[    275s] eval[pre] 2259 jobs in 170s, complete True, fails 0\n"}
+,{"stream_name":"stdout","time":276.770364718,"data":"[    276s] eval[pre] {\"[M+H]+\": {\"n\": 54, \"mrr\": 0.929, \"top1\": 0.8704, \"sim_true\": 0.5428}, \"[M-H]-\": {\"n\": 52, \"mrr\": 0.5962, \"top1\": 0.4231, \"sim_true\": 0.2024}, \"[M+CHO2]-\": {\"n\": 12, \"mrr\": 0.4446, \"top1\": 0.25, \"sim_true\": 0.041}, \"[M+Na]+\": {\"n\": 6, \"mrr\": 0.4321, \"top1\": 0.3333, \"sim_true\": 0.1136}, \"[M+NH4]+\": {\"n\": 5, \"mrr\": 0.3864, \"top1\": 0.2, \"sim_true\": 0.1801}, \"all\": {\"n\": 129, \"mrr\": 0.7056}}\n"}
+,{"stream_name":"stdout","time":435.540244536,"data":"[    434s] eval[pre-rand] 2259 jobs in 159s, complete True, fails 0\n"}
+,{"stream_name":"stdout","time":435.584205227,"data":"[    435s] eval[pre-rand] {\"[M+H]+\": {\"n\": 54, \"mrr\": 0.9722, \"top1\": 0.9444, \"sim_true\": 0.5428}, \"[M-H]-\": {\"n\": 52, \"mrr\": 0.662, \"top1\": 0.5, \"sim_true\": 0.2024}, \"[M+CHO2]-\": {\"n\": 12, \"mrr\": 0.3541, \"top1\": 0.0833, \"sim_true\": 0.0409}, \"[M+Na]+\": {\"n\": 6, \"mrr\": 0.5432, \"top1\": 0.5, \"sim_true\": 0.1136}, \"[M+NH4]+\": {\"n\": 5, \"mrr\": 0.3233, \"top1\": 0.2, \"sim_true\": 0.1801}, \"all\": {\"n\": 129, \"mrr\": 0.7446}}\n"}
+,{"stream_name":"stdout","time":435.81257289,"data":"[    435s] GLACIER loaded: 15,108,154 params \n"}
+,{"stream_name":"stderr","time":440.73719257,"data":"/kaggle/src/script.py:370: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":440.73723957,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":440.737264061,"data":"  run_loss += float(loss); run_n += 1\n"}
+,{"stream_name":"stdout","time":702.940771385,"data":"[    702s] epoch done at step 97\n"}
+,{"stream_name":"stdout","time":702.980860443,"data":"[    702s] saved /kaggle/working/glacier_ft.pt steps 97\n"}
+,{"stream_name":"stdout","time":843.269069366,"data":"[    842s] eval[post] 2259 jobs in 140s, complete True, fails 0\n"}
+,{"stream_name":"stdout","time":843.313501144,"data":"[    842s] eval[post] {\"[M+H]+\": {\"n\": 54, \"mrr\": 0.929, \"top1\": 0.8704, \"sim_true\": 0.5544}, \"[M-H]-\": {\"n\": 52, \"mrr\": 0.5935, \"top1\": 0.4038, \"sim_true\": 0.2137}, \"[M+CHO2]-\": {\"n\": 12, \"mrr\": 0.3769, \"top1\": 0.1667, \"sim_true\": 0.0428}, \"[M+Na]+\": {\"n\": 6, \"mrr\": 0.4591, \"top1\": 0.3333, \"sim_true\": 0.1149}, \"[M+NH4]+\": {\"n\": 5, \"mrr\": 0.3821, \"top1\": 0.2, \"sim_true\": 0.1865}, \"all\": {\"n\": 129, \"mrr\": 0.6993}}\n"}
+,{"stream_name":"stdout","time":983.534687044,"data":"[    982s] eval[post-rand] 2259 jobs in 140s, complete True, fails 0\n"}
+,{"stream_name":"stdout","time":983.578579852,"data":"[    982s] eval[post-rand] {\"[M+H]+\": {\"n\": 54, \"mrr\": 0.9722, \"top1\": 0.9444, \"sim_true\": 0.5544}, \"[M-H]-\": {\"n\": 52, \"mrr\": 0.6715, \"top1\": 0.5, \"sim_true\": 0.2137}, \"[M+CHO2]-\": {\"n\": 12, \"mrr\": 0.4057, \"top1\": 0.1667, \"sim_true\": 0.0428}, \"[M+Na]+\": {\"n\": 6, \"mrr\": 0.5428, \"top1\": 0.5, \"sim_true\": 0.1149}, \"[M+NH4]+\": {\"n\": 5, \"mrr\": 0.33, \"top1\": 0.2, \"sim_true\": 0.1865}, \"all\": {\"n\": 129, \"mrr\": 0.7534}}\n"}
+,{"stream_name":"stdout","time":983.600320525,"data":"[    983s] DONE {\"[M+H]+\": {\"delta\": 0.0, \"ci\": [-0.0278, 0.0278], \"n\": 54}, \"all\": {\"delta\": -0.0063, \"ci\": [-0.0238, 0.0097], \"n\": 129}, \"[M-H]-\": {\"delta\": -0.0027, \"ci\": [-0.0277, 0.0189], \"n\": 52}, \"[M+CHO2]-\": {\"delta\": -0.0677, \"ci\": [-0.1659, -0.0011], \"n\": 12}, \"[M+Na]+\": {\"delta\": 0.027, \"ci\": [-0.0024, 0.0833], \"n\": 6}, \"[M+NH4]+\": {\"delta\": -0.0043, \"ci\": [-0.0099, 0.0], \"n\": 5}}\n"}
+,{"stream_name":"stderr","time":987.63338804,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":987.63346815,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":987.850541297,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":987.850574947,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":988.789092949,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":989.760456932,"data":"[NbConvertApp] Writing 389653 bytes to __results__.html\n"}
+]
