@@ -1,6 +1,7 @@
 """Build the S1 dump kernels (CPU, one per shard) from pc_dump.py.
 
     python EXP/EXP002/pc_ranker/build_kernels.py [NSHARD]
+    python EXP/EXP002/pc_ranker/build_kernels.py tpu [smoke]   # one big-host kernel on the TPU VM (224 CPUs)
 
 Each kernel script = constants (shard, inlined vendor probe_core2.py source, fold0_np exclusion InChIKey14 list read
 from the local validation labels) + pc_dump.py. The exclusion list is written straight into the kernel file and is not
@@ -21,15 +22,19 @@ DATASETS = ["ahmedberatozer/casmi26-v3-models", "ahmedberatozer/casmi26-v2-pool"
             "metric/rdkit-2026-3-3-wheel"]
 
 
-def main(nshard: int) -> None:
+def main(nshard: int, tpu: str = "") -> None:
     excl = sorted(set(pd.read_csv(LABELS).inchikey14.astype(str)))
     probe = (ROOT / "vendor" / "fork_src" / "pc" / "probe_core2.py").read_text(encoding="utf-8").replace("\r\n", "\n")
     body = (HERE / "pc_dump.py").read_text(encoding="utf-8").replace("\r\n", "\n")
     for shard in range(nshard):
-        out = HERE / f"kernel_shard{shard}"
+        out = HERE / (f"kernel_{tpu}" if tpu else f"kernel_shard{shard}")
         out.mkdir(exist_ok=True)
         head = (f"_SHARD = {shard}\n_NSHARD = {nshard}\nPROBE_CORE2_SRC = {probe!r}\nEXCLUDE_IK14 = {excl!r}\n")
         code = f"pc-dump-s{shard}"
+        if tpu:   # every hold structure (NP flag kept as a column), all CPUs, part files; smoke = 432 molecules
+            head += ("_POPULATION = 'hold'\n_WORKERS = 0\n_FLUSH = 216\n_BUDGET_H = 8.3\n"
+                     + ("_MAX_MOLS = 432\n" if tpu == "tpu_smoke" else ""))
+            code = tpu.replace("_", "-") + "-pc-dump"
         full = head + body
         # Kaggle runs script kernels inside a Jupyter kernel (papermill); forking a worker Pool from there can
         # deadlock on ipykernel's threads. Like production pc_runner, run the dump as a plain-Python subprocess.
@@ -50,11 +55,14 @@ def main(nshard: int) -> None:
         (out / "pc_dump_kernel.py").write_text(launcher, encoding="utf-8")
         meta = dict(id=f"rafiurrahman01/enveda-exp002-{code}", title=f"enveda exp002 {code.replace('-', ' ')}",
                     code_file="pc_dump_kernel.py", language="python", kernel_type="script", is_private=True,
-                    enable_gpu=False, enable_tpu=False, enable_internet=False, dataset_sources=DATASETS,
+                    enable_gpu=False, enable_tpu=bool(tpu), enable_internet=False, dataset_sources=DATASETS,
                     competition_sources=["enveda-CASMI26-molecule-id-mass-spectra"], kernel_sources=[], model_sources=[])
         (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
         print("built", out.name, "| excluded", len(excl))
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 2)
+    if len(sys.argv) > 1 and sys.argv[1] == "tpu":
+        main(1, "tpu_smoke" if "smoke" in sys.argv else "tpu")
+    else:
+        main(int(sys.argv[1]) if len(sys.argv) > 1 else 2)

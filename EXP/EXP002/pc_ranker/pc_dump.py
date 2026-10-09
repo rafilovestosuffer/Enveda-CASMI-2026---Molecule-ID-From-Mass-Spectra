@@ -34,12 +34,16 @@ import numpy as np
 
 SHARD = int(os.environ.get('SHARD', globals().get('_SHARD', 0)))
 NSHARD = int(os.environ.get('NSHARD', globals().get('_NSHARD', 2)))
-CFG = dict(SEED=0, MAX_SPEC=6, PC_N1=5000, POP_UNION=200, K_FZ=150, K_POP=50, WORKERS=4, MAX_MOLS=0,
-           BUDGET_S=11.0 * 3600, ADDUCTS=['[M+H]+', '[M+NH4]+', '[M-H2O+H]+', '[M-2H2O+H]+', '[M+Na]+', '[M+K]+',
+POPULATION = globals().get('_POPULATION', 'np')   # 'np': hold structures in an NP catalogue; 'hold': every hold structure
+CFG = dict(SEED=0, MAX_SPEC=6, PC_N1=5000, POP_UNION=200, K_FZ=150, K_POP=50,
+           WORKERS=int(globals().get('_WORKERS', 4)) or max(4, (os.cpu_count() or 8) - 8), MAX_MOLS=int(globals().get('_MAX_MOLS', 0)),
+           FLUSH=int(globals().get('_FLUSH', 0)),          # >0: write part files every FLUSH molecules (big runs)
+           BUDGET_S=float(globals().get('_BUDGET_H', 11.0)) * 3600, ADDUCTS=['[M+H]+', '[M+NH4]+', '[M-H2O+H]+', '[M-2H2O+H]+', '[M+Na]+', '[M+K]+',
                                          '[M-H]-', '[M-H2O-H]-', '[M+CH2O2-H]-', '[M+Cl]-'])
 WORK = '/kaggle/working'
 T0 = time.time()
 _W = {}
+_P = {}   # parent state inherited by forked workers (fold-safe FPNet bank, pool fingerprints)
 
 
 def log(*a):
@@ -137,6 +141,39 @@ def probe(task):
     return g, rows
 
 
+def prep(t):
+    """(mid, ik, key, target, spectra) -> (probe task, group meta) or None. Runs in the worker in FLUSH mode."""
+    mid, ik, key, target, spectra = t
+    try:
+        z = _P['pcore'].molecule_logits(_P['bank'], spectra)
+    except Exception as e:
+        log('logits error', repr(e)[:120]); z = None
+    if z is None:
+        return None
+    pmass, pkeys = _P['pmass'], _P['pkeys']
+    tol = target * 10e-6
+    a = np.searchsorted(pmass, target - tol, 'left'); b = np.searchsorted(pmass, target + tol, 'right')
+    if b <= a:
+        tol = target * 30e-6
+        a = np.searchsorted(pmass, target - tol, 'left'); b = np.searchsorted(pmass, target + tol, 'right')
+    keep = pkeys[a:b] != key
+    best = float('nan')
+    if b > a and keep.any():
+        F = np.unpackbits(np.asarray(_P['pfp'][a:b]), axis=1)[:, :_P['nbits']].astype(np.float64)[keep]
+        best = float((F @ z.astype(np.float64)).max())
+    return (mid, target, z, ik, key), dict(best_pool_fz=best)
+
+
+def full(t):
+    r = prep(t)
+    if r is None:
+        return None
+    task, gm = r
+    g, rows = probe(task)
+    g.update(gm)
+    return g, rows
+
+
 # -------------------------------------------------------------------------------------------------- main ----------
 def main():
     import pandas as pd
@@ -166,11 +203,12 @@ def main():
     pm = pd.read_parquet(os.path.join(pool_dir, 'pool_meta.parquet'), columns=['key', 'mass'])
     pool_np = np.load(os.path.join(pop_dir, 'pool_np.npy'))
     nat = set(pm.key.values[pool_np > 0])
-    h = split[(split.fold == 'hold') & split.key.isin(nat) & ~split.inchikey14.isin(excl)]
+    h = split[(split.fold == 'hold') & (split.key.isin(nat) | (POPULATION == 'hold')) & ~split.inchikey14.isin(excl)]
     shard = pd.Series([zlib.crc32(str(k).encode()) % NSHARD == SHARD for k in h.inchikey14], index=h.index)
     h = h.loc[shard]
     ik2key = dict(zip(h.inchikey14, h.key))
-    log('shard', SHARD, '/', NSHARD, 'structures', len(h), '| excluded val', len(excl))
+    log('shard', SHARD, '/', NSHARD, 'population', POPULATION, 'structures', len(h), '| excluded val', len(excl),
+        '| workers', CFG['WORKERS'])
     # spectra of those structures (test adducts, base peak >= 1000), <= MAX_SPEC per structure
     want = pa.array(sorted(ik2key))
     pf = pq.ParquetFile(os.path.join(comp, 'train.parquet'))
@@ -198,8 +236,12 @@ def main():
     bank = fpnet.ModelBank([ckpt], device='cpu')
     bits = np.load(os.path.join(pool_dir, 'fp_bits.npy')); nbits = len(bits)
     pmass = pm.mass.values.astype(np.float64)
-    pkeys = pm.key.values
+    pkeys = pm.key.to_numpy(dtype=object)
     pfp = np.load(os.path.join(pool_dir, 'pool_fp.npy'), mmap_mode='r')
+    if CFG['FLUSH']:
+        return run_parallel(mols, chem, pcore, bank, pmass, pkeys, pfp, nbits, nat_keys=nat, ik2key=ik2key,
+                            initargs=(pc_dir, os.path.join(pool_dir, 'fp_bits.npy'),
+                                      os.path.join(pool_dir, 'pool_meta.parquet'), v3code, pop_dir, drop_path))
     tasks, gmeta = [], {}
     for ik, sub in mols:
         nm = chem.neutral_mass(sub.precursor_mz.values.astype(np.float64), sub.adduct.values)
@@ -262,6 +304,63 @@ def main():
     log('DONE molecules', len(M), 'rows', len(rows),
         '| truth in window', int(M.truth_in_window.sum()) if len(M) else 0,
         '| truth in shortlist', int(M.truth_in_short.sum()) if len(M) else 0)
+
+
+def spectra_of(sub):
+    out = []
+    for r in sub.itertuples():
+        ce = r.collision_energy_ev
+        ce_arr = np.atleast_1d(np.asarray(ce, dtype=float)) if ce is not None else np.zeros(0)
+        out.append(dict(mz=np.asarray(r.ms2_mzs, np.float64), it=np.asarray(r.ms2_normalized_intensities, np.float64),
+                        mode=1 if r.ionization_mode == 'positive' else -1, adduct=r.adduct, prec=float(r.precursor_mz),
+                        ce=float(ce_arr.mean()) if len(ce_arr) else np.nan, ce_n=int(len(ce_arr)) if len(ce_arr) else 1))
+    return out
+
+
+def run_parallel(mols, chem, pcore, bank, pmass, pkeys, pfp, nbits, nat_keys, ik2key, initargs):
+    """Big-host mode (TPU VM, 224 CPUs): logits + pool best f.z + probe all in forked workers; part files every FLUSH."""
+    import multiprocessing as mp
+    import pandas as pd
+    _P.update(pcore=pcore, bank=bank, pmass=pmass, pkeys=pkeys, pfp=pfp, nbits=nbits)
+    tasks, gmeta = [], {}
+    for ik, sub in mols:
+        nm = chem.neutral_mass(sub.precursor_mz.values.astype(np.float64), sub.adduct.values)
+        nm = nm[np.isfinite(nm)]
+        if not len(nm):
+            continue
+        mid = 'g_' + ik
+        gmeta[mid] = dict(ik14=ik, key=ik2key[ik], target=float(np.median(nm)), n_spec=len(sub),
+                          n_timstof=int((sub.ingest_lib == 'enveda-180').sum()),
+                          adducts=';'.join(sorted(set(sub.adduct))), is_np=bool(ik2key[ik] in nat_keys))
+        tasks.append((mid, ik, ik2key[ik], gmeta[mid]['target'], spectra_of(sub)))
+    log('tasks', len(tasks), 'workers', CFG['WORKERS'])
+    rows, metas, part, done = [], [], 0, 0
+    deadline = T0 + CFG['BUDGET_S']
+
+    def flush():
+        nonlocal rows, metas, part
+        if metas:
+            pd.DataFrame(rows).to_parquet(os.path.join(WORK, f'pc_groups_{SHARD}p{part:03d}.parquet'), index=False)
+            pd.DataFrame(metas).to_parquet(os.path.join(WORK, f'pc_groups_{SHARD}p{part:03d}_meta.parquet'), index=False)
+            part += 1
+        rows, metas = [], []
+
+    n_win = n_short = 0
+    with mp.get_context('fork').Pool(CFG['WORKERS'], initializer=init, initargs=initargs) as P:
+        for r in P.imap_unordered(full, tasks, chunksize=1):
+            done += 1
+            if r is not None:
+                g, rs = r
+                g.update(gmeta[g['mid']])
+                metas.append(g); rows.extend(rs)
+                n_win += int(g['truth_in_window']); n_short += int(g['truth_in_short'])
+            if done % CFG['FLUSH'] == 0:
+                flush()
+                log('probed', done, '/', len(tasks), '| truth in window', n_win, '| in shortlist', n_short)
+            if time.time() > deadline:
+                log('budget reached'); P.terminate(); break
+    flush()
+    log('DONE molecules', done, 'parts', part, '| truth in window', n_win, '| truth in shortlist', n_short)
 
 
 if __name__ == '__main__':
