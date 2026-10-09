@@ -35,6 +35,16 @@
       "public_delta": -0.059,
       "same_method": true,
       "sign_agrees": false
+    },
+    {
+      "name": "child-002 E1 GLACIER-FT vs v18",
+      "parent_public": 0.433,
+      "child_public": 0.424,
+      "harness_nospec_delta": -0.0005,
+      "public_delta": -0.009,
+      "same_method": true,
+      "sign_agrees": true,
+      "note": "both within noise"
     }
   ],
   "pending": [
@@ -67,7 +77,9 @@
       "ref": 57005287,
       "kernel": "rafiurrahman01/enveda-exp002-c002-glft-a0p6",
       "version": 2,
-      "parent": "v18 fork 0.433"
+      "parent": "v18 fork 0.433",
+      "public": 0.424,
+      "delta_public_vs_parent": -0.009
     }
   ]
 }
