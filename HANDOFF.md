@@ -12,6 +12,26 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 
 ---
 
+## Live 9 Oct 2026 ~21:30 UTC+6 (Claude Code session)
+
+- **Public scores:**
+  - v18 **0.433** (best)
+  - child-001 α 0 **0.374**: engine-2 fusion matters; the nospec slice is miscalibrated
+  - child-002 E1 fine-tuned GLACIER **0.424**: within noise, E1 on hold
+- **Key fact:** all 250 enveda-np-examples structures have reference spectra in other train libraries, so the test likely contains a large lib class.
+  - `build_validation_lib` (EXP/EXP002/patches) is the corrected lib holdout. The earlier lib patch asked for two disjoint sets.
+- **Built, queued for the 10 Oct 00:00 UTC reset (background jobs in this session):**
+  1. `val_fold0np_lib`
+  2. `c004_massbank` commit
+  3. `c003_pcjoin` commit
+  4. `c005_npbonus0p50` commit
+- **Next submits:** day 2 = **child-003** (PubChem join) + **child-005** (NP catalogue bonus). child-004 (MassBank) after.
+  - Each one: check its commit log, validate the CSV, run `submit_gate.py`, then `kaggle competitions submit -k <kernel> -v <ver> -f submission.csv`.
+- **CPU:** `enveda-exp002-pc-dump-s0` / `-s1` (S1 training data, about 11 h). Then `EXP/EXP002/pc_ranker/train_s1.py --groups <dir>`.
+- **Harness:**
+  - classes nospec / eng2only (`--drop-truth-base`) / dbdrop (`--drop-truth`); tautomer keys cached per dump
+  - `scripts/ab_dumps.py` for paired A/B across dumps
+
 ## Live 9 Oct 2026 ~05:40 UTC+6
 
 - **Do not push another GPU kernel.** Two batch slots. `val_fold0np_nospec_fs` is the Enveda GPU job (RUNNING, notebook compiles, fold-safe PubChem, ICE preseed). `reteco-v2-rerank` is the other project's slot. `pc-dump-smoke` is CPU.
