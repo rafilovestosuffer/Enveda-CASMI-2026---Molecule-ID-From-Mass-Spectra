@@ -254,7 +254,10 @@ def score_stages(stage_dir: Path, variants: list[dict], fork_src: Path, drop_tru
         pool_np = np.load(pn)
     cache.update(key_cache(stage_dir, _dump_smiles(base, pc, eng, lab)))
     if drop_truth:
-        base, eng = _drop_truth(base, eng, lab, key)
+        nb, ne = _drop_truth(base, eng, lab, key)
+        base = nb
+        if drop_truth != "base":                    # "base": engine-2-only class (truth stays in engine-2 lists)
+            eng = ne
     order = meta.get("mol_order") or list(lab.index)
     sample = meta.get("sample_ids") or list(lab.index)
     out = []
@@ -366,6 +369,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--drop-truth", action="store_true",
                     help="stages mode: remove the truth from engine lists (dbdrop class; needs a dbdrop-built run)")
+    ap.add_argument("--drop-truth-base", action="store_true",
+                    help="stages mode: remove the truth from engine-1 lists only (eng2only class)")
     ap.add_argument("--mask", default=None, help="stages mode: result key (default all, or dbdrop with --drop-truth)")
     args = ap.parse_args(argv)
     variants = json.loads(args.variants.read_text(encoding="utf-8"))
@@ -378,7 +383,9 @@ def main(argv: list[str] | None = None) -> int:
         if not args.stage_dir:
             ap.error("--stage-dir is required in stages mode")
         scores = score_stages(args.stage_dir, [v.get("cfg", {}) for v in variants], args.fork_src,
-                              drop_truth=args.drop_truth, mask=args.mask or ("dbdrop" if args.drop_truth else "all"))
+                              drop_truth="base" if args.drop_truth_base else args.drop_truth,
+                              mask=args.mask or ("eng2only" if args.drop_truth_base else
+                                                 ("dbdrop" if args.drop_truth else "all")))
         mix = {}
     rows = report(names, scores, mix)
     print_table(rows)

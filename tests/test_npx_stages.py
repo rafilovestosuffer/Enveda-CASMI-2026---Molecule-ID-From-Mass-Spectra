@@ -106,3 +106,13 @@ def test_stages_drop_truth_recovers_answer_from_pubchem(tmp_path: Path) -> None:
     scores = score_stages(stage, [{}], Path(__file__).resolve().parents[1] / "vendor" / "fork_src",
                           drop_truth=True, mask="dbdrop")
     assert scores[0]["dbdrop"][0] > 0.0
+
+
+def test_stages_drop_truth_base_keeps_engine2(tmp_path: Path) -> None:
+    stage = _stage(tmp_path)
+    (stage / "eng.json").write_text(json.dumps({MID: {"smiles": [CAFFEINE], "keys": ["k1"]}}), encoding="utf-8")
+    fs = Path(__file__).resolve().parents[1] / "vendor" / "fork_src"
+    both = score_stages(stage, [{}], fs, drop_truth=True, mask="dbdrop")
+    base_only = score_stages(stage, [{}], fs, drop_truth="base", mask="eng2only")
+    assert both[0]["dbdrop"][0] == 0.0
+    assert base_only[0]["eng2only"][0] > 0.0
