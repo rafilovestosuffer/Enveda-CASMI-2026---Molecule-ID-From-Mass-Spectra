@@ -67,6 +67,11 @@ GL_NEW = ("GL_PKG = os.path.dirname(find('enveda-glacier-ft/**/gl_runner.py'))  
 GL_DATASET = "rafiurrahman01/enveda-glacier-ft"
 
 
+WHL_OLD = "whl = [w for w in glob.glob('/kaggle/input/**/rdkit-*.whl', recursive=True) if tag in w]"
+WHL_NEW = ("whl = sorted([w for w in glob.glob('/kaggle/input/**/rdkit-*.whl', recursive=True) if tag in w], "
+           "key=lambda w: (0 if '2026.3.3' in os.path.basename(w) else 1, w))   # ours: the metric pin first")
+
+
 def build(mode: str, glft: bool = False) -> Path:
     purge, version = MODES[mode]
     if glft:
@@ -83,6 +88,7 @@ def build(mode: str, glft: bool = False) -> Path:
     new_update = (purge + ", 'PC_FOLDSAFE': True, 'FP_BANK': 'fold0', 'PC_JOIN_N': 50, 'PC_JOIN_MAX_LIB': 0.7 if 50 "
                   f"else None, 'VAL_MAX_SPEC': 6, 'DUMP_STAGES': True, 'VERSION': '{version}'")
     patch_cell(nb, OLD_UPDATE, new_update)
+    patch_cell(nb, WHL_OLD, WHL_NEW)                # metric RDKit wheel chosen by name, not glob order
     patch_cell(nb, PC_ENV, PC_ENV_NEW)
     patch_cell(nb, RET, RET_NEW)
     patch_cell(nb, CALL, CALL_NEW)
