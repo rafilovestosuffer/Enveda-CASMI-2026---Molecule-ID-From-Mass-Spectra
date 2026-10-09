@@ -6,7 +6,10 @@
   "public_anchors": [
     {
       "name": "v18 fork",
-      "refs": [56947135, 56953707],
+      "refs": [
+        56947135,
+        56953707
+      ],
       "public_lb": 0.433,
       "harness": null,
       "same_method": false,
@@ -23,5 +26,28 @@
     "expA22 fold0 MRR 0.538 is not a pair for public 0.433. Different stack: fold-safe FPNet, no ICEBERG, no GLACIER, versus the v18 fork.",
     "Ref 56953707 is the same kernel as 56947135, so it is not a second method."
   ],
-  "pairs": []
+  "pairs": [],
+  "pending": [
+    {
+      "name": "child-001 alpha 0.0",
+      "ref": 56993583,
+      "kernel": "rafiurrahman01/enveda-exp002-c001a-alpha0p0",
+      "version": 1,
+      "parent": "v18 fork 0.433",
+      "knob": {
+        "ALPHA": [
+          0.6,
+          0.0
+        ]
+      },
+      "harness": {
+        "nospec": {
+          "parent": 0.5352,
+          "child": 0.727,
+          "source": "reports/val/enveda-exp002-val-fold0np-nospec-fs/ladder.json"
+        }
+      },
+      "note": "lib and dbdrop harness classes pending (dbdrop kernel pushed 9 Oct)"
+    }
+  ]
 }
