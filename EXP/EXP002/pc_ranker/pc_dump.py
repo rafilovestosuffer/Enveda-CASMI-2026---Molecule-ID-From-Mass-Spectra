@@ -152,6 +152,8 @@ def main():
     sys.path.insert(0, pc_code)
     import torch
     torch.set_num_threads(1)
+    import rdkit                                          # fail fast: Pool workers that cannot import it are
+    log('rdkit', rdkit.__version__)                       # respawned forever and the run never ends (smoke1-3)
     import probe_core2 as pcore
     from casmi import chem, fpnet
     pool_dir = os.path.dirname(find('casmi26-v2-pool/**/pool_meta.parquet'))

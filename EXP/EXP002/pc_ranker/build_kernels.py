@@ -17,7 +17,8 @@ ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 LABELS = ROOT / "reports" / "val_fold0np" / "stage_cache" / "val_labels.csv"
 DATASETS = ["ahmedberatozer/casmi26-v3-models", "ahmedberatozer/casmi26-v2-pool", "ahmedberatozer/casmi26-pubchem-tier",
-            "dmitriigluzdov/casmi26-pubchem-popularity-prior", "dmitriigluzdov/casmi26-fold-safe-fpnet"]
+            "dmitriigluzdov/casmi26-pubchem-popularity-prior", "dmitriigluzdov/casmi26-fold-safe-fpnet",
+            "metric/rdkit-2026-3-3-wheel"]
 
 
 def main(nshard: int) -> None:
@@ -34,6 +35,11 @@ def main(nshard: int) -> None:
         # deadlock on ipykernel's threads. Like production pc_runner, run the dump as a plain-Python subprocess.
         launcher = "".join([
             "import os, subprocess, sys\n",
+            "import glob\n",
+            "tag = f'cp{sys.version_info.major}{sys.version_info.minor}'\n",
+            "whl = sorted([w for w in glob.glob('/kaggle/input/**/rdkit-*.whl', recursive=True) if tag in w], "
+            "key=lambda w: (0 if '2026.3.3' in os.path.basename(w) else 1, w))\n",
+            "subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--no-index', '--no-deps', whl[0]], check=True)\n",
             f"SRC = {full!r}\n",
             "p = '/kaggle/working/pc_dump_run.py'\n",
             "open(p, 'w').write(SRC)\n",
