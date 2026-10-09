@@ -1,0 +1,288 @@
+{
+ "mode": "stages",
+ "mix": {},
+ "variants": [
+  {
+   "name": "kernel with forward models",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "same alpha 0.4",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.4
+   }
+  },
+  {
+   "name": "same alpha 0.2",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.2
+   }
+  },
+  {
+   "name": "same with fusion off",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.0
+   }
+  },
+  {
+   "name": "alpha 0.6 forward off",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "ICE_LAM": 0.0,
+    "GL_LAM": 0.0,
+    "POST_ICE_LAM": 0.0,
+    "POST_GL_LAM": 0.0
+   }
+  },
+  {
+   "name": "fusion off forward off",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.0,
+    "ICE_LAM": 0.0,
+    "GL_LAM": 0.0,
+    "POST_ICE_LAM": 0.0,
+    "POST_GL_LAM": 0.0
+   }
+  },
+  {
+   "name": "alpha 0.6 GLACIER off",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "GL_LAM": 0.0,
+    "POST_GL_LAM": 0.0
+   }
+  },
+  {
+   "name": "fusion off GLACIER off",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.0,
+    "GL_LAM": 0.0,
+    "POST_GL_LAM": 0.0
+   }
+  },
+  {
+   "name": "alpha 0.6 ICE off",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "ICE_LAM": 0.0,
+    "POST_ICE_LAM": 0.0
+   }
+  },
+  {
+   "name": "fusion off ICE off",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.0,
+    "ICE_LAM": 0.0,
+    "POST_ICE_LAM": 0.0
+   }
+  }
+ ],
+ "rows": [
+  {
+   "variant": "kernel with forward models",
+   "all": {
+    "mrr25": 0.5352,
+    "top1": 0.3361,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "same alpha 0.4",
+   "all": {
+    "mrr25": 0.5929,
+    "top1": 0.4098,
+    "delta": 0.0577,
+    "ci": [
+     0.0411,
+     0.0752
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "same alpha 0.2",
+   "all": {
+    "mrr25": 0.7034,
+    "top1": 0.6025,
+    "delta": 0.1681,
+    "ci": [
+     0.1385,
+     0.1993
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "same with fusion off",
+   "all": {
+    "mrr25": 0.727,
+    "top1": 0.6393,
+    "delta": 0.1918,
+    "ci": [
+     0.1591,
+     0.2241
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "alpha 0.6 forward off",
+   "all": {
+    "mrr25": 0.5443,
+    "top1": 0.3279,
+    "delta": 0.0091,
+    "ci": [
+     -0.0238,
+     0.0413
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "fusion off forward off",
+   "all": {
+    "mrr25": 0.7887,
+    "top1": 0.7213,
+    "delta": 0.2535,
+    "ci": [
+     0.2144,
+     0.2922
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "alpha 0.6 GLACIER off",
+   "all": {
+    "mrr25": 0.5616,
+    "top1": 0.3648,
+    "delta": 0.0264,
+    "ci": [
+     0.0034,
+     0.0506
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "fusion off GLACIER off",
+   "all": {
+    "mrr25": 0.7722,
+    "top1": 0.7049,
+    "delta": 0.237,
+    "ci": [
+     0.1997,
+     0.275
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "alpha 0.6 ICE off",
+   "all": {
+    "mrr25": 0.5318,
+    "top1": 0.3361,
+    "delta": -0.0034,
+    "ci": [
+     -0.0227,
+     0.015
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "fusion off ICE off",
+   "all": {
+    "mrr25": 0.7414,
+    "top1": 0.6516,
+    "delta": 0.2062,
+    "ci": [
+     0.1692,
+     0.2409
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  }
+ ],
+ "decision": {
+  "variant": "fusion off forward off",
+  "mask": "all",
+  "mrr25": 0.7887,
+  "top1": 0.7213,
+  "delta": 0.2535,
+  "ci": [
+   0.2144,
+   0.2922
+  ],
+  "kernel": null,
+  "action": "hold",
+  "reason": "best variant has no built kernel; do not submit the reference again"
+ }
+}

@@ -1,0 +1,128 @@
+[
+ {
+  "name": "kernel with forward models",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.5,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.6
+  }
+ },
+ {
+  "name": "same alpha 0.4",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.5,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.4
+  }
+ },
+ {
+  "name": "same alpha 0.2",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.5,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.2
+  }
+ },
+ {
+  "name": "same with fusion off",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.5,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.0
+  }
+ },
+ {
+  "name": "alpha 0.6 forward off",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.5,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "ICE_LAM": 0.0,
+   "GL_LAM": 0.0,
+   "POST_ICE_LAM": 0.0,
+   "POST_GL_LAM": 0.0
+  }
+ },
+ {
+  "name": "fusion off forward off",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.5,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.0,
+   "ICE_LAM": 0.0,
+   "GL_LAM": 0.0,
+   "POST_ICE_LAM": 0.0,
+   "POST_GL_LAM": 0.0
+  }
+ },
+ {
+  "name": "alpha 0.6 GLACIER off",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.5,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "GL_LAM": 0.0,
+   "POST_GL_LAM": 0.0
+  }
+ },
+ {
+  "name": "fusion off GLACIER off",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.5,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.0,
+   "GL_LAM": 0.0,
+   "POST_GL_LAM": 0.0
+  }
+ },
+ {
+  "name": "alpha 0.6 ICE off",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.5,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "ICE_LAM": 0.0,
+   "POST_ICE_LAM": 0.0
+  }
+ },
+ {
+  "name": "fusion off ICE off",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.5,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.0,
+   "ICE_LAM": 0.0,
+   "POST_ICE_LAM": 0.0
+  }
+ }
+]
