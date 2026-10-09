@@ -61,8 +61,16 @@ MODES = {
 }
 
 
-def build(mode: str) -> Path:
+GL_OLD = "GL_PKG = os.path.dirname(find('casmi26-glacier/**/gl_runner.py'))"
+GL_NEW = ("GL_PKG = os.path.dirname(find('enveda-glacier-ft/**/gl_runner.py'))   "
+          "# ours: E1 timsTOF fine-tune, all test adducts")
+GL_DATASET = "rafiurrahman01/enveda-glacier-ft"
+
+
+def build(mode: str, glft: bool = False) -> Path:
     purge, version = MODES[mode]
+    if glft:
+        version += "-glft"
     meta = json.loads((BASE / "kernel-metadata.json").read_text(encoding="utf-8"))
     nb = json.loads((BASE / meta["code_file"]).read_text(encoding="utf-8"))
     for cell in nb["cells"]:
@@ -86,6 +94,10 @@ def build(mode: str) -> Path:
         # metric key, and leave spectra from other libraries in the pool.
         patch_cell(nb, "drop = twin if mode == 'all' else pc.and_(held, in_lib)",
                    "drop = twin if mode == 'all' else pc.and_(twin, in_lib)")
+    if glft:                                      # E1: fine-tuned GLACIER package (patched runner + ckpt)
+        patch_cell(nb, GL_OLD, GL_NEW)
+        mode = mode + "_glft"
+        meta["dataset_sources"] = list(dict.fromkeys(list(meta.get("dataset_sources", [])) + [GL_DATASET]))
     slug = f"enveda-exp002-val-fold0np-{mode.replace('_', '-')}"
     out = ROOT / "EXP" / "EXP002" / "kernels" / f"val_fold0np_{mode}"
     out.mkdir(parents=True, exist_ok=True)
@@ -98,6 +110,7 @@ def build(mode: str) -> Path:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in MODES:
-        raise SystemExit(f"usage: build_val_kernel.py {{{'|'.join(MODES)}}}")
-    print("built", build(sys.argv[1]))
+    args = [a for a in sys.argv[1:] if a != "--glft"]
+    if len(args) != 1 or args[0] not in MODES:
+        raise SystemExit(f"usage: build_val_kernel.py {{{'|'.join(MODES)}}} [--glft]")
+    print("built", build(args[0], glft="--glft" in sys.argv))
