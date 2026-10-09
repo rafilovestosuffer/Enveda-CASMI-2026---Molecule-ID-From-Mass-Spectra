@@ -19,12 +19,16 @@ Output: /kaggle/working/pc_groups_<shard>.parquet (one row per kept candidate) a
 (one row per molecule). Candidate SMILES are written so features can be added later; nothing is printed.
 """
 
+import faulthandler
 import glob
 import json
 import os
+os.environ.setdefault('OMP_NUM_THREADS', '1')   # fork-safe: no OpenMP pool in the parent before the worker fork
+os.environ.setdefault('MKL_NUM_THREADS', '1')
 import sys
 import time
 import zlib
+faulthandler.dump_traceback_later(1800, repeat=True)   # if anything stalls, print every thread's stack each 30 min
 
 import numpy as np
 
@@ -147,6 +151,7 @@ def main():
         fh.write(PROBE_CORE2_SRC)
     sys.path.insert(0, pc_code)
     import torch
+    torch.set_num_threads(1)
     import probe_core2 as pcore
     from casmi import chem, fpnet
     pool_dir = os.path.dirname(find('casmi26-v2-pool/**/pool_meta.parquet'))
