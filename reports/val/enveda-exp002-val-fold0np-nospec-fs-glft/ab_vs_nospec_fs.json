@@ -1,0 +1,137 @@
+{
+ "a": "reports\\val\\enveda-exp002-val-fold0np-nospec-fs\\stage_cache",
+ "b": "reports\\val\\enveda-exp002-val-fold0np-nospec-fs-glft\\stage_cache",
+ "mask": "all",
+ "rows": [
+  {
+   "variant": "kernel with forward models",
+   "n": 244,
+   "a": 0.5352,
+   "b": 0.5347,
+   "b_minus_a": -0.0005,
+   "ci": [
+    -0.0183,
+    0.0182
+   ],
+   "top1_a": 0.3361,
+   "top1_b": 0.3402
+  },
+  {
+   "variant": "same alpha 0.4",
+   "n": 244,
+   "a": 0.5929,
+   "b": 0.5828,
+   "b_minus_a": -0.0101,
+   "ci": [
+    -0.0304,
+    0.0095
+   ],
+   "top1_a": 0.4098,
+   "top1_b": 0.3975
+  },
+  {
+   "variant": "same alpha 0.2",
+   "n": 244,
+   "a": 0.7034,
+   "b": 0.6976,
+   "b_minus_a": -0.0058,
+   "ci": [
+    -0.0258,
+    0.0147
+   ],
+   "top1_a": 0.6025,
+   "top1_b": 0.5984
+  },
+  {
+   "variant": "same with fusion off",
+   "n": 244,
+   "a": 0.727,
+   "b": 0.7196,
+   "b_minus_a": -0.0075,
+   "ci": [
+    -0.0257,
+    0.0106
+   ],
+   "top1_a": 0.6393,
+   "top1_b": 0.6311
+  },
+  {
+   "variant": "alpha 0.6 forward off",
+   "n": 244,
+   "a": 0.5443,
+   "b": 0.5443,
+   "b_minus_a": 0.0,
+   "ci": [
+    0.0,
+    0.0001
+   ],
+   "top1_a": 0.3279,
+   "top1_b": 0.3279
+  },
+  {
+   "variant": "fusion off forward off",
+   "n": 244,
+   "a": 0.7887,
+   "b": 0.7887,
+   "b_minus_a": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "top1_a": 0.7213,
+   "top1_b": 0.7213
+  },
+  {
+   "variant": "alpha 0.6 GLACIER off",
+   "n": 244,
+   "a": 0.5616,
+   "b": 0.5616,
+   "b_minus_a": 0.0,
+   "ci": [
+    0.0,
+    0.0001
+   ],
+   "top1_a": 0.3648,
+   "top1_b": 0.3648
+  },
+  {
+   "variant": "fusion off GLACIER off",
+   "n": 244,
+   "a": 0.7722,
+   "b": 0.7722,
+   "b_minus_a": 0.0,
+   "ci": [
+    0.0,
+    0.0
+   ],
+   "top1_a": 0.7049,
+   "top1_b": 0.7049
+  },
+  {
+   "variant": "alpha 0.6 ICE off",
+   "n": 244,
+   "a": 0.5318,
+   "b": 0.5291,
+   "b_minus_a": -0.0027,
+   "ci": [
+    -0.0266,
+    0.0224
+   ],
+   "top1_a": 0.3361,
+   "top1_b": 0.332
+  },
+  {
+   "variant": "fusion off ICE off",
+   "n": 244,
+   "a": 0.7414,
+   "b": 0.7348,
+   "b_minus_a": -0.0066,
+   "ci": [
+    -0.027,
+    0.0137
+   ],
+   "top1_a": 0.6516,
+   "top1_b": 0.6475
+  }
+ ]
+}
