@@ -93,13 +93,15 @@ def build(mode: str, glft: bool = False) -> Path:
     patch_cell(nb, RET, RET_NEW)
     patch_cell(nb, CALL, CALL_NEW)
     if mode == "lib":
-        # The fold0_np branch hardcodes purge 'all' and lib=None. A library-visible run has to
-        # hide only enveda-np-examples spectra and leave other libraries in the search pool.
-        patch_cell(nb, CALL_FOLD0, CALL_FOLD0_LIB)
-        # mode='lib' otherwise drops only the sampled InChIKey. Drop every np-examples row that shares the
-        # metric key, and leave spectra from other libraries in the pool.
-        patch_cell(nb, "drop = twin if mode == 'all' else pc.and_(held, in_lib)",
-                   "drop = twin if mode == 'all' else pc.and_(twin, in_lib)")
+        # 9 Oct fix: the earlier lib patch asked for enveda-np-examples spectra of fold0_np structures (two disjoint
+        # sets). build_validation_lib holds out multi-library fold0_np structures, queries one library per structure
+        # (enveda-180 timsTOF when present), and keeps the other libraries' spectra searchable.
+        bvl = (Path(__file__).resolve().parent / "build_validation_lib.py").read_text(encoding="utf-8")
+        bvl = bvl.replace(chr(13) + chr(10), chr(10))
+        anchor = "if CFG['VALIDATION'] and not IS_RERUN:"
+        patch_cell(nb, anchor, bvl + anchor)
+        patch_cell(nb, CALL_FOLD0, "build_validation_lib(COMP, os.path.join(WORK, 'val_comp'), CFG['VAL_N'], "
+                                   "CFG['VAL_SEED'], CFG['VAL_MAX_SPEC'], only=fold0_np_keys())")
     if glft:                                      # E1: fine-tuned GLACIER package (patched runner + ckpt)
         patch_cell(nb, GL_OLD, GL_NEW)
         mode = mode + "_glft"

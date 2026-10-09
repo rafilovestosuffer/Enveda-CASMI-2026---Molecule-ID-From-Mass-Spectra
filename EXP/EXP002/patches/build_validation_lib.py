@@ -43,7 +43,8 @@ def build_validation_lib(comp, out, n, seed, max_spec, only, prefer='enveda-180'
     n_drop = 0
     for rg in range(pf.num_row_groups):
         t = pf.read_row_group(rg)
-        tag = pc.binary_join_element_wise(t['inchikey14'], t['ingest_lib'], '|')
+        tag = pc.binary_join_element_wise(pc.cast(t['inchikey14'], pa.string()),
+                                          pc.cast(t['ingest_lib'], pa.string()), '|')
         drop = pc.is_in(tag, value_set=drop_tag)
         n_drop += pc.sum(drop.cast('int64')).as_py() or 0
         writer = writer or pq.ParquetWriter(os.path.join(out, 'train.parquet'), t.schema)
