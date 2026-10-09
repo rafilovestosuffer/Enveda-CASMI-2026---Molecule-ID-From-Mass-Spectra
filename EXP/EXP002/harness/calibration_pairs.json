@@ -26,7 +26,17 @@
     "expA22 fold0 MRR 0.538 is not a pair for public 0.433. Different stack: fold-safe FPNet, no ICEBERG, no GLACIER, versus the v18 fork.",
     "Ref 56953707 is the same kernel as 56947135, so it is not a second method."
   ],
-  "pairs": [],
+  "pairs": [
+    {
+      "name": "child-001 alpha 0 vs v18 alpha 0.6",
+      "parent_public": 0.433,
+      "child_public": 0.374,
+      "harness_nospec_delta": 0.1918,
+      "public_delta": -0.059,
+      "same_method": true,
+      "sign_agrees": false
+    }
+  ],
   "pending": [
     {
       "name": "child-001 alpha 0.0",
@@ -47,7 +57,10 @@
           "source": "reports/val/enveda-exp002-val-fold0np-nospec-fs/ladder.json"
         }
       },
-      "note": "lib and dbdrop harness classes pending (dbdrop kernel pushed 9 Oct)"
+      "note": "lib and dbdrop harness classes pending (dbdrop kernel pushed 9 Oct)",
+      "public": 0.374,
+      "delta_public_vs_parent": -0.059,
+      "verdict": "SIGN MISMATCH: nospec harness +0.192, public -0.059. The nospec slice is not test-like for engine-2 fusion"
     }
   ]
 }
