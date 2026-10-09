@@ -61,6 +61,13 @@
       "public": 0.374,
       "delta_public_vs_parent": -0.059,
       "verdict": "SIGN MISMATCH: nospec harness +0.192, public -0.059. The nospec slice is not test-like for engine-2 fusion"
+    },
+    {
+      "name": "child-002 E1 GLACIER-FT all adducts",
+      "ref": 57005287,
+      "kernel": "rafiurrahman01/enveda-exp002-c002-glft-a0p6",
+      "version": 2,
+      "parent": "v18 fork 0.433"
     }
   ]
 }
