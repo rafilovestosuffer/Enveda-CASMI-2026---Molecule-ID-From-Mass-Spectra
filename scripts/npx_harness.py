@@ -167,6 +167,42 @@ class Panel:
 
 # ---------------------------------------------------------------- stages mode
 
+def _taut_key(smi: str):
+    """Tautomer-canonical InChIKey14 (the metric key). Module-level so a process pool can run it."""
+    from rdkit import Chem, RDLogger
+    from rdkit.Chem.MolStandardize import rdMolStandardize
+    RDLogger.DisableLog("rdApp.*")
+    try:
+        return Chem.MolToInchiKey(rdMolStandardize.TautomerEnumerator().Canonicalize(Chem.MolFromSmiles(smi)))[:14]
+    except Exception:
+        return None
+
+
+def _dump_smiles(base: dict, pc: dict, eng: dict, lab: pd.DataFrame) -> set:
+    out = set(lab.smiles.astype(str))
+    for v in base.values():
+        out.update(x for x in v[0] if isinstance(x, str))
+    for v in pc.values():
+        out.update(x for x in (v.get("pc") or []) if isinstance(x, str))
+    for v in eng.values():
+        out.update(x for x in (v.get("smiles") or []) if isinstance(x, str))
+    return out
+
+
+def key_cache(stage_dir: Path, smiles: set, workers: int = 4) -> dict:
+    """Metric keys for every SMILES in a dump, computed in parallel once and cached next to the dump."""
+    path = stage_dir.parent / "tautomer_keys.json"
+    cache = json.loads(path.read_text()) if path.exists() else {}
+    todo = sorted(s for s in smiles if s not in cache)
+    if todo:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(max_workers=workers) as ex:
+            for s_, k in zip(todo, ex.map(_taut_key, todo, chunksize=64)):
+                cache[s_] = k
+        path.write_text(json.dumps(cache))
+    return cache
+
+
 def score_stages(stage_dir: Path, variants: list[dict], fork_src: Path, drop_truth: bool = False,
                  mask: str = "all") -> list[dict[str, np.ndarray]]:
     """Replay fusion_core on one validation run. Returns one {mask: rr-array} per variant.
@@ -216,6 +252,7 @@ def score_stages(stage_dir: Path, variants: list[dict], fork_src: Path, drop_tru
         pn = ROOT / "data" / "external" / "pop_prior" / "pool_np.npy"
     if pn.exists():
         pool_np = np.load(pn)
+    cache.update(key_cache(stage_dir, _dump_smiles(base, pc, eng, lab)))
     if drop_truth:
         base, eng = _drop_truth(base, eng, lab, key)
     order = meta.get("mol_order") or list(lab.index)
