@@ -119,7 +119,11 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, default=ROOT / "EXP" / "EXP002" / "pc_ranker" / "s1")
     ap.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
     ap.add_argument("--folds", type=int, default=5)
+    ap.add_argument("--drop-feats", nargs="*", default=[],
+                    help="features left out (e.g. the NP bits when queries were selected by NP flag)")
     a = ap.parse_args(argv)
+    global FEATS
+    FEATS = [f for f in FEATS if f not in set(a.drop_feats)]
     from sklearn.model_selection import GroupKFold
     rows, meta = load_groups(a.groups)
     df = build_features(rows, meta)
