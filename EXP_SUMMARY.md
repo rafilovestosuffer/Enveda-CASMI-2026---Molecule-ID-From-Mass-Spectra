@@ -59,3 +59,5 @@ Read this before proposing work. Empty cells mean **not measured**. Do not inven
 | expA38 | child-003 v18 + PubChem join (N50, max lib 0.7, order first), public 57026145 | **0.399** (−0.034 vs 0.433) | Join hurts on public. Killed as a submit lever. |
 | expA39 | child-005 v18 + LOTUS/NPAtlas bonus 0.5 in pool popularity re-rank, public 57026647 | 0.430 (−0.003) | Noise. Not kept. |
 | expA40 | val_fold0np_lib (lib class, 241 molecules, other libraries' spectra searchable), v18 stack fold-safe | MRR 0.8136; fusion off −0.032 [−0.051,−0.015]; α 0.2 −0.018; α 0.4 −0.009 | **First class whose sign matches public** (α 0: −0.059). Lib becomes the primary decision class. |
+| expA41 | lib-hit forward re-rank off (exact v18 config, harness replay) | lib: gate 0.9 +0.036, **gate 0.95 +0.034 [+0.018,+0.052]**; nospec −0.008 / −0.001; dbdrop 0 | child-007 built (both, gl), c007 both t0.95 commit run clean (12/12 visible are library hits). Submit day 3. |
+| expA42 | child-006 S1 commit run v1 | PubChem runner hung 4 h → timeout, channel lost (pubchem lists 0) | Not submitted. LightGBM swapped for numpy trees (exact match); CPU smoke still hangs → tracing smoke v2. |
