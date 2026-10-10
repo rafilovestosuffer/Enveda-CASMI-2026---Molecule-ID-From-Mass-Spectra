@@ -34,7 +34,9 @@
    "harness_nospec_delta": 0.1918,
    "public_delta": -0.059,
    "same_method": true,
-   "sign_agrees": false
+   "sign_agrees": false,
+   "harness_lib_delta": -0.0324,
+   "sign_agrees_lib": true
   },
   {
    "name": "child-002 E1 GLACIER-FT vs v18",
@@ -101,5 +103,11 @@
    "public": 0.424,
    "delta_public_vs_parent": -0.009
   }
- ]
+ ],
+ "lib_class": {
+  "source": "reports/val/enveda-exp002-val-fold0np-lib",
+  "n": 241,
+  "kernel_mrr": 0.8136,
+  "note": "fold0_np structures with spectra in >=2 libraries; one library held out per structure (pluskal/gnps/riken/massbank/mona/msdial). alpha ladder monotone down, fusion off -0.032 CI [-0.051,-0.015]: sign agrees with public -0.059 (nospec had +0.19)."
+ }
 }
