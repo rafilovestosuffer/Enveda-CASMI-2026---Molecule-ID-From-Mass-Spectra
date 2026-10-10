@@ -52,3 +52,66 @@ def build_features(rows: pd.DataFrame, meta: pd.DataFrame) -> pd.DataFrame:
     for c in ("np_coconut", "np_lotus", "np_npatlas"):
         df[c] = df[c].astype(float)
     return df
+
+
+# ---- fork-safe inference: LightGBM trees exported to JSON and evaluated in numpy (no OpenMP in forked workers;
+# lightgbm's predict inside the PubChem worker pool deadlocked the c006 commit run for 4 h). ----
+_MISS = {'None': 0, 'Zero': 1, 'NaN': 2}
+
+
+def export_trees(booster) -> dict:
+    """booster (lightgbm.Booster) -> plain dict of flat per-tree arrays (json-serialisable)."""
+    d = booster.dump_model()
+    trees = []
+    for ti in d['tree_info']:
+        feat, thr, dl, mt, left, right, leaf = [], [], [], [], [], [], []
+
+        def walk(n):
+            if 'leaf_value' in n:
+                leaf.append(float(n['leaf_value']))
+                return -len(leaf)                       # leaf j is encoded as -(j + 1)
+            i = len(feat)
+            feat.append(int(n['split_feature'])); thr.append(float(n['threshold']))
+            dl.append(bool(n['default_left'])); mt.append(_MISS[n['missing_type']])
+            left.append(0); right.append(0)
+            left[i] = walk(n['left_child']); right[i] = walk(n['right_child'])
+            return i
+        root = walk(ti['tree_structure'])
+        trees.append(dict(root=root, feat=feat, thr=thr, dl=dl, mt=mt, left=left, right=right, leaf=leaf))
+    return dict(feature_names=d['feature_names'], trees=trees)
+
+
+class TreeModel:
+    """numpy evaluator of export_trees() output; matches lightgbm raw scores for numerical splits."""
+
+    def __init__(self, spec: dict):
+        self.names = list(spec['feature_names'])
+        self.trees = [{k: (np.asarray(v) if isinstance(v, list) else v) for k, v in t.items()} for t in spec['trees']]
+
+    def feature_name(self):
+        return self.names
+
+    def predict(self, X) -> np.ndarray:
+        X = np.asarray(X, np.float64)
+        out = np.zeros(len(X))
+        for t in self.trees:
+            if t['root'] < 0:
+                out += t['leaf'][-t['root'] - 1]
+                continue
+            node = np.full(len(X), t['root'], np.int64)
+            active = np.ones(len(X), bool)
+            while active.any():
+                ix = np.where(active)[0]
+                nd = node[ix]
+                x = X[ix, t['feat'][nd]]
+                mt = t['mt'][nd]
+                nan = np.isnan(x)
+                miss = ((mt == 2) & nan) | ((mt == 1) & (nan | (x == 0.0)))
+                xv = np.where(nan, 0.0, x)
+                go_left = np.where(miss, t['dl'][nd], xv <= t['thr'][nd])
+                nxt = np.where(go_left, t['left'][nd], t['right'][nd])
+                node[ix] = nxt
+                done = nxt < 0
+                out[ix[done]] += t['leaf'][-nxt[done] - 1]
+                active[ix[done]] = False
+        return out

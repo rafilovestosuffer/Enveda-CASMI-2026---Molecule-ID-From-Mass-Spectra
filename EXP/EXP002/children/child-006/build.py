@@ -37,8 +37,8 @@ patches = [
      f"S1_FEATS = {S1_FEATS!r}\n"
      "open('/kaggle/working/probe_core2.py', 'w').write(CORE + V17_PATCH + S1_PATCH)   # child-006: S1 ranker\n"
      "open('/kaggle/working/s1_feats.py', 'w').write(S1_FEATS)\n"
-     "os.environ['CASMI_S1_MODELS'] = os.path.join(os.path.dirname(find('enveda-s1-ranker/**/model_full_seed0.txt')), "
-     "'model_full_seed*.txt')\n"
+     "os.environ['CASMI_S1_MODELS'] = os.path.join(os.path.dirname(find('enveda-s1-ranker/**/trees_seed0.json')), "
+     "'trees_seed*.json')\n"
      "print('child-006 S1 models', sorted(glob.glob(os.environ['CASMI_S1_MODELS'])))"),
     ("open('/kaggle/working/pc_runner.py', 'w').write(RUNNER)",
      f"assert RUNNER.count({TASK_OLD!r}) == 1\n"

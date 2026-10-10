@@ -244,8 +244,8 @@ if _POP_DIR and _POP_LAM > 0:                 # ours: switch the channel over to
     init_worker, probe_one = init_worker_pop, probe_one_pop
 
 
-# ==== ours (EXP002 S1): learned PubChem-tier ranker. Active only when CASMI_S1_MODELS is set (glob of LightGBM model
-# files from EXP/EXP002/pc_ranker/train_s1.py) on top of the popularity variant. Candidate set and features mirror
+# ==== ours (EXP002 S1): learned PubChem-tier ranker. Active only when CASMI_S1_MODELS is set (glob of tree json files,
+# s1_feats.export_trees of the EXP/EXP002/pc_ranker/train_s1.py LightGBM models) on top of the popularity variant. Candidate set and features mirror
 # pc_dump.probe: per metric key its best-f.z shortlist row, keys not in the pool, top S1_K_FZ by f.z U top S1_K_POP
 # by popularity. Keys are computed lazily (fz walk + popularity walk) instead of for the whole shortlist, which keeps
 # the cost near the original probe. The returned scores are the original score distribution re-assigned in S1 order,
@@ -265,8 +265,10 @@ def init_worker_s1(pc_dir, bits_path, pool_meta_path, code_dir=None):
         for k in ('lpatent', 'np', 'cid'):
             _W['s1_' + k] = np.load(os.path.join(_POP_DIR, f'pc_{k}.npy'), mmap_mode='r')
             assert len(_W['s1_' + k]) == len(_W['mass']), k
-        import lightgbm as lgb
-        _W['s1_models'] = [lgb.Booster(model_file=p) for p in sorted(_g.glob(_S1_MODELS))]
+        import json as _json
+        import s1_feats                              # numpy trees: lightgbm/OpenMP deadlocks in forked workers (c006 v1)
+        _W['s1_models'] = [s1_feats.TreeModel(_json.load(open(p))) for p in sorted(_g.glob(_S1_MODELS))]
+        assert _W['s1_models'], _S1_MODELS
         _W['s1_feats'] = _W['s1_models'][0].feature_name()
         assert 'ls' in _W
     except Exception as e:                          # S1 off in this worker: production probe, never a dead channel
