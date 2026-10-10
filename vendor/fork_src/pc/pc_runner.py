@@ -77,7 +77,7 @@ if __name__ == '__main__':
         else:
             best = float('nan')
         extra[mid] = dict(best_pool_fz=best, target=target)
-        tasks.append((mid, target, z))
+        tasks.append((mid, target, z, best) if os.environ.get('CASMI_S1_MODELS') else (mid, target, z))   # ours: S1 needs best_pool_fz
     del bank; torch.cuda.empty_cache()
     print(f'logits for {len(tasks)} molecules {time.time()-T0:.0f}s', flush=True)
     res = {}
@@ -86,8 +86,10 @@ if __name__ == '__main__':
     with ctx.Pool(NW, initializer=pc.init_worker, initargs=(PC_DIR, os.path.join(POOL_DIR, 'fp_bits.npy'),
                                                             os.path.join(POOL_DIR, 'pool_meta.parquet'), V3CODE)) as P:
         for k, (mid, smis, fzs, keys, d) in enumerate(P.imap_unordered(pc.probe_one, tasks, chunksize=1)):
-            res[mid] = dict(pc=smis, pc_fz=fzs, pc_keys=keys, fz_top=(d or {}).get('fz_top'), **extra[mid])   # ours: fz_top
+            res[mid] = dict(pc=smis, pc_fz=fzs, pc_keys=keys, fz_top=(d or {}).get('fz_top'), s1=(d or {}).get('s1', 0), **extra[mid])   # ours: fz_top
             if (k + 1) % 25 == 0 or k + 1 == len(tasks):
                 print(f'  pubchem {k+1}/{len(tasks)} {time.time()-T0:.0f}s', flush=True)
+    if os.environ.get('CASMI_S1_MODELS'):
+        print('S1 ranker applied', sum(v.get('s1', 0) for v in res.values()), '/', len(res), flush=True)
     json.dump(res, open(OUT, 'w'))
     print('pc_runner done', len(res), f'{time.time()-T0:.0f}s', flush=True)

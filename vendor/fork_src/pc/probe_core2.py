@@ -242,3 +242,144 @@ def probe_one_pop(task):
 
 if _POP_DIR and _POP_LAM > 0:                 # ours: switch the channel over to the popularity variants
     init_worker, probe_one = init_worker_pop, probe_one_pop
+
+
+# ==== ours (EXP002 S1): learned PubChem-tier ranker. Active only when CASMI_S1_MODELS is set (glob of LightGBM model
+# files from EXP/EXP002/pc_ranker/train_s1.py) on top of the popularity variant. Candidate set and features mirror
+# pc_dump.probe: per metric key its best-f.z shortlist row, keys not in the pool, top S1_K_FZ by f.z U top S1_K_POP
+# by popularity. Keys are computed lazily (fz walk + popularity walk) instead of for the whole shortlist, which keeps
+# the cost near the original probe. The returned scores are the original score distribution re-assigned in S1 order,
+# so downstream ICE/GLACIER re-ranks keep their scale and the gate (fz_top) is unchanged. ====
+_S1_MODELS = os.environ.get('CASMI_S1_MODELS')
+S1_K_FZ = int(os.environ.get('CASMI_S1_K_FZ', 150)); S1_K_POP = int(os.environ.get('CASMI_S1_K_POP', 50))
+
+
+_s1_base_init = globals().get('init_worker_pop', init_worker)   # vendor: init_worker_pop; v18 embed: its init_worker
+_s1_base_probe = globals().get('probe_one_pop', probe_one)
+
+
+def init_worker_s1(pc_dir, bits_path, pool_meta_path, code_dir=None):
+    import glob as _g
+    _s1_base_init(pc_dir, bits_path, pool_meta_path, code_dir)
+    try:
+        for k in ('lpatent', 'np', 'cid'):
+            _W['s1_' + k] = np.load(os.path.join(_POP_DIR, f'pc_{k}.npy'), mmap_mode='r')
+            assert len(_W['s1_' + k]) == len(_W['mass']), k
+        import lightgbm as lgb
+        _W['s1_models'] = [lgb.Booster(model_file=p) for p in sorted(_g.glob(_S1_MODELS))]
+        _W['s1_feats'] = _W['s1_models'][0].feature_name()
+        assert 'ls' in _W
+    except Exception as e:                          # S1 off in this worker: production probe, never a dead channel
+        print('S1 init failed -> production probe', repr(e)[:200], flush=True)
+        _W['s1_off'] = True
+
+
+def probe_one_s1(task):
+    if _W.get('s1_off'):
+        return _s1_base_probe(task[:3])
+    mid, target, z, best_pool_fz = task
+    t0 = time.time()
+    import pandas as pd
+    import s1_feats
+    chem = _W['chem']; Chem = _W['Chem']; gen = _W['ecfp4']
+    tol = float(target) * PPM * 1e-6
+    a0 = int(np.searchsorted(_W['mass'], float(target) - tol, 'left'))
+    smis = _window(float(target))
+    n = len(smis)
+    diag = dict(molecule_id=mid, n_window=n, n_pass1=0, n_pass2=0, n_keyed=0, n_in_pool=0, n_listed=0, fz_top=None, s1=0)
+    if n == 0:
+        diag['secs'] = time.time() - t0
+        return mid, [], [], [], diag
+    raw_e = _W['raw_e']; z_e = z[_W['sel_e']].astype(np.float32)
+    E = np.zeros((n, len(raw_e)), np.float32); ok = np.zeros(n, bool)
+    for i, s in enumerate(smis):
+        m = Chem.MolFromSmiles(s)
+        if m is None:
+            continue
+        E[i] = gen.GetFingerprintAsNumPy(m)[raw_e]; ok[i] = True
+    sc1 = E @ z_e
+    sc1[~ok] = -np.inf
+    n1 = min(PC_N1, int(ok.sum()))
+    diag['n_pass1'] = n1
+    if n1 == 0:
+        diag['secs'] = time.time() - t0
+        return mid, [], [], [], diag
+    top1 = np.argpartition(-sc1, n1 - 1)[:n1] if n1 < n else np.where(ok)[0]
+    pop = np.asarray(_W['ls'][a0:a0 + n], np.float32) + np.asarray(_W['lp'][a0:a0 + n], np.float32)
+    pp = np.where(ok, pop, -np.inf); ku = min(_POP_UNION or 200, int(ok.sum()))
+    top1 = np.union1d(top1, np.argpartition(-pp, ku - 1)[:ku])
+    bits = _W['bits']
+    fz, idx = [], []
+    for i in top1:
+        fp = chem.raw_fingerprint(smis[i])
+        if fp is None:
+            continue
+        fz.append(float(fp[bits].astype(np.float32) @ z)); idx.append(int(i))
+    diag['n_pass2'] = len(idx)
+    if not idx:
+        diag['secs'] = time.time() - t0
+        return mid, [], [], [], diag
+    fz = np.asarray(fz, np.float64); idx = np.asarray(idx)
+    keyc = {}
+    def key(j):
+        if j not in keyc:
+            keyc[j] = chem.score_key(smis[idx[j]]); diag['n_keyed'] += 1
+        return keyc[j]
+    zf = (fz - fz.mean()) / (fz.std() + 1e-9)
+    sc = zf + _POP_LAM * pop[idx]
+    best = {}                                       # key -> its best-f.z shortlist position (j)
+    seen_pool = set()
+    for j in np.argsort(-fz, kind='stable'):
+        k = key(j)
+        if k is None or k in best or k in seen_pool:
+            continue
+        if k in _W['pool_keys']:
+            seen_pool.add(k); diag['n_in_pool'] += 1
+            continue
+        if diag['fz_top'] is None:
+            diag['fz_top'] = float(fz[j])
+        best[k] = j
+        if len(best) >= S1_K_FZ:
+            break
+    npop = 0
+    for j in np.argsort(-pop[idx], kind='stable'):
+        if npop >= S1_K_POP:
+            break
+        k = key(j)
+        if k is None or k in seen_pool or k in _W['pool_keys']:
+            continue
+        if k not in best:
+            best[k] = j
+        npop += 1
+    if not best:
+        diag['secs'] = time.time() - t0
+        return mid, [], [], [], diag
+    keys = list(best); js = np.asarray([best[k] for k in keys], np.int64)
+    f = fz[js]
+    fzr = (-f).argsort(kind='stable').argsort()
+    r = a0 + idx[js]
+    rows = pd.DataFrame(dict(mid=mid, smiles=[smis[idx[j]] for j in js], fz=f, fz_rank=fzr,
+                             part=sc1[idx[js]].astype(np.float64), lsid=np.asarray(_W['ls'][r], np.float64),
+                             lpmid=np.asarray(_W['lp'][r], np.float64),
+                             lpatent=np.asarray(_W['s1_lpatent'][r], np.float64),
+                             npbits=np.asarray(_W['s1_np'][r]).astype(np.int64), has_cid=np.asarray(_W['s1_cid'][r]) > 0))
+    meta = pd.DataFrame([dict(mid=mid, fz_mean=float(fz.mean()), fz_std=float(fz.std()), best_pool_fz=best_pool_fz,
+                              n_window=n, n_short=len(idx))])
+    try:
+        X = s1_feats.build_features(rows, meta)[_W['s1_feats']].astype(float)
+        s1 = np.mean([b.predict(X) for b in _W['s1_models']], axis=0)
+        order = np.argsort(-s1, kind='stable')[:K]
+        diag['s1'] = 1
+    except Exception as e:                          # fall back to the production order on any feature/model error
+        diag['s1_error'] = repr(e)[:200]
+        order = np.argsort(-sc[js], kind='stable')[:K]
+    top = int(np.argmax(sc[js]))                    # v18 gate quantities stay those of the production top item
+    diag['S'] = float(sc[js][top]); diag['top_pop'] = float(pop[idx[js[top]]])
+    vals = np.sort(sc[js])[::-1][:len(order)]       # original score distribution, re-assigned in S1 order
+    out = [smis[idx[js[q]]] for q in order]; out_k = [keys[q] for q in order]; out_s = [float(v) for v in vals]
+    diag['n_listed'] = len(out)
+    diag['secs'] = time.time() - t0
+    return mid, out, out_s, out_k, diag
+
+if _S1_MODELS and _POP_DIR and _POP_LAM > 0:  # ours: S1 on top of the popularity channel
+    init_worker, probe_one = init_worker_s1, probe_one_s1
