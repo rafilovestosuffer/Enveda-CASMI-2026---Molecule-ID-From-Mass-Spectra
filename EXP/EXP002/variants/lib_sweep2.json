@@ -1,0 +1,126 @@
+[
+ {
+  "name": "kernel",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.5,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.6
+  }
+ },
+ {
+  "name": "combo4",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.0,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.8,
+   "FUSE_N": 80,
+   "ICE_LAM": 0.5
+  }
+ },
+ {
+  "name": "combo FRAG0+a0.8",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.0,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.8
+  }
+ },
+ {
+  "name": "combo FRAG0+a0.8+N80",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.0,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.8,
+   "FUSE_N": 80
+  }
+ },
+ {
+  "name": "FRAG_LAM 0.25",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.25,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.6
+  }
+ },
+ {
+  "name": "combo4 + FUSE_N 120",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.0,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.8,
+   "FUSE_N": 120,
+   "ICE_LAM": 0.5
+  }
+ },
+ {
+  "name": "combo4 + ICE 0.25",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.0,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.8,
+   "FUSE_N": 80,
+   "ICE_LAM": 0.25
+  }
+ },
+ {
+  "name": "combo4 + GL 0.5",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.0,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.8,
+   "FUSE_N": 80,
+   "ICE_LAM": 0.5,
+   "GL_LAM": 0.5
+  }
+ },
+ {
+  "name": "combo4 + alpha 0.7",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.0,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.7,
+   "FUSE_N": 80,
+   "ICE_LAM": 0.5
+  }
+ },
+ {
+  "name": "combo4 + POP_MU 0.3",
+  "cfg": {
+   "POP_MU": 0.3,
+   "FRAG_LAM": 0.0,
+   "FRAG_MODE": "gap",
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "FUSE_ALPHA": 0.8,
+   "FUSE_N": 80,
+   "ICE_LAM": 0.5
+  }
+ }
+]
