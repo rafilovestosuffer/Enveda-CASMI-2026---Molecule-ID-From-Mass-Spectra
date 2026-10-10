@@ -12,6 +12,15 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 
 ---
 
+## Live 10 Oct ~14:45 Dhaka
+
+- Public: v18 0.433 | c001 alpha0 0.374 | c002 E1 0.424 | c003 PubChem join 0.399 | c005 NP bonus 0.430.
+- **lib class** (val_fold0np_lib, 241 mols) is the first harness class whose sign matches public (fusion off -0.032 vs public -0.059; NP bonus -0.007 vs -0.003). Primary decision class now.
+- **child-007** (ICE/GLACIER re-rank off for library hits, lib_max>=0.95): lib +0.034 [0.018,0.052], nospec -0.001, dbdrop 0. Run clean (kernel c007-libfwd-both-t0p95 v1).
+- **child-006** S1 PubChem ranker: v1 hung 4 h (lightgbm/OpenMP in forked workers). v2 = numpy trees, clean (S1 applied 12/12, kernel v2).
+- Background bv8uifztn: after 11 Oct 00:00 UTC, gate + submit c007 (v1) then c006 (v2).
+- TPU dump (all 54,858 hold structures, S1 retrain without NP-selection bias) queued.
+
 ## Live 9 Oct 2026 ~21:30 UTC+6 (Claude Code session)
 
 - **Public scores:**
