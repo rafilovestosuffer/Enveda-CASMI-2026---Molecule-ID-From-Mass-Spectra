@@ -102,3 +102,4 @@ reports/val/**/*.pt
 
 # pulled pc_dump kernel outputs (drop keys, inlined exclusion lists, candidate groups)
 reports/val/pc_dump*/
+EXP/EXP002/ranker_rows/kernel_*/
