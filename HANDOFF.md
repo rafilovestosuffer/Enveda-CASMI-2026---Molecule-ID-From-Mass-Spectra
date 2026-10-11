@@ -12,6 +12,14 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 
 ---
 
+## Live 11 Oct ~11:00 UTC
+
+- Public: c007 lib-gate 0.433, c006 S1 0.432 (both flat). Gold line 0.448 (rank 16).
+- Harness cannot rank engine-level knobs (forked engine-1 models saw ~all train structures). Decide those by one-knob public submits.
+- New base: child-009 = nursrijan metric-fusion consensus-backfill (0.435 verbatim) + samanyu fuse 80 + ICE-only. c008 = samanyu verbatim.
+- Day 4 (12 Oct): background bcye1m0g7 runs scripts/day_submit.sh with reports/day4_submits.txt (c009, c008).
+- Day 5 candidates: child-012 alpha 0.85 / 0.45 on c009 (commit runs pushed). c010 (c009+lib gate), c011 (c009+S1) built and run, low priority.
+
 ## Live 10 Oct ~14:45 Dhaka
 
 - Public: v18 0.433 | c001 alpha0 0.374 | c002 E1 0.424 | c003 PubChem join 0.399 | c005 NP bonus 0.430.
