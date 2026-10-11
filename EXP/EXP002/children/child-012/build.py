@@ -16,6 +16,9 @@ KNOBS = {  # name -> (exact source text in child-009, template)
     "ALPHA": ("ALPHA, KRR = 0.6, 3.0", "ALPHA, KRR = {v}, 3.0   # child-012 (child-009: 0.6)"),
     "KRR": ("ALPHA, KRR = 0.6, 3.0", "ALPHA, KRR = 0.6, {v}   # child-012 (child-009: 3.0)"),
     "FUSE_N": ("FUSE_N = 80   # child-009", "FUSE_N = {v}   # child-012 (child-009: 80); child-009"),
+    "S_TAU": ("S_TAU, POP_TAU = 6.0, 5.0", "S_TAU, POP_TAU = {v}, 5.0   # child-012 (child-009: 6.0)"),
+    "POP_TAU": ("S_TAU, POP_TAU = 6.0, 5.0", "S_TAU, POP_TAU = 6.0, {v}   # child-012 (child-009: 5.0)"),
+    "REL_PROMO": ("or (rel > 250.0):", "or (rel > {v}):   # child-012 (child-009: 250.0)"),
 }
 
 
