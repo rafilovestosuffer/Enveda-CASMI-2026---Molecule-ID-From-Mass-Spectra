@@ -63,3 +63,5 @@ Read this before proposing work. Empty cells mean **not measured**. Do not inven
 | expA42 | child-006 S1 commit run v1 | PubChem runner hung 4 h → timeout, channel lost (pubchem lists 0) | Not submitted. LightGBM swapped for numpy trees (exact match); CPU smoke still hangs → tracing smoke v2. |
 | expA43 | Day 3 submits (11 Oct): child-007 lib-hit fwd off (57065269), child-006 S1 v2 (57065278) | pending | Day-3 auto-submit job failed silently (exit 4); submitted by hand 06:43 UTC. |
 | expA44 | Public lineage (alexchilton map): V1.1 0.433 verbatim; nursrijan metric-fusion + consensus backfill 0.435 verbatim; samanyu1808 fuse 80 + ICE-only claimed 0.438. Gold line 0.448 (11 Oct). | — | child-008 = samanyu verbatim, child-009 = nursrijan 0.435 + samanyu's two steps; both pushed for commit runs. |
+| expA45 | child-007 public 57065269 | **0.433** (0.000) | lib harness predicted +0.034 → the hidden test has few lib_max>=0.95 molecules; lib class over-predicts this lever. |
+| expA46 | child-006 S1 public 57065278 | 0.432 (−0.001) | Neutral. PubChem-list order is not where the public points are (rank-1 matters; PC only reaches rank 1 via the gate). |

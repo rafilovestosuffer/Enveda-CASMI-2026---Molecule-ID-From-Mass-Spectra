@@ -67,6 +67,24 @@
    "harness_nospec_delta": null,
    "same_method": true,
    "note": "within noise"
+  },
+  {
+   "name": "child-007 lib-hit fwd off 0.95 vs v18",
+   "ref": 57065269,
+   "parent_public": 0.433,
+   "child_public": 0.433,
+   "public_delta": 0.0,
+   "harness_lib_delta": 0.034,
+   "sign_agrees_lib": false,
+   "note": "lib over-predicts"
+  },
+  {
+   "name": "child-006 S1 vs v18",
+   "ref": 57065278,
+   "parent_public": 0.433,
+   "child_public": 0.432,
+   "public_delta": -0.001,
+   "note": "neutral"
   }
  ],
  "pending": [
