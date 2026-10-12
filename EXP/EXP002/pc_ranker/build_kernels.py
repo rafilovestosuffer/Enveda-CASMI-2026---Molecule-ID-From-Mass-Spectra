@@ -22,15 +22,18 @@ DATASETS = ["ahmedberatozer/casmi26-v3-models", "ahmedberatozer/casmi26-v2-pool"
             "metric/rdkit-2026-3-3-wheel"]
 
 
-def main(nshard: int, tpu: str = "") -> None:
+def main(nshard: int, tpu: str = "", hold_first: int = 0) -> None:
     excl = sorted(set(pd.read_csv(LABELS).inchikey14.astype(str)))
     probe = (ROOT / "vendor" / "fork_src" / "pc" / "probe_core2.py").read_text(encoding="utf-8").replace("\r\n", "\n")
     body = (HERE / "pc_dump.py").read_text(encoding="utf-8").replace("\r\n", "\n")
-    for shard in range(nshard):
-        out = HERE / (f"kernel_{tpu}" if tpu else f"kernel_shard{shard}")
+    for shard in range(hold_first or nshard):
+        out = HERE / (f"kernel_{tpu}" if tpu else (f"kernel_hold{shard}" if hold_first else f"kernel_shard{shard}"))
         out.mkdir(exist_ok=True)
         head = (f"_SHARD = {shard}\n_NSHARD = {nshard}\nPROBE_CORE2_SRC = {probe!r}\nEXCLUDE_IK14 = {excl!r}\n")
         code = f"pc-dump-s{shard}"
+        if hold_first:   # every hold structure, NP flag kept as a column, part files, CPU budget
+            head += "_POPULATION = 'hold'\n_WORKERS = 4\n_FLUSH = 100\n_BUDGET_H = 11.0\n"
+            code = f"pc-dump-hold{shard}of{nshard}"
         if tpu:   # every hold structure (NP flag kept as a column), all CPUs, part files; smoke = 432 molecules
             head += ("_POPULATION = 'hold'\n_WORKERS = 0\n_FLUSH = 216\n_BUDGET_H = 8.3\n"
                      + ("_MAX_MOLS = 432\n" if tpu == "tpu_smoke" else ""))
@@ -62,7 +65,9 @@ def main(nshard: int, tpu: str = "") -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "tpu":
+    if len(sys.argv) > 1 and sys.argv[1] == "cpuhold":   # cpuhold NSHARD K: shards 0..K-1 of NSHARD, all hold structures
+        main(int(sys.argv[2]), "", hold_first=int(sys.argv[3]))
+    elif len(sys.argv) > 1 and sys.argv[1] == "tpu":
         main(1, "tpu_smoke" if "smoke" in sys.argv else "tpu")
     else:
         main(int(sys.argv[1]) if len(sys.argv) > 1 else 2)
