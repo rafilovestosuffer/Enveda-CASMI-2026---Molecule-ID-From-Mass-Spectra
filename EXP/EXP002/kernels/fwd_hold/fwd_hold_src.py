@@ -4,8 +4,8 @@
 # Leak-free measurement of ICEBERG, GLACIER (pretrained) and GLACIER-E1 (timsTOF fine-tune) for ranking PubChem
 # candidates. Molecules: fold-safe 'hold' structures (never seen by fpnet_fold0.pt, excluded from E1 training) whose
 # InChIKey14 has spectra ONLY in ingest_lib 'enveda-180'. Candidates: top-25 PubChem rows by f.z (and by the
-# production popularity order) from the S1 dump kernels `enveda-exp002-pc-dump-hold{0..3}of40`; the truth is never
-# injected. Query spectra: the exact spectra the dump used (same selection rule, re-derived per shard).
+# production popularity order) from the S1 dump kernels in kernel_sources (pc_dump.py, population 'hold' or 'hold180');
+# the truth is never injected. Query spectra: the exact spectra the dump used (same selection rule, re-derived per shard).
 # Outputs (/kaggle/working): cands.parquet, mols.parquet, ice.json, gl.json, gl_e1.json (+ *_by_adduct.json), meta.json.
 # Built by EXP/EXP002/kernels/fwd_hold/build.py from fwd_hold_src.py -- edit there. Prints counts and timings only.
 
@@ -105,6 +105,8 @@ TRAIN = ([h for h in hits if 'enveda' in h.lower()] or hits)[0]
 lib = pd.read_parquet(TRAIN, columns=['inchikey14', 'ingest_lib'])
 nlib = lib.groupby('inchikey14').ingest_lib.nunique()
 only180 = set(nlib.index[nlib == 1]) & set(lib.inchikey14[lib.ingest_lib == 'enveda-180'].unique())
+# pc_dump 'hold180' rule, exactly: drop structures with ANY spectrum whose ingest_lib is not null and != 'enveda-180'
+non180 = set(lib.inchikey14[lib.ingest_lib.notna() & (lib.ingest_lib != 'enveda-180')].unique())
 META['counts']['train_ik14_only_enveda180'] = len(only180)
 del lib, nlib
 gc.collect()
@@ -132,8 +134,8 @@ del parts
 SPEC = {}                                  # ik14 -> DataFrame of the dump's query spectra, in the dump's order
 for s in DUMP['shards']:
     q = Qall[Qall.inchikey14.isin(want_by[s])].reset_index(drop=True)
-    if DUMP['population'] == 'hold180':      # pc_dump 'hold180': structures with any non-enveda-180 spectrum dropped
-        q = q[q.inchikey14.isin(only180)]
+    if DUMP['population'] == 'hold180':      # pc_dump 'hold180' block: after concat, before base-peak / sample / head
+        q = q[~q.inchikey14.isin(non180)]
     q = q[q.base_peak_intensity.isna() | (q.base_peak_intensity >= 1000)]
     q = q.sample(frac=1.0, random_state=DUMP['seed']).sort_values('inchikey14', kind='stable')
     q = q.groupby('inchikey14', group_keys=False).head(DUMP['max_spec']).reset_index(drop=True)
