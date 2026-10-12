@@ -16,7 +16,7 @@ for spec in "$@"; do
     sleep 120
   done
   D=reports/val/$K; mkdir -p "$D"
-  kaggle kernels output "rafiurrahman01/$K" -p "$D" >/dev/null 2>&1
+  kaggle kernels output "rafiurrahman01/$K" -p "$D" --file-pattern "(^submission.csv$|.log$)" -o >/dev/null 2>&1
   L=$(ls "$D"/*.log 2>/dev/null | head -1)
   if [ ! -s "$D/submission.csv" ] || [ -z "$L" ]; then echo "$(date -u +%FT%TZ) $K missing csv/log"; continue; fi
   if ! grep -q "$MARK" "$L"; then echo "$(date -u +%FT%TZ) $K marker '$MARK' not in log"; continue; fi
