@@ -105,3 +105,4 @@ reports/val/pc_dump*/
 EXP/EXP002/ranker_rows/kernel_*/
 reports/.daily_submit.lock
 reports/.cli_err.txt
+teammate/*.zip

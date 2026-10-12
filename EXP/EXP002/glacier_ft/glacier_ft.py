@@ -53,6 +53,8 @@ CFG = dict(
     NUM_WORKERS=3,
     CKPT_EVERY_S=1800,
     SMOKE=False,             # True: tiny run for a quick end-to-end check
+    CLEAN_EVAL=False,        # True: eval truths AND decoys are HOLD-180 (hold, spectra only in enveda-180): unseen by
+                             #   the fine-tune and absent from MassSpecGym, so neither model has memorised them
 )
 # test-parquet adduct strings -> ms_pred.common keys
 ADDUCT_MAP = {'[M+H]+': '[M+H]+', '[M+Na]+': '[M+Na]+', '[M+K]+': '[M+K]+', '[M+NH4]+': '[M+NH4]+',
@@ -145,6 +147,12 @@ def load_rows(gl):
     env = meta[(meta.ingest_lib == 'enveda-180') & meta.adduct.isin(list(ADDUCT_MAP))]
     tr_pool = env[~env.inchikey14.isin(withheld)]
     ev_pool = env[env.inchikey14.isin(hold)]
+    if CFG['CLEAN_EVAL']:
+        only180 = meta.groupby('inchikey14').ingest_lib.agg(lambda x: bool((x == 'enveda-180').all()))
+        h180 = hold & set(only180[only180].index)
+        ev_pool = env[env.inchikey14.isin(h180)]
+        structs = structs[structs.inchikey14.isin(h180)]          # decoys from HOLD-180 only
+        log('CLEAN_EVAL: HOLD-180 structures', len(h180))
     scale = 0.01 if CFG['SMOKE'] else 1.0
     pick_tr, pick_ev = [], []
     for ad, n in CFG['N_TRAIN'].items():

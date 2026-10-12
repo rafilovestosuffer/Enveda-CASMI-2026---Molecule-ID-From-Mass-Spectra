@@ -203,7 +203,7 @@ def main():
     pm = pd.read_parquet(os.path.join(pool_dir, 'pool_meta.parquet'), columns=['key', 'mass'])
     pool_np = np.load(os.path.join(pop_dir, 'pool_np.npy'))
     nat = set(pm.key.values[pool_np > 0])
-    h = split[(split.fold == 'hold') & (split.key.isin(nat) | (POPULATION == 'hold')) & ~split.inchikey14.isin(excl)]
+    h = split[(split.fold == 'hold') & (split.key.isin(nat) | (POPULATION in ('hold', 'hold180'))) & ~split.inchikey14.isin(excl)]
     shard = pd.Series([zlib.crc32(str(k).encode()) % NSHARD == SHARD for k in h.inchikey14], index=h.index)
     h = h.loc[shard]
     ik2key = dict(zip(h.inchikey14, h.key))
@@ -223,6 +223,15 @@ def main():
         if t.num_rows:
             parts.append(t.to_pandas())
     q = pd.concat(parts, ignore_index=True)
+    if POPULATION == 'hold180':   # HOLD-180: structures whose every train spectrum is enveda-180 (no public library,
+        non180 = set()            # so never in MassSpecGym and never seen by the forward models)
+        for rg in range(pf.num_row_groups):
+            t = pf.read_row_group(rg, columns=['inchikey14', 'ingest_lib'])
+            t = t.filter(pc_.and_(pc_.is_in(t['inchikey14'], value_set=want),
+                                  pc_.not_equal(t['ingest_lib'], 'enveda-180')))
+            non180.update(t['inchikey14'].to_pylist())
+        q = q[~q.inchikey14.isin(non180)]
+        log('hold180: dropped structures with public-library spectra', len(non180))
     q = q[q.base_peak_intensity.isna() | (q.base_peak_intensity >= 1000)]
     q = q.sample(frac=1.0, random_state=CFG['SEED']).sort_values('inchikey14', kind='stable')
     q = q.groupby('inchikey14', group_keys=False).head(CFG['MAX_SPEC']).reset_index(drop=True)
