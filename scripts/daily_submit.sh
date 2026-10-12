@@ -21,6 +21,9 @@ while [ "$n" -lt 2 ] && [ -s "$Q" ]; do
   line=$(head -n 1 "$Q"); tail -n +2 "$Q" > "$Q.tmp" && mv "$Q.tmp" "$Q"
   IFS='|' read -r K V F M <<< "$line"
   [ -z "$K" ] && continue
+  if timeout 120 kaggle competitions submissions -c $C --csv 2>/dev/null | grep -qF -- "$M"; then
+    echo "$(date -u +%FT%TZ) SKIP already submitted $K v$V"; continue
+  fi
   if $PY scripts/submit_gate.py --file "$F" --message "$M" --submissions-today "$n" 2>&1 | grep -q "GATE PASS"; then
     r=$(timeout 300 kaggle competitions submit -c $C -k "rafiurrahman01/$K" -v "$V" -f submission.csv -m "$M" 2>&1 | tail -1)
     echo "$(date -u +%FT%TZ) SUBMITTED $K v$V | $r"
