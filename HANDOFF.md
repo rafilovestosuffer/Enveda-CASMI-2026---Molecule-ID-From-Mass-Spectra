@@ -12,6 +12,14 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 
 ---
 
+## Live 13 Oct ~01:00 Dhaka (12 Oct ~19:00 UTC) — both team accounts in use
+
+- Team merge confirmed on the official LB (rafiurrahman01,rhrhrhrhrh). CLAUDE.md "Most importantly" (Rafi, 12 Oct): use both accounts' GPUs. rhrh CLI = `scripts/kg_rhrh.sh` (reads the token file on Rafi's Desktop at runtime; never print or copy it).
+- Quota (`scripts/gpu_quota.py`, refresh Sat 17 Oct 00:00 UTC): Rafi GPU 21.7 h used of 30; rhrh 2.4 h (E1 runs in progress); TPU ~unused on both.
+- rhrh: E1-v2 seed 0 + seed 1 (CLEAN_EVAL: HOLD-180 truths and decoys) RUNNING; CPU dumps pc-dump-h180-{4..7}of40 RUNNING; TPU dump tpu-pc-dump-h180 (all HOLD-180) pushed; private dataset rhrhrhrhrh/enveda-glacier-ft (E1 copy).
+- Rafi: c015 + c016 commit runs COMPLETE and healthy (ICE/GL ok, 0 errors; gate led 0/12 on the library-hit placeholder). Both GATE PASS and at the head of reports/submit_queue.txt for the 13 Oct UTC slots. pc-dump-hold{0..3}of40: 3 COMPLETE, rest RUNNING.
+- Auto-pushes armed: fwd_hold (Rafi, after hold0-3) and fwd_hold_rhrh (rhrh, after h180 4-7). Then `python EXP/EXP002/harness/fwd_hold_eval.py --dir <output>` decides child-015/016 and E1.
+
 ## Live 12 Oct ~22:30 Dhaka (Claude Code session, GM review)
 
 - Public: c009 **0.439**, c008 0.438. Field 3,143; 290-team copy cluster at **0.440** = public silver and bronze line; gold 0.450. Public LB ~130 molecules: knob ladders are ±1 molecule noise.
