@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Wait for kernel commit runs, download outputs, sanity-check the log, then PREPEND them to reports/submit_queue.txt.
-# usage: scripts/queue_after_commit.sh "slug|version|marker|message" ...   (marker = text that must appear in the log)
+# usage: [AFTER=slug] scripts/queue_after_commit.sh "slug|version|marker|message" ...   (marker must appear in the log; AFTER inserts behind that queued slug, else at the front)
 set -u
 cd "$(dirname "$0")/.." || exit 1
 Q=reports/submit_queue.txt
@@ -16,7 +16,7 @@ for spec in "$@"; do
     sleep 120
   done
   D=reports/val/$K; mkdir -p "$D"
-  kaggle kernels output "rafiurrahman01/$K" -p "$D" --file-pattern "(^submission.csv$|.log$)" -o >/dev/null 2>&1
+  kaggle kernels output "rafiurrahman01/$K" -p "$D" --file-pattern '(^submission[.]csv$|[.]log$)' -o >/dev/null 2>&1
   L=$(ls "$D"/*.log 2>/dev/null | head -1)
   if [ ! -s "$D/submission.csv" ] || [ -z "$L" ]; then echo "$(date -u +%FT%TZ) $K missing csv/log"; continue; fi
   if ! grep -q "$MARK" "$L"; then echo "$(date -u +%FT%TZ) $K marker '$MARK' not in log"; continue; fi
@@ -26,6 +26,14 @@ for spec in "$@"; do
   echo "$(date -u +%FT%TZ) $K ready"
 done
 if [ ${#ready[@]} -gt 0 ]; then
-  { printf '%s\n' "${ready[@]}"; cat "$Q"; } > "$Q.tmp" && mv "$Q.tmp" "$Q"
-  echo "queued at front:"; head -n ${#ready[@]} "$Q" | cut -d'|' -f1,2
+  if [ -n "${AFTER:-}" ] && grep -q "^$AFTER|" "$Q"; then   # AFTER=<slug>: insert right after that queued entry
+    printf '%s\n' "${ready[@]}" > "$Q.ins"
+    awk -v a="$AFTER|" -v f="$Q.ins" '{print} index($0, a) == 1 {while ((getline l < f) > 0) print l}' "$Q" > "$Q.tmp" \
+      && mv "$Q.tmp" "$Q"; rm -f "$Q.ins"
+    echo "queued after $AFTER:"
+  else
+    { printf '%s\n' "${ready[@]}"; cat "$Q"; } > "$Q.tmp" && mv "$Q.tmp" "$Q"
+    echo "queued at front:"
+  fi
+  cut -d'|' -f1,2 "$Q" | head -n 6
 fi
