@@ -12,6 +12,29 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 
 ---
 
+## Live 12 Oct ~22:30 Dhaka (Claude Code session, GM review)
+
+- Public: c009 **0.439**, c008 0.438. Field 3,143; 290-team copy cluster at **0.440** = public silver and bronze line; gold 0.450. Public LB ~130 molecules: knob ladders are ±1 molecule noise.
+- Proposal for Rafi: `docs/STRATEGY_v3_proposal.md` (HOLD-180 leak-free validation on the 36,169 enveda-180-only hold structures; gate on expected MRR; unified final ranker). Not locked.
+- New: child-015 (c009 + cross-formula PubChem reorder) and child-016 (c015 + learned PubChem-lead gate). Pushed v1 commit runs. `scripts/queue_after_commit.sh` puts them at the FRONT of `reports/submit_queue.txt` only if the run completes with the child marker in the log. Day-5 submits (13 Oct UTC) = c016, c015; the c012 ladder follows later.
+- Queue fix: c009/c008 lines (already submitted 12 Oct) removed; backup `reports/submit_queue.txt.bak_2026-10-12`.
+- Leak found: ICE/GL are MassSpecGym msg_all (MSG ⊂ train 99.7%), so forward-model gains on np-examples are optimistic; E1's eval used train structures (seen by E1) as decoys. Agent building `EXP/EXP002/kernels/fwd_hold` (HOLD-180 forward scores on PubChem candidates, not pushed) — push after the pc-dump-hold{0..3}of40 CPU shards finish.
+
+## Live 11 Oct ~17:30 Dhaka
+
+- Both isomer-swap smokes COMPLETE and the swap cell ran. c014: `isomer agreement swaps 0 of 400`. c013: `isomer agreement swaps 0`. Zero flips is expected on the visible placeholder (those molecules are library hits, and the swap only runs when lib_max < 0.5).
+- Not submitted. Day-4 stays c009 then c008. Next rank-1 submit is c014 if c009 beats 0.433, otherwise c013.
+
+## Live 11 Oct ~17:00 Dhaka
+
+- GPU smokes pushed, not submitted: `enveda-exp002-c014-c009-iso` v1 (child-009 plus the isomer swap as the last cell) and `enveda-exp002-c013-iso-agree` v1 (v18 plus the same swap).
+- Day-4 submits stay c009 then c008. After those scores, submit c014 if c009 beats 0.433, otherwise c013. Do not submit either smoke CSV.
+
+## Live 11 Oct ~16:10 Dhaka
+
+- child-013 built, not pushed: v18 plus a same-formula swap only when lib_max < 0.5 and both ICEBERG and GLACIER beat rank 1 by > 0.02. Harness: lib delta 0 (0 flips), dbdrop +0.024 [+0.009, +0.041]. Margin 0 was killed (lib CI entirely below 0).
+- Day-4 submits stay c009 then c008. child-013 is the day-5 rank-1 candidate beside the alpha ladder. Do not submit it on 11 Oct (two submits already used).
+
 ## Live 11 Oct ~11:00 UTC
 
 - Public: c007 lib-gate 0.433, c006 S1 0.432 (both flat). Gold line 0.448 (rank 16).
