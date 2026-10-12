@@ -11,6 +11,8 @@ Inputs (all JSON-able, as dumped to stage_cache/):
   pc    {mid: {pc, pc_fz, pc_keys, best_pool_fz, target}}  PubChem-only channel
   eng   {mid: {smiles, keys}}                               engine-2 lists
   ice / gl  {mid: {smiles: score | None}}                   re-scoring terms
+  e1        {mid: {smiles: score | None}}                   GLACIER-E1 (timsTOF fine-tune, all adducts); optional, only
+                                                            read by PC_XREORDER['e1'] and E1_FALLBACK_LIB
 """
 import copy
 
@@ -27,8 +29,12 @@ DEFAULTS = dict(LIB_TAU=0.9, REL_TH=600.0, SLOTS_AGG=[2, 4, 6, 8, 10], SLOTS_GEN
                 POP_LIB_OFF=False, FRAG_LIB_OFF=False, # no popularity / frag term for library hits
                 GATE_TAU=None,                         # lib_max threshold of the *_LIB gates; None = LIB_TAU
                 FUSE_MIN_LIB=None,                     # fuse engine-2 only when lib_max >= this (it needs library analogs)
-                PC_FWD_T1=None, PC_FWD_N=25)           # early PubChem slots when the best proposal beats the base
+                PC_FWD_T1=None, PC_FWD_N=25,           # early PubChem slots when the best proposal beats the base
                                                        #   candidates in the forward models by more than this; None = off
+                PC_XREORDER=None,                      # child-015/017 cross-formula PubChem reorder before stage A:
+                                                       #   {'ice': w, 'gl': w, 'e1': w}; None = off
+                E1_FALLBACK_LIB=None)                  # child-018 E1 re-rank of the fused list where neither ICE nor GL
+                                                       #   has scores, lib_max below this; None = off
 
 
 def popularity_reorder(smis, keys, scs, forms, pids, pool_pop, mu, pool_np=None, np_bonus=0.0):
@@ -97,13 +103,64 @@ def fuse_rrf(v_smis, e_smis, e_keys, score_key, alpha, krr, n):
     return [smi_of[k] for k in order], order, [sc[k] for k in order]
 
 
+def _xz(v):
+    """child-015 _c15_z: z over the finite entries, non-finite -> 0; fewer than 2 finite -> all 0."""
+    v = np.array(v, dtype=float); ok = np.isfinite(v)
+    if ok.sum() < 2:
+        return np.zeros_like(v)
+    v[ok] = (v[ok] - v[ok].mean()) / (v[ok].std() + 1e-9); v[~ok] = 0.0
+    return v
+
+
+def _xval(d, s):
+    """child-015 _c15_val: numeric score of s in d, else nan."""
+    x = d.get(s) if isinstance(d, dict) else None
+    return float(x) if isinstance(x, (int, float)) and not isinstance(x, bool) else np.nan
+
+
+def pc_xreorder(pc, ice_scores, gl_scores, e1_scores, weights):
+    """child-015 (+ child-017 E1 term) cross-formula reorder of every PubChem-only list:
+    z(pc_fz) + w_ice z(ICE) + w_gl z(GL) + w_e1 z(E1), stable argsort, applied to pc / pc_fz / pc_keys / pc_form.
+    Same arithmetic as the child-015 PATCH and child-017 NEW_TERM. Lists shorter than 2 or with fewer pc_fz values
+    than structures are left alone. A missing score source gives an all-zero term (no-op).
+    Gate inputs do not move: when fz_top is absent, it is set to the ORIGINAL pc_fz[0] (the quantity stage B reads),
+    as in production, where the PubChem runner sets fz_top. Returns (new pc dict, stats); the input is not mutated."""
+    out = copy.deepcopy(pc) if isinstance(pc, dict) else {}
+    w = dict(weights or {})
+    wi, wg, we = float(w.get('ice', 0.0)), float(w.get('gl', 0.0)), float(w.get('e1', 0.0))
+    st = dict(molecules=0, top1_changed=0, errors=0)
+    for m, p in out.items():
+        try:
+            if not isinstance(p, dict):
+                continue
+            lst = list(p.get('pc') or []); n = len(lst)
+            if n < 2 or len(p.get('pc_fz') or []) < n:
+                continue
+            ic = ice_scores.get(str(m), {}) if isinstance(ice_scores, dict) else {}
+            gl = gl_scores.get(str(m), {}) if isinstance(gl_scores, dict) else {}
+            e1 = e1_scores.get(str(m), {}) if isinstance(e1_scores, dict) else {}
+            s = (_xz(list(p['pc_fz'])[:n]) + wi * _xz([_xval(ic, x) for x in lst])
+                 + wg * _xz([_xval(gl, x) for x in lst])
+                 + we * _xz([_xval(e1, x) for x in lst]))
+            o = np.argsort(-s, kind='stable')
+            if p.get('fz_top') is None:
+                p['fz_top'] = p['pc_fz'][0]
+            for k in ('pc', 'pc_fz', 'pc_keys', 'pc_form'):
+                if isinstance(p.get(k), list) and len(p[k]) == n:
+                    p[k] = [p[k][i] for i in o]
+            st['molecules'] += 1; st['top1_changed'] += int(o[0] != 0)
+        except Exception:
+            st['errors'] += 1
+    return out, st
+
+
 def build_submission(base, pc, eng, ice_scores, gl_scores, cfg, mol_order, sample_ids,
                      ice_fuse=None, gl_fuse=None, score_key=None, formula=None, log=print, pool_pop=None,
-                     frag_scores=None, pool_np=None):
+                     frag_scores=None, pool_np=None, e1_scores=None):
     """Returns (submission DataFrame in sample order, stats dict). Inputs are not mutated."""
     c = dict(DEFAULTS); c.update({k: v for k, v in cfg.items() if k in DEFAULTS})
     base = copy.deepcopy(base); pc = copy.deepcopy(pc) if isinstance(pc, dict) else {}
-    eng = eng or {}; ice_scores = ice_scores or {}; gl_scores = gl_scores or {}
+    eng = eng or {}; ice_scores = ice_scores or {}; gl_scores = gl_scores or {}; e1_scores = e1_scores or {}
     ICE_LAM, GL_LAM, TOPN, LIB_TAU = c['ICE_LAM'], c['GL_LAM'], c['TOPN'], c['LIB_TAU']
     stats = dict(ice=dict(molecules=0, changed_top25=0, changed_top1=0), gl=dict(molecules=0),
                  merge=dict(untouched=0, gentle=0, aggressive=0, no_pc=0), fuse=dict(top1_changed=0, ice_reordered=0))
@@ -156,6 +213,9 @@ def build_submission(base, pc, eng, ice_scores, gl_scores, cfg, mol_order, sampl
 
     extra = {}                                   # FILL_25: re-ranked base candidates beyond position 25
     lib_of_m = {m: v[2] for m, v in base.items()}
+
+    if c['PC_XREORDER']:                         # child-015/017: cross-formula PubChem reorder before stage A
+        pc, stats['pc_xreorder'] = pc_xreorder(pc, ice_scores, gl_scores, e1_scores, c['PC_XREORDER'])
 
     # ---- stage A: ICE (+GL) re-rank of the base lists and of the PubChem lists of gated molecules
     for m in list(base):
@@ -288,6 +348,21 @@ def build_submission(base, pc, eng, ice_scores, gl_scores, cfg, mol_order, sampl
                     fsm = [fsm[i] for i in o]
                 except Exception as ex:
                     log('fused ICE rerank failed', mid, repr(ex))
+            libm = lib_of.get(mid)
+            if (c['E1_FALLBACK_LIB'] is not None and gl_fuse is not None and libm is not None
+                    and libm < c['E1_FALLBACK_LIB'] and not covered(ice) and not covered(gl_of(mid))):
+                # child-018: GLACIER-E1 where neither ICEBERG nor GLACIER has scores (negative-mode-only molecules)
+                e1 = {k: v for k, v in (e1_scores.get(str(mid)) or {}).items() if v is not None}
+                if e1:
+                    try:
+                        o = gl_fuse.rerank_multi(fsm, fk, fsc, [formula(x) for x in fsm], [e1], [1.0],
+                                                 top_n=len(fsm))
+                        f = stats['fuse']
+                        f['e1_fallback'] = f.get('e1_fallback', 0) + 1
+                        f['e1_top1_changed'] = f.get('e1_top1_changed', 0) + int(o[:1] != [0])
+                        fsm = [fsm[i] for i in o]
+                    except Exception as ex:
+                        log('fused E1 rerank failed', mid, repr(ex))
             if c['FRAG_LAM'] > 0:
                 try:
                     o = frag_rerank(mid, fsm0, fk0, fsc0, [formula(x) for x in fsm0], ice, gl_of(mid), len(fsm0))
