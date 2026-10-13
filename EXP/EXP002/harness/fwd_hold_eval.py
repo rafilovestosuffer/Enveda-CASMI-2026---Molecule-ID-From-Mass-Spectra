@@ -16,6 +16,8 @@ uses the dump's is_truth (dump key == split key or same InChIKey14) instead.
 Paired bootstrap 95% CI of the MRR difference vs the unchanged base list, by molecule. Splits: polarity of the query
 spectra (pos / neg / mixed) and is_np. The fixed variants are fixed here, before any result was seen; the weight-grid
 maxima are post-hoc (selected on the same molecules) and labelled so. Prints aggregate numbers only.
+--depth K (> 25, kernels built with build.py --depth): also (a) top-25-then-re-rank vs (b) re-rank of the top-K by f.z
+(K in 25 / 50 / 100) with fixed weights ICE 1 / GL 1 / E1 1 cross-formula, cut to 25 (see depth_section).
 """
 
 from __future__ import annotations
@@ -133,7 +135,7 @@ def order_within(base: np.ndarray, forms: list, cols: list[tuple[np.ndarray, flo
     return order
 
 
-def rr_of(order: np.ndarray, truth: np.ndarray, keys: list) -> float:
+def rr_of(order: np.ndarray, truth: np.ndarray, keys: list, cutoff: int | None = None) -> float:
     seen, p = set(), 0
     for i in order:
         k = keys[i] if keys[i] is not None else ("_row", i)
@@ -141,16 +143,19 @@ def rr_of(order: np.ndarray, truth: np.ndarray, keys: list) -> float:
             continue
         seen.add(k)
         p += 1
+        if cutoff is not None and p > cutoff:      # list cut to the first `cutoff` unique metric keys
+            return 0.0
         if truth[i]:
             return 1.0 / p
     return 0.0
 
 
 # ------------------------------------------------------------------------------------------------ main ------------
-def build_lists(C: pd.DataFrame, mols: pd.DataFrame, models: dict, base: str, truth_col: str) -> list[dict]:
+def build_lists(C: pd.DataFrame, mols: pd.DataFrame, models: dict, base: str, truth_col: str,
+                depth: int = TOPK) -> list[dict]:
     rk = "rank_fz" if base == "fz" else "rank_prod"
     sc = "fz" if base == "fz" else "prod"
-    grp = {m: g for m, g in C[C[rk] < TOPK].sort_values(["mid", rk]).groupby("mid", sort=False)}
+    grp = {m: g for m, g in C[C[rk] < depth].sort_values(["mid", rk]).groupby("mid", sort=False)}
     out = []
     for m in mols.mid:
         g = grp.get(m)
@@ -168,14 +173,14 @@ def build_lists(C: pd.DataFrame, mols: pd.DataFrame, models: dict, base: str, tr
     return out
 
 
-def evaluate(lists: list[dict], weights: dict, mode: str) -> np.ndarray:
+def evaluate(lists: list[dict], weights: dict, mode: str, cutoff: int | None = None) -> np.ndarray:
     rr = np.zeros(len(lists))
     for j, L in enumerate(lists):
         if not L["n"]:
             continue
         cols = [(L["mv"][k], w) for k, w in weights.items() if k in L["mv"]]
         o = order_cross(L["base"], cols) if mode == "cross" else order_within(L["base"], L["forms"], cols)
-        rr[j] = rr_of(o, L["truth"], L["keys"])
+        rr[j] = rr_of(o, L["truth"], L["keys"], cutoff)
     return rr
 
 
@@ -190,6 +195,43 @@ def ci(d: np.ndarray, B: int, seed: int = 0) -> tuple[float, float]:
     return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
 
 
+def depth_section(C, mols, models, truth_col, depth, kernel_depth, ice_depth, splits, B) -> dict:
+    """(a) top-25 by f.z, re-ranked cross-formula by z(fz) + z(ICE) + z(GL) + z(E1) (weights 1/1/1, pre-set);
+    (b) the same re-rank applied to the top-K by f.z (K = 25, 50, 100), then cut to 25 unique metric keys.
+    Missing scores: z over the scored members of the list, 0 for unscored (= the fused score above). Paired bootstrap
+    vs (a). With ICE run on a shallower list (kernel ICE_DEPTH < K), deeper candidates get z(ICE) = 0."""
+    W = {k: 1.0 for k in ("ice", "gl", "e1") if k in models}
+    ks = [k for k in (25, 50, 100) if k <= min(depth, kernel_depth)]
+    print(f"\n=== depth: re-rank top-K by f.z, cross-formula, weights {W}, cut to {TOPK} | kernel DEPTH {kernel_depth}, "
+          f"ICE_DEPTH {ice_depth} | K {ks}")
+    lists25 = build_lists(C, mols, models, "fz", truth_col, TOPK)
+    r_base = evaluate(lists25, {}, "cross", TOPK)
+    r_a = evaluate(lists25, W, "cross", TOPK)
+    print(f"   base f.z top-25 (no re-rank)      MRR {r_base.mean():.4f} | top-1 {(r_base == 1).mean():.4f} | "
+          f"truth in 25: {int((r_base > 0).sum())}")
+    print(f"   (a) top-25 then re-rank          MRR {r_a.mean():.4f} | top-1 {(r_a == 1).mean():.4f} | "
+          f"truth in 25: {int((r_a > 0).sum())}")
+    out = dict(weights=W, kernel_depth=kernel_depth, ice_depth=ice_depth, base=float(r_base.mean()),
+               a=dict(mrr=float(r_a.mean()), top1=float((r_a == 1).mean()), truth_in_25=int((r_a > 0).sum())), K={})
+    variants = [(k, W, f"(b) K={k}") for k in ks]
+    if ks and ks[-1] > TOPK and "ice" in W and ice_depth and ks[-1] > int(ice_depth):
+        variants.append((ks[-1], {k: v for k, v in W.items() if k != "ice"}, f"(b) K={ks[-1]} without ICE"))
+    for k, w, name in variants:
+        Lk = build_lists(C, mols, models, "fz", truth_col, k)
+        n_in_k = sum(bool(L["n"]) and bool(L["truth"].any()) for L in Lk)
+        r = evaluate(Lk, w, "cross", TOPK)
+        dd = r - r_a
+        lo, hi = ci(dd, B)
+        sp = {s: round(float(dd[v].mean()), 4) if v.any() else None for s, v in splits.items() if s != "all"}
+        print(f"   {name:32s} MRR {r.mean():.4f} | top-1 {(r == 1).mean():.4f} | truth in 25: {int((r > 0).sum())} "
+              f"(in top-{k}: {n_in_k}) | d vs (a) {dd.mean():+.4f} [{lo:+.4f}, {hi:+.4f}] | d vs base "
+              f"{(r - r_base).mean():+.4f} | by split {sp}")
+        out["K"][name] = dict(K=k, weights=w, mrr=float(r.mean()), top1=float((r == 1).mean()),
+                              truth_in_25=int((r > 0).sum()), truth_in_K=n_in_k, d_vs_a=float(dd.mean()), ci=[lo, hi],
+                              d_vs_base=float((r - r_base).mean()), split=sp)
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--dir", required=True)
@@ -197,6 +239,9 @@ def main() -> None:
     ap.add_argument("--B", type=int, default=2000)
     ap.add_argument("--spec-match-only", action="store_true")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--depth", type=int, default=TOPK,
+                    help="> 25: also re-rank the top-K by f.z (K in 25, 50, 100 up to this and the kernel's DEPTH) "
+                         "cross-formula with fixed weights ICE 1 / GL 1 / E1 1, then cut to 25")
     a = ap.parse_args()
     d = Path(a.dir)
     mols = pd.read_parquet(d / "mols.parquet")
@@ -268,6 +313,9 @@ def main() -> None:
                 print(f"   {str(w):40s} {m_:.4f} {(r == 1).mean():.4f} {dd.mean():+.4f} [{lo:+.4f}, {hi:+.4f}]")
             rb["grid_top"][mode] = [dict(w=w, mrr=m_, d=float((r - r0).mean())) for m_, w, r in rows[:10]]
         res["bases"][base] = rb
+    if a.depth > TOPK:
+        res["depth"] = depth_section(C, mols, models, truth_col, a.depth, int(meta.get("depth", TOPK)),
+                                     meta.get("ice_depth"), splits, a.B)
     out = Path(a.out) if a.out else d / "fwd_hold_eval.json"
     out.write_text(json.dumps(res, indent=1, default=str))
     print("\nwrote", out)

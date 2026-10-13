@@ -7,6 +7,9 @@
         --dump-dirs EXP/EXP002/pc_ranker/team/rhrhrhrhrh/kernel_h180_{4,5,6,7} \\
         --out EXP/EXP002/kernels/fwd_hold_rhrh --e1 rhrhrhrhrh/enveda-glacier-ft [smoke]
         -> rhrhrhrhrh/enveda-exp002-fwd-hold-h180 (slug gets '-h180' when the dumps are population 'hold180')
+    ... --depth 100 --ice-depth 50 --n-mol 1000 --wall-h 4.9 --slug enveda-exp002-fwd-hold-d100 --out ...
+        candidates = top-100 by f.z U top-25 production order; ICEBERG on top-50 by f.z U top-25 production order
+        (defaults: depth 25, ice-depth = depth, n-mol 1200, wall-h 5.75 = the original kernel)
 
 The spectrum selection must be identical to the dump's, so the dump constants (shards, NSHARD, SEED, MAX_SPEC, ADDUCTS,
 EXCLUDE_IK14, population) are read from the PUSHED dump kernel files in --dump-dirs, not recomputed, and the selection
@@ -59,8 +62,8 @@ POP_RULES = {"hold": lambda s: H_OLD in s or H_NEW in s,
              "hold180": lambda s: H_NEW in s and HOLD180_BLOCK in s}
 
 
-def dump_constants(dirs: list[Path], owner: str) -> tuple[dict, list[str]]:
-    shards, ids, out = [], [], None
+def dump_constants(dirs: list[Path], owner: str) -> tuple[dict, list[str], int]:
+    shards, ids, out, kfz = [], [], None, []
     for d in dirs:
         launcher = ast.parse((d / "pc_dump_kernel.py").read_text(encoding="utf-8"))
         srcs = [ast.literal_eval(n.value) for n in launcher.body
@@ -80,8 +83,9 @@ def dump_constants(dirs: list[Path], owner: str) -> tuple[dict, list[str]]:
                 raise SystemExit(f"{d.name}: constant {k} missing from the pushed source")
         cfgs = [n.value for n in tree.body if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", "") == "CFG"]
         kw = {k.arg: k.value for k in cfgs[0].keywords} if len(cfgs) == 1 else {}
-        if not all(k in kw for k in ("SEED", "MAX_SPEC", "ADDUCTS")):
-            raise SystemExit(f"{d.name}: CFG SEED / MAX_SPEC / ADDUCTS missing from the pushed source")
+        if not all(k in kw for k in ("SEED", "MAX_SPEC", "ADDUCTS", "K_FZ")):
+            raise SystemExit(f"{d.name}: CFG SEED / MAX_SPEC / ADDUCTS / K_FZ missing from the pushed source")
+        kfz.append(int(ast.literal_eval(kw["K_FZ"])))   # the dump keeps the top K_FZ keys by f.z per molecule
         cur = dict(nshard=c["_NSHARD"], seed=ast.literal_eval(kw["SEED"]), max_spec=ast.literal_eval(kw["MAX_SPEC"]),
                    adducts=ast.literal_eval(kw["ADDUCTS"]), exclude=sorted(set(c["EXCLUDE_IK14"])),
                    population=c["_POPULATION"])
@@ -97,7 +101,7 @@ def dump_constants(dirs: list[Path], owner: str) -> tuple[dict, list[str]]:
     if len(set(shards)) != len(shards) or len(set(ids)) != len(ids):
         raise SystemExit("duplicate shard or kernel id among the dump dirs")
     out["shards"] = sorted(shards)
-    return out, ids
+    return out, ids, min(kfz)
 
 
 def cells(text: str) -> list[dict]:
@@ -121,13 +125,20 @@ def main() -> None:
     ap.add_argument("--out", default=None)
     ap.add_argument("--e1", default=E1_DEFAULT, help="E1 dataset <owner>/enveda-glacier-ft")
     ap.add_argument("--slug", default=None)
+    ap.add_argument("--depth", type=int, default=25, help="candidates = top-N by dump f.z U top-25 production order")
+    ap.add_argument("--ice-depth", type=int, default=None, help="ICEBERG on top-N by f.z U top-25 prod (default = depth)")
+    ap.add_argument("--n-mol", type=int, default=1200, help="molecule cap of the full (non-smoke) run")
+    ap.add_argument("--wall-h", type=float, default=5.75, help="whole-notebook deadline in hours")
     a = ap.parse_args()
     smoke = a.smoke == "smoke"
     dirs = [Path(p) if Path(p).is_absolute() else ROOT / p for p in a.dump_dirs] if a.dump_dirs else DEFAULT_DUMPS
     out_dir = (Path(a.out) if Path(a.out).is_absolute() else ROOT / a.out) if a.out else HERE
     if a.e1.split("/")[-1] != "enveda-glacier-ft":   # the notebook finds it by 'enveda-glacier-ft/**/gl_runner.py'
         raise SystemExit("--e1 must be a <owner>/enveda-glacier-ft dataset")
-    d, kernels = dump_constants(dirs, a.owner)
+    d, kernels, k_fz = dump_constants(dirs, a.owner)
+    ice_depth = a.depth if a.ice_depth is None else a.ice_depth
+    if not 25 <= ice_depth <= a.depth <= k_fz:
+        raise SystemExit(f"need 25 <= ice-depth ({ice_depth}) <= depth ({a.depth}) <= dump K_FZ ({k_fz})")
     slug = a.slug or (SLUG + ("-h180" if d["population"] == "hold180" else ""))
     text = SRC.read_text(encoding="utf-8").replace("\r\n", "\n")
     marker = "DUMP = None  # <<DUMP>> replaced by build.py: exact constants of the pushed dump kernels"
@@ -136,6 +147,12 @@ def main() -> None:
     text = text.replace(marker, f"DUMP = {d!r}   # from the pushed dump kernels (build.py)")
     if smoke:
         text = text.replace("SMOKE = False ", "SMOKE = True  ")
+    for old, new in (("\nDEPTH = 25 ", f"\nDEPTH = {a.depth} "), ("\nICE_DEPTH = 25 ", f"\nICE_DEPTH = {ice_depth} "),
+                     ("N_MOL = 12 if SMOKE else 1200 ", f"N_MOL = 12 if SMOKE else {a.n_mol} "),
+                     ("\nWALL_H = 5.75 ", f"\nWALL_H = {a.wall_h!r} ")):
+        if text.count(old) != 1:
+            raise SystemExit(f"config line not found exactly once: {old.strip()!r}")
+        text = text.replace(old, new)
     nb = {"cells": cells(text), "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python",
                                                              "name": "python3"},
                                               "language_info": {"name": "python"}},
@@ -154,9 +171,10 @@ def main() -> None:
                 machine_shape="NvidiaTeslaT4")
     (out_dir / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     n_code = sum(c["cell_type"] == "code" for c in nb["cells"])
-    print(f"built {meta['id']} -> {out_dir.relative_to(ROOT)} | smoke {smoke} | cells {len(nb['cells'])} ({n_code} code, "
+    print(f"built {meta['id']} -> {out_dir.relative_to(ROOT) if out_dir.is_relative_to(ROOT) else out_dir} | smoke {smoke} | cells {len(nb['cells'])} ({n_code} code, "
           f"all compile) | population {d['population']} | shards {d['shards']} of {d['nshard']} | "
-          f"max_spec {d['max_spec']} | exclusion list {len(d['exclude'])} keys | E1 {a.e1}")
+          f"max_spec {d['max_spec']} | exclusion list {len(d['exclude'])} keys | E1 {a.e1} | depth {a.depth} | "
+          f"ice depth {ice_depth} | n_mol {12 if smoke else a.n_mol} | wall {a.wall_h} h")
 
 
 if __name__ == "__main__":

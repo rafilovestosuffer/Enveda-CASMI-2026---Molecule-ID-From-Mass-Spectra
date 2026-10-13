@@ -13,6 +13,8 @@
 SMOKE = False                     # builder: `build.py smoke` -> True (12 molecules, short budgets)
 N_MOL = 12 if SMOKE else 1200     # molecules, deterministic: ascending crc32(ik14)
 TOPK = 25                         # candidates per base order (f.z order and production popularity order)
+DEPTH = 25                        # builder --depth: candidates = top-DEPTH by f.z U top-TOPK production order
+ICE_DEPTH = 25                    # builder --ice-depth: ICEBERG scores top-ICE_DEPTH by f.z U top-TOPK production order
 POP_LAM = 0.25                    # production PubChem channel: z(f.z) + 0.25 * (log1p SID + log1p PMID)
 WALL_H = 5.75                     # whole notebook must finish inside this
 CAP = dict(gl=600, e1=600, ice=900) if SMOKE else dict(gl=5400, e1=5400, ice=10800)   # per-model runner budgets (s)
@@ -27,8 +29,9 @@ TMP = '/tmp/fwd_hold'
 os.makedirs(TMP, exist_ok=True)
 os.makedirs(os.path.join(TMP, 'numba_cache'), exist_ok=True)
 os.environ['NUMBA_CACHE_DIR'] = os.path.join(TMP, 'numba_cache')
-META = dict(smoke=SMOKE, n_mol_cap=N_MOL, topk=TOPK, pop_lam=POP_LAM, cap=CAP, status={}, timings={}, counts={},
-            runner={})
+assert TOPK <= ICE_DEPTH <= DEPTH
+META = dict(smoke=SMOKE, n_mol_cap=N_MOL, topk=TOPK, depth=DEPTH, ice_depth=ICE_DEPTH, pop_lam=POP_LAM, wall_h=WALL_H,
+            cap=CAP, status={}, timings={}, counts={}, runner={})
 
 
 def log(*a):
@@ -193,12 +196,9 @@ log('selected', len(SEL), 'of', len(pool), '| spectra match dump: n', chk_n, 'ad
 tick('spectra', t)
 
 # %%
-# candidates: top-TOPK by f.z (dump order, deduped by the dump key) U top-TOPK by the production popularity order
+# candidates: top-DEPTH by f.z (dump order, deduped by the dump key) U top-TOPK by the production popularity order
 # z(f.z over the whole shortlist: dump fz_mean / fz_std) + POP_LAM * (lsid + lpmid). Truth never injected.
-from rdkit import Chem, RDLogger
-from rdkit.Chem.MolStandardize import rdMolStandardize
-from rdkit.Chem.rdMolDescriptors import CalcMolFormula
-RDLogger.DisableLog('rdApp.*')
+# Column 'ice': the subset ICEBERG scores (top-ICE_DEPTH by f.z U top-TOPK production order).
 t = time.time()
 mids = set(SEL.mid)
 R = []
@@ -214,43 +214,85 @@ R = R.join(st, on='mid')
 R['prod'] = (R.fz - R.fz_mean) / (R.fz_std + 1e-9) + POP_LAM * (R.lsid + R.lpmid)
 R['rank_fz'] = R.groupby('mid').fz.rank(method='first', ascending=False).astype(int) - 1
 R['rank_prod'] = R.groupby('mid')['prod'].rank(method='first', ascending=False).astype(int) - 1
-C = R[(R.rank_fz < TOPK) | (R.rank_prod < TOPK)].copy()
+C = R[(R.rank_fz < DEPTH) | (R.rank_prod < TOPK)].copy()
 C = C.sort_values(['mid', 'rank_fz'], kind='stable').reset_index(drop=True)
-_taut = rdMolStandardize.TautomerEnumerator()
-_kc, _fc = {}, {}
+C['ice'] = (C.rank_fz < ICE_DEPTH) | (C.rank_prod < TOPK)
+
+# metric key (= scripts/npx_harness.py::_taut_key: tautomer-canonical InChIKey14, RDKit 2026.03.3) and formula,
+# computed in a plain-Python subprocess with a process pool (forking from the notebook kernel can deadlock);
+# any failure there -> the same code in-process.
+TAUT_SRC = """
+import json, sys
+from multiprocessing import Pool
+_T = {}
+def init():
+    from rdkit import Chem, RDLogger
+    from rdkit.Chem.MolStandardize import rdMolStandardize
+    from rdkit.Chem.rdMolDescriptors import CalcMolFormula
+    RDLogger.DisableLog('rdApp.*')
+    _T.update(Chem=Chem, taut=rdMolStandardize.TautomerEnumerator(), cmf=CalcMolFormula)
+def one(s):
+    Chem = _T['Chem']
+    try:
+        f = _T['cmf'](Chem.MolFromSmiles(s))
+    except Exception:
+        f = None
+    try:
+        k = Chem.MolToInchiKey(_T['taut'].Canonicalize(Chem.MolFromSmiles(s)))[:14] or None
+    except Exception:
+        k = None
+    return s, k, f
+if __name__ == '__main__':
+    smis = json.load(open(sys.argv[1]))
+    if int(sys.argv[3]) <= 1:
+        init(); out = {s: [k, f] for s, k, f in map(one, smis)}
+    else:
+        with Pool(int(sys.argv[3]), initializer=init) as P:
+            out = {s: [k, f] for s, k, f in P.imap_unordered(one, smis, chunksize=64)}
+    json.dump(out, open(sys.argv[2], 'w'))
+"""
+truth_smis = {ik: list(SPEC[ik].normalized_smiles.dropna().unique()) for ik in SEL.ik14}
+todo = sorted(set(C.smiles) | {s for v in truth_smis.values() for s in v})
+KF = {}
+try:
+    open(os.path.join(TMP, 'taut_run.py'), 'w').write(TAUT_SRC)
+    json.dump(todo, open(os.path.join(TMP, 'taut_in.json'), 'w'))
+    _r = subprocess.run([sys.executable, os.path.join(TMP, 'taut_run.py'), os.path.join(TMP, 'taut_in.json'),
+                         os.path.join(TMP, 'taut_out.json'), str(max(1, os.cpu_count() or 1))],
+                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    if _r.returncode == 0:
+        KF = json.load(open(os.path.join(TMP, 'taut_out.json')))
+    META['status']['taut_pool'] = f'rc {_r.returncode}, workers {os.cpu_count()}'
+except Exception as e:
+    META['status']['taut_pool'] = f'failed: {e!r}'[:200]
+if len(KF) != len(todo):                       # fallback: in-process, same code
+    _g = {'__name__': 'taut_inline'}
+    exec(TAUT_SRC, _g)
+    _g['init']()
+    KF = {s: [k, f] for s, k, f in map(_g['one'], todo)}
+    META['status']['taut_pool'] = META['status'].get('taut_pool', '') + ' -> in-process fallback'
 
 
 def taut_key(s):
-    """= scripts/npx_harness.py::_taut_key (tautomer-canonical InChIKey14, the metric key)."""
-    if s not in _kc:
-        try:
-            _kc[s] = Chem.MolToInchiKey(_taut.Canonicalize(Chem.MolFromSmiles(s)))[:14]
-        except Exception:
-            _kc[s] = None
-    return _kc[s]
+    return KF[s][0]
 
 
 def formula(s):
-    if s not in _fc:
-        try:
-            _fc[s] = CalcMolFormula(Chem.MolFromSmiles(s))
-        except Exception:
-            _fc[s] = None
-    return _fc[s]
+    return KF[s][1]
 
 
 C['formula'] = [formula(s) for s in C.smiles]
 C['taut_key'] = [taut_key(s) for s in C.smiles]
 truth_taut = {}
 for ik in SEL.ik14:
-    ks = {taut_key(s) for s in SPEC[ik].normalized_smiles.dropna().unique()}
+    ks = {taut_key(s) for s in truth_smis[ik]}
     truth_taut[ik] = sorted(k for k in ks if k)
 SEL['truth_taut'] = [';'.join(truth_taut[ik]) for ik in SEL.ik14]
 tmap = dict(zip(SEL.mid, SEL.ik14))
 C['is_truth_taut'] = [k is not None and k in truth_taut[tmap[m]] for m, k in zip(C.mid, C.taut_key)]
 C['is_truth'] = C.is_truth.astype(bool)
 keep_cols = ['mid', 'rank_fz', 'rank_prod', 'key', 'taut_key', 'is_truth', 'is_truth_taut', 'fz', 'prod', 'fz_rank',
-             'lsid', 'lpmid', 'lpatent', 'npbits', 'has_cid', 'part', 'formula', 'smiles', 'ik14']
+             'lsid', 'lpmid', 'lpatent', 'npbits', 'has_cid', 'part', 'formula', 'ice', 'smiles', 'ik14']
 C = C[[c for c in keep_cols if c in C.columns]]
 C.to_parquet(os.path.join(WORK, 'cands.parquet'), index=False)
 g = C.groupby('mid')
@@ -263,6 +305,8 @@ SEL.drop(columns=['_file']).to_parquet(os.path.join(WORK, 'mols.parquet'), index
 META['counts'].update(cand_rows=int(len(C)), cands_per_mol_mean=round(float(SEL.n_cands.mean()), 2),
                       truth_in_window=int(SEL.truth_in_window.sum()), truth_in_short=int(SEL.truth_in_short.sum()),
                       truth_in_top_fz=int(SEL.truth_in_top_fz.sum()), truth_in_top_prod=int(SEL.truth_in_top_prod.sum()),
+                      truth_in_depth_fz=int(C[C.rank_fz < DEPTH].groupby('mid').is_truth_taut.any().sum()),
+                      ice_cand_rows=int(C.ice.sum()),
                       dump_vs_taut_truth_rows_agree=int((C.is_truth == C.is_truth_taut).sum()),
                       taut_key_missing=int(C.taut_key.isna().sum()), formula_missing=int(C.formula.isna().sum()))
 log('candidates', len(C), '| per molecule', META['counts']['cands_per_mol_mean'], '| truth in top fz',
@@ -282,6 +326,7 @@ import fuse as ice_fuse
 sys.path.append(GL_PKG)
 import gl_fuse
 CANDS = {m: list(dict.fromkeys(sub.smiles)) for m, sub in C.groupby('mid', sort=False)}
+CANDS_ICE = {m: list(dict.fromkeys(sub.smiles)) for m, sub in C[C.ice].groupby('mid', sort=False)}
 frames, order = [], []
 for r in SEL.itertuples():
     sub = SPEC[r.ik14]
@@ -295,8 +340,13 @@ QD = pd.concat(frames, ignore_index=True)
 cands_by = {k: CANDS[m] for k, m in order}
 items_cov = [it for it in ice_fuse.build_ice_input(QD, cands_by, covered_only=True) if it['spectra']]
 items_all = [it for it in ice_fuse.build_ice_input(QD, cands_by, covered_only=False) if it['spectra']]
-META['counts'].update(items_cov=len(items_cov), items_all=len(items_all),
-                      mols_ice_covered=sum(1 for it in items_cov if '|' not in it['mid']))
+cands_ice = {k: CANDS_ICE[m] for k, m in order if m in CANDS_ICE}
+items_ice = [it for it in ice_fuse.build_ice_input(QD, cands_ice, covered_only=True) if it['spectra']]
+META['counts'].update(items_cov=len(items_cov), items_all=len(items_all), items_ice=len(items_ice),
+                      mols_ice_covered=sum(1 for it in items_ice if '|' not in it['mid']),
+                      ice_cands=sum(len(it['cands']) for it in items_ice if '|' not in it['mid']),
+                      gl_cands=sum(len(it['cands']) for it in items_cov if '|' not in it['mid']),
+                      e1_cands=sum(len(it['cands']) for it in items_all if '|' not in it['mid']))
 
 
 def simulator_rdkit_wheel(pkg):   # = c009 cell 6
@@ -336,7 +386,8 @@ def _claw_preseed_site(pkg, site):   # = c009 cell 19
 
 SITE = os.path.join(TMP, 'ice_site')
 _claw_preseed_site(ICE_PKG, SITE)
-log('runner input: items covered', len(items_cov), '| items all adducts', len(items_all),
+log('runner input: candidates ICE', META['counts']['ice_cands'], '| GL', META['counts']['gl_cands'], '| E1',
+    META['counts']['e1_cands'], '| items covered', len(items_cov), '| items all adducts', len(items_all),
     '| ICE-covered molecules', META['counts']['mols_ice_covered'])
 tick('inputs', t)
 
@@ -412,7 +463,7 @@ def _gl(pkg, b, name, items):
 
 
 def _ice(b):
-    return ice_fuse.run_ice(ICE_PKG, items_cov, workdir=os.path.join(TMP, 'ice_work'), device='cuda', budget_s=b,
+    return ice_fuse.run_ice(ICE_PKG, items_ice, workdir=os.path.join(TMP, 'ice_work'), device='cuda', budget_s=b,
                             site=SITE, extra_args=['--any-rdkit'], log=quiet_log)
 
 
@@ -425,7 +476,7 @@ run_model('e1', lambda b: _gl(E1_PKG, b, 'e1', items_all), 'gl_e1', os.path.join
           later=1)
 
 # %%
-# ICEBERG (production runner, positive [M+H]+ / [M+Na]+)
+# ICEBERG (production runner, positive [M+H]+ / [M+Na]+) on the 'ice' candidate subset
 run_model('ice', _ice, 'ice', os.path.join(TMP, 'ice_work', 'ice_out.json.meta.json'), later=0)
 
 # %%
