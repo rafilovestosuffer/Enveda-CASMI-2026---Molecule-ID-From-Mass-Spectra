@@ -12,6 +12,15 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 
 ---
 
+## Live 13 Oct ~06:40 Dhaka (00:40 UTC)
+
+- Submitted 13 Oct (by hand 00:27 UTC after the 00:04 run lost the network): child-016 (ref 57124343), child-015 (ref 57124357). Pending.
+- Queue for 14 Oct: child-017 (c016 + E1 in the PubChem reorder), then child-018 (c017 + E1 fallback on negative-only molecules). Both commit runs healthy, GATE PASS. Kaggle reports a 5/day cap; we keep 2.
+- Leak-free results: expA54 (clean E1, 2 seeds: 0.79 -> 0.92), expA55 (fwd_hold: ICE+GL+E1 cross +0.171 PC-list MRR; E1 +0.030 over c015 ordering).
+- rhrh running: fwd_hold_h180 (replication, shards 4-7), val_fold0np_{nospec_fs,dbdrop,lib}_e1 (NP three classes with e1.json; replay with EXP/EXP002/harness/replay_children.py). TPU dump h180 queued. Agent adding a depth-100 fwd_hold (recall: truth in window 97% vs top-25 70%).
+- Quota to Sat 17 Oct: Rafi ~4.9 GPU-h, rhrh ~9.5 after the val runs.
+- Scripts hardened: daily_submit skips already-submitted messages and retries the submissions read; queue_after_commit has AFTER=<slug>.
+
 ## Live 13 Oct ~01:00 Dhaka (12 Oct ~19:00 UTC) — both team accounts in use
 
 - Team merge confirmed on the official LB (rafiurrahman01,rhrhrhrhrh). CLAUDE.md "Most importantly" (Rafi, 12 Oct): use both accounts' GPUs. rhrh CLI = `scripts/kg_rhrh.sh` (reads the token file on Rafi's Desktop at runtime; never print or copy it).
