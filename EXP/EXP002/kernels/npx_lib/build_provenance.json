@@ -6,6 +6,6 @@
   "production_replay.py_sha256": "2c592b4de264dd61f75aafc0e14eb1bfb1cb81695bee1a54b367b7af75cc15ef",
   "kernel": "rafiurrahman01/enveda-exp002-npx-lib",
   "mask": "lib",
-  "smoke": true,
+  "smoke": false,
   "status": "BUILT_NOT_PUSHED"
 }
