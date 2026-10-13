@@ -20,6 +20,13 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 - Do NOT respond by turning fusion off or reviving c016 gate: both public failures remain binding. Prioritize source-calibrated final ranking on independent held-out data; do not select thresholds on this smoke. Oracle headroom is not measured deployable gain.
 - **Runtime hold:** dbdrop 5527 s (92.1 min), lib 1578 s, nospec 1408 s. Do not scale full NPX runs before profiling/caching preparation or otherwise meeting the iteration contract. Exact slow stage is not yet measured. Eleven bottleneck/panel tests passed. Queue unchanged: c020 only.
 
+## Live 14 Oct ~04:15 Dhaka (13 Oct 22:15 UTC) — Claude Code
+
+- **Rafi weekly GPU quota EXHAUSTED** (push refused: 30 h reached; the 0.6 h API reading earlier was wrong). Resets Sat 17 Oct 00:00 UTC. rhrh ~6.7 h left.
+- NPX full **lib** (rafiurrahman01 v2) COMPLETE: healthy (250/250 base & engine-2, E1 250, 3 short lists), replay all_equal. c009 = c015 = c020 = 0.9624; c021 −1 molecule. expA58.
+- NPX full **dbdrop** pushed on rhrh as `rhrhrhrhrh/enveda-exp002-npx-dbdrop` v2 (package tmp/npx_dbdrop_rhrh_full, E1 dataset swapped to rhrh copy). NPX full **nospec** not run (no quota) — push on Rafi after the Saturday reset.
+- Queue: child-020 only (14 Oct UTC). The push loop earlier stalled on the quota error; push_when_ready.sh retries only on session-cap, so quota errors loop silently — check `kaggle kernels push` output directly.
+
 ## Live 13 Oct ~21:30 Dhaka — Claude Code (NPX panel gate PASS, full runs launched)
 
 - rhrh npx-dbdrop smoke COMPLETE. `npx_panel_gate.py --smoke` on lib/nospec/dbdrop: **integrity_pass True** (`reports/val/npx_panel_integrity.json`): same 1,184-spectrum manifest (sha 3bc3fc55...), dbdrop purge 57,273 train rows + 250 engine-1 pool rows, 0 remaining, no leaks; channels healthy; local replay == kernel lists.
