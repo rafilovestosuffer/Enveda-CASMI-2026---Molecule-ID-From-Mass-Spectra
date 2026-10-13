@@ -12,10 +12,39 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 
 ---
 
+## Live 13 Oct ~17:40 Dhaka (11:40 UTC) — Claude Code
+
+- E1-lib validation COMPLETE (rhrh), e1.json covers 238 molecules (80 reach the PubChem merge). Production-cell replay, lib class with E1 (`reports/val/production_replay_lib_e1.json`): c009 0.8113; c015 = c020 = c021 = 0.8119, c020 vs c009 +0.0007 [0, +0.0021], 1 win / 0 losses. CI not entirely below 0 -> child-020's CLAUDE.md queue conditions all met (E1 12/12 in commit log, GATE PASS, lib safe).
+- **Queued child-020 alone for 14 Oct UTC.** Second slot intentionally unused: c021 is flat vs c020 on every final-list class (nospec +0.0005, dbdrop +0.000004, lib 0.000); the audit forbids a slot on PC-list gains alone.
+- c021 commit smoke COMPLETE and healthy (E1 12/12; single-pass fired 0 on the library-hit placeholder). Held.
+
+## Independent Codex audit — 13 Oct ~12:15 Dhaka
+
+Rafi requested a deep project/dataset/research review and concrete action toward gold. Read **`reports/GM_REVIEW_2026-10-13.md`** before new experiments. Goal remains OPEN.
+
+- Fresh official CLI: own **0.439**, rank **469**, field **3,186**, rank-16 gold line **0.451**. Two 13 Oct UTC submits already used. No submit made in this audit; queue unchanged.
+- **Validation contract defect:** fold0_np is catalogue-listed HOLD, not organizer NPX. All three cached classes have **0/250** organizer NPX overlap; lib shares only **8** identities with nospec/dbdrop. Lib has zero structures with timsTOF spectra; other masks have one. `reports/val/validation_contract_gm.json` contains aggregate audit. Do not call these paired timsTOF NPX masks.
+- **Replay defect:** old `fusion_core` replay misses production promotion, base-ICE-off, fuse80, metric fusion and consensus behavior. Cached upstream settings also differ (PC join 50, PC popularity 0). New `EXP/EXP002/harness/production_replay.py` executes the actual ranking cells, but explicitly remains conditional on those imperfect upstream caches.
+- **E1 integration defect:** c020's second PubChem within-formula pass drops E1 from the score and overwrites its isomer ordering. **child-021** skips that pass only with >=2 finite E1 scores; missing E1 keeps parent behavior. 23 tests passed. Built and pushed **v1 commit smoke** as **`rafiurrahman01/enveda-e1-single-pass-diagnostic`** (Kaggle title resolved to this actual slug); still RUNNING at this entry. No queue/submit.
+- c021 vs c020 HOLD-180 **PC-list** MRR: +0.02626 [0.01994,0.03314], +0.02870 [0.02171,0.03587] on two 1,200-molecule halves. **Final-list** conditional replay: nospec +0.00052 [−0.00041,+0.00202]; dbdrop +0.000004 [−0.000110,+0.000121]. **HOLD for submission: candidate-list gain mostly disappears downstream.** Lib E1 was still unavailable; lib equality is not evidence of E1 safety. Reports: `pc_singlepass_gm.json`, `production_replay_gm.json` under reports/val.
+- c020 commit now COMPLETE: E1 scored 12/12 smoke molecules, ICE/GL runner errors zero, CSV 400 matching unique IDs. `reports/val/enveda-exp002-c020-c015-e1pc`. Still not a public result. Team E1-lib kernel was still RUNNING.
+- Prepared **actual organizer NPX manifest**: `reports/val/npx_contract/{query_manifest.parquet,val_labels.csv,audit.json}`, 250 metric identities / 1,184 timsTOF spectra. Verified every stored identity belongs to the fold-safe checkpoint's `np` withheld set. All masks must use this same query manifest. Builder: `EXP/EXP002/harness/build_npx_manifest.py`. End-to-end candidate generation, metric-alias purges and pretrained-model exposure audits remain; no new MRR claimed.
+- Next: finish smoke/lib jobs; rebuild validation with production candidate settings and shared final-ranking logic; then decide single-pass E1 / depth. Do not revive c016's gate or use an unweighted three-class mean. Frozen files' SHA256 hashes unchanged. Use `.venv/Scripts/python.exe` (default Python lacks RDKit).
+
+## Live 13 Oct ~11:40 Dhaka (05:40 UTC)
+
+- Public, official CLI: child-015 ref 57124357 **0.439** (flat vs c009). child-016 ref 57124343 **0.415** (Δ −0.024). The learned PubChem-lead gate is a **kill**. It fired on the real test in the direction the nospec harness already warned about.
+- `reports/submit_queue.txt` is empty on purpose. child-017/018/019 include that gate; their lines are in `reports/submit_queue_killed_gate.txt`. The c012 knob ladder is in `reports/submit_queue_hold_knobs.txt`. The hourly `scripts/daily_submit.sh` must not submit either file.
+- Next submit is **child-020** (`EXP/EXP002/children/child-020`): c015 + E1 weight 1 in the PubChem reorder only, no gate. HOLD-180 cross-formula PubChem-list MRR vs ICE+GL: shards 0–3 **+0.030 [+0.023, +0.038]**; shards 4–7 **+0.045 [+0.037, +0.055]**. Queue only after the commit log prints `child-020 E1 molecules scored` and `submit_gate.py` passes.
+- Measured, not in child-020: E1 weight 2 vs 1 on the second half **+0.014 [+0.009, +0.020]**. Depth 100 with ICE only on the top 25, GL+E1 on the rest, weight 1: **+0.017 [+0.010, +0.025]** vs top-25 (1,000 molecules). Rebuild those on child-020 after its public score. Do not stack them into the same submit.
+- Best public remains c009 **0.439**. Gold line was 0.450. One public rank-1 is about 0.008.
+- CPU replay with the new `e1.json` dumps (`reports/val/replay_c020.json`): nospec child-020 **equals** child-015 (−0.0007 vs parent, CI entirely below 0 but smaller than one public molecule). dbdrop child-020 **+0.015 [+0.007, +0.025]** vs parent, about +0.003 over child-015. lib has no `e1.json` yet (`rhrhrhrhrh/enveda-exp002-val-fold0np-lib-e1` was still RUNNING). Do not queue child-020 until that lib replay is in and its CI is not entirely below 0. The three-class mean still ranks the killed gate first; ignore that mean.
+- child-020 v1 is pushed and was RUNNING: `rafiurrahman01/enveda-exp002-c020-c015-e1pc`. Commit smoke only. Not a leaderboard submit.
+
 ## Live 13 Oct ~06:40 Dhaka (00:40 UTC)
 
 - Submitted 13 Oct (by hand 00:27 UTC after the 00:04 run lost the network): child-016 (ref 57124343), child-015 (ref 57124357). Pending.
-- Queue for 14 Oct: child-017 (c016 + E1 in the PubChem reorder), then child-018 (c017 + E1 fallback on negative-only molecules). Both commit runs healthy, GATE PASS. Kaggle reports a 5/day cap; we keep 2.
+- Superseded by the 11:40 section: do not queue child-017/018. Their commit runs were healthy, and the gate inside them later scored public 0.415.
 - Leak-free results: expA54 (clean E1, 2 seeds: 0.79 -> 0.92), expA55 (fwd_hold: ICE+GL+E1 cross +0.171 PC-list MRR; E1 +0.030 over c015 ordering).
 - rhrh running: fwd_hold_h180 (replication, shards 4-7), val_fold0np_{nospec_fs,dbdrop,lib}_e1 (NP three classes with e1.json; replay with EXP/EXP002/harness/replay_children.py). TPU dump h180 queued. Agent adding a depth-100 fwd_hold (recall: truth in window 97% vs top-25 70%).
 - Quota to Sat 17 Oct: Rafi ~4.9 GPU-h, rhrh ~9.5 after the val runs.
