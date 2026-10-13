@@ -15,7 +15,7 @@ done
 for i in $(seq 1 72); do
   out=$($KG kernels push -p "$DIR" 2>&1 | tail -2)
   echo "$(date -u +%FT%TZ) push: $out"
-  case "$out" in *successfully*) exit 0 ;; esac
+  case "$out" in *successfully*) exit 0 ;; *"weekly GPU quota"*) echo "quota exhausted: not retrying"; exit 5 ;; esac
   sleep 600
 done
 exit 4
