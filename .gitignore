@@ -106,3 +106,7 @@ EXP/EXP002/ranker_rows/kernel_*/
 reports/.daily_submit.lock
 reports/.cli_err.txt
 teammate/*.zip
+
+# npx kernel outputs: everything but the aggregate npx_summary/ (lists, labels, logs carry SMILES)
+reports/val*/enveda-exp002-npx-*/*
+!reports/val*/enveda-exp002-npx-*/npx_summary/
