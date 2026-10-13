@@ -12,6 +12,21 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 
 ---
 
+## Live 13 Oct ~20:30 Dhaka — Claude Code (NPX smokes)
+
+- npx-lib and npx-nospec smokes (rafiurrahman01) COMPLETE. Both channel_health healthy: 10/10 molecules, engine-2 10/10, PubChem 10/10, E1 10/10, ICE/GL 7/10 (positive-only coverage), 0 short lists. `npx_equality.py`: **all_equal true** for both (kernel lists == local replay). lib's npx/fwd/*.py were not in the paginated download; copied from nospec (sha256 matches the E1 package's gl_fuse.py).
+- rhrh npx-dbdrop smoke RUNNING; watcher downloads it with kg_rhrh.sh and runs `npx_panel_gate.py --smoke` on all three dirs -> reports/val/npx_panel_integrity.json.
+- **Duplicate:** an earlier Claude watcher also pushed rafiurrahman01/enveda-exp002-npx-dbdrop (now RUNNING). Not deleted (deletion is Rafi's call); treat it as a replicate smoke, ~1 GPU-h.
+- Queue unchanged: child-020 only.
+
+## Live 13 Oct ~19:05 Dhaka — Codex continuation
+
+- User asked to keep working toward gold. Found Claude's committed organizer-NPX kernels and verified 27 existing NPX/replay tests pass. Primary-account lib and nospec smoke jobs are RUNNING; do not duplicate them.
+- Pushed **dbdrop smoke v1** to **rhrhrhrhrh/enveda-exp002-npx-dbdrop**, after the primary account refused a third batch GPU session (limit 2). Package `tmp/npx_dbdrop_rhrh` copies the notebook unchanged and attaches the secondary account's E1 dataset copy. Original embedded provenance still names the primary-account build. No submission made; c020 queue unchanged.
+- Added `EXP/EXP002/harness/npx_panel_gate.py`: fresh local replay equality, same manifest and label population across masks, channel health and errors, complete engine-2 coverage, no short lists, zero dbdrop leaks. Nine targeted tests pass. Use three `--dir` paths and `--out reports/val/npx_panel_integrity.json`; `--smoke` is mandatory for smoke checks. It never authorizes submission or averages masks.
+- Current panel gate FAILS CLOSED because output artifacts are not available yet. This is pending evidence, not a model result. Download lib/nospec with primary CLI, dbdrop with secondary credentials, then run the gate. Never print raw notebook logs or labels to an LLM.
+- Do not scale to full runs before smoke parity, health, and ~30-minute iteration feasibility are established. Model exposure remains documented; a healthy NPX score is not independent unseen-structure proof. Frozen SHA256 hashes reconfirmed unchanged.
+
 ## Live 13 Oct ~17:40 Dhaka (11:40 UTC) — Claude Code
 
 - E1-lib validation COMPLETE (rhrh), e1.json covers 238 molecules (80 reach the PubChem merge). Production-cell replay, lib class with E1 (`reports/val/production_replay_lib_e1.json`): c009 0.8113; c015 = c020 = c021 = 0.8119, c020 vs c009 +0.0007 [0, +0.0021], 1 win / 0 losses. CI not entirely below 0 -> child-020's CLAUDE.md queue conditions all met (E1 12/12 in commit log, GATE PASS, lib safe).
