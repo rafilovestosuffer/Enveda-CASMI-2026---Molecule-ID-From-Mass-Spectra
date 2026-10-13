@@ -1,0 +1,291 @@
+{
+  "integrity_pass": true,
+  "mode": "smoke",
+  "errors": [],
+  "submission_authorized": false,
+  "qualification": "Integrity only. Exposed channels remain diagnostic; smoke cannot establish gains. Review each mask separately, plus independent HOLD-180 evidence and submit_gate.py.",
+  "masks": {
+    "lib": {
+      "scores": {
+        "c009": {
+          "n": 10,
+          "mrr": 1.0,
+          "top1": 1.0,
+          "hit25": 1.0
+        },
+        "c015": {
+          "n": 10,
+          "mrr": 1.0,
+          "top1": 1.0,
+          "hit25": 1.0
+        },
+        "c020": {
+          "n": 10,
+          "mrr": 1.0,
+          "top1": 1.0,
+          "hit25": 1.0
+        },
+        "c021_singlepass": {
+          "n": 10,
+          "mrr": 1.0,
+          "top1": 1.0,
+          "hit25": 1.0
+        }
+      },
+      "paired": {
+        "c009_vs_c020": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "c015_vs_c020": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "c015_vs_c009": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "c020_vs_c009": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "c021_singlepass_vs_c020": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "c021_singlepass_vs_c009": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "exposed_channels": [
+        "engine-1 ranker",
+        "engine-1 feature families",
+        "engine-2 fingerprint models",
+        "engine-2 rankers (fitted in the run)",
+        "ICEBERG",
+        "GLACIER",
+        "GLACIER-E1",
+        "engine-1 pool training-structure tables"
+      ]
+    },
+    "nospec": {
+      "scores": {
+        "c009": {
+          "n": 10,
+          "mrr": 0.6833333333333333,
+          "top1": 0.4,
+          "hit25": 1.0
+        },
+        "c015": {
+          "n": 10,
+          "mrr": 0.6833333333333333,
+          "top1": 0.4,
+          "hit25": 1.0
+        },
+        "c020": {
+          "n": 10,
+          "mrr": 0.6833333333333333,
+          "top1": 0.4,
+          "hit25": 1.0
+        },
+        "c021_singlepass": {
+          "n": 10,
+          "mrr": 0.6833333333333333,
+          "top1": 0.4,
+          "hit25": 1.0
+        }
+      },
+      "paired": {
+        "c009_vs_c020": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "c015_vs_c020": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "c015_vs_c009": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "c020_vs_c009": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "c021_singlepass_vs_c020": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "c021_singlepass_vs_c009": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "exposed_channels": [
+        "engine-1 ranker",
+        "engine-1 feature families",
+        "engine-2 fingerprint models",
+        "engine-2 rankers (fitted in the run)",
+        "ICEBERG",
+        "GLACIER",
+        "GLACIER-E1",
+        "engine-1 pool training-structure tables"
+      ]
+    },
+    "dbdrop": {
+      "scores": {
+        "c009": {
+          "n": 10,
+          "mrr": 0.5128787878787878,
+          "top1": 0.2,
+          "hit25": 1.0
+        },
+        "c015": {
+          "n": 10,
+          "mrr": 0.5128787878787878,
+          "top1": 0.2,
+          "hit25": 1.0
+        },
+        "c020": {
+          "n": 10,
+          "mrr": 0.5128787878787878,
+          "top1": 0.2,
+          "hit25": 1.0
+        },
+        "c021_singlepass": {
+          "n": 10,
+          "mrr": 0.5128787878787878,
+          "top1": 0.2,
+          "hit25": 1.0
+        }
+      },
+      "paired": {
+        "c009_vs_c020": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "c015_vs_c020": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "c015_vs_c009": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "c020_vs_c009": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "c021_singlepass_vs_c020": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "c021_singlepass_vs_c009": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "exposed_channels": [
+        "engine-1 ranker",
+        "engine-1 feature families",
+        "engine-2 fingerprint models",
+        "engine-2 rankers (fitted in the run)",
+        "ICEBERG",
+        "GLACIER",
+        "GLACIER-E1",
+        "engine-1 pool training-structure tables"
+      ]
+    }
+  }
+}

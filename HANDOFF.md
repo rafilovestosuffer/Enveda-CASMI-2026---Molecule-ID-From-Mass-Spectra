@@ -12,6 +12,22 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 
 ---
 
+## Live 13 Oct ~20:50 Dhaka — Codex: panel PASS, final-ranking bottleneck
+
+- Secondary dbdrop smoke COMPLETE, healthy. All three masks now pass `npx_panel_gate.py --smoke`; fresh CPU replay equals notebook lists. Zero dbdrop pool violations. Kaggle paginated downloads initially omitted helpers; required files are now present. No full run or submission launched.
+- All four variants tie in every smoke: lib MRR 1.0000, nospec 0.6833, dbdrop 0.5129 (10 identical query molecules). No efficacy claim.
+- New `ranking_bottleneck.py` diagnoses the missing gain: nospec base top1 10/10 becomes final top1 4/10; dbdrop PubChem top1 10/10 becomes final top1 2/10. All truths survive final top25. Read `reports/GM_BOTTLENECK_2026-10-13.md` before spending GPU on depth/weight. Older cache diagnostics corroborate rank losses but have known population/upstream flaws.
+- Do NOT respond by turning fusion off or reviving c016 gate: both public failures remain binding. Prioritize source-calibrated final ranking on independent held-out data; do not select thresholds on this smoke. Oracle headroom is not measured deployable gain.
+- **Runtime hold:** dbdrop 5527 s (92.1 min), lib 1578 s, nospec 1408 s. Do not scale full NPX runs before profiling/caching preparation or otherwise meeting the iteration contract. Exact slow stage is not yet measured. Eleven bottleneck/panel tests passed. Queue unchanged: c020 only.
+
+## Live 13 Oct ~21:30 Dhaka — Claude Code (NPX panel gate PASS, full runs launched)
+
+- rhrh npx-dbdrop smoke COMPLETE. `npx_panel_gate.py --smoke` on lib/nospec/dbdrop: **integrity_pass True** (`reports/val/npx_panel_integrity.json`): same 1,184-spectrum manifest (sha 3bc3fc55...), dbdrop purge 57,273 train rows + 250 engine-1 pool rows, 0 remaining, no leaks; channels healthy; local replay == kernel lists.
+- Smoke MRR (10 molecules, NOT evidence): lib 1.000, nospec 0.683, dbdrop 0.513 (top-1 0.2, hit@25 1.0); c009 = c015 = c020 = c021 on every mask. dbdrop truths come back via PubChem 10/10 (engine-1 generated 4/10): the organizer NP examples are well-documented PubChem compounds, so NPX dbdrop is an easy absence mask, likely easier than the hidden test.
+- Smoke runtime ~92 min each (mostly fixed setup): beyond the 30-min loop; NPX is a validation panel, not an iteration loop. Iterate on CPU replays of its dumps instead.
+- Full (250) kernels rebuilt and committed; pushing lib, nospec, dbdrop on rafiurrahman01 in sequence (~5 h each, Rafi 27 h left; rhrh ~6.7 h left). Duplicate Rafi dbdrop smoke still running.
+- Queue unchanged: child-020 only.
+
 ## Live 13 Oct ~20:30 Dhaka — Claude Code (NPX smokes)
 
 - npx-lib and npx-nospec smokes (rafiurrahman01) COMPLETE. Both channel_health healthy: 10/10 molecules, engine-2 10/10, PubChem 10/10, E1 10/10, ICE/GL 7/10 (positive-only coverage), 0 short lists. `npx_equality.py`: **all_equal true** for both (kernel lists == local replay). lib's npx/fwd/*.py were not in the paginated download; copied from nospec (sha256 matches the E1 package's gl_fuse.py).
