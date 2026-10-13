@@ -13,10 +13,16 @@ LOCK=reports/.daily_submit.lock
 [ -e "$LOCK" ] && [ $(( $(date +%s) - $(stat -c %Y "$LOCK") )) -lt 3000 ] && exit 0
 touch "$LOCK"; trap 'rm -f "$LOCK"' EXIT
 today=$(date -u +%Y-%m-%d)
-n=$(timeout 120 kaggle competitions submissions -c $C --csv 2>reports/.cli_err.txt | $PY -c "
+n=""
+for try in 1 2 3; do   # mobile internet drops: retry before giving up for this hour
+  n=$(timeout 120 kaggle competitions submissions -c $C --csv 2>reports/.cli_err.txt | $PY -c "
 import sys, csv
-print(sum(1 for r in csv.DictReader(sys.stdin) if r.get('date', '').startswith('$today')))" 2>/dev/null)
-[ -z "$n" ] && { echo "$(date -u +%FT%TZ) could not read submissions"; exit 0; }
+rows = list(csv.DictReader(sys.stdin))
+print(sum(1 for r in rows if r.get('date', '').startswith('$today')) if rows else '')" 2>/dev/null)
+  [ -n "$n" ] && break
+  sleep 60
+done
+[ -z "$n" ] && { echo "$(date -u +%FT%TZ) could not read submissions (3 tries)"; exit 0; }
 while [ "$n" -lt 2 ] && [ -s "$Q" ]; do
   line=$(head -n 1 "$Q"); tail -n +2 "$Q" > "$Q.tmp" && mv "$Q.tmp" "$Q"
   IFS='|' read -r K V F M <<< "$line"
