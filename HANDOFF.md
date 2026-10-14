@@ -20,6 +20,13 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 - Do NOT respond by turning fusion off or reviving c016 gate: both public failures remain binding. Prioritize source-calibrated final ranking on independent held-out data; do not select thresholds on this smoke. Oracle headroom is not measured deployable gain.
 - **Runtime hold:** dbdrop 5527 s (92.1 min), lib 1578 s, nospec 1408 s. Do not scale full NPX runs before profiling/caching preparation or otherwise meeting the iteration contract. Exact slow stage is not yet measured. Eleven bottleneck/panel tests passed. Queue unchanged: c020 only.
 
+## Live 14 Oct ~13:30 Dhaka — Claude Code
+
+- Leaderboard 14 Oct 07:18 UTC: 3,252 teams; ours 0.439 rank 604; gold (rank 16) **0.453**; top-5% 0.441; top-10% 0.440; 323 teams at 0.440. child-020 (ref 57170996) pending.
+- **Submitter root cause found:** Windows task EnvedaDailySubmit had "No Start On Batteries" (power cuts / unplugged laptop) and last result -1073741510 (console closed). Fixed: AllowStartIfOnBattery, StartWhenAvailable, 1 h limit. Verify it fires on the next hour.
+- **child-022** = c020 + PubChem depth 100 (ranks 26-100 scored by GLACIER [M+H]+ and E1), NO gate; single change vs c020. Built `EXP/EXP002/kernels/c022_c020_pc100`; commit smoke pushed on **rhrh** (`rhrhrhrhrh/enveda-exp002-c022-c020-pc100`, E1 dataset swapped to rhrh copy; ~25 min GPU of rhrh's ~1.7 h). Not queued: queue only after the log shows `child-019 deep PubChem candidates` > 0 is not possible on the placeholder (library hits), so require E1 12/12, deep path ran without error, K=100 lists, GATE PASS; then decide against c020's public score.
+- Rafi GPU quota resets Sat 17 Oct 00:00 UTC.
+
 ## Live 14 Oct ~13:00 Dhaka (07:00 UTC) — Claude Code
 
 - **child-020 SUBMITTED 06:44 UTC by hand** (ref 57170996, pending; the hourly submitter had not sent it — check why before relying on it). 4 submissions remain today; none planned.
