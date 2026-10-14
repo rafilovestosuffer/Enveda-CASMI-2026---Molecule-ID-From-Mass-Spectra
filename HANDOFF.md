@@ -20,6 +20,13 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 - Do NOT respond by turning fusion off or reviving c016 gate: both public failures remain binding. Prioritize source-calibrated final ranking on independent held-out data; do not select thresholds on this smoke. Oracle headroom is not measured deployable gain.
 - **Runtime hold:** dbdrop 5527 s (92.1 min), lib 1578 s, nospec 1408 s. Do not scale full NPX runs before profiling/caching preparation or otherwise meeting the iteration contract. Exact slow stage is not yet measured. Eleven bottleneck/panel tests passed. Queue unchanged: c020 only.
 
+## Live 14 Oct ~13:00 Dhaka (07:00 UTC) — Claude Code
+
+- **child-020 SUBMITTED 06:44 UTC by hand** (ref 57170996, pending; the hourly submitter had not sent it — check why before relying on it). 4 submissions remain today; none planned.
+- NPX full **dbdrop** (rhrh) COMPLETE, healthy, replay all_equal (expA59): c009 0.4232, c015 0.4234, c020 0.4235, c021 0.4206 (1W/7L vs c020). Child-020 is neutral on both NPX masks (lib 0.9624 identical; dbdrop +0.0003). c021 stays held.
+- Caution recorded: on NPX dbdrop the PubChem list has the truth at rank 1 for 89% but the final list top-1 is 19.6%. Popularity-friendly mask (documented NPs); public showed PC-promotion hurts (c003 -0.034, c016 -0.024). Do not build a PC-lead child from NPX.
+- Compute: Rafi GPU quota exhausted until Sat 17 Oct 00:00 UTC; rhrh ~1.7 h left. No GPU job possible now. Next on reset: full NPX nospec (Rafi), then depth-100 / E1 weight 2 as single changes validated on untouched HOLD-180 shards.
+
 ## Live 14 Oct ~04:15 Dhaka (13 Oct 22:15 UTC) — Claude Code
 
 - **Rafi weekly GPU quota EXHAUSTED** (push refused: 30 h reached; the 0.6 h API reading earlier was wrong). Resets Sat 17 Oct 00:00 UTC. rhrh ~6.7 h left.
