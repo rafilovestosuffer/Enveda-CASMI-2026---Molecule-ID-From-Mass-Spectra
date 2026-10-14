@@ -20,6 +20,12 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 - Do NOT respond by turning fusion off or reviving c016 gate: both public failures remain binding. Prioritize source-calibrated final ranking on independent held-out data; do not select thresholds on this smoke. Oracle headroom is not measured deployable gain.
 - **Runtime hold:** dbdrop 5527 s (92.1 min), lib 1578 s, nospec 1408 s. Do not scale full NPX runs before profiling/caching preparation or otherwise meeting the iteration contract. Exact slow stage is not yet measured. Eleven bottleneck/panel tests passed. Queue unchanged: c020 only.
 
+## Live 14 Oct ~16:00 Dhaka — Claude Code
+
+- expA60: learned PubChem-list ranker FAILS the pre-set NPX clause (-0.168); no child. PubChem-ordering gains have not registered publicly (c015 flat); stop building PC-order children.
+- child-022 commit smoke COMPLETE on rhrh and healthy (E1 12/12, pc lists length 100, 400 valid rows, GATE PASS, 99.75% identical to c020 on the placeholder; deep path 0 candidates there because all 12 are library hits). It ran on the rhrh account, so it CANNOT be submitted from there (submits stay on rafiurrahman01). Rafi quota is exhausted until Sat 17 Oct 00:00 UTC: re-push `EXP/EXP002/kernels/c022_c020_pc100` on rafiurrahman01 after the reset, then submit. Parked line: `reports/submit_queue_hold_c022.txt` (not live).
+- child-020 (ref 57170996) still PENDING.
+
 ## Live 14 Oct ~13:30 Dhaka — Claude Code
 
 - Leaderboard 14 Oct 07:18 UTC: 3,252 teams; ours 0.439 rank 604; gold (rank 16) **0.453**; top-5% 0.441; top-10% 0.440; 323 teams at 0.440. child-020 (ref 57170996) pending.
