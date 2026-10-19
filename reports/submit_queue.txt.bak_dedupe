@@ -1,0 +1,11 @@
+enveda-exp002-c016-c015-gate|1|reports/val/enveda-exp002-c016-c015-gate/submission.csv|exp002 child-016 = c015 + learned PubChem-lead gate (LR, no f.z feats, t0.7); harness lib 0.000 nospec -0.004 dbdrop +0.024 vs c015
+enveda-exp002-c015-c009-pcreorder|1|reports/val/enveda-exp002-c015-c009-pcreorder/submission.csv|exp002 child-015 = c009 + cross-formula PubChem reorder z(fz)+z(ICE)+z(GL); harness dbdrop +0.011 [0.004,0.022] lib +0.002 nospec -0.001
+enveda-exp002-c016-c015-gate|1|reports/val/enveda-exp002-c016-c015-gate/submission.csv|exp002 child-016 = c015 + learned PubChem-lead gate (LR, no f.z feats, t0.7); harness lib 0.000 nospec -0.004 dbdrop +0.024 vs c015
+enveda-exp002-c012-c009-alpha0p85|1|reports/val/enveda-exp002-c012-c009-alpha0p85/submission.csv|exp002 child-012 one-knob on child-009: ALPHA 0.6->0.85
+enveda-exp002-c012-c009-alpha0p45|1|reports/val/enveda-exp002-c012-c009-alpha0p45/submission.csv|exp002 child-012 one-knob on child-009: ALPHA 0.6->0.45
+enveda-exp002-c012-c009-stau5p0|1|reports/val/enveda-exp002-c012-c009-stau5p0/submission.csv|exp002 child-012 one-knob on child-009: S_TAU 6.0->5.0 (PubChem rank-1 promotion)
+enveda-exp002-c012-c009-krr2p0|1|reports/val/enveda-exp002-c012-c009-krr2p0/submission.csv|exp002 child-012 one-knob on child-009: KRR 3->2
+enveda-exp002-c012-c009-stau7p5|1|reports/val/enveda-exp002-c012-c009-stau7p5/submission.csv|exp002 child-012 one-knob on child-009: S_TAU 6.0->7.5
+enveda-exp002-c012-c009-fusen120|1|reports/val/enveda-exp002-c012-c009-fusen120/submission.csv|exp002 child-012 one-knob on child-009: FUSE_N 80->120
+enveda-exp002-c012-c009-relpromo150p0|1|reports/val/enveda-exp002-c012-c009-relpromo150p0/submission.csv|exp002 child-012 one-knob on child-009: rel promote 250->150
+enveda-exp002-c012-c009-krr5p0|1|reports/val/enveda-exp002-c012-c009-krr5p0/submission.csv|exp002 child-012 one-knob on child-009: KRR 3->5

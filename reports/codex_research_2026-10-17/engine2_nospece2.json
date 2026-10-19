@@ -1,0 +1,152 @@
+{
+  "rdkit": "2026.03.3",
+  "overlay_sha256": "4e9e26abfa1c70911662b0b900f3a30a57a1e9710e1b0cab21a1f156b91181a3",
+  "training_authorized": false,
+  "submission_authorized": false,
+  "panels": [
+    {
+      "molecules": 250,
+      "baseline_mrr": 0.9397651515151515,
+      "overlay_mrr": 0.9358984848484848,
+      "counts": {
+        "engine2_truth_any_rank": 247,
+        "engine2_head_correct": 137,
+        "engine2_head_correct_final_head_wrong": 1,
+        "engine2_head_correct_below_rank2_or_absent": 0,
+        "changed_rows": 58,
+        "top1_changed": 0,
+        "new_truth_in_top25": 0,
+        "truth_lost_from_top25": 0
+      },
+      "tags": {
+        "same_as_rank1": 150,
+        "inserted": 58,
+        "already_rank2": 42
+      },
+      "paired": {
+        "n_queries": 250,
+        "n_identities": 250,
+        "delta": -0.0038666666666666667,
+        "ci95": [
+          -0.007200000000000001,
+          -0.0012
+        ],
+        "wins": 0,
+        "losses": 7
+      },
+      "strata": {
+        "engine2_truth_present": {
+          "n_queries": 247,
+          "n_identities": 247,
+          "delta": -0.003913630229419703,
+          "ci95": [
+            -0.007085020242914981,
+            -0.0012145748987854252
+          ],
+          "wins": 0,
+          "losses": 7
+        },
+        "engine2_truth_absent": {
+          "n_queries": 3,
+          "n_identities": 3,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "can_observe_engine2_rank2_rescue": false,
+      "panel": "codex-nospece2-v1",
+      "parent": "saved production_c020",
+      "list_sha256": "d69d8f443814fb07cceb109588f80537ea069e5357718c799a2c8136d021e94d",
+      "labels_sha256": "b348d688dd1682a581be8af7006644cc958adb4c89cef13cbc2264edd781f3ae",
+      "engine_sha256": "40772e3ff6c61e091ba0b5f2c0551003d2f7624a4cd5f58f150f4861d397bffd",
+      "limitation": "Conditional on supplied upstream database/scores and exposed NPX; not a paired end-to-end c025/c026 efficacy experiment. No model selection.",
+      "upstream_panel": {
+        "mask": "nospece2",
+        "smoke": false,
+        "healthy": true,
+        "build": {
+          "parent": "EXP/EXP002/kernels/c020_c015_e1pc/enveda-exp002-c020-c015-e1pc.ipynb",
+          "parent_sha256": "7d4322001452cea01cc296602ebd1b13e54e1f2debddf69dc91280bcf736894a",
+          "cells_sha256": "a88ab694606fa404a815bc6ded685b762963f2d4cd770061c9fa832b10af4797",
+          "npx_validation.py_sha256": "8eff1157c76ffc466651cfbdc06a60711e6a270bc85b06b6a49856a02c4d232a",
+          "production_replay.py_sha256": "9a94c7a7e994711739db19e1b53804f454bbedc6c55d5ce348ba56b348d9a09f",
+          "npx_nospece2.py_sha256": "dd8a607bed61c24f5bd4d2af0c26cbefa0b7134dfcb43b39e773b8975a1bdae4",
+          "kernel": "rafiurrahman01/enveda-exp002-npx-nospece2-ccby",
+          "bio_dataset": "sergiomalv/casmi-chebi-lmsd-structures"
+        },
+        "engine2_pool_complete": true,
+        "summary_sha256": "9fe7281cc721b9867ab82a686259de7f10c049c2cbc176e75ef711a50a982ddd",
+        "health_sha256": "d216b6842ae17c2bf57af1c98e0637236e3c476c9b6e217b1bc73206ae8cd73e"
+      },
+      "current_ranking": {
+        "molecules": 250,
+        "baseline_mrr": 0.9431071428571429,
+        "overlay_mrr": 0.9391071428571429,
+        "counts": {
+          "engine2_truth_any_rank": 247,
+          "engine2_head_correct": 137,
+          "engine2_head_correct_final_head_wrong": 1,
+          "engine2_head_correct_below_rank2_or_absent": 0,
+          "changed_rows": 58,
+          "top1_changed": 0,
+          "new_truth_in_top25": 0,
+          "truth_lost_from_top25": 0
+        },
+        "tags": {
+          "same_as_rank1": 150,
+          "inserted": 58,
+          "already_rank2": 42
+        },
+        "paired": {
+          "n_queries": 250,
+          "n_identities": 250,
+          "delta": -0.004,
+          "ci95": [
+            -0.007333333333333334,
+            -0.0013333333333333333
+          ],
+          "wins": 0,
+          "losses": 7
+        },
+        "strata": {
+          "engine2_truth_present": {
+            "n_queries": 247,
+            "n_identities": 247,
+            "delta": -0.004048582995951417,
+            "ci95": [
+              -0.007422402159244265,
+              -0.001349527665317139
+            ],
+            "wins": 0,
+            "losses": 7
+          },
+          "engine2_truth_absent": {
+            "n_queries": 3,
+            "n_identities": 3,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "losses": 0
+          }
+        },
+        "can_observe_engine2_rank2_rescue": false,
+        "base_notebook_sha256": "5b7d3968802d3b1bf5c35a75a31907fd0f8a9c3775f6a62e22b794aacc7970aa",
+        "saved_replay_equal": true,
+        "ranking": "actual c025 cells versus same cells plus actual c026 overlay",
+        "short_lists": 4,
+        "limitation": "Conditional on supplied upstream scores/database. Pool support does not establish rank-2 rescue opportunities; independent evaluation remains required."
+      }
+    }
+  ],
+  "panel_query_instances": 250,
+  "panel_unique_identities": 250,
+  "pooling_note": "No pooled efficacy estimate: masks reuse identities and hidden class weights are unknown."
+}

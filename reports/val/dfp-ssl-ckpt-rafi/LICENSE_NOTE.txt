@@ -1,0 +1,1 @@
+ssl_model.ckpt: DreaMS self-supervised weights, Bushuiev R. et al., Nat Biotechnol (2025); Zenodo 10997887 (CC BY 4.0), Hugging Face roman-bushuiev/DreaMS (MIT). Unmodified.

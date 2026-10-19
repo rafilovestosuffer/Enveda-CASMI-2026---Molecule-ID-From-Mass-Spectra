@@ -1,0 +1,56 @@
+{
+  "id": 19685145,
+  "metadata": {
+    "title": "FRIGID: Scaling Diffusion-Based Molecular Generation from Mass Spectra at Training and Inference Time",
+    "doi": "10.48550/arXiv.2604.16648",
+    "publication_date": "2026-04-21",
+    "access_right": "open",
+    "creators": [
+      {
+        "name": "Bohde, Montgomery",
+        "affiliation": "Texas A&M University",
+        "orcid": "0009-0007-7705-1219"
+      }
+    ],
+    "dates": [
+      {
+        "type": "submitted"
+      }
+    ],
+    "custom": {
+      "code:codeRepository": "https://github.com/coleygroup/FRIGID"
+    },
+    "resource_type": {
+      "title": "Model",
+      "type": "model"
+    },
+    "meeting": {
+      "title": "FRIGID: Scaling Diffusion-Based Molecular Generation from Mass Spectra at Training and Inference Time"
+    },
+    "license": {
+      "id": "cc-by-nc-4.0"
+    },
+    "relations": {
+      "version": [
+        {
+          "index": 0,
+          "is_last": true,
+          "parent": {
+            "pid_type": "recid",
+            "pid_value": "19685144"
+          }
+        }
+      ]
+    }
+  },
+  "files": [
+    {
+      "key": "frigid_pretrained_checkpoints.tar.gz",
+      "size": 2804076946,
+      "checksum": "md5:1059c193b5f3dd7034079076e943389b",
+      "links": {
+        "self": "https://zenodo.org/api/records/19685145/files/frigid_pretrained_checkpoints.tar.gz/content"
+      }
+    }
+  ]
+}

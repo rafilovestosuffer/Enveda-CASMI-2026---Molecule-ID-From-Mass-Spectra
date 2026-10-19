@@ -1,0 +1,368 @@
+{
+  "rdkit": "2026.03.3",
+  "overlay_sha256": "4e9e26abfa1c70911662b0b900f3a30a57a1e9710e1b0cab21a1f156b91181a3",
+  "training_authorized": false,
+  "submission_authorized": false,
+  "panels": [
+    {
+      "molecules": 250,
+      "baseline_mrr": 0.9623676691729324,
+      "overlay_mrr": 0.9623676691729324,
+      "counts": {
+        "engine2_truth_any_rank": 249,
+        "engine2_head_correct": 217,
+        "engine2_head_correct_final_head_wrong": 3,
+        "engine2_head_correct_below_rank2_or_absent": 0,
+        "changed_rows": 15,
+        "top1_changed": 0,
+        "new_truth_in_top25": 0,
+        "truth_lost_from_top25": 0
+      },
+      "tags": {
+        "same_as_rank1": 222,
+        "already_rank2": 13,
+        "inserted": 15
+      },
+      "paired": {
+        "n_queries": 250,
+        "n_identities": 250,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      },
+      "strata": {
+        "engine2_truth_present": {
+          "n_queries": 249,
+          "n_identities": 249,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "engine2_truth_absent": {
+          "n_queries": 1,
+          "n_identities": 1,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "can_observe_engine2_rank2_rescue": false,
+      "panel": "enveda-exp002-npx-lib-full",
+      "parent": "saved production_c020",
+      "list_sha256": "7b3352c59218b66ef9b14aff3c9726164c870864914155557b96be83c7f83b08",
+      "labels_sha256": "b348d688dd1682a581be8af7006644cc958adb4c89cef13cbc2264edd781f3ae",
+      "engine_sha256": "8b64c02a658b782bdbf647a93b9a68fb06d501f0d5ab1c00364a0e8119daaf36",
+      "limitation": "Old database and exposed NPX; not c025/c026 efficacy. No model selection.",
+      "current_ranking": {
+        "molecules": 250,
+        "baseline_mrr": 0.9623676691729324,
+        "overlay_mrr": 0.9623676691729324,
+        "counts": {
+          "engine2_truth_any_rank": 249,
+          "engine2_head_correct": 217,
+          "engine2_head_correct_final_head_wrong": 3,
+          "engine2_head_correct_below_rank2_or_absent": 0,
+          "changed_rows": 15,
+          "top1_changed": 0,
+          "new_truth_in_top25": 0,
+          "truth_lost_from_top25": 0
+        },
+        "tags": {
+          "same_as_rank1": 222,
+          "already_rank2": 13,
+          "inserted": 15
+        },
+        "paired": {
+          "n_queries": 250,
+          "n_identities": 250,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "strata": {
+          "engine2_truth_present": {
+            "n_queries": 249,
+            "n_identities": 249,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "losses": 0
+          },
+          "engine2_truth_absent": {
+            "n_queries": 1,
+            "n_identities": 1,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "losses": 0
+          }
+        },
+        "can_observe_engine2_rank2_rescue": false,
+        "base_notebook_sha256": "5b7d3968802d3b1bf5c35a75a31907fd0f8a9c3775f6a62e22b794aacc7970aa",
+        "saved_replay_equal": true,
+        "ranking": "actual c025 cells versus same cells plus actual c026 overlay",
+        "short_lists": 3,
+        "limitation": "Conditional on supplied upstream scores/database. Requires a CC BY dump and independent evaluation before any c025/c026 efficacy claim."
+      }
+    },
+    {
+      "molecules": 250,
+      "baseline_mrr": 0.4235204906204906,
+      "overlay_mrr": 0.4066252525252525,
+      "counts": {
+        "engine2_truth_any_rank": 0,
+        "engine2_head_correct": 0,
+        "engine2_head_correct_final_head_wrong": 0,
+        "engine2_head_correct_below_rank2_or_absent": 0,
+        "changed_rows": 105,
+        "top1_changed": 0,
+        "new_truth_in_top25": 0,
+        "truth_lost_from_top25": 0
+      },
+      "tags": {
+        "same_as_rank1": 104,
+        "already_rank2": 41,
+        "inserted": 105
+      },
+      "paired": {
+        "n_queries": 250,
+        "n_identities": 250,
+        "delta": -0.016895238095238095,
+        "ci95": [
+          -0.022924047619047618,
+          -0.011533095238095236
+        ],
+        "wins": 0,
+        "losses": 37
+      },
+      "strata": {
+        "engine2_truth_present": {
+          "n_queries": 0,
+          "n_identities": 0,
+          "delta": null,
+          "ci95": null,
+          "wins": 0,
+          "losses": 0
+        },
+        "engine2_truth_absent": {
+          "n_queries": 250,
+          "n_identities": 250,
+          "delta": -0.016895238095238095,
+          "ci95": [
+            -0.022924047619047618,
+            -0.011533095238095236
+          ],
+          "wins": 0,
+          "losses": 37
+        }
+      },
+      "can_observe_engine2_rank2_rescue": false,
+      "panel": "enveda-exp002-npx-dbdrop-full",
+      "parent": "saved production_c020",
+      "list_sha256": "8be048f3abb84c5461ef5c1e2b7da2366aea7a5123a6944fb28cd150121f7319",
+      "labels_sha256": "b348d688dd1682a581be8af7006644cc958adb4c89cef13cbc2264edd781f3ae",
+      "engine_sha256": "d8e9086750c354ea257a171b08a6662d66f503893097123db6472fbf127e92ab",
+      "limitation": "Old database and exposed NPX; not c025/c026 efficacy. No model selection.",
+      "current_ranking": {
+        "molecules": 250,
+        "baseline_mrr": 0.42355797979797977,
+        "overlay_mrr": 0.4066627417027417,
+        "counts": {
+          "engine2_truth_any_rank": 0,
+          "engine2_head_correct": 0,
+          "engine2_head_correct_final_head_wrong": 0,
+          "engine2_head_correct_below_rank2_or_absent": 0,
+          "changed_rows": 105,
+          "top1_changed": 0,
+          "new_truth_in_top25": 0,
+          "truth_lost_from_top25": 0
+        },
+        "tags": {
+          "same_as_rank1": 104,
+          "already_rank2": 41,
+          "inserted": 105
+        },
+        "paired": {
+          "n_queries": 250,
+          "n_identities": 250,
+          "delta": -0.016895238095238095,
+          "ci95": [
+            -0.022924047619047618,
+            -0.011533095238095236
+          ],
+          "wins": 0,
+          "losses": 37
+        },
+        "strata": {
+          "engine2_truth_present": {
+            "n_queries": 0,
+            "n_identities": 0,
+            "delta": null,
+            "ci95": null,
+            "wins": 0,
+            "losses": 0
+          },
+          "engine2_truth_absent": {
+            "n_queries": 250,
+            "n_identities": 250,
+            "delta": -0.016895238095238095,
+            "ci95": [
+              -0.022924047619047618,
+              -0.011533095238095236
+            ],
+            "wins": 0,
+            "losses": 37
+          }
+        },
+        "can_observe_engine2_rank2_rescue": false,
+        "base_notebook_sha256": "5b7d3968802d3b1bf5c35a75a31907fd0f8a9c3775f6a62e22b794aacc7970aa",
+        "saved_replay_equal": true,
+        "ranking": "actual c025 cells versus same cells plus actual c026 overlay",
+        "short_lists": 4,
+        "limitation": "Conditional on supplied upstream scores/database. Requires a CC BY dump and independent evaluation before any c025/c026 efficacy claim."
+      }
+    },
+    {
+      "molecules": 10,
+      "baseline_mrr": 0.6833333333333333,
+      "overlay_mrr": 0.6833333333333333,
+      "counts": {
+        "engine2_truth_any_rank": 0,
+        "engine2_head_correct": 0,
+        "engine2_head_correct_final_head_wrong": 0,
+        "engine2_head_correct_below_rank2_or_absent": 0,
+        "changed_rows": 2,
+        "top1_changed": 0,
+        "new_truth_in_top25": 0,
+        "truth_lost_from_top25": 0
+      },
+      "tags": {
+        "same_as_rank1": 5,
+        "already_rank2": 3,
+        "inserted": 2
+      },
+      "paired": {
+        "n_queries": 10,
+        "n_identities": 10,
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      },
+      "strata": {
+        "engine2_truth_present": {
+          "n_queries": 0,
+          "n_identities": 0,
+          "delta": null,
+          "ci95": null,
+          "wins": 0,
+          "losses": 0
+        },
+        "engine2_truth_absent": {
+          "n_queries": 10,
+          "n_identities": 10,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        }
+      },
+      "can_observe_engine2_rank2_rescue": false,
+      "panel": "enveda-exp002-npx-nospec",
+      "parent": "saved production_c020",
+      "list_sha256": "bf1e9d1308c1352f9069b617a1e8c9f728ce2e2c970134b0a755f15538bb5674",
+      "labels_sha256": "478eb627de0bc711d1bb75d7214584ea0c703eb28c2a437229455bf33539b183",
+      "engine_sha256": "c1823088422ebe84a6246dd420a23bdc098fa69214a76fcd272fe26b11fed124",
+      "limitation": "Old database and exposed NPX; not c025/c026 efficacy. No model selection.",
+      "current_ranking": {
+        "molecules": 10,
+        "baseline_mrr": 0.6833333333333333,
+        "overlay_mrr": 0.6833333333333333,
+        "counts": {
+          "engine2_truth_any_rank": 0,
+          "engine2_head_correct": 0,
+          "engine2_head_correct_final_head_wrong": 0,
+          "engine2_head_correct_below_rank2_or_absent": 0,
+          "changed_rows": 2,
+          "top1_changed": 0,
+          "new_truth_in_top25": 0,
+          "truth_lost_from_top25": 0
+        },
+        "tags": {
+          "same_as_rank1": 5,
+          "already_rank2": 3,
+          "inserted": 2
+        },
+        "paired": {
+          "n_queries": 10,
+          "n_identities": 10,
+          "delta": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "losses": 0
+        },
+        "strata": {
+          "engine2_truth_present": {
+            "n_queries": 0,
+            "n_identities": 0,
+            "delta": null,
+            "ci95": null,
+            "wins": 0,
+            "losses": 0
+          },
+          "engine2_truth_absent": {
+            "n_queries": 10,
+            "n_identities": 10,
+            "delta": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "losses": 0
+          }
+        },
+        "can_observe_engine2_rank2_rescue": false,
+        "base_notebook_sha256": "5b7d3968802d3b1bf5c35a75a31907fd0f8a9c3775f6a62e22b794aacc7970aa",
+        "saved_replay_equal": true,
+        "ranking": "actual c025 cells versus same cells plus actual c026 overlay",
+        "short_lists": 0,
+        "limitation": "Conditional on supplied upstream scores/database. Requires a CC BY dump and independent evaluation before any c025/c026 efficacy claim."
+      }
+    }
+  ],
+  "panel_query_instances": 510,
+  "panel_unique_identities": 250,
+  "pooling_note": "No pooled efficacy estimate: masks reuse identities and hidden class weights are unknown."
+}

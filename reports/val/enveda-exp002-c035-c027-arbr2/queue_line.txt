@@ -1,0 +1,1 @@
+rhrhrhrhrh/enveda-exp002-c035-c027-arbr2|1|reports/val/enveda-exp002-c035-c027-arbr2/submission.csv|exp002 child-035 = c027 + E1 scores (features only) + expA99 arbiter + expA100 rank-2 hedge; panels vs c027r: lib -0.001, nospece2 +0.014, dbdrop +0.268, class-3 +0.101 (same 250 NPX molecules: calibration)

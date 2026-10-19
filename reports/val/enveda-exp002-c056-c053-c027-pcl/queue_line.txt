@@ -1,0 +1,1 @@
+rhrhrhrhrh/enveda-exp002-c056-c053-c027-pcl|1|reports/val/enveda-exp002-c056-c053-c027-pcl/submission.csv|exp002 child-056 = c053-c027 + Ertl NP-likeness 0.25 in the PubChem-only list order, gates unchanged (D-2026-10-19-05/06); NP-likeness: RDKit Contrib NP_Score (Ertl et al.)

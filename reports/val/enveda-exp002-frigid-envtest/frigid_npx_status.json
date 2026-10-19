@@ -1,0 +1,26 @@
+{
+ "1_unpack": {
+  "ok": true,
+  "info": {
+   "untar_seconds": 112,
+   "checkpoints_linked": 0,
+   "versions": "3.10.22 2.6.0+cu124"
+  }
+ },
+ "3_dataset": {
+  "ok": true,
+  "info": {
+   "structures": 210,
+   "spectra_rows": 569,
+   "null_subformula": 0
+  }
+ },
+ "4_bench": {
+  "ok": true,
+  "info": {
+   "rc": 1,
+   "seconds": 248,
+   "aggregate": null
+  }
+ }
+}

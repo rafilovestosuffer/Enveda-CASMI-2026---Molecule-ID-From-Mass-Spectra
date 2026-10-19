@@ -1,0 +1,1 @@
+enveda-exp002-c029-c028-genr2|1|reports/val/enveda-exp002-c029-c028-genr2/submission.csv|exp002 child-029 = c028 + engine-1 generated top-1 inserted at final rank 2 (class-3 route); expA76 class-3 sim +0.024, NPX dbdrop +0.010, class-1 panels >= -0.0007; nospece2 gate passed

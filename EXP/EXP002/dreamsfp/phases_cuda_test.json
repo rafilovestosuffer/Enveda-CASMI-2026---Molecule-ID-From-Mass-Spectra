@@ -1,0 +1,4 @@
+[{"name": "cudatest", "device": "cuda", "nprocs": 0, "steps": 300, "bs": 32, "warm": 50, "log_every": 25,
+  "eval_every": 0, "eval_final": true, "eval_limit": 150, "eval_bs": 128, "workers": 4, "prefetch": 4, "max_minutes": 25,
+  "lr_backbone": 3e-5, "lr_head": 3e-4,
+  "baselines": {"A": "__FIND__casmi26-v3-models/fpnet_0.pt"}}]

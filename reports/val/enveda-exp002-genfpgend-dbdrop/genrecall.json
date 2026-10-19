@@ -1,0 +1,112 @@
+{
+ "mask": "dbdrop",
+ "configs": {
+  "D_parents30": {
+   "gen_n_analog": 30,
+   "gen_min_sim": 0.15,
+   "gen_max_per_parent": 60,
+   "gen_max_total": 600
+  },
+  "H_D_fp6": {
+   "gen_n_analog": 30,
+   "gen_min_sim": 0.15,
+   "gen_max_per_parent": 60,
+   "gen_max_total": 600,
+   "fp_k": 6,
+   "fp_max_total": 150
+  }
+ },
+ "results": [
+  {
+   "cfg": "A_production",
+   "seconds": 0,
+   "molecules": 250,
+   "gen_any": 160,
+   "truth_base": 89,
+   "truth_gen": 89,
+   "truth_gen_top1": 55,
+   "gen_top1": 66,
+   "gen_top1_wrong": 11,
+   "rank_hist": {
+    "2": 12,
+    "1": 55,
+    "3": 4,
+    "13": 1,
+    "10": 2,
+    "4": 5,
+    "7": 4,
+    "5": 4,
+    "9": 1,
+    "8": 1
+   },
+   "gen_n_mean": 11.22
+  },
+  {
+   "cfg": "D_parents30",
+   "seconds": 3938,
+   "molecules": 250,
+   "gen_any": 212,
+   "truth_base": 128,
+   "truth_gen": 128,
+   "truth_gen_top1": 80,
+   "gen_top1": 91,
+   "gen_top1_wrong": 11,
+   "rank_hist": {
+    "9": 4,
+    "1": 80,
+    "6": 6,
+    "14": 2,
+    "3": 7,
+    "2": 16,
+    "8": 2,
+    "4": 2,
+    "17": 1,
+    "15": 2,
+    "26": 1,
+    "5": 2,
+    "7": 3
+   },
+   "gen_n_mean": 19.62,
+   "fp_k": 0,
+   "fp_stats": {
+    "queries": 0,
+    "parents": 0,
+    "products": 0
+   }
+  },
+  {
+   "cfg": "H_D_fp6",
+   "seconds": 5109,
+   "molecules": 250,
+   "gen_any": 242,
+   "truth_base": 142,
+   "truth_gen": 142,
+   "truth_gen_top1": 81,
+   "gen_top1": 96,
+   "gen_top1_wrong": 15,
+   "rank_hist": {
+    "10": 4,
+    "1": 81,
+    "3": 11,
+    "6": 3,
+    "9": 4,
+    "2": 22,
+    "11": 1,
+    "26": 2,
+    "4": 2,
+    "15": 3,
+    "5": 3,
+    "18": 2,
+    "7": 3,
+    "8": 1
+   },
+   "gen_n_mean": 25.64,
+   "fp_k": 6,
+   "fp_stats": {
+    "queries": 250,
+    "parents": 1343,
+    "products": 7947
+   }
+  }
+ ]
+}

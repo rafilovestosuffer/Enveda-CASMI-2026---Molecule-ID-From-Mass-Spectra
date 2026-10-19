@@ -1,0 +1,13 @@
+{
+  "files": {
+    "EXP/EXP002/harness/engine2_support_audit.py": "2341a0b1987169f0fbd09c1216413897af001d1faa76502a22ededc7835b0350",
+    "tests/test_engine2_support_audit.py": "7dae5723ab24c2aeeb8f73c69151c25880054e2165876ba214df7da9d7ccaeb8",
+    "splits/FROZEN": "afaf8f63a836931567de2a72c1b7839d168438a38374535de1e97255c5e356f0",
+    "splits/cv_v1.json": "100a54eecdf834fba19210b947032b148b997a4768c8d66ef13592ed6d642950",
+    "reports/codex_research_2026-10-16/engine2_support.json": "b5b5667bea874fcee377099b9590c9a891428ee57ae8186b0e48ff4c409ce3e0",
+    "reports/codex_research_2026-10-16/current_ranking_full.json": "3a9416848e6273a0aca05436f8c5c8205ca8a92e340094c81492fa5cda0d4c93"
+  },
+  "tests": "37 passed, 1 skipped",
+  "new_gpu_jobs": 0,
+  "new_submissions": 0
+}

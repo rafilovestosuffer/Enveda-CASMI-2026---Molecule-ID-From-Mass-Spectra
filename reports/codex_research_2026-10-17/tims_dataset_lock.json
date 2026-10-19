@@ -1,0 +1,24 @@
+{
+  "dataset_sources": [
+    "ahmedberatozer/casmi26-fpnet-full1/1",
+    "ahmedberatozer/casmi26-glacier/1",
+    "ahmedberatozer/casmi26-iceberg/1",
+    "ahmedberatozer/casmi26-pubchem-tier/1",
+    "ahmedberatozer/casmi26-v2-pool/1",
+    "ahmedberatozer/casmi26-v3-models/4",
+    "ahmedberatozer/casmi26-v4b-models/4",
+    "dmitriigluzdov/casmi26-fold-safe-fpnet/1",
+    "dmitriigluzdov/casmi26-pubchem-popularity-prior/6",
+    "eveliaveldrine/rdkit-wheels/3",
+    "hengck23/hengck23-dreams-enveda-casmi26/2",
+    "megayak/casmi26-simulated-ranker-rows/4",
+    "metric/rdkit-2026-3-3-wheel/1",
+    "prvsiyan/casmi26-fp-models-v2/1",
+    "prvsiyan/casmi26-ranker-features/6",
+    "prvsiyan/coconut-casmi26-candidates/2",
+    "rafiurrahman01/enveda-glacier-ft/1",
+    "sergiomalv/casmi-chebi-lmsd-structures/1"
+  ],
+  "captured_utc": "2026-10-17T15:44:27.735655+00:00",
+  "method": "official kaggle datasets status CLI"
+}

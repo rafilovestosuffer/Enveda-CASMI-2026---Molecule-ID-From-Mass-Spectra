@@ -1,0 +1,156 @@
+{
+ "mask": "dbdrop",
+ "configs": {
+  "B_parents12": {
+   "gen_n_analog": 12,
+   "gen_min_sim": 0.25,
+   "gen_max_total": 300
+  },
+  "F_B_fp6": {
+   "gen_n_analog": 12,
+   "gen_min_sim": 0.25,
+   "gen_max_total": 300,
+   "fp_k": 6,
+   "fp_max_total": 150
+  },
+  "G_B_fp12": {
+   "gen_n_analog": 12,
+   "gen_min_sim": 0.25,
+   "gen_max_total": 300,
+   "fp_k": 12,
+   "fp_max_total": 300
+  }
+ },
+ "results": [
+  {
+   "cfg": "A_production",
+   "seconds": 0,
+   "molecules": 250,
+   "gen_any": 160,
+   "truth_base": 89,
+   "truth_gen": 89,
+   "truth_gen_top1": 55,
+   "gen_top1": 66,
+   "gen_top1_wrong": 11,
+   "rank_hist": {
+    "2": 12,
+    "1": 55,
+    "3": 4,
+    "13": 1,
+    "10": 2,
+    "4": 5,
+    "7": 4,
+    "5": 3,
+    "9": 1,
+    "8": 1,
+    "6": 1
+   },
+   "gen_n_mean": 11.22
+  },
+  {
+   "cfg": "B_parents12",
+   "seconds": 2509,
+   "molecules": 250,
+   "gen_any": 179,
+   "truth_base": 110,
+   "truth_gen": 110,
+   "truth_gen_top1": 68,
+   "gen_top1": 81,
+   "gen_top1_wrong": 13,
+   "rank_hist": {
+    "6": 3,
+    "2": 15,
+    "1": 68,
+    "3": 5,
+    "10": 4,
+    "14": 1,
+    "4": 5,
+    "25": 1,
+    "20": 1,
+    "7": 2,
+    "12": 1,
+    "5": 1,
+    "9": 3
+   },
+   "gen_n_mean": 14.22,
+   "fp_k": 0,
+   "fp_stats": {
+    "queries": 0,
+    "parents": 0,
+    "products": 0
+   }
+  },
+  {
+   "cfg": "F_B_fp6",
+   "seconds": 3905,
+   "molecules": 250,
+   "gen_any": 234,
+   "truth_base": 133,
+   "truth_gen": 133,
+   "truth_gen_top1": 74,
+   "gen_top1": 87,
+   "gen_top1_wrong": 13,
+   "rank_hist": {
+    "11": 2,
+    "1": 74,
+    "2": 23,
+    "3": 9,
+    "7": 4,
+    "9": 2,
+    "26": 5,
+    "4": 4,
+    "10": 2,
+    "18": 1,
+    "15": 1,
+    "5": 2,
+    "13": 1,
+    "6": 1,
+    "8": 1,
+    "17": 1
+   },
+   "gen_n_mean": 22.39,
+   "fp_k": 6,
+   "fp_stats": {
+    "queries": 250,
+    "parents": 1396,
+    "products": 9011
+   }
+  },
+  {
+   "cfg": "G_B_fp12",
+   "seconds": 4746,
+   "molecules": 250,
+   "gen_any": 243,
+   "truth_base": 140,
+   "truth_gen": 140,
+   "truth_gen_top1": 73,
+   "gen_top1": 87,
+   "gen_top1_wrong": 14,
+   "rank_hist": {
+    "10": 1,
+    "1": 73,
+    "2": 23,
+    "3": 9,
+    "6": 2,
+    "9": 3,
+    "26": 9,
+    "7": 3,
+    "4": 4,
+    "12": 3,
+    "11": 2,
+    "18": 3,
+    "5": 2,
+    "13": 1,
+    "8": 1,
+    "17": 1
+   },
+   "gen_n_mean": 25.38,
+   "fp_k": 12,
+   "fp_stats": {
+    "queries": 250,
+    "parents": 2830,
+    "products": 17304
+   }
+  }
+ ]
+}

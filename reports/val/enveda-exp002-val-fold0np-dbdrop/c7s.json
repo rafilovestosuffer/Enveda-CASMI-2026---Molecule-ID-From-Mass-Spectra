@@ -1,0 +1,611 @@
+{
+ "mode": "stages",
+ "mix": {},
+ "variants": [
+  {
+   "name": "c007",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95
+   }
+  },
+  {
+   "name": "FUSE_SKIP_LIB 0.95",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "FUSE_SKIP_LIB": 0.95
+   }
+  },
+  {
+   "name": "FUSE_SKIP_LIB 0.98",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "FUSE_SKIP_LIB": 0.98
+   }
+  },
+  {
+   "name": "POP_LIB_OFF",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "POP_LIB_OFF": true
+   }
+  },
+  {
+   "name": "POP_MU 0.25",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95
+   }
+  },
+  {
+   "name": "POP_MU 0.05",
+   "cfg": {
+    "POP_MU": 0.05,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95
+   }
+  },
+  {
+   "name": "alpha 0.8",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.8,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95
+   }
+  },
+  {
+   "name": "alpha 0.4",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.4,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95
+   }
+  },
+  {
+   "name": "KRR 1",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "FUSE_KRR": 1.0
+   }
+  },
+  {
+   "name": "KRR 6",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "FUSE_KRR": 6.0
+   }
+  },
+  {
+   "name": "FUSE_N 80",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "FUSE_N": 80
+   }
+  },
+  {
+   "name": "FUSE_ENG_K 20",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "FUSE_ENG_K": 20
+   }
+  },
+  {
+   "name": "ICE 0.5",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "ICE_LAM": 0.5
+   }
+  },
+  {
+   "name": "GL 0.5",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "GL_LAM": 0.5
+   }
+  },
+  {
+   "name": "GL 1.5",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "GL_LAM": 1.5
+   }
+  },
+  {
+   "name": "POST_GL 0",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "POST_GL_LAM": 0.0
+   }
+  },
+  {
+   "name": "POST_GL 0.5",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "POST_GL_LAM": 0.5
+   }
+  },
+  {
+   "name": "FRAG 0.25 gap",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.25,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "FRAG_MODE": "gap"
+   }
+  },
+  {
+   "name": "TOPN 40",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "TOPN": 40
+   }
+  },
+  {
+   "name": "TOPN 100",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "TOPN": 100
+   }
+  },
+  {
+   "name": "LIB_TAU 0.85",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "LIB_TAU": 0.85
+   }
+  },
+  {
+   "name": "LIB_TAU 0.95",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95,
+    "LIB_TAU": 0.95
+   }
+  }
+ ],
+ "rows": [
+  {
+   "variant": "c007",
+   "dbdrop": {
+    "mrr25": 0.0835,
+    "top1": 0.0082,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "FUSE_SKIP_LIB 0.95",
+   "dbdrop": {
+    "mrr25": 0.0835,
+    "top1": 0.0082,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "FUSE_SKIP_LIB 0.98",
+   "dbdrop": {
+    "mrr25": 0.0835,
+    "top1": 0.0082,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "POP_LIB_OFF",
+   "dbdrop": {
+    "mrr25": 0.0835,
+    "top1": 0.0082,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "POP_MU 0.25",
+   "dbdrop": {
+    "mrr25": 0.0839,
+    "top1": 0.0082,
+    "delta": 0.0004,
+    "ci": [
+     -0.0009,
+     0.002
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "POP_MU 0.05",
+   "dbdrop": {
+    "mrr25": 0.0849,
+    "top1": 0.0082,
+    "delta": 0.0014,
+    "ci": [
+     -0.0001,
+     0.0035
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "alpha 0.8",
+   "dbdrop": {
+    "mrr25": 0.0799,
+    "top1": 0.0082,
+    "delta": -0.0036,
+    "ci": [
+     -0.0059,
+     -0.0014
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "alpha 0.4",
+   "dbdrop": {
+    "mrr25": 0.0876,
+    "top1": 0.0082,
+    "delta": 0.0041,
+    "ci": [
+     0.0018,
+     0.0065
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "KRR 1",
+   "dbdrop": {
+    "mrr25": 0.0841,
+    "top1": 0.0082,
+    "delta": 0.0006,
+    "ci": [
+     -0.002,
+     0.0033
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "KRR 6",
+   "dbdrop": {
+    "mrr25": 0.0877,
+    "top1": 0.0123,
+    "delta": 0.0042,
+    "ci": [
+     0.0006,
+     0.0092
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "FUSE_N 80",
+   "dbdrop": {
+    "mrr25": 0.0837,
+    "top1": 0.0082,
+    "delta": 0.0002,
+    "ci": [
+     -0.0019,
+     0.0021
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "FUSE_ENG_K 20",
+   "dbdrop": {
+    "mrr25": 0.0843,
+    "top1": 0.0082,
+    "delta": 0.0008,
+    "ci": [
+     0.0,
+     0.0022
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "ICE 0.5",
+   "dbdrop": {
+    "mrr25": 0.0839,
+    "top1": 0.0082,
+    "delta": 0.0004,
+    "ci": [
+     -0.0019,
+     0.003
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "GL 0.5",
+   "dbdrop": {
+    "mrr25": 0.0752,
+    "top1": 0.0041,
+    "delta": -0.0083,
+    "ci": [
+     -0.0154,
+     -0.002
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "GL 1.5",
+   "dbdrop": {
+    "mrr25": 0.0934,
+    "top1": 0.0123,
+    "delta": 0.0099,
+    "ci": [
+     0.0038,
+     0.0168
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "POST_GL 0",
+   "dbdrop": {
+    "mrr25": 0.0535,
+    "top1": 0.0,
+    "delta": -0.03,
+    "ci": [
+     -0.0436,
+     -0.0186
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "POST_GL 0.5",
+   "dbdrop": {
+    "mrr25": 0.0723,
+    "top1": 0.0041,
+    "delta": -0.0112,
+    "ci": [
+     -0.0178,
+     -0.0054
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "FRAG 0.25 gap",
+   "dbdrop": {
+    "mrr25": 0.0834,
+    "top1": 0.0082,
+    "delta": -0.0001,
+    "ci": [
+     -0.0013,
+     0.0011
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "TOPN 40",
+   "dbdrop": {
+    "mrr25": 0.0836,
+    "top1": 0.0082,
+    "delta": 0.0001,
+    "ci": [
+     -0.0005,
+     0.0007
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "TOPN 100",
+   "dbdrop": {
+    "mrr25": 0.0835,
+    "top1": 0.0082,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "LIB_TAU 0.85",
+   "dbdrop": {
+    "mrr25": 0.0798,
+    "top1": 0.0082,
+    "delta": -0.0037,
+    "ci": [
+     -0.0072,
+     -0.0007
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "LIB_TAU 0.95",
+   "dbdrop": {
+    "mrr25": 0.0853,
+    "top1": 0.0082,
+    "delta": 0.0018,
+    "ci": [
+     0.0002,
+     0.0039
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  }
+ ],
+ "decision": {
+  "variant": "GL 1.5",
+  "mask": "dbdrop",
+  "mrr25": 0.0934,
+  "top1": 0.0123,
+  "delta": 0.0099,
+  "ci": [
+   0.0038,
+   0.0168
+  ],
+  "kernel": null,
+  "action": "hold",
+  "reason": "best variant has no built kernel; do not submit the reference again"
+ }
+}

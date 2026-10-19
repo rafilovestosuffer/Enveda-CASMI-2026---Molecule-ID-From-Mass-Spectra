@@ -1,0 +1,4 @@
+[{"name": "dfp_v2_r1i", "device": "xla", "nprocs": 0, "steps": 12000, "bs": 64, "seed": 12, "cond_instr": true,
+  "lr_backbone": 6e-5, "lr_head": 6e-4, "warm": 600, "lr_end": 0.05,
+  "log_every": 100, "eval_every": 2000, "eval_final": true, "workers": 5, "prefetch": 4, "max_minutes": 400,
+  "baselines": {"A": "__FIND__casmi26-v3-models/fpnet_0.pt", "B": "__FIND__casmi26-v3-models/fpnet_1.pt"}}]

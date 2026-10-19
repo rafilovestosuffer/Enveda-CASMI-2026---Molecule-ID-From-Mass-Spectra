@@ -1,0 +1,104 @@
+{
+ "rule": "expA86 analysis (docstring); counts only",
+ "molecules_with_parent": 193,
+ "no_analog_dump": 0,
+ "recovered": {
+  "A": 70,
+  "B": 3,
+  "deep": 3,
+  "absent": 9,
+  "D": 4
+ },
+ "missed": {
+  "B": 20,
+  "absent": 45,
+  "deep": 23,
+  "D": 15,
+  "A": 1
+ },
+ "product_cap": {
+  "recovered": {
+   "truth_index_lt_60": 80
+  },
+  "missed": {
+   "truth_index_lt_60": 56,
+   "truth_index_ge_60": 3
+  }
+ },
+ "sanity_recovered_in_A": 0.787,
+ "sanity_ok": false,
+ "fp_parents": {
+  "fz": {
+   "recovered": {
+    "<6": 30,
+    "<30": 18,
+    "<200": 6,
+    "<100": 17,
+    "absent": 9,
+    "<12": 9
+   },
+   "missed": {
+    "absent": 23,
+    "<6": 27,
+    "<100": 19,
+    "<12": 10,
+    "<30": 19,
+    "<200": 6
+   },
+   "union_spectral12_or_fp_topk": {
+    "6": {
+     "missed": 39,
+     "recovered": 77
+    },
+    "12": {
+     "missed": 47,
+     "recovered": 79
+    },
+    "30": {
+     "missed": 62,
+     "recovered": 83
+    },
+    "100": {
+     "missed": 79,
+     "recovered": 86
+    }
+   }
+  },
+  "ptan": {
+   "recovered": {
+    "<100": 9,
+    "absent": 65,
+    "<200": 9,
+    "<30": 3,
+    "<12": 1,
+    "<6": 2
+   },
+   "missed": {
+    "<30": 2,
+    "absent": 81,
+    "<200": 9,
+    "<100": 9,
+    "<6": 1,
+    "<12": 2
+   },
+   "union_spectral12_or_fp_topk": {
+    "6": {
+     "missed": 22,
+     "recovered": 73
+    },
+    "12": {
+     "missed": 22,
+     "recovered": 73
+    },
+    "30": {
+     "missed": 22,
+     "recovered": 73
+    },
+    "100": {
+     "missed": 28,
+     "recovered": 73
+    }
+   }
+  }
+ }
+}

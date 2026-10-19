@@ -1,0 +1,8 @@
+               ok_F   ok_P   ok_E  ok_G   ok_C  rr_final
+cls                                                     
+class3        0.076  0.208  0.000  0.22  0.000     0.152
+dbdrop        0.252  0.464  0.000  0.22  0.912     0.445
+lib           0.847  0.837  0.798  0.00  0.000     0.882
+nospec_blind  0.389  0.750  0.000  0.00  0.000     0.552
+nospece2      0.880  0.944  0.548  0.00  0.000     0.920
+rows 1485 -> C:\Users\Rafi\Desktop\ENVEDA-CASMI\tmp\arbiter\heads.parquet

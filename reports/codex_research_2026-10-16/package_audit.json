@@ -1,0 +1,29 @@
+{
+  "packages": [
+    {
+      "kernel": "rafiurrahman01/enveda-exp002-codex-class3-hold-smoke",
+      "smoke": true,
+      "notebook_sha256": "3eb94997aa4a81b77abbf204ca16c48b51b119e2855eac3446c94a2c781f89a2",
+      "private": true,
+      "internet": false,
+      "status": "BUILT_NOT_PUSHED",
+      "ranking_cells_unchanged": true
+    },
+    {
+      "kernel": "rafiurrahman01/enveda-exp002-codex-class3-hold-full",
+      "smoke": false,
+      "notebook_sha256": "8958e94439c89d30bf240ce8ae38958f2d34f1e968fbc7610a961ac27f78e2aa",
+      "private": true,
+      "internet": false,
+      "status": "BUILT_NOT_PUSHED",
+      "ranking_cells_unchanged": true
+    }
+  ],
+  "focused_tests": 22,
+  "frozen_sha256": {
+    "splits/FROZEN": "afaf8f63a836931567de2a72c1b7839d168438a38374535de1e97255c5e356f0",
+    "splits/cv_v1.json": "100a54eecdf834fba19210b947032b148b997a4768c8d66ef13592ed6d642950"
+  },
+  "official_best": 0.45,
+  "new_public_score": false
+}

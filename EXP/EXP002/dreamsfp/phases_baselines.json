@@ -1,0 +1,2 @@
+[{"name": "base_ab", "device": "cpu", "baseline_only": true, "workers": 1, "eval_extra": true,
+  "baselines": {"A": "__FIND__casmi26-v3-models/fpnet_0.pt", "B": "__FIND__casmi26-v3-models/fpnet_1.pt"}}]

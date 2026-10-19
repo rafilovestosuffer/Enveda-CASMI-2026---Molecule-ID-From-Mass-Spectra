@@ -1,0 +1,1 @@
+enveda-exp002-probe-pcdemote-c027-top1|1|reports/val/enveda-exp002-probe-pcdemote-c027-top1/submission.csv|exp002 PROBE pcdemote-c027: child-027 top-1, but a PubChem-only top-1 is replaced by the first pool/generated candidate; one candidate; compare with probe final-c027; NOT a final pick

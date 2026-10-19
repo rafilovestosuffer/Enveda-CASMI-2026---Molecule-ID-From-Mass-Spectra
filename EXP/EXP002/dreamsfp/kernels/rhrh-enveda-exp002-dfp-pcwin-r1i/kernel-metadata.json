@@ -1,0 +1,24 @@
+{
+  "id": "rhrhrhrhrh/enveda-exp002-dfp-pcwin-r1i",
+  "title": "enveda exp002 dfp pcwin r1i",
+  "code_file": "enveda_exp002_dfp_pcwin_r1i.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "ahmedberatozer/casmi26-training-code",
+    "ahmedberatozer/casmi26-spec-cache",
+    "ahmedberatozer/casmi26-v2-pool",
+    "ahmedberatozer/casmi26-v3-models",
+    "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+    "ahmedberatozer/casmi26-pubchem-tier"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "rhrhrhrhrh/enveda-exp002-dfp-v2-r1i"
+  ],
+  "model_sources": []
+}

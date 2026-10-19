@@ -1,0 +1,20 @@
+{
+  "parent": "EXP/EXP002/kernels/c020_c015_e1pc/enveda-exp002-c020-c015-e1pc.ipynb",
+  "parent_sha256": "7d4322001452cea01cc296602ebd1b13e54e1f2debddf69dc91280bcf736894a",
+  "cells_sha256": "a88ab694606fa404a815bc6ded685b762963f2d4cd770061c9fa832b10af4797",
+  "npx_validation.py_sha256": "8eff1157c76ffc466651cfbdc06a60711e6a270bc85b06b6a49856a02c4d232a",
+  "production_replay.py_sha256": "9a94c7a7e994711739db19e1b53804f454bbedc6c55d5ce348ba56b348d9a09f",
+  "kernel": "rafiurrahman01/enveda-exp002-npx-dbdrop-genG",
+  "gencfg": "G",
+  "gencfg_kwargs": {
+    "gen_n_analog": 12,
+    "gen_min_sim": 0.25,
+    "gen_max_total": 300,
+    "fp_k": 12,
+    "fp_max_total": 300
+  },
+  "mask": "dbdrop",
+  "smoke": false,
+  "bio_dataset": "prvsiyan/chebi-lipidmaps-casmi26",
+  "status": "BUILT_NOT_PUSHED"
+}

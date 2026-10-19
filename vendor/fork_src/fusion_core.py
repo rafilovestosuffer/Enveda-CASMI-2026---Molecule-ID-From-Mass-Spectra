@@ -29,6 +29,8 @@ DEFAULTS = dict(LIB_TAU=0.9, REL_TH=600.0, SLOTS_AGG=[2, 4, 6, 8, 10], SLOTS_GEN
                 POP_LIB_OFF=False, FRAG_LIB_OFF=False, # no popularity / frag term for library hits
                 GATE_TAU=None,                         # lib_max threshold of the *_LIB gates; None = LIB_TAU
                 FUSE_MIN_LIB=None,                     # fuse engine-2 only when lib_max >= this (it needs library analogs)
+                ISO_MAX_LIB=None,                      # same-formula ICE+GL agreement swap only when lib_max is below this
+                ISO_MARGIN=0.0,                        # both models must beat rank 1 by more than this cosine margin
                 PC_FWD_T1=None, PC_FWD_N=25,           # early PubChem slots when the best proposal beats the base
                                                        #   candidates in the forward models by more than this; None = off
                 PC_XREORDER=None,                      # child-015/017 cross-formula PubChem reorder before stage A:
@@ -101,6 +103,59 @@ def fuse_rrf(v_smis, e_smis, e_keys, score_key, alpha, krr, n):
         sc[k] = sc.get(k, 0.0) + alpha / (krr + r); smi_of.setdefault(k, s)
     order = sorted(sc, key=lambda k: -sc[k])[:n]
     return [smi_of[k] for k in order], order, [sc[k] for k in order]
+
+
+def _finite_score(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and v not in (float('inf'), float('-inf'))
+
+
+def isomer_agree_swap(smis, ice, gl, formula, score_key, topk=5, margin=0.0):
+    """Move a same-formula top-k isomer to rank 1 when both forward models beat the current head by more than margin.
+
+    Either model missing a score blocks the swap. The caller decides which molecules qualify (weak library
+    evidence). Ties do not move."""
+    if formula is None or not smis or len(smis) < 2:
+        return list(smis)
+
+    def fwd(d, smi):
+        if not isinstance(d, dict) or not smi:
+            return None
+        v = d.get(smi)
+        return float(v) if _finite_score(v) else None
+
+    head = smis[0]
+    try:
+        f0 = formula(head)
+    except Exception:
+        return list(smis)
+    hk = score_key(head) if score_key else head
+    best, gain = head, margin
+    for s in list(smis)[1:topk]:
+        try:
+            fs = formula(s)
+        except Exception:
+            continue
+        if fs != f0:
+            continue
+        sk = score_key(s) if score_key else s
+        if sk == hk:
+            continue
+        deltas = []
+        blocked = False
+        for d in (ice, gl):
+            a, b = fwd(d, s), fwd(d, head)
+            if a is None or b is None:
+                blocked = True
+                break
+            deltas.append(a - b)
+        if blocked or not deltas or any(x <= margin for x in deltas):
+            continue
+        g = min(deltas)
+        if g > gain:
+            best, gain = s, g
+    if best == head:
+        return list(smis)
+    return [best] + [s for s in smis if s != best]
 
 
 def _xz(v):
@@ -373,6 +428,14 @@ def build_submission(base, pc, eng, ice_scores, gl_scores, cfg, mol_order, sampl
             stats['fuse']['top1_changed'] += int(bool(vs) and fsm[:1] != vs[:1])
             vs = fsm[:25]
         vs = fill(mid, vs[:25])
+        libv = lib_of.get(mid, lib_of.get(str(mid)))
+        if (c['ISO_MAX_LIB'] is not None and libv is not None and libv < c['ISO_MAX_LIB']
+                and formula is not None):
+            ice_m = ice_scores.get(str(mid), {}) if isinstance(ice_scores, dict) else {}
+            swapped = isomer_agree_swap(vs, ice_m, gl_of(mid), formula, score_key, margin=c['ISO_MARGIN'])
+            if vs and swapped and swapped[0] != vs[0]:
+                stats.setdefault('iso', {'flips': 0})['flips'] += 1
+            vs = swapped
         out.append((mid, ';'.join(vs[:25]) if vs else c['FALLBACK']))
     return pd.DataFrame(out, columns=['molecule_id', 'smiles']), stats
 

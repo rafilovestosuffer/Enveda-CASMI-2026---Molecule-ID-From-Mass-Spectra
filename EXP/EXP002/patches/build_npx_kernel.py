@@ -3,6 +3,12 @@
     .venv/Scripts/python.exe EXP/EXP002/patches/build_npx_kernel.py            # SMOKE (10 molecules), all three masks
     .venv/Scripts/python.exe EXP/EXP002/patches/build_npx_kernel.py --full     # all 250 molecules
     .venv/Scripts/python.exe EXP/EXP002/patches/build_npx_kernel.py lib --full # one mask
+    .venv/Scripts/python.exe EXP/EXP002/patches/build_npx_kernel.py eng2bio    # engine-2 DB-route mask (expA68), SMOKE
+    .venv/Scripts/python.exe EXP/EXP002/patches/build_npx_kernel.py nospec --full --bio=ccby   # CC BY ChEBI/LMSD set
+    .venv/Scripts/python.exe EXP/EXP002/patches/build_npx_kernel.py dbdrop --full --gencfg=B   # expA84 generator config
+
+eng2bio is never built by default; it needs reports/val/npx_contract/eng2bio_expect.json (npx_eng2bio.py expect_main) and
+embeds npx_eng2bio.py. Its edits are applied only to the eng2bio notebook, so lib/nospec/dbdrop builds are unchanged.
 
 Output: EXP/EXP002/kernels/npx_{lib,nospec,dbdrop}/, ids rafiurrahman01/enveda-exp002-npx-{mask}. GPU T4, internet off,
 private. Not submission kernels; the builder never pushes.
@@ -24,6 +30,7 @@ Additions, all gated on NPX_ON (= commit run, never the competition rerun):
 from __future__ import annotations
 
 import copy
+import importlib.util
 import hashlib
 import json
 import sys
@@ -32,6 +39,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "EXP/EXP002/harness"))
+import npx_eng2bio as E2  # noqa: E402
+import npx_nospece2 as N2  # noqa: E402
 import npx_validation as NV  # noqa: E402
 import production_replay as PR  # noqa: E402
 
@@ -173,6 +182,67 @@ PATCHES = [
 ]
 
 
+E2_VAL = [   # (old, new) inside VAL_CELL for eng2bio
+    ("    import npx_validation as NPX\n",
+     "    import npx_validation as NPX\n    import npx_eng2bio as E2\n"),
+    ("    _drop, _tstats = NPX.train_drop_mask(_train, NPX_MASK, NPX_TRUTH, workers=4)\n",
+     "    if NPX_MASK == 'eng2bio':   # nospec train purge + dbdrop engine-1/PubChem drop; engine 2 audited only\n"
+     "        _drop, NPX_DROP_PIDS, _e2 = E2.setup(train_path=_train, truth=NPX_TRUTH, pool_meta_path=os.path.join(\n"
+     "            POOL_DIR, 'pool_meta.parquet'), expect=NPX_EXPECT['eng2bio'], summary_dir=NPX_SUMMARY, stage_dir=NPX_STAGE,\n"
+     "            code_dir=NPX_CODE, workers=4)\n"
+     "        _tstats = _e2['train']\n"
+     "    else:\n"
+     "        _drop, _tstats = NPX.train_drop_mask(_train, NPX_MASK, NPX_TRUTH, workers=4)\n"),
+    ("    _purge = dict(mask=NPX_MASK, smoke=NPX_SMOKE, query=_info, train=_tstats, train_rows_kept=_kept)\n",
+     "    _purge = dict(mask=NPX_MASK, smoke=NPX_SMOKE, query=_info, train=_tstats, train_rows_kept=_kept)\n"
+     "    if NPX_MASK == 'eng2bio':\n"
+     "        _purge['engine1_pool'] = _e2['engine1_pool']\n"),
+]
+E2_NB = [   # (old, new) in the patched notebook for eng2bio
+    ("if NPX_ON and NPX_MASK == 'dbdrop':   # npx: engine-2 pool drop (subprocess reads NPX_* env)\n"
+     "    NPX.patch_eng_runner_file(os.path.join(ENG_DIR, 'eng_runner.py'))\n",
+     "if NPX_ON and NPX_MASK == 'eng2bio':   # npx eng2bio: engine-2 pool audited, not filtered\n"
+     "    E2.patch_eng_runner_file(os.path.join(ENG_DIR, 'eng_runner.py'))\n"),
+    ("if NPX_ON and NPX_MASK == 'dbdrop':   # npx: dropped pool rows never enter a window\n",
+     "if NPX_ON and NPX_MASK == 'eng2bio':   # npx: dropped pool rows never enter a window (dbdrop code)\n"),
+    ("        if NPX_ON and NPX_MASK == 'dbdrop':   # npx: metric-equivalents leave the DreaMS tail too\n",
+     "        if NPX_ON and NPX_MASK == 'eng2bio':   # npx: metric-equivalents leave the DreaMS tail too (dbdrop code)\n"),
+    ("    NPX_RESULT, NPX_PARITY, NPX_HEALTH = NPX.finalize(\n",
+     "    NPX_RESULT, NPX_PARITY, NPX_HEALTH = E2.finalize(expect=NPX_EXPECT['eng2bio'],\n"),
+    ("    print(json.dumps(dict(healthy=NPX_RESULT['healthy'], parity=NPX_PARITY['c020'],\n",
+     "    print(json.dumps(dict(eng2db_molecules=NPX_RESULT['eng2db']['molecules'],\n"
+     "                          eng2db={k: v['mrr'] for k, v in NPX_RESULT['eng2db']['scores'].items()}), indent=1))\n"
+     "    print(json.dumps(dict(healthy=NPX_RESULT['healthy'], parity=NPX_PARITY['c020'],\n"),
+]
+
+
+N2_VAL = [   # (old, new) inside VAL_CELL for nospece2 (expA73)
+    ("    import npx_validation as NPX\n",
+     "    import npx_validation as NPX\n    import npx_nospece2 as N2\n"),
+    ("    _drop, _tstats = NPX.train_drop_mask(_train, NPX_MASK, NPX_TRUTH, workers=4)\n",
+     "    if NPX_MASK == 'nospece2':   # nospec train purge; held-out structures join the engine-2 pool (subprocess env)\n"
+     "        _drop, _tstats = N2.setup(train_path=_train, truth=NPX_TRUTH, labels=_lab_all,\n"
+     "            expect_rows_dropped=NPX_EXPECT['train_rows_dropped']['nospec'], summary_dir=NPX_SUMMARY,\n"
+     "            code_dir=NPX_CODE, workers=4)\n"
+     "    else:\n"
+     "        _drop, _tstats = NPX.train_drop_mask(_train, NPX_MASK, NPX_TRUTH, workers=4)\n"),
+]
+N2_NB = [   # (old, new) in the patched notebook for nospece2
+    ("if NPX_ON and NPX_MASK == 'dbdrop':   # npx: engine-2 pool drop (subprocess reads NPX_* env)\n"
+     "    NPX.patch_eng_runner_file(os.path.join(ENG_DIR, 'eng_runner.py'))\n",
+     "if NPX_ON and NPX_MASK == 'nospece2':   # npx nospece2: held-out structures join the engine-2 pool\n"
+     "    N2.patch_eng_runner_file(os.path.join(ENG_DIR, 'eng_runner.py'))\n"),
+    ("    NPX_RESULT, NPX_PARITY, NPX_HEALTH = NPX.finalize(\n",
+     "    NPX_RESULT, NPX_PARITY, NPX_HEALTH = N2.finalize(\n"),
+]
+
+
+def replace_once(text, old, new):
+    if text.count(old) != 1:
+        raise ValueError(f"eng2bio anchor must occur exactly once, found {text.count(old)}: {old[:70]!r}")
+    return text.replace(old, new)
+
+
 def code_cells(nb):
     return [c for c in nb["cells"] if c["cell_type"] == "code"]
 
@@ -192,9 +262,24 @@ def segments(nb):
         return PR.source_cells(p)
 
 
-def build(mask, smoke=True):
-    if mask not in NV.MASKS:
-        raise ValueError(mask)
+BIO_DS = {"prvsiyan": "prvsiyan/chebi-lipidmaps-casmi26", "ccby": "sergiomalv/casmi-chebi-lmsd-structures"}
+
+
+_gps = importlib.util.spec_from_file_location("gen_patch_npx", ROOT / "EXP/EXP002/patches/gen_patch.py")
+GP = importlib.util.module_from_spec(_gps)
+_gps.loader.exec_module(GP)
+GENCFGS = GP.CONFIGS
+
+
+def build(mask, smoke=True, bio="prvsiyan", gencfg=None):
+    """bio='ccby' attaches the CC BY ChEBI/LMSD set (child-025) instead of prvsiyan's; code cells are unchanged, the
+    kernel gets a '-ccby' slug and folder. Engine 2 then holds the train structures that are in ChEBI/LMSD.
+    gencfg ('B'/'C'/'D'/'F'/'G', gen_patch.py: same values as the expA84/86/89 CPU kernels) changes ONLY engine 1's
+    EngineCfg generator fields, plus for F/G one inserted cell after the v1 engine cell (fingerprint parents); the kernel
+    gets a '-gen<X>' slug suffix. Ranking cells are unchanged."""
+    if mask not in NV.MASKS + (E2.MASK, N2.MASK) or bio not in BIO_DS or (gencfg is not None and gencfg not in GENCFGS):
+        raise ValueError((mask, bio, gencfg))
+    sfx = ("" if bio == "prvsiyan" else f"-{bio}") + ("" if gencfg is None else f"-gen{gencfg}")
     meta = json.loads((PARENT / "kernel-metadata.json").read_text(encoding="utf-8"))
     parent_path = PARENT / meta["code_file"]
     parent = json.loads(parent_path.read_text(encoding="utf-8"))
@@ -204,47 +289,82 @@ def build(mask, smoke=True):
     exp = json.loads(EXPECT.read_text(encoding="utf-8"))
     expect = dict(manifest_sha256=exp["manifest_sha256"],
                   train_rows_dropped={m: exp["train"][m]["rows_dropped"] for m in NV.MASKS})
+    if mask == N2.MASK:
+        expect["train_rows_dropped"][N2.MASK] = expect["train_rows_dropped"][N2.TRAIN_MASK]
+    if mask == E2.MASK:
+        e2x = json.loads((EXPECT.parent / E2.expect_name(BIO_DS[bio])).read_text(encoding="utf-8"))
+        assert e2x["manifest_sha256"] == expect["manifest_sha256"] and e2x["mask"] == E2.MASK
+        assert e2x["bio_dataset"] == BIO_DS[bio], (e2x["bio_dataset"], bio)
+        assert e2x["train_rows_dropped"] == expect["train_rows_dropped"][E2.TRAIN_MASK]
+        expect["eng2bio"] = {k: e2x[k] for k in ("train_rows_dropped", "engine1_pool_dropped_rows", "engine1_absent_keys",
+                                                 "engine2_db_identities")}
     cells = PR.source_cells(PR.NOTEBOOK)
     harness = ROOT / "EXP/EXP002/harness"
-    srcs = {n: (harness / n).read_text(encoding="utf-8") for n in ("npx_validation.py", "production_replay.py")}
+    names = (("npx_validation.py", "production_replay.py") + (("npx_eng2bio.py",) if mask == E2.MASK else ())
+             + (("npx_nospece2.py",) if mask == N2.MASK else ()))
+    srcs = {n: (harness / n).read_text(encoding="utf-8") for n in names}
     blobs = {n: NV.blob(t) for n, t in srcs.items()}
     blobs["ranking_cells.json"] = NV.blob(json.dumps(cells, sort_keys=True))
     build_info = dict(parent=str(parent_path.relative_to(ROOT)).replace("\\", "/"),
                       parent_sha256=hashlib.sha256(parent_path.read_bytes()).hexdigest(),
                       cells_sha256=hashlib.sha256(json.dumps(cells, sort_keys=True).encode()).hexdigest(),
                       **{f"{n}_sha256": hashlib.sha256(t.encode()).hexdigest() for n, t in srcs.items()},
-                      kernel=f"{OWNER}/enveda-exp002-npx-{mask}")
+                      kernel=f"{OWNER}/enveda-exp002-npx-{mask}{sfx}", **({} if bio == "prvsiyan" else dict(bio_dataset=BIO_DS[bio])),
+                      **({} if gencfg is None else dict(gencfg=gencfg, gencfg_kwargs=GENCFGS[gencfg])))
     val = (VAL_CELL.replace("__MASK__", repr(mask)).replace("__SMOKE__", repr(bool(smoke)))
            .replace("__EXPECT__", repr(expect)).replace("__BLOBS__", repr(blobs)).replace("__BUILD__", repr(build_info)))
+    if mask == E2.MASK:
+        for old, new in E2_VAL:
+            val = replace_once(val, old, new)
+    if mask == N2.MASK:
+        for old, new in N2_VAL:
+            val = replace_once(val, old, new)
     for old, new in PATCHES:
         apply_patch(nb, old, new)
+    if gencfg is not None:
+        GP.apply(nb, gencfg)
     idx = [i for i, c in enumerate(nb["cells"]) if c["cell_type"] == "code"
            and "".join(c["source"]).startswith("'''SMOKE switch:")]
     assert len(idx) == 1
     nb["cells"].insert(idx[0] + 1, dict(cell_type="code", metadata={}, outputs=[], execution_count=None, source=[val]))
     nb["cells"].append(dict(cell_type="code", metadata={}, outputs=[], execution_count=None, source=[FINAL_CELL]))
+    if mask == E2.MASK:
+        for old, new in E2_NB:
+            apply_patch(nb, old, new)
+    if mask == N2.MASK:
+        for old, new in N2_NB:
+            apply_patch(nb, old, new)
     nb["cells"].insert(0, dict(cell_type="markdown", metadata={}, source=[
         f"**npx validation, mask `{mask}`{' (SMOKE: 10 molecules)' if smoke else ''}.** child-020 production pipeline "
         "on the organizer enveda-np-examples population. Not a submission kernel. See "
-        "EXP/EXP002/kernels/NPX_README.md for masks, exposure table and the equality check."]))
+        "EXP/EXP002/kernels/NPX_README.md for masks, exposure table and the equality check."
+        + (" eng2bio: truth kept only in engine-2 COCONUT/BIO and PubChem (expA68)." if mask == E2.MASK else "")
+        + (" nospece2: nospec, truth structure in both engines' pools (expA73)." if mask == N2.MASK else "")
+        + (f" Engine-2 ChEBI/LMSD set: {BIO_DS[bio]} (child-025)." if bio != "prvsiyan" else "")
+        + (f" Engine-1 generator config {gencfg} {GENCFGS[gencfg]} (expA84)." if gencfg else "")]))
     for i, c in enumerate(code_cells(nb)):
         compile("".join(c["source"]), f"npx_{mask}_cell_{i}", "exec")
     assert segments(nb) == cells, "ranking cells differ from child-020"
-    slug = f"enveda-exp002-npx-{mask}"
-    out = KDIR / f"npx_{mask}"
+    slug = f"enveda-exp002-npx-{mask}{sfx}"
+    out = KDIR / f"npx_{mask}{sfx.replace('-', '_')}"
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{slug}.ipynb").write_text(json.dumps(nb, indent=1), encoding="utf-8")
     ds = list(dict.fromkeys(list(meta.get("dataset_sources", [])) + [FOLDSAFE_DS]))
+    assert ds.count(BIO_DS["prvsiyan"]) == 1 and BIO_DS["ccby"] not in ds
+    ds = [BIO_DS[bio] if d == BIO_DS["prvsiyan"] else d for d in ds]
     meta.update(id=f"{OWNER}/{slug}", title=slug.replace("-", " "), code_file=f"{slug}.ipynb", is_private=True,
                 enable_gpu=True, enable_tpu=False, enable_internet=False, machine_shape="NvidiaTeslaT4",
                 dataset_sources=ds)
     (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
-    (out / "build_provenance.json").write_text(json.dumps(dict(build_info, mask=mask, smoke=bool(smoke),
+    (out / "build_provenance.json").write_text(json.dumps(dict(build_info, mask=mask, smoke=bool(smoke), bio_dataset=BIO_DS[bio],
+        gencfg=gencfg,
         status="BUILT_NOT_PUSHED"), indent=2) + "\n", encoding="utf-8")
     return out
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--full"]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    bio = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--bio=")), "prvsiyan")
+    gencfg = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--gencfg=")), None)
     for m in args or NV.MASKS:
-        print("built", build(m, smoke="--full" not in sys.argv))
+        print("built", build(m, smoke="--full" not in sys.argv, bio=bio, gencfg=gencfg))

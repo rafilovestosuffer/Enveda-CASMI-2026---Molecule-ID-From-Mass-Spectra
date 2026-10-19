@@ -1,0 +1,1 @@
+rhrhrhrhrh/enveda-exp002-c029-c027-genr2|1|reports/val/enveda-exp002-c029-c027-genr2-rhrh/submission.csv|exp002 child-029 on c027 = c027 + engine-1 generated top-1 at final rank 2 (expA76 rule PASS on the c027 base: NPX lib 0, f0 lib -0.0007, dbdrop +0.011, class-3 +0.023); 17 Oct genlock probe +0.008 -> rank-2 tier

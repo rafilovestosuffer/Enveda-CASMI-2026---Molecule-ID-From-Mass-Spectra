@@ -1,0 +1,37 @@
+{
+  "id": "rafiurrahman01/enveda-exp002-c053-c028-pcl",
+  "title": "enveda exp002 c053 c028 pcl",
+  "code_file": "enveda-exp002-c053-c028-pcl.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "ahmedberatozer/casmi26-fpnet-full1",
+    "ahmedberatozer/casmi26-glacier",
+    "ahmedberatozer/casmi26-iceberg",
+    "ahmedberatozer/casmi26-pubchem-tier",
+    "ahmedberatozer/casmi26-v2-pool",
+    "ahmedberatozer/casmi26-v3-models",
+    "ahmedberatozer/casmi26-v4b-models",
+    "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+    "eveliaveldrine/rdkit-wheels",
+    "hengck23/hengck23-dreams-enveda-casmi26",
+    "megayak/casmi26-simulated-ranker-rows",
+    "metric/rdkit-2026-3-3-wheel",
+    "prvsiyan/casmi26-fp-models-v2",
+    "prvsiyan/casmi26-ranker-features",
+    "prvsiyan/coconut-casmi26-candidates",
+    "sergiomalv/casmi-chebi-lmsd-structures",
+    "rafiurrahman01/enveda-glacier-ft",
+    "franciscoangulo/casmi26-pubchemlite-cc0-candidate-fingerprints"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

@@ -1,0 +1,34 @@
+{
+ "rule": "pre-registered 16 Oct 2026 ~17:30 UTC (docstring)",
+ "eligible_truth_gen_top1": {
+  "B_parents12": 67,
+  "C_parents12_cap": 66,
+  "D_parents30": 80
+ },
+ "ranking": [
+  "D_parents30",
+  "B_parents12",
+  "C_parents12_cap"
+ ],
+ "choice": "D_parents30",
+ "gpu_tag": "genD",
+ "notes": [
+  {
+   "D": {
+    "cost": {
+     "lib": {
+      "gen_top1_wrong": 0,
+      "truth_base": 0
+     },
+     "nospec": {
+      "gen_top1_wrong": 0,
+      "truth_base": -1
+     }
+    },
+    "time_ratio": 1.12,
+    "eligible": true
+   }
+  }
+ ],
+ "follow_up": null
+}

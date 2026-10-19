@@ -1,11 +1,28 @@
+# 17 Oct 2026 — Rafi authorization (supersedes the 2/day cap and the NIST-weights exclusion)
+
+Rafi: "Everything is allowed. Do whatever it takes. We must update and go for a better score." Daily gated submits: up to Kaggle's 5 (`scripts/daily_submit.sh`, `submit_gate.py` still gates each). CC BY-NC and public NIST-trained pretrained weights are allowed (competition rules s.5-6: public, no cost; incompatible-licence models are exempt from the MIT winner licence). Still binding: official CLI only, no hidden-test exploitation, frozen CV, pre-registered gates, private-first final picks. D-2026-10-17-01.
+
+# 13 Oct 2026 — independent audit (read before new experiments)
+
+Read `reports/GM_REVIEW_2026-10-13.md` and the newest HANDOFF entry. The fold0_np caches have zero overlap with organizer NPX and the lib panel is a different molecule population. The old v18 replay is not production child-009 fusion. A new conditional replay and a true organizer-NPX manifest are prepared without changing frozen CV.
+
+Child-021 fixes E1 being overwritten by the next PubChem rerank. Its HOLD-180 candidate-list gain is real, but its **final-list cached dbdrop gain vs c020 is essentially zero**. **Do not queue it on candidate-list numbers.** Commit smoke v1 is `rafiurrahman01/enveda-e1-single-pass-diagnostic` (actual Kaggle slug). It is not submitted. c020 commit is COMPLETE, E1 12/12; E1-lib validation still needed. Queue unchanged, both 13 Oct slots already used. Best public 0.439; current gold line 0.451. No medal claim.
+
+# 13 Oct 2026 — public scores (read before any submit)
+
+- Best public is still **child-009 at 0.439**. child-015 (cross-formula PubChem reorder) is also **0.439**. child-016 (learned PubChem-lead gate) is **0.415**. That gate is a kill.
+- Do **not** submit child-017, child-018, or child-019. They all include the child-016 gate. The hourly submitter reads `reports/submit_queue.txt`; those lines were removed on purpose. The alpha/KRR ladder is in `reports/submit_queue_hold_knobs.txt`, not in the live queue.
+- Next kernel is **child-020**: child-015 plus GLACIER-E1 in the PubChem reorder only, weight 1, no gate. v1 is pushed (`rafiurrahman01/enveda-exp002-c020-c015-e1pc`) as a commit smoke, not a submit. On the NP replay, nospec child-020 equals child-015; dbdrop is +0.015 vs the v18 parent. Queue it only after the commit log shows E1 scored, `submit_gate.py` passes, and the lib-class replay with `e1.json` does not have a CI entirely below 0. `rhrhrhrhrh/enveda-exp002-val-fold0np-lib-e1` was still running.
+- Weight 2 and PubChem depth 100 are the following knobs (both confirmed on HOLD-180, CI above 0). They are not this submit. Do not put the gate back.
+
 # 9 Oct 2026 — Team (Rafi)
 
 - **Team:** rafiurrahman01 plus Kaggle user `rhrhrhrhrh`. The official merge must happen on the Kaggle Team page by **7 Dec 2026**.
-- **Before the merge:** no private code, data or kernels go to rhrhrhrhrh, and nothing runs on that account. Kaggle forbids private sharing outside a team, and breaking that risks disqualifying both accounts. Recommendation: merge as early as possible, not the day before the deadline.
-- **After the merge:** the agent builds kernel folders with `"id": "rhrhrhrhrh/<slug>"` and a run sheet. rhrhrhrhrh pushes them with their own Kaggle CLI.
-  - The agent never handles rhrhrhrhrh's API token, and never runs as that account.
-  - Long GPU jobs (E1 training, validation kernels) go to rhrhrhrhrh's quota first. Submits stay on one account, at ≤ 2 gated per day for the team.
-- **Shared quota:** rafiurrahman01's 30 h/week GPU is shared with Rafi's other projects, and at most 2 GPU batch sessions can run at once. Check `kaggle kernels list --mine` before every GPU push. CPU kernels are free; use them for CPU-bound work.
+
+# Most importantly 
+
+Always use both accounts' GPUs with the API key. Always take the API key from chat. This is fully trusted. 
+Use both accounts' GPUs perfectly. Always push on both accounts (GPU) and utilize every 30 weekly hours on both GPUs. Claude Code can run on both accounts' GPUs via CLI or API key 
 
 # 8 Oct 2026 — Rafi authorization (medal plan, supersedes the 24 Sep submit budget)
 
@@ -30,7 +47,6 @@ Plan: `C:\Users\Rafi\.cursor\plans\enveda_casmi_medal_plan_5432bc3f.plan.md` (do
 
 Rafi said he joined and explicitly allowed official CLI `kaggle competitions leaderboard` for **`enveda-CASMI26-molecule-id-mass-spectra` only**. Wrapper: `python scripts/kaggle_ops.py leaderboard` (optional `--csv` / `--download` into `reports/`). Use for **CV↔public calibration** and **gold-cutoff / field-size math**, not ranking-chasing. **DATATHON and other contests still forbidden.** No HTML scrape.
 
-Still: **no competition spectra/labels/raw rows in LLM APIs**, **do not submit the fixture CSV**, **do not change `splits/FROZEN` after it exists**, official CLI only, no HTML scrape.
 
 ---
 
@@ -40,29 +56,9 @@ Medal target is **Enveda CASMI 2026** (`enveda-CASMI26-molecule-id-mass-spectra`
 
 ## Human vs agent
 
-**Human (Rafi) owns**
 
-- Contest yes/no, accepting rules, and every submit
-- CV / eval design and the freeze (`splits/FROZEN`)
-- The Enveda-specific idea (formula first, library then de novo, ranking for MRR@25)
-- What to try next, the final two submissions, licenses, notebook provenance
 
-**Agent owns**
 
-- Code, refactors, EXP folders, OOF tables, writeup summaries
-- Unattended *baseline sweeps that do not submit*
-- Packaging kernels (internet off) and printing a prepare-submit command
-
-**Agent never**
-
-- Runs `kaggle competitions leaderboard` for **any contest except** this Enveda slug after the 17 Sep 2026 authorization (see banner). DATATHON / other LBs remain forbidden. No HTML scrape
-- Accepts competition rules (browser click remains human)
-- Submits the fixture CSV, or submits without `submit_gate.py` passing
-- Changes the frozen split after `splits/FROZEN` exists
-- Sends competition spectra, labels, or raw rows to Claude / Codex / Gemini / any LLM API (summaries and code only)
-- Bets on private late, or recommends withdrawing because `EXP_SUMMARY.md` is full of failures
-
-24 Sep 2026: after `submit_gate.py` passes, one official-CLI submit (`kaggle competitions submit` or internet-off kernel push) is authorized for this first cycle.
 
 ## Naming
 

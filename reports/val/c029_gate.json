@@ -1,0 +1,6 @@
+{
+ "rule": "16 Oct 2026, before any nospece2 number exists. Requires the c028 gate (c028_gate.json passed) first.\nRuns harness/gen_study.py with the nospece2 panel added (class 2 in pool: the truth is in both engines' pools, so a\ngenerated top-1 is always wrong there and the panel measures the cost side), then:\n  child-029 passes iff  e1all_lock+genr2 - e1all_lock  >= -0.003 on nospece2 (and expA76's candidate reading held);\n  child-030 passes iff  e1all_lock+genlock - e1all_lock >= -0.010 on nospece2. child-030 is a labelled calibration probe\n  of the hidden class-3 / PubChem-only share (expA76 did NOT make it a candidate: fold0_np lib -0.013), so its looser\n  bound only limits damage; its public result is read against child-028, never tuned on.\nNever submits. Writes reports/val/c029_gate.json and prints one line per child.",
+ "c028_gate_passed": false,
+ "c029_passed": false,
+ "c030_passed": false
+}

@@ -1,0 +1,19 @@
+{
+  "id": "rafiurrahman01/enveda-exp002-dfp-tpu-smoke",
+  "title": "enveda exp002 dfp tpu smoke",
+  "code_file": "enveda_exp002_dfp_tpu_smoke.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "ahmedberatozer/casmi26-training-code",
+    "ahmedberatozer/casmi26-spec-cache",
+    "ahmedberatozer/casmi26-v2-pool"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,17 @@
+{
+ "roots": [
+  "/kaggle/tmp/fenv",
+  "/kaggle/tmp/FRIGID",
+  "/root/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu",
+  "/root/.local/share/uv/python/cpython-3.10.22-linux-x86_64-gnu"
+ ],
+ "sizes": {
+  "/kaggle/tmp/fenv": 6582230433,
+  "/kaggle/tmp/FRIGID": 118150790,
+  "/root/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu": 61,
+  "/root/.local/share/uv/python/cpython-3.10.22-linux-x86_64-gnu": 79914415
+ },
+ "tar_bytes": 6786191360,
+ "python": "/kaggle/tmp/fenv/bin/python",
+ "venv_python_target": "/root/.local/share/uv/python/cpython-3.10.22-linux-x86_64-gnu/bin/python3.10"
+}

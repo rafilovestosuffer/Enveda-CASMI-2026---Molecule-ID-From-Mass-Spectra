@@ -1,0 +1,12 @@
+[{"stream_name":"stderr","time":23.163473077,"data":"WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n"}
+,{"stream_name":"stdout","time":53.618225149,"data":"[     29s] rdkit 2026.03.3\n"}
+,{"stream_name":"stdout","time":57.449035467,"data":"[     33s] shard 0 / 1 population hold structures 54858 | excluded val 244 | workers 216\n"}
+,{"stream_name":"stdout","time":118.821915272,"data":"[     95s] molecules with spectra 432 spectra 231231\n"}
+,{"stream_name":"stdout","time":122.792277756,"data":"[     99s] tasks 432 workers 216\n"}
+,{"stream_name":"stdout","time":247.326922672,"data":"[    223s] probed 216 / 432 | truth in window 203 | in shortlist 157\n"}
+,{"stream_name":"stdout","time":378.59747134,"data":"[    354s] probed 432 / 432 | truth in window 411 | in shortlist 333\n"}
+,{"stream_name":"stdout","time":379.964954968,"data":"[    356s] DONE molecules 432 parts 2 | truth in window 411 | truth in shortlist 333\n"}
+,{"stream_name":"stdout","time":380.59622541,"data":"pc_dump subprocess exit 0\n"}
+,{"stream_name":"stderr","time":385.123834149,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":386.051872384,"data":"[NbConvertApp] Writing 396265 bytes to __results__.html\n"}
+]

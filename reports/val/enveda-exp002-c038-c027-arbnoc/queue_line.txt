@@ -1,0 +1,1 @@
+rhrhrhrhrh/enveda-exp002-c038-c027-arbnoc|1|reports/val/enveda-exp002-c038-c027-arbnoc/submission.csv|exp002 child-038 = c027 + E1 scores (features only) + expA105 arbiter, rank-1 switch only to pool/generated structures (17 Oct probes: PubChem lead -0.086, generated lead +0.008 vs final top-1); panels vs c027r: lib +0.001, nospece2 +0.017, dbdrop 0.000, class-3 +0.103

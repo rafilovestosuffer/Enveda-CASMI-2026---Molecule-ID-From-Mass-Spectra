@@ -1,0 +1,29 @@
+{
+  "id": "rhrhrhrhrh/enveda-exp002-e1big-eval",
+  "title": "enveda exp002 e1big eval",
+  "code_file": "e1big_eval.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "ahmedberatozer/casmi26-glacier",
+    "ahmedberatozer/casmi26-iceberg",
+    "eveliaveldrine/rdkit-wheels",
+    "dmitriigluzdov/casmi26-fold-safe-fpnet",
+    "rhrhrhrhrh/enveda-glacier-ft",
+    "rhrhrhrhrh/enveda-fwdhold-eval-inputs"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "kernel_sources": [
+    "rhrhrhrhrh/enveda-exp002-e1big",
+    "rhrhrhrhrh/enveda-exp002-glacier-ft-v2",
+    "rhrhrhrhrh/enveda-exp002-glacier-ft-v2-s1"
+  ],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

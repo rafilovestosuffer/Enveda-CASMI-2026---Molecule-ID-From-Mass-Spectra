@@ -1,0 +1,7 @@
+{
+  "parent": "c001 v18",
+  "ISO_MAX_LIB": 0.5,
+  "ISO_MARGIN": 0.02,
+  "topk": 5,
+  "rule": "both ICEBERG and GLACIER must beat rank 1 by more than the margin, same formula only"
+}

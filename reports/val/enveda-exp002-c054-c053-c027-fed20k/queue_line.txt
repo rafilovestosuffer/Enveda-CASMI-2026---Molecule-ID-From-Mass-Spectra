@@ -1,0 +1,1 @@
+rhrhrhrhrh/enveda-exp002-c054-c053-c027-fed20k|1|reports/val/enveda-exp002-c054-c053-c027-fed20k/submission.csv|exp002 child-054-fed20k = c053-c027 + PubChem-only list ordered by FPNet A + B + public DreamsFP fe_D (ahmedberatozer casmi26-v4b-models; DreaMS SSL CC BY 4.0), gates unchanged (D-2026-10-19-03/04)

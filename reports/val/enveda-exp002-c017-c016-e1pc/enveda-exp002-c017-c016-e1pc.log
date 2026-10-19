@@ -1,0 +1,160 @@
+[{"stream_name":"stderr","time":6.156626453,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.156670085,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.156675203,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.156680495,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":6.718333055,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.71835877,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.718361777,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.718364241,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.340726379,"data":"v17 popularity prior 0.25 200 /kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior\n"}
+,{"stream_name":"stdout","time":8.340755559,"data":"rdkit wheel: ['/kaggle/input/datasets/metric/rdkit-2026-3-3-wheel/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl']\n"}
+,{"stream_name":"stdout","time":12.318580414,"data":" \n"}
+,{"stream_name":"stdout","time":12.318603394,"data":"rdkit 2026.03.3\n"}
+,{"stream_name":"stdout","time":24.796965696,"data":"V4CODE /kaggle/input/datasets/ahmedberatozer/casmi26-v4b-models/code \n"}
+,{"stream_name":"stdout","time":24.796999567,"data":"V4MOD /kaggle/input/datasets/ahmedberatozer/casmi26-v4b-models \n"}
+,{"stream_name":"stdout","time":24.797008752,"data":"V3CODE /kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code \n"}
+,{"stream_name":"stdout","time":24.797012617,"data":"POOL /kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool \n"}
+,{"stream_name":"stdout","time":24.797015057,"data":"PC /kaggle/input/datasets/ahmedberatozer/casmi26-pubchem-tier \n"}
+,{"stream_name":"stdout","time":24.797017347,"data":"COMP /kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra\n"}
+,{"stream_name":"stdout","time":24.797019568,"data":"64 files match MANIFEST.json; families ['derivation', 'frag2', 'analog_struct', 'model_views', 'fragnet'] 17s\n"}
+,{"stream_name":"stdout","time":24.797021794,"data":"Simulator RDKit wheel: /kaggle/input/datasets/eveliaveldrine/rdkit-wheels/rdkit-2025.3.6-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":25.753429618,"data":"RERUN False | sig 654e030e4173780e945252b4a5adf70b | COMP /kaggle/working/smoke_comp | ICE_BUDGET 300\n"}
+,{"stream_name":"stdout","time":641.055044381,"data":"engine fp models ['/kaggle/input/datasets/prvsiyan/casmi26-fp-models-v2/fp_merged_m1.pt', '/kaggle/input/datasets/prvsiyan/casmi26-fp-models-v2/fp_single_s2.pt']\n"}
+,{"stream_name":"stdout","time":641.055125677,"data":"[    84s] library mass index: formula 100.0%, timsTOF rows 45.5%\n"}
+,{"stream_name":"stdout","time":641.055133549,"data":"[    85s] library 2,539,608 spectra\n"}
+,{"stream_name":"stdout","time":641.055139063,"data":"[    89s] + ChEBI/LIPID MAPS 62,744 new structures\n"}
+,{"stream_name":"stdout","time":641.055143988,"data":"[    91s] COCONUT 499,133; training structures to fingerprint 275,810\n"}
+,{"stream_name":"stdout","time":641.055148939,"data":"[   338s] pool 774,943 structures\n"}
+,{"stream_name":"stdout","time":641.055153841,"data":"[   354s] index: 2,539,608 library rows; representatives 275,810\n"}
+,{"stream_name":"stdout","time":641.0551587,"data":"[   359s] fp models: 1 single + 1 merged on cuda\n"}
+,{"stream_name":"stdout","time":641.055174464,"data":"[   359s] test: 41 spectra / 12 molecules\n"}
+,{"stream_name":"stdout","time":641.055180707,"data":"[   370s]   channels 0/12\n"}
+,{"stream_name":"stdout","time":641.055188154,"data":"[   419s] MetFrag-lite on 1,811 candidates\n"}
+,{"stream_name":"stdout","time":641.055190704,"data":"[   541s] our ranker: 4 GBMs on 399,790 rows x 51 features\n"}
+,{"stream_name":"stdout","time":641.055193258,"data":"[   591s] prvsiyan ranker: 8 GBMs on 142,762 rows x 31 features\n"}
+,{"stream_name":"stdout","time":641.055196844,"data":"[   601s] submissions ready\n"}
+,{"stream_name":"stdout","time":641.055214373,"data":"engine lists 12 610s\n"}
+,{"stream_name":"stdout","time":641.055219196,"data":"\n"}
+,{"stream_name":"stdout","time":641.055223574,"data":"\n"}
+,{"stream_name":"stdout","time":641.055228234,"data":"engine lists 12 615s\n"}
+,{"stream_name":"stdout","time":641.251426843,"data":"v17 patch appended to probe_core2: True\n"}
+,{"stream_name":"stdout","time":735.804366743,"data":"logits for 12 molecules 6s\n"}
+,{"stream_name":"stdout","time":735.804429992,"data":"  pubchem 12/12 92s\n"}
+,{"stream_name":"stdout","time":735.804435616,"data":"pc_runner done 12 92s\n"}
+,{"stream_name":"stdout","time":735.804440247,"data":"\n"}
+,{"stream_name":"stdout","time":735.804444391,"data":"\n"}
+,{"stream_name":"stdout","time":735.80444834,"data":"pubchem lists 12 728s\n"}
+,{"stream_name":"stdout","time":745.091288514,"data":"rg 0: 131072 spectra, 8056471 peaks, total peaks 8056471, 9s\n"}
+,{"stream_name":"stdout","time":749.600576235,"data":"rg 1: 131072 spectra, 7943857 peaks, total peaks 16000328, 14s\n"}
+,{"stream_name":"stdout","time":754.213175147,"data":"rg 2: 131072 spectra, 7940932 peaks, total peaks 23941260, 18s\n"}
+,{"stream_name":"stdout","time":758.831224985,"data":"rg 3: 131072 spectra, 7902093 peaks, total peaks 31843353, 23s\n"}
+,{"stream_name":"stdout","time":763.371389923,"data":"rg 4: 131072 spectra, 7987759 peaks, total peaks 39831112, 27s\n"}
+,{"stream_name":"stdout","time":767.856479045,"data":"rg 5: 131072 spectra, 7932300 peaks, total peaks 47763412, 32s\n"}
+,{"stream_name":"stdout","time":772.445813233,"data":"rg 6: 131072 spectra, 7917009 peaks, total peaks 55680421, 36s\n"}
+,{"stream_name":"stdout","time":776.996878633,"data":"rg 7: 131072 spectra, 7907716 peaks, total peaks 63588137, 41s\n"}
+,{"stream_name":"stdout","time":781.419187111,"data":"rg 8: 131072 spectra, 8532604 peaks, total peaks 72120741, 45s\n"}
+,{"stream_name":"stdout","time":785.221220224,"data":"rg 9: 131072 spectra, 11067599 peaks, total peaks 83188340, 49s\n"}
+,{"stream_name":"stdout","time":788.252234963,"data":"rg 10: 131072 spectra, 6944108 peaks, total peaks 90132448, 52s\n"}
+,{"stream_name":"stdout","time":793.151238104,"data":"rg 11: 131072 spectra, 11047607 peaks, total peaks 101180055, 57s\n"}
+,{"stream_name":"stdout","time":795.659455524,"data":"rg 12: 131072 spectra, 4306455 peaks, total peaks 105486510, 60s\n"}
+,{"stream_name":"stdout","time":798.218817079,"data":"rg 13: 131072 spectra, 4384884 peaks, total peaks 109871394, 62s\n"}
+,{"stream_name":"stdout","time":800.781870886,"data":"rg 14: 131072 spectra, 4353287 peaks, total peaks 114224681, 65s\n"}
+,{"stream_name":"stdout","time":803.385498906,"data":"rg 15: 131072 spectra, 4390836 peaks, total peaks 118615517, 67s\n"}
+,{"stream_name":"stdout","time":805.911536123,"data":"rg 16: 131072 spectra, 3587033 peaks, total peaks 122202550, 70s\n"}
+,{"stream_name":"stdout","time":808.432884886,"data":"rg 17: 131072 spectra, 3264195 peaks, total peaks 125466745, 72s\n"}
+,{"stream_name":"stdout","time":810.914498358,"data":"rg 18: 131072 spectra, 3297555 peaks, total peaks 128764300, 75s\n"}
+,{"stream_name":"stdout","time":811.951775335,"data":"rg 19: 48056 spectra, 4310906 peaks, total peaks 133075206, 76s\n"}
+,{"stream_name":"stdout","time":812.215457749,"data":"rg 20: 1184 spectra, 152902 peaks, total peaks 133228108, 76s\n"}
+,{"stream_name":"stdout","time":814.596783747,"data":"spectra 2539608 peaks 133228108 sid\u003c0: 0 nm nan: 339\n"}
+,{"stream_name":"stdout","time":814.596818738,"data":"done 78s\n"}
+,{"stream_name":"stdout","time":814.596823171,"data":"casmi from /kaggle/input/datasets/ahmedberatozer/casmi26-v4b-models/code/casmi/__init__.py\n"}
+,{"stream_name":"stdout","time":814.59682683,"data":"cache built 807s\n"}
+,{"stream_name":"stdout","time":821.9376141,"data":"[Library] 2,539,608 spectra, 275,810 structures, 133,228,108 peaks (1.4s)\n"}
+,{"stream_name":"stdout","time":829.359801976,"data":"[Pool] 710,701 structures, nbits 10226, frag yes (7.4s)\n"}
+,{"stream_name":"stdout","time":832.563171375,"data":"engine FP bank: /kaggle/input/datasets/ahmedberatozer/casmi26-fpnet-full1/fpnet_full1.pt\n"}
+,{"stream_name":"stdout","time":833.022069852,"data":"[Engine] reps 445,686 (0.5s)\n"}
+,{"stream_name":"stdout","time":840.095489887,"data":"derivation prior self-test mismatches: 0\n"}
+,{"stream_name":"stdout","time":840.095521149,"data":"engine ready; ranker features 160 boosters 4 832s\n"}
+,{"stream_name":"stdout","time":840.576475366,"data":"v19 pool popularity re-rank, mu 0.15 pool 710701\n"}
+,{"stream_name":"stdout","time":885.151218796,"data":"  12/12 molecules 877s\n"}
+,{"stream_name":"stdout","time":885.152349718,"data":"errors 0 | popularity re-ranked lists 12\n"}
+,{"stream_name":"stdout","time":885.629760891,"data":"ICE_UNION: engine candidates added to ICE input: 772\n"}
+,{"stream_name":"stdout","time":885.630588106,"data":"ICE input molecules 12 candidates 772 878s\n"}
+,{"stream_name":"stdout","time":888.325441441,"data":"[claw] site preseed rc 0 \n"}
+,{"stream_name":"stdout","time":888.328215509,"data":"[claw] site ready; substituted ['rdkit-2025.3.6-cp312-cp312-manylinux_2_28_x86_64.whl.ice'] -\u003e ['rdkit-2025.3.6-cp313-cp313-manylinux_2_28_x86_64.whl']\n"}
+,{"stream_name":"stdout","time":955.117321402,"data":"[ice     0.2s] stubbed (absent) modules: ['pygmtools']\n"}
+,{"stream_name":"stdout","time":955.117358721,"data":"[ice    19.6s] ms_pred tautomer mode v2 cache /tmp/ice_ms_pred_cache\n"}
+,{"stream_name":"stdout","time":955.117364529,"data":"[ice    20.7s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu128, numba True)\n"}
+,{"stream_name":"stdout","time":955.117395366,"data":"/kaggle/input/datasets/ahmedberatozer/casmi26-iceberg/src/ms_pred/nn_utils/nn_utils.py:1155: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)\n"}
+,{"stream_name":"stdout","time":955.11740492,"data":"  adj = torch.sparse_coo_tensor(indices=torch.stack((row, col)), values=value, size=(N, N))\n"}
+,{"stream_name":"stdout","time":955.117409567,"data":"[ice    64.4s] chunk: 11 mols 1524 jobs 38.2s (11/11 covered mols scored)\n"}
+,{"stream_name":"stdout","time":955.117414813,"data":"[ice    64.4s] status ok {'n_mols': 12, 'n_mols_covered': 11, 'n_mols_scored': 11, 'n_cands': 772, 'n_scored': 754}\n"}
+,{"stream_name":"stdout","time":955.11741995,"data":"\n"}
+,{"stream_name":"stdout","time":955.117424696,"data":"{'status': 'ok', 'n_mols': 12, 'n_mols_covered': 11, 'n_mols_scored': 11, 'n_cands': 772, 'n_scored': 754, 'seconds': 64.37, 'pred_per_s': 40.25, 'device': 'cuda', 'rdkit': '2025.03.6', 'max_mem_gb': 3.75}\n"}
+,{"stream_name":"stdout","time":955.117441216,"data":"ICE meta {\"status\": \"ok\", \"n_mols\": 12, \"n_mols_scored\": 11, \"n_mols_covered\": 11, \"n_cands\": 772, \"n_scored\": 754, \"errors\": [], \"rdkit\": \"2025.03.6\", \"torch\": \"2.11.0+cu128\", \"device\": \"cuda\", \"t_load\": 20.75, \"n_pred\": 1524, \"n_pred_fail\": 0, \"t_pred\": 37.86, \"n_bad_smiles\": 0, \"pred_per_s\": 40.25, \"max_mem_gb\": 3.75, \"seconds\": 64.37, \"log_tail\": [\"[ice     0.2s] stubbed (absent) modules: ['pygmtools']\", \"[ice    19.6s] ms_pred tautomer mode v2 cache /tmp/ice_ms_pred_cache\", \"[ice    20.7s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu128, numba True)\", \"[ice    64.4s] chunk: 11 mols 1524 jobs 38.2s (11/11 covered mols scored)\"]}\n"}
+,{"stream_name":"stdout","time":955.312442688,"data":"v29 GLACIER [M+H]+ only: molecules 11 of 12\n"}
+,{"stream_name":"stdout","time":993.066145537,"data":"[gl     0.1s] site ready (marker matches): /kaggle/working/ice_site\n"}
+,{"stream_name":"stdout","time":993.066175234,"data":"[gl     0.1s] stubbed (absent) modules: ['pygmtools']\n"}
+,{"stream_name":"stdout","time":993.066180362,"data":"[gl    14.4s] GLACIER loaded: 15,108,154 params \n"}
+,{"stream_name":"stdout","time":993.066184635,"data":"[gl    14.4s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu128, numba True, threads 2)\n"}
+,{"stream_name":"stdout","time":993.066189621,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/transformer.py:531: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)\n"}
+,{"stream_name":"stdout","time":993.066196684,"data":"  output = torch._nested_tensor_from_mask(\n"}
+,{"stream_name":"stdout","time":993.06620123,"data":"[gl    35.5s] chunk: 11 mols 1524 jobs 17.2s (11/11 covered mols scored)\n"}
+,{"stream_name":"stdout","time":993.066205914,"data":"[gl    35.5s] status ok {'n_mols': 11, 'n_mols_covered': 11, 'n_mols_scored': 11, 'n_cands': 754, 'n_scored': 754}\n"}
+,{"stream_name":"stdout","time":993.066210698,"data":"\n"}
+,{"stream_name":"stdout","time":993.066215026,"data":"{'status': 'ok', 'n_mols': 11, 'n_mols_covered': 11, 'n_mols_scored': 11, 'n_cands': 754, 'n_scored': 754, 'seconds': 35.49, 'pred_per_s': 90.42, 'device': 'cuda', 'rdkit': '2025.03.6', 'max_mem_gb': 0.32}\n"}
+,{"stream_name":"stdout","time":993.066223268,"data":"GL meta {\"model\": \"glacier\", \"status\": \"ok\", \"n_mols\": 11, \"n_mols_scored\": 11, \"n_mols_covered\": 11, \"n_cands\": 754, \"n_scored\": 754, \"errors\": [], \"rdkit\": \"2025.03.6\", \"torch\": \"2.11.0+cu128\", \"device\": \"cuda\", \"t_load\": 14.37, \"n_pred\": 1524, \"n_pred_fail\": 0, \"n_feat_fail\": 0, \"t_pred\": 16.86, \"n_bad_smiles\": 0, \"pred_per_s\": 90.42, \"bs_final\": 32, \"max_mem_gb\": 0.32, \"seconds\": 35.49, \"log_tail\": [\"[gl     0.1s] site ready (marker matches): /kaggle/working/ice_site\", \"[gl     0.1s] stubbed (absent) modules: ['pygmtools']\", \"[gl    14.4s] GLACIER loaded: 15,108,154 params \", \"[gl    14.4s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu128, numba True, threads 2)\", \"[gl    35.5s] chunk: 11 mols 1524 jobs 17.2s (11/11 covered mols scored)\"]}\n"}
+,{"stream_name":"stdout","time":993.066233673,"data":"child-017 E1 input molecules 12 candidates 772\n"}
+,{"stream_name":"stdout","time":1040.325365633,"data":"[gl     0.0s] site ready (marker matches): /kaggle/working/ice_site\n"}
+,{"stream_name":"stdout","time":1040.325418078,"data":"[gl     0.1s] stubbed (absent) modules: ['pygmtools']\n"}
+,{"stream_name":"stdout","time":1040.325432328,"data":"[gl    14.7s] GLACIER loaded: 15,108,154 params \n"}
+,{"stream_name":"stdout","time":1040.325435966,"data":"[gl    14.7s] model loaded on cuda (rdkit 2025.03.6, torch 2.11.0+cu128, numba True, threads 2)\n"}
+,{"stream_name":"stdout","time":1040.325440156,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/transformer.py:531: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)\n"}
+,{"stream_name":"stdout","time":1040.3254455,"data":"  output = torch._nested_tensor_from_mask(\n"}
+,{"stream_name":"stdout","time":1040.325448929,"data":"[gl    45.1s] chunk: 12 mols 2208 jobs 26.5s (12/12 covered mols scored)\n"}
+,{"stream_name":"stdout","time":1040.325454031,"data":"[gl    45.1s] status ok {'n_mols': 12, 'n_mols_covered': 12, 'n_mols_scored': 12, 'n_cands': 772, 'n_scored': 772}\n"}
+,{"stream_name":"stdout","time":1040.325482482,"data":"\n"}
+,{"stream_name":"stdout","time":1040.325486526,"data":"{'status': 'ok', 'n_mols': 12, 'n_mols_covered': 12, 'n_mols_scored': 12, 'n_cands': 772, 'n_scored': 772, 'seconds': 45.1, 'pred_per_s': 84.57, 'device': 'cuda', 'rdkit': '2025.03.6', 'max_mem_gb': 0.32}\n"}
+,{"stream_name":"stdout","time":1040.325491069,"data":"child-017 E1 molecules scored 12\n"}
+,{"stream_name":"stdout","time":1040.326115554,"data":"child-015 PubChem reorder {'molecules': 12, 'top1_changed': 0, 'errors': 0}\n"}
+,{"stream_name":"stdout","time":1040.327331555,"data":"ICE rerank stats {'molecules': 0, 'changed_top25': 0, 'changed_top1': 0} 1032s\n"}
+,{"stream_name":"stdout","time":1040.327343335,"data":"GL rerank stats {'molecules': 0, 'changed_vs_ice_top25': 0, 'changed_vs_ice_top1': 0} 1032s\n"}
+,{"stream_name":"stdout","time":1040.381344539,"data":"merge/promote self-test OK\n"}
+,{"stream_name":"stdout","time":1040.381364904,"data":"merge stats {'untouched': 12, 'gentle': 0, 'aggressive': 0, 'no_pc': 0, 'promoted': 0}\n"}
+,{"stream_name":"stdout","time":1040.381383916,"data":"CLAW STAGE HEALTH | ICE NOT RUN | GL NOT RUN\n"}
+,{"stream_name":"stdout","time":1040.382265546,"data":"CLAW STAGE SCORED | ice=11 gl=11\n"}
+,{"stream_name":"stdout","time":1040.399260695,"data":"done (400, 2) 1033s\n"}
+,{"stream_name":"stdout","time":1046.208262023,"data":"V1 inference complete; applying separately audited final pass next.\n"}
+,{"stream_name":"stdout","time":1051.680220074,"data":"{\n"}
+,{"stream_name":"stdout","time":1051.680247472,"data":"  \"experiment\": \"V1.1 metric-safe tail\",\n"}
+,{"stream_name":"stdout","time":1051.680252568,"data":"  \"rdkit\": \"2026.03.3\",\n"}
+,{"stream_name":"stdout","time":1051.680268331,"data":"  \"hidden_rerun\": false,\n"}
+,{"stream_name":"stdout","time":1051.680272604,"data":"  \"active_molecules\": 12,\n"}
+,{"stream_name":"stdout","time":1051.680276537,"data":"  \"output_rows\": 400,\n"}
+,{"stream_name":"stdout","time":1051.68028032,"data":"  \"changed_molecules\": 1,\n"}
+,{"stream_name":"stdout","time":1051.680288034,"data":"  \"invalid_removed\": 0,\n"}
+,{"stream_name":"stdout","time":1051.680291458,"data":"  \"equivalent_duplicates_removed\": 0,\n"}
+,{"stream_name":"stdout","time":1051.680295045,"data":"  \"existing_candidates_promoted\": 0,\n"}
+,{"stream_name":"stdout","time":1051.680298534,"data":"  \"ranked_candidates_added\": 2,\n"}
+,{"stream_name":"stdout","time":1051.680301766,"data":"  \"dreams_candidates_added\": 0,\n"}
+,{"stream_name":"stdout","time":1051.680315536,"data":"  \"monotone_rank_assertions_passed\": true,\n"}
+,{"stream_name":"stdout","time":1051.680319709,"data":"  \"metric_source_sha256\": \"c61d163f1bb768313fd0863822952f035f343924f37e3f5e4b5883ccef7e6201\",\n"}
+,{"stream_name":"stdout","time":1051.680324056,"data":"  \"baseline_sha256\": \"2f3846d59d76c9aecdac825d06bde79d60102ce3e38a843d5df07b93913bfbdf\",\n"}
+,{"stream_name":"stdout","time":1051.680328144,"data":"  \"submission_sha256\": \"3c4a4c88a52fe9d9b9a2e9e6da7105858e4a71261ef54ffbb0223d2f48417bd0\",\n"}
+,{"stream_name":"stdout","time":1051.680331761,"data":"  \"runtime_seconds\": 1043.8,\n"}
+,{"stream_name":"stdout","time":1051.680335374,"data":"  \"validation_note\": \"Visible test is a smoke check only and overlaps training; no generalization score claimed.\"\n"}
+,{"stream_name":"stdout","time":1051.680339061,"data":"}\n"}
+,{"stream_name":"stdout","time":1069.176921116,"data":"{'experiment': 'metric_identity_fusion', 'changed_molecules': 0, 'changed_top1': 0, 'reference_sha256': '3c4a4c88a52fe9d9b9a2e9e6da7105858e4a71261ef54ffbb0223d2f48417bd0', 'submission_sha256': '3c4a4c88a52fe9d9b9a2e9e6da7105858e4a71261ef54ffbb0223d2f48417bd0', 'measured_score': None}\n"}
+,{"stream_name":"stdout","time":1069.176952688,"data":"NO-OP: predictions match the reference; do not spend a second submission on this file.\n"}
+,{"stream_name":"stdout","time":1069.221626331,"data":"{'experiment': 'metric_fusion_consensus_backfill', 'changed_molecules': 0, 'changed_top1': 0, 'reference_sha256': '3c4a4c88a52fe9d9b9a2e9e6da7105858e4a71261ef54ffbb0223d2f48417bd0', 'submission_sha256': '3c4a4c88a52fe9d9b9a2e9e6da7105858e4a71261ef54ffbb0223d2f48417bd0', 'measured_score': None}\n"}
+,{"stream_name":"stdout","time":1069.221653418,"data":"NO-OP: predictions match the reference; do not spend a second submission on this file.\n"}
+,{"stream_name":"stdout","time":1069.256135926,"data":"child-016 PubChem-lead gate {'scored': 12, 'lead': 0, 'top1_changed': 0, 'errors': 0}\n"}
+,{"stream_name":"stderr","time":1073.971762867,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1073.971796571,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1074.124095347,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1074.124119052,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1074.882066404,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1074.981555367,"data":"[NbConvertApp] Writing 188190 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1077.407633212,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1078.216486911,"data":"[NbConvertApp] Writing 765732 bytes to __results__.html\n"}
+]

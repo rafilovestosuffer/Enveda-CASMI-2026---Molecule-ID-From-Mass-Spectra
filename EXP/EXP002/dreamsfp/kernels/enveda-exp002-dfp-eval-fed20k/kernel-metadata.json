@@ -1,0 +1,23 @@
+{
+  "id": "rafiurrahman01/enveda-exp002-dfp-eval-fed20k",
+  "title": "enveda exp002 dfp eval fed20k",
+  "code_file": "enveda_exp002_dfp_eval_fed20k.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "ahmedberatozer/casmi26-training-code",
+    "ahmedberatozer/casmi26-spec-cache",
+    "ahmedberatozer/casmi26-v2-pool",
+    "ahmedberatozer/casmi26-v3-models",
+    "ahmedberatozer/casmi26-v4b-models"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "rafiurrahman01/enveda-exp002-dreams-ssl-ckpt"
+  ],
+  "model_sources": []
+}

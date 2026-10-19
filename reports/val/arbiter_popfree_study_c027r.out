@@ -1,0 +1,16 @@
+{
+ "popfree_candidate": true,
+ "expA99": {
+  "npx-lib": 0.0007,
+  "nospece2": 0.0153,
+  "npx-dbdrop": 0.2028,
+  "npx-class3": 0.0996
+ },
+ "popfree": {
+  "npx-lib": -0.0013,
+  "nospece2": 0.0133,
+  "npx-dbdrop": 0.2003,
+  "npx-class3": 0.0996
+ }
+}
+exit 0

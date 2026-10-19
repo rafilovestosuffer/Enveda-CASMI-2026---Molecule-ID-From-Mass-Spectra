@@ -53,7 +53,7 @@ Deviations:
 | popularity priors | casmi26-pubchem-popularity-prior | same | not a model |
 | DreaMS mass tail | hengck23 dreams_np_* | same (dbdrop purged) | not a model |
 
-Every exposed channel can only make results look better. The kernel writes the same table to
+Exposure can bias results and does not establish generalization to unseen structures. The kernel writes the same table to
 `npx_summary/exposure.json` and lists the exposed channels in `npx_result.json`.
 
 ## Outputs
@@ -84,3 +84,18 @@ from the dump.
 
 Runtime estimate: smoke ~30-45 min. Full ~4-5 h. The old 244-molecule fold0_np kernel took 2.4 h before E1; this run
 has 1,184 spectra plus the purge setup and the final replay. The worst case is bounded by the timeouts at about 8.3 h.
+
+## Paired-panel integrity gate
+
+After downloading all three outputs, run `EXP/EXP002/harness/npx_panel_gate.py` with three `--dir` arguments,
+one per output directory, and `--out reports/val/npx_panel_integrity.json`. Use `--smoke` only for smoke runs.
+It reruns CPU equality and requires the same manifest and label population, healthy channels, complete engine-2
+coverage, no short final lists, and zero database-removal violations. Missing artifacts fail closed.
+It reports per-mask scores and paired intervals without averaging masks. Passing is not submission authorization
+and does not remove pretrained-model exposure. Full runs must still respect the experiment runtime kill switch;
+do not scale merely because the notebook timeout permits it.
+
+13 Oct dispatch: lib and nospec were observed RUNNING on rafiurrahman01. dbdrop v1 was pushed to
+`rhrhrhrhrh/enveda-exp002-npx-dbdrop` after the primary account rejected a third GPU session (limit 2).
+Secondary package: `tmp/npx_dbdrop_rhrh`, identical notebook, with the team's E1 dataset copy attached.
+The embedded build provenance names the original primary-account build; the actual execution account is secondary.

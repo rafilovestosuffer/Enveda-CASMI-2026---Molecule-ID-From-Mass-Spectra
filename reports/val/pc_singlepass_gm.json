@@ -1,0 +1,167 @@
+{
+  "fwd-hold": {
+    "n": 1200,
+    "candidates": "rank_prod < 25; raw fz rerank",
+    "gl": "gl_mh",
+    "c020_vs_c015": {
+      "mrr": 0.5534656477781478,
+      "top1": 0.47,
+      "delta": 0.009792343073593075,
+      "ci": [
+        0.0054513821248196245,
+        0.014600681667869162
+      ],
+      "wins": 29,
+      "losses": 2
+    },
+    "singlepass_vs_c020": {
+      "mrr": 0.5797297196947931,
+      "top1": 0.5091666666666667,
+      "delta": 0.026264071916645447,
+      "ci": [
+        0.019936263556024583,
+        0.033138048872423866
+      ],
+      "wins": 119,
+      "losses": 17
+    },
+    "singlepass_vs_c015": {
+      "mrr": 0.5797297196947931,
+      "top1": 0.5091666666666667,
+      "delta": 0.036056414990238525,
+      "ci": [
+        0.027660620153267212,
+        0.04414052308496241
+      ],
+      "wins": 147,
+      "losses": 19
+    },
+    "diagnostics": {
+      "c015": {
+        "mrr_before_second_pass": 0.544030065998816,
+        "mrr_after_second_pass": 0.5436733047045547,
+        "second_pass_top1_changes": 7
+      },
+      "c020": {
+        "mrr_before_second_pass": 0.5797297196947931,
+        "mrr_after_second_pass": 0.5534656477781478,
+        "second_pass_top1_changes": 135
+      },
+      "c021_singlepass": {
+        "mrr_before_second_pass": 0.5797297196947931,
+        "mrr_after_second_pass": 0.5797297196947931,
+        "second_pass_top1_changes": 0
+      }
+    }
+  },
+  "fwd-hold-h180": {
+    "n": 1200,
+    "candidates": "rank_prod < 25; raw fz rerank",
+    "gl": "gl_mh",
+    "c020_vs_c015": {
+      "mrr": 0.5490870946183447,
+      "top1": 0.4666666666666667,
+      "delta": 0.01236327372676057,
+      "ci": [
+        0.007708388872944794,
+        0.018202657136662064
+      ],
+      "wins": 33,
+      "losses": 1
+    },
+    "singlepass_vs_c020": {
+      "mrr": 0.5777836218111952,
+      "top1": 0.5091666666666667,
+      "delta": 0.02869652719285072,
+      "ci": [
+        0.021713777535101064,
+        0.03587392428173678
+      ],
+      "wins": 112,
+      "losses": 10
+    },
+    "singlepass_vs_c015": {
+      "mrr": 0.5777836218111952,
+      "top1": 0.5091666666666667,
+      "delta": 0.04105980091961129,
+      "ci": [
+        0.03260885341044978,
+        0.049946153076333995
+      ],
+      "wins": 143,
+      "losses": 11
+    },
+    "diagnostics": {
+      "c015": {
+        "mrr_before_second_pass": 0.5357099320026951,
+        "mrr_after_second_pass": 0.536723820891584,
+        "second_pass_top1_changes": 16
+      },
+      "c020": {
+        "mrr_before_second_pass": 0.5777836218111952,
+        "mrr_after_second_pass": 0.5490870946183447,
+        "second_pass_top1_changes": 132
+      },
+      "c021_singlepass": {
+        "mrr_before_second_pass": 0.5777836218111952,
+        "mrr_after_second_pass": 0.5777836218111952,
+        "second_pass_top1_changes": 0
+      }
+    }
+  },
+  "fwd-hold-d100": {
+    "n": 1000,
+    "candidates": "rank_prod < 25; raw fz rerank",
+    "gl": "gl_mh",
+    "c020_vs_c015": {
+      "mrr": 0.5520616563991564,
+      "top1": 0.468,
+      "delta": 0.013040906827091038,
+      "ci": [
+        0.00800840321958743,
+        0.018947747429836244
+      ],
+      "wins": 29,
+      "losses": 0
+    },
+    "singlepass_vs_c020": {
+      "mrr": 0.5811236795067678,
+      "top1": 0.511,
+      "delta": 0.02906202310761134,
+      "ci": [
+        0.02180664660094807,
+        0.037022548676813385
+      ],
+      "wins": 94,
+      "losses": 9
+    },
+    "singlepass_vs_c015": {
+      "mrr": 0.5811236795067678,
+      "top1": 0.511,
+      "delta": 0.042102929934702375,
+      "ci": [
+        0.033202921886120416,
+        0.05186543886325231
+      ],
+      "wins": 121,
+      "losses": 9
+    },
+    "diagnostics": {
+      "c015": {
+        "mrr_before_second_pass": 0.5379707495720654,
+        "mrr_after_second_pass": 0.5390207495720654,
+        "second_pass_top1_changes": 13
+      },
+      "c020": {
+        "mrr_before_second_pass": 0.5811236795067678,
+        "mrr_after_second_pass": 0.5520616563991564,
+        "second_pass_top1_changes": 111
+      },
+      "c021_singlepass": {
+        "mrr_before_second_pass": 0.5811236795067678,
+        "mrr_after_second_pass": 0.5811236795067678,
+        "second_pass_top1_changes": 0
+      }
+    }
+  }
+}

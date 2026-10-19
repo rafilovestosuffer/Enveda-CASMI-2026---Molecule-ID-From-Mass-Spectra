@@ -1,0 +1,25 @@
+{
+  "total_spectra": 60,
+  "elapsed_time_seconds": 2279.9403376579285,
+  "spectra_per_second": 0.02631647811522782,
+  "exact_match_top1": 0.15,
+  "exact_match_top10": 0.2,
+  "tanimoto_top1_mean": 0.47839915156364443,
+  "tanimoto_top10_mean": 0.5213325658192237,
+  "mist_tanimoto_mean": 0.5299904567499956,
+  "avg_formula_matches": 4.166666666666667,
+  "avg_predictions_collected": 9.983333333333333,
+  "avg_total_generated": 29.966666666666665,
+  "formula_match_success_rate": 0.75,
+  "avg_attempts_to_match": 12.07933658933659,
+  "never_matched_rate": 0.25,
+  "total_generation_time": 2276.9242074489594,
+  "generation_time_percentage": 99.86771012560499,
+  "total_elapsed_time_seconds": 2279.9403376579285,
+  "proposal_source_counts": [
+    [
+      "formula",
+      60
+    ]
+  ]
+}

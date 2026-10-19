@@ -1,0 +1,328 @@
+[
+  {
+    "molecules": 250,
+    "stages": {
+      "merge": {
+        "n": 250,
+        "mrr": 0.9565047619047619,
+        "top1": 0.928,
+        "hit25": 1.0,
+        "delta": -0.0006285714285714285,
+        "wins": 0,
+        "losses": 4,
+        "correct_heads_lost": 0,
+        "correct_heads_gained": 0
+      },
+      "legacy_fusion": {
+        "n": 250,
+        "mrr": 0.9623793650793652,
+        "top1": 0.944,
+        "hit25": 1.0,
+        "delta": 0.005874603174603175,
+        "wins": 8,
+        "losses": 8,
+        "correct_heads_lost": 2,
+        "correct_heads_gained": 6
+      },
+      "metric_tail": {
+        "n": 250,
+        "mrr": 0.9623793650793652,
+        "top1": 0.944,
+        "hit25": 1.0,
+        "delta": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "correct_heads_lost": 0,
+        "correct_heads_gained": 0
+      },
+      "metric_fusion": {
+        "n": 250,
+        "mrr": 0.9623793650793652,
+        "top1": 0.944,
+        "hit25": 1.0,
+        "delta": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "correct_heads_lost": 0,
+        "correct_heads_gained": 0
+      },
+      "consensus": {
+        "n": 250,
+        "mrr": 0.9623676691729324,
+        "top1": 0.944,
+        "hit25": 1.0,
+        "delta": -1.1695906432748537e-05,
+        "wins": 0,
+        "losses": 1,
+        "correct_heads_lost": 0,
+        "correct_heads_gained": 0
+      }
+    },
+    "error_buckets": {
+      "correct_head": 236,
+      "same_formula_wrong_head": 14
+    },
+    "forward_coverage": {
+      "ice": {
+        "final_candidates": 6213,
+        "final_scored": 4827,
+        "heads_scored": 209,
+        "truths_in_final25": 250,
+        "truths_scored_in_final25": 209,
+        "ranking_errors": 14,
+        "both_head_and_truth_scored_on_errors": 12
+      },
+      "gl": {
+        "final_candidates": 6213,
+        "final_scored": 4696,
+        "heads_scored": 203,
+        "truths_in_final25": 250,
+        "truths_scored_in_final25": 203,
+        "ranking_errors": 14,
+        "both_head_and_truth_scored_on_errors": 12
+      },
+      "e1": {
+        "final_candidates": 6213,
+        "final_scored": 5584,
+        "heads_scored": 242,
+        "truths_in_final25": 250,
+        "truths_scored_in_final25": 242,
+        "ranking_errors": 14,
+        "both_head_and_truth_scored_on_errors": 14
+      }
+    },
+    "short_lists": {
+      "lists": 3,
+      "truth_present": 3,
+      "unused_unique_union_candidates": 0
+    },
+    "candidate_rows": 21517,
+    "zero_positive_groups": 0,
+    "union_recall": 1.0,
+    "interpretation": "Error buckets and oracle recall are diagnosis, not deployable gains. NPX exposures and synthetic masks prohibit claiming unseen-test accuracy.",
+    "directory": "enveda-exp002-npx-lib-full",
+    "panel_kind": "organizer_NPX_diagnostic",
+    "mask": "lib",
+    "smoke": false,
+    "seconds": 109.6,
+    "matches_saved_production": true,
+    "ranking_cells_sha256": "a88ab694606fa404a815bc6ded685b762963f2d4cd770061c9fa832b10af4797"
+  },
+  {
+    "molecules": 250,
+    "stages": {
+      "merge": {
+        "n": 250,
+        "mrr": 0.583240188112541,
+        "top1": 0.46,
+        "hit25": 0.948,
+        "delta": 0.32150233707469006,
+        "wins": 155,
+        "losses": 14,
+        "correct_heads_lost": 0,
+        "correct_heads_gained": 60
+      },
+      "legacy_fusion": {
+        "n": 250,
+        "mrr": 0.4845085505138137,
+        "top1": 0.3,
+        "hit25": 0.932,
+        "delta": -0.09873163759872738,
+        "wins": 31,
+        "losses": 114,
+        "correct_heads_lost": 46,
+        "correct_heads_gained": 6
+      },
+      "metric_tail": {
+        "n": 250,
+        "mrr": 0.48469036869563187,
+        "top1": 0.3,
+        "hit25": 0.936,
+        "delta": 0.00018181818181818183,
+        "wins": 1,
+        "losses": 0,
+        "correct_heads_lost": 0,
+        "correct_heads_gained": 0
+      },
+      "metric_fusion": {
+        "n": 250,
+        "mrr": 0.42435703536229846,
+        "top1": 0.196,
+        "hit25": 0.936,
+        "delta": -0.060333333333333336,
+        "wins": 0,
+        "losses": 26,
+        "correct_heads_lost": 26,
+        "correct_heads_gained": 0
+      },
+      "consensus": {
+        "n": 250,
+        "mrr": 0.4235204906204906,
+        "top1": 0.196,
+        "hit25": 0.936,
+        "delta": -0.0008365447418078995,
+        "wins": 2,
+        "losses": 9,
+        "correct_heads_lost": 0,
+        "correct_heads_gained": 0
+      }
+    },
+    "error_buckets": {
+      "same_formula_wrong_head": 178,
+      "correct_head": 49,
+      "available_but_outside_final25": 9,
+      "different_formula_wrong_head": 7,
+      "absent_from_export_union": 7
+    },
+    "forward_coverage": {
+      "ice": {
+        "final_candidates": 6208,
+        "final_scored": 4744,
+        "heads_scored": 209,
+        "truths_in_final25": 234,
+        "truths_scored_in_final25": 196,
+        "ranking_errors": 185,
+        "both_head_and_truth_scored_on_errors": 144
+      },
+      "gl": {
+        "final_candidates": 6208,
+        "final_scored": 4615,
+        "heads_scored": 203,
+        "truths_in_final25": 234,
+        "truths_scored_in_final25": 190,
+        "ranking_errors": 185,
+        "both_head_and_truth_scored_on_errors": 138
+      },
+      "e1": {
+        "final_candidates": 6208,
+        "final_scored": 5494,
+        "heads_scored": 240,
+        "truths_in_final25": 234,
+        "truths_scored_in_final25": 228,
+        "ranking_errors": 185,
+        "both_head_and_truth_scored_on_errors": 172
+      }
+    },
+    "short_lists": {
+      "lists": 4,
+      "truth_present": 1,
+      "unused_unique_union_candidates": 0
+    },
+    "candidate_rows": 19805,
+    "zero_positive_groups": 7,
+    "union_recall": 0.972,
+    "interpretation": "Error buckets and oracle recall are diagnosis, not deployable gains. NPX exposures and synthetic masks prohibit claiming unseen-test accuracy.",
+    "directory": "enveda-exp002-npx-dbdrop-full",
+    "panel_kind": "organizer_NPX_diagnostic",
+    "mask": "dbdrop",
+    "smoke": false,
+    "seconds": 87.78,
+    "matches_saved_production": true,
+    "ranking_cells_sha256": "a88ab694606fa404a815bc6ded685b762963f2d4cd770061c9fa832b10af4797"
+  },
+  {
+    "molecules": 10,
+    "stages": {
+      "merge": {
+        "n": 10,
+        "mrr": 1.0,
+        "top1": 1.0,
+        "hit25": 1.0,
+        "delta": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "correct_heads_lost": 0,
+        "correct_heads_gained": 0
+      },
+      "legacy_fusion": {
+        "n": 10,
+        "mrr": 0.6833333333333333,
+        "top1": 0.4,
+        "hit25": 1.0,
+        "delta": -0.3166666666666667,
+        "wins": 0,
+        "losses": 6,
+        "correct_heads_lost": 6,
+        "correct_heads_gained": 0
+      },
+      "metric_tail": {
+        "n": 10,
+        "mrr": 0.6833333333333333,
+        "top1": 0.4,
+        "hit25": 1.0,
+        "delta": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "correct_heads_lost": 0,
+        "correct_heads_gained": 0
+      },
+      "metric_fusion": {
+        "n": 10,
+        "mrr": 0.6833333333333333,
+        "top1": 0.4,
+        "hit25": 1.0,
+        "delta": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "correct_heads_lost": 0,
+        "correct_heads_gained": 0
+      },
+      "consensus": {
+        "n": 10,
+        "mrr": 0.6833333333333333,
+        "top1": 0.4,
+        "hit25": 1.0,
+        "delta": 0.0,
+        "wins": 0,
+        "losses": 0,
+        "correct_heads_lost": 0,
+        "correct_heads_gained": 0
+      }
+    },
+    "error_buckets": {
+      "same_formula_wrong_head": 6,
+      "correct_head": 4
+    },
+    "forward_coverage": {
+      "ice": {
+        "final_candidates": 250,
+        "final_scored": 163,
+        "heads_scored": 7,
+        "truths_in_final25": 10,
+        "truths_scored_in_final25": 7,
+        "ranking_errors": 6,
+        "both_head_and_truth_scored_on_errors": 3
+      },
+      "gl": {
+        "final_candidates": 250,
+        "final_scored": 163,
+        "heads_scored": 7,
+        "truths_in_final25": 10,
+        "truths_scored_in_final25": 7,
+        "ranking_errors": 6,
+        "both_head_and_truth_scored_on_errors": 3
+      },
+      "e1": {
+        "final_candidates": 250,
+        "final_scored": 234,
+        "heads_scored": 10,
+        "truths_in_final25": 10,
+        "truths_scored_in_final25": 10,
+        "ranking_errors": 6,
+        "both_head_and_truth_scored_on_errors": 6
+      }
+    },
+    "short_lists": {},
+    "candidate_rows": 612,
+    "zero_positive_groups": 0,
+    "union_recall": 1.0,
+    "interpretation": "Error buckets and oracle recall are diagnosis, not deployable gains. NPX exposures and synthetic masks prohibit claiming unseen-test accuracy.",
+    "directory": "enveda-exp002-npx-nospec",
+    "panel_kind": "organizer_NPX_diagnostic",
+    "mask": "nospec",
+    "smoke": true,
+    "seconds": 3.36,
+    "matches_saved_production": true,
+    "ranking_cells_sha256": "a88ab694606fa404a815bc6ded685b762963f2d4cd770061c9fa832b10af4797"
+  }
+]

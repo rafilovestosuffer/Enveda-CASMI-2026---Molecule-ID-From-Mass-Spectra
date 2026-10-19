@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\Rafi\Desktop\ENVEDA-CASMI\EXP\EXP002\harness\codex_tims_confirm.py", line 61, in <module>
+    main()
+  File "C:\Users\Rafi\Desktop\ENVEDA-CASMI\EXP\EXP002\harness\codex_tims_confirm.py", line 29, in main
+    a, ha, pa, qa = C.checked_panel(args.reference, 250)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rafi\Desktop\ENVEDA-CASMI\EXP\EXP002\harness\class3_confirm.py", line 65, in checked_panel
+    require_full_panel(result, health, parity, expected_n)
+  File "C:\Users\Rafi\Desktop\ENVEDA-CASMI\EXP\EXP002\harness\class3_confirm.py", line 37, in require_full_panel
+    raise ValueError('Class-3 panel not ready: ' + ','.join(k for k, v in checks.items() if not v))
+ValueError: Class-3 panel not ready: healthy,health

@@ -1,0 +1,76 @@
+{
+  "status": "PREPARED_NOT_INFERRED",
+  "selection_rule": "codex-class3-tims-20261017",
+  "parent_population": 1200,
+  "query": {
+    "population": "fixed HOLD fold, disjoint from organizer NPX",
+    "molecules": 250,
+    "spectra": 1088,
+    "manifest_sha256": "36f2f18839f5438a25b93b8125ec3da17b54dc4163a717951955c6750205a2d7",
+    "instruments": {
+      "timsTOF": 1088
+    },
+    "official_keys": 250,
+    "source_rule": "prefer enveda-180 timsTOF, then timsTOF, then largest source; first six",
+    "query_molecules": 250,
+    "query_spectra": 1088
+  },
+  "train": {
+    "mask": "class3",
+    "rows": 2539608,
+    "rows_dropped": 1641,
+    "equivalent_smiles": 250,
+    "match": {
+      "checked": 277566,
+      "unparsed": 0,
+      "composition_hits": 64990,
+      "matches": 250
+    },
+    "equivalent_rows_remaining": 0
+  },
+  "official_overlap_npx": 0,
+  "official_overlap_hold244": 0,
+  "source_sha256": "3c1656d28c43cb5b2842977a889f7fb071919b1f01c68f464e6c68769a8901c9",
+  "fpnet_split_sha256": "dd62549f81b9540890e0da17a06d0dcd216a2781b2c31687bd333445fe57d45e",
+  "frozen_sha256": {
+    "C:\\Users\\Rafi\\Desktop\\ENVEDA-CASMI\\splits\\FROZEN": "afaf8f63a836931567de2a72c1b7839d168438a38374535de1e97255c5e356f0",
+    "C:\\Users\\Rafi\\Desktop\\ENVEDA-CASMI\\splits\\cv_v1.json": "100a54eecdf834fba19210b947032b148b997a4768c8d66ef13592ed6d642950"
+  },
+  "code_sha256": "4a6e1547f05eec8fcea61a37bfaa6d2c8a513fced7a2929d6916b688141ee11d",
+  "class3_validation_sha256": "e28887f29be426b71b32d4ca93b68b89ea1a5d5bb540b74a18742fe5e479a3d1",
+  "npx_validation_sha256": "dd8d9e821b6d6d6647294b00a03afbb11718f73e64fde5d59732c5a17a1a1dd1",
+  "files_sha256": {
+    "class3_queries.parquet": "5847dbadf3afc4c45f5c3a81fd2464744cff2d07f0075338b7f271a76b241d03",
+    "cohort.json": "c002807f16cc9298826a7410837ee27bbf414404984e85685b08873da4862cdb",
+    "expect.json": "d6c7ae6749e9ffbaed699d37ee5f81826236aacca45843ed20d77d1c7d8b4c1a",
+    "query_manifest.parquet": "b60343fa382234ed3ccf09cbdb019fea3b6a4c997a9f87a06591f2d5b8f6a1c8",
+    "selection.parquet": "903d4064a93312ffe1c06a9268f716da7f3db91ac0946c8855546fa4ef093ba3",
+    "val_labels.csv": "4998044ad0719ac3e6f3ece513fbae298c214b8e35799fa3a82ac4d5217f3fa2"
+  },
+  "caveat": "Generator-independent population; previous E1/adduct exposure and pretrained exposure remain.",
+  "manifest_portability_migration": {
+    "previous_module_sha256": "8eff1157c76ffc466651cfbdc06a60711e6a270bc85b06b6a49856a02c4d232a",
+    "current_module_sha256": "dd8d9e821b6d6d6647294b00a03afbb11718f73e64fde5d59732c5a17a1a1dd1",
+    "all_existing_manifests_unchanged": true,
+    "evidence": [
+      {
+        "cohort": "npx_contract",
+        "digest": "3bc3fc55e9af72efe14bf3c93efe8b00c28984c222b98e938594f23235bdd3f9",
+        "expected": "3bc3fc55e9af72efe14bf3c93efe8b00c28984c222b98e938594f23235bdd3f9",
+        "nulls": 0
+      },
+      {
+        "cohort": "codex_class3_contract",
+        "digest": "dd1cd2cad618186aaf2f6c3094695c2b7cc3e7c4cd18ac1abc8b94129026e4dc",
+        "expected": "dd1cd2cad618186aaf2f6c3094695c2b7cc3e7c4cd18ac1abc8b94129026e4dc",
+        "nulls": 32
+      },
+      {
+        "cohort": "codex_class3_tims_contract",
+        "digest": "36f2f18839f5438a25b93b8125ec3da17b54dc4163a717951955c6750205a2d7",
+        "expected": "36f2f18839f5438a25b93b8125ec3da17b54dc4163a717951955c6750205a2d7",
+        "nulls": 0
+      }
+    ]
+  }
+}

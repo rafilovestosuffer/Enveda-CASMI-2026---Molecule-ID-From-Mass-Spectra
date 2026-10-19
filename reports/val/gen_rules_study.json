@@ -1,0 +1,39 @@
+{
+ "rule": "expA111 pre-registered 17 Oct 2026 ~17:25 UTC (docstring)",
+ "targets": 57,
+ "covered_by_any_new_rule": 4,
+ "covered_per_rule": {
+  "methyl_C": 3,
+  "deglucuronyl": 1
+ },
+ "inflation_vs_existing_single_step": {
+  "hexose_ester": 0.0036,
+  "pentose_ester": 0.0036,
+  "deoxyhexose_ester": 0.0036,
+  "glucuronyl_ester": 0.0036,
+  "methyl_ester": 0.0036,
+  "hexose_N": 0.0039,
+  "dehexose_C": 0.0,
+  "deglucuronyl": 0.0,
+  "decoumaroyl": 0.0,
+  "deferuloyl": 0.0,
+  "decaffeoyl": 0.0,
+  "degalloyl": 0.0,
+  "debenzoyl": 0.0007,
+  "deprenyl_O": 0.0002,
+  "methylenedioxy": 0.0002,
+  "epoxide": 0.0051,
+  "methyl_C": 0.1219,
+  "hydroxyl_vinyl": 0.0085
+ },
+ "existing_single_step_products_per_structure": 52.53,
+ "sanity_existing_rules_build_truth_from_nearest_parents": 1,
+ "greedy_subset_within_30pct": [
+  "methyl_C",
+  "deglucuronyl"
+ ],
+ "greedy_subset_inflation": 0.1219,
+ "subset_distinct_targets_covered": 4,
+ "match_key": "formula + standard InChIKey14 (proxy for the official tautomer key)",
+ "gate_worth_cpu_kernel": false
+}

@@ -1,0 +1,129 @@
+{
+ "n": 400,
+ "public": 0.3333333333333333,
+ "sims": 20000,
+ "pairs": {
+  "c026r vs c012r": {
+   "lib-heavy 0.5/0.3/0.2": {
+    "full_delta": -0.0084,
+    "public_sd": 0.003,
+    "private_sd": 0.0021,
+    "p_public_le0": 1.0,
+    "p_same_sign": 1.0,
+    "changed_molecules_mean": 26.2
+   },
+   "even 1/3": {
+    "full_delta": -0.0105,
+    "public_sd": 0.0033,
+    "private_sd": 0.0023,
+    "p_public_le0": 1.0,
+    "p_same_sign": 1.0,
+    "changed_molecules_mean": 33.9
+   },
+   "absent-heavy 0.25/0.35/0.4": {
+    "full_delta": -0.0116,
+    "public_sd": 0.0034,
+    "private_sd": 0.0024,
+    "p_public_le0": 1.0,
+    "p_same_sign": 1.0,
+    "changed_molecules_mean": 37.8
+   }
+  },
+  "c027r vs c026r": {
+   "lib-heavy 0.5/0.3/0.2": {
+    "full_delta": -0.0027,
+    "public_sd": 0.0045,
+    "private_sd": 0.0032,
+    "p_public_le0": 0.752,
+    "p_same_sign": 0.649,
+    "changed_molecules_mean": 14.0
+   },
+   "even 1/3": {
+    "full_delta": -0.0025,
+    "public_sd": 0.0046,
+    "private_sd": 0.0032,
+    "p_public_le0": 0.735,
+    "p_same_sign": 0.64,
+    "changed_molecules_mean": 17.9
+   },
+   "absent-heavy 0.25/0.35/0.4": {
+    "full_delta": -0.0024,
+    "public_sd": 0.0046,
+    "private_sd": 0.0033,
+    "p_public_le0": 0.726,
+    "p_same_sign": 0.627,
+    "changed_molecules_mean": 19.9
+   }
+  },
+  "e1all_lock vs c027r": {
+   "lib-heavy 0.5/0.3/0.2": {
+    "full_delta": 0.0045,
+    "public_sd": 0.0116,
+    "private_sd": 0.0081,
+    "p_public_le0": 0.35,
+    "p_same_sign": 0.56,
+    "changed_molecules_mean": 56.2
+   },
+   "even 1/3": {
+    "full_delta": 0.0091,
+    "public_sd": 0.0126,
+    "private_sd": 0.0088,
+    "p_public_le0": 0.23,
+    "p_same_sign": 0.692,
+    "changed_molecules_mean": 69.4
+   },
+   "absent-heavy 0.25/0.35/0.4": {
+    "full_delta": 0.0113,
+    "public_sd": 0.013,
+    "private_sd": 0.0091,
+    "p_public_le0": 0.187,
+    "p_same_sign": 0.749,
+    "changed_molecules_mean": 75.8
+   }
+  },
+  "e1gap vs c027r": {
+   "lib-heavy 0.5/0.3/0.2": {
+    "full_delta": 0.0028,
+    "public_sd": 0.0074,
+    "private_sd": 0.0053,
+    "p_public_le0": 0.353,
+    "p_same_sign": 0.565,
+    "changed_molecules_mean": 22.7
+   },
+   "even 1/3": {
+    "full_delta": 0.0046,
+    "public_sd": 0.0077,
+    "private_sd": 0.0054,
+    "p_public_le0": 0.275,
+    "p_same_sign": 0.634,
+    "changed_molecules_mean": 27.4
+   },
+   "absent-heavy 0.25/0.35/0.4": {
+    "full_delta": 0.0054,
+    "public_sd": 0.0078,
+    "private_sd": 0.0055,
+    "p_public_le0": 0.24,
+    "p_same_sign": 0.679,
+    "changed_molecules_mean": 29.8
+   }
+  }
+ },
+ "winners_curse_null_changes_like_e1all_lock": {
+  "2": {
+   "best_public_gain": 0.0065,
+   "its_private_gain": 0.0001
+  },
+  "5": {
+   "best_public_gain": 0.0134,
+   "its_private_gain": 0.0001
+  },
+  "10": {
+   "best_public_gain": 0.0177,
+   "its_private_gain": -0.0001
+  },
+  "20": {
+   "best_public_gain": 0.0218,
+   "its_private_gain": -0.0003
+  }
+ }
+}

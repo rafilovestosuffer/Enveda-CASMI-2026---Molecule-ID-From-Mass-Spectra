@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Hourly gated submitter (Windows Task Scheduler "EnvedaDailySubmit"; Rafi authorized 12 Oct 2026, "do whatever is best").
-# Counts today's (UTC) submissions with the official CLI; while fewer than 2, pops the head of reports/submit_queue.txt
+# Counts today's (UTC) submissions with the official CLI; while fewer than 5 (Kaggle limit; 2 until 17 Oct), pops the head of reports/submit_queue.txt
 # ("kernel-slug|version|csv|message"), runs submit_gate.py, submits the kernel version, logs, and removes the line.
 # A gate failure moves the line to reports/submit_queue_failed.txt. Safe to run any number of times per day.
 set -u
@@ -23,17 +23,26 @@ print(sum(1 for r in rows if r.get('date', '').startswith('$today')) if rows els
   sleep 60
 done
 [ -z "$n" ] && { echo "$(date -u +%FT%TZ) could not read submissions (3 tries)"; exit 0; }
-while [ "$n" -lt 2 ] && [ -s "$Q" ]; do
+while [ "$n" -lt 5 ] && [ -s "$Q" ]; do   # Kaggle allows 5/day; Rafi 17 Oct: "Everything is allowed. Do whatever it takes" (was 2)
   line=$(head -n 1 "$Q"); tail -n +2 "$Q" > "$Q.tmp" && mv "$Q.tmp" "$Q"
   IFS='|' read -r K V F M <<< "$line"
   [ -z "$K" ] && continue
   if timeout 120 kaggle competitions submissions -c $C --csv 2>/dev/null | grep -qF -- "$M"; then
     echo "$(date -u +%FT%TZ) SKIP already submitted $K v$V"; continue
   fi
+  case "$K" in */*) KID=$K ;; *) KID=rafiurrahman01/$K ;; esac   # "owner/slug" = kernel committed on that account
+  KG=kaggle; [ "${KID%%/*}" = rhrhrhrhrh ] && KG="bash scripts/kg_rhrh.sh"   # team account submits its own kernels
   if $PY scripts/submit_gate.py --file "$F" --message "$M" --submissions-today "$n" 2>&1 | grep -q "GATE PASS"; then
-    r=$(timeout 300 kaggle competitions submit -c $C -k "rafiurrahman01/$K" -v "$V" -f submission.csv -m "$M" 2>&1 | tail -1)
-    echo "$(date -u +%FT%TZ) SUBMITTED $K v$V | $r"
-    n=$((n + 1))
+    r=$(timeout 300 $KG competitions submit -c $C -k "$KID" -v "$V" -f submission.csv -m "$M" 2>&1 | tail -1)
+    case "$r" in
+      *"submissions remaining"*|*uccessfully*)
+        echo "$(date -u +%FT%TZ) SUBMITTED $K v$V | $r"
+        n=$((n + 1)) ;;
+      *)   # 17 Oct: a failed CLI submit (mobile internet) no longer drops the line: back to the head, retry next hour
+        echo "$(date -u +%FT%TZ) SUBMIT ERROR $K v$V | $r -> line put back at the head; retry next hour"
+        { echo "$line"; cat "$Q" 2>/dev/null; } > "$Q.tmp" && mv "$Q.tmp" "$Q"
+        break ;;
+    esac
   else
     echo "$(date -u +%FT%TZ) GATE FAIL $K"; echo "$line" >> reports/submit_queue_failed.txt
   fi

@@ -1,0 +1,7 @@
+{
+  "parent": "child-015",
+  "C20_W_E1": 1.0,
+  "gate": false,
+  "e1_dataset": "rafiurrahman01/enveda-glacier-ft",
+  "where": "PubChem cross-formula reorder only"
+}

@@ -1,0 +1,39 @@
+{
+ "1_restore": {
+  "ok": true,
+  "info": {
+   "bundle": [
+    "/kaggle/input/notebooks/rhrhrhrhrh/enveda-exp002-frigid-setup/frigid_bundle"
+   ],
+   "repo": "clone",
+   "checkpoints": "bundle",
+   "ckpt_files": [
+    "DLM.ckpt",
+    "checkpoints/iceberg/iceberg_canopus_model1.ckpt",
+    "checkpoints/iceberg/iceberg_canopus_model2.ckpt",
+    "checkpoints/iceberg/iceberg_msg_model1.ckpt",
+    "checkpoints/iceberg/iceberg_msg_model2.ckpt",
+    "mist_canopus.pt",
+    "mist_msg.pt"
+   ]
+  }
+ },
+ "2_env": {
+  "ok": true,
+  "info": {
+   "versions": "3.10.22 2.6.0+cu124 False"
+  }
+ },
+ "3_pack": {
+  "ok": true,
+  "info": {
+   "tar_gb": 6.79,
+   "roots": [
+    "/kaggle/tmp/fenv",
+    "/kaggle/tmp/FRIGID",
+    "/root/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu",
+    "/root/.local/share/uv/python/cpython-3.10.22-linux-x86_64-gnu"
+   ]
+  }
+ }
+}

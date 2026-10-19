@@ -1,0 +1,10 @@
+{
+ "scored": {
+  "e2swap": 0.322,
+  "pclock": 0.307,
+  "genlock": 0.401,
+  "final": 0.393
+ },
+ "n_public_candidates": [],
+ "n_public_used": null
+}

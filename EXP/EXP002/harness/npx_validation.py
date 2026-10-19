@@ -172,7 +172,9 @@ def unblob(b):
 # ------------------------------------------------------------------------------------------------ queries / manifest
 def manifest_digest(manifest):
     m = manifest.sort_values('np_source_row')
-    rows = ['|'.join(map(str, r)) for r in m[['np_source_row', 'molecule_id', 'inchikey14', 'metric_key', 'adduct',
+    # pandas 3 string columns use NaN; pandas 2/Arrow object columns may use None.
+    # Preserve the existing local contract's "nan" bytes for either null sentinel.
+    rows = ['|'.join('nan' if pd.isna(v) else str(v) for v in r) for r in m[['np_source_row', 'molecule_id', 'inchikey14', 'metric_key', 'adduct',
                                                 'instrument_type']].itertuples(index=False)]
     return sha256_bytes('\n'.join(rows).encode('utf-8'))
 

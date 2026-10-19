@@ -1,0 +1,48 @@
+{
+  "enveda-exp002-npx-dbdrop": {
+    "molecules": 10,
+    "smoke": true,
+    "channels": {
+      "base": {
+        "recall": 0.4,
+        "top1": 0.2,
+        "mrr25": 0.25769230769230766
+      },
+      "engine2": {
+        "recall": 0.0,
+        "top1": 0.0,
+        "mrr25": 0.0
+      },
+      "pubchem": {
+        "recall": 1.0,
+        "top1": 1.0,
+        "mrr25": 1.0
+      },
+      "dreams": {
+        "recall": 0.0,
+        "top1": 0.0,
+        "mrr25": 0.0
+      },
+      "final": {
+        "recall": 1.0,
+        "top1": 0.2,
+        "mrr25": 0.5128787878787878
+      }
+    },
+    "missing_from_all_channels": 0,
+    "available_but_lost_from_final25": 0,
+    "available_but_not_rank1": 8,
+    "pubchem_only_truths": 6,
+    "pubchem_only_lost_from_final25": 0,
+    "oracle_union_mrr_ceiling": 1.0,
+    "oracle_ranking_headroom": 0.4871212121212122,
+    "merge": {
+      "untouched": 0,
+      "gentle": 10,
+      "aggressive": 0,
+      "no_pc": 0,
+      "promoted": 4
+    },
+    "qualification": "Oracle diagnosis only, uses labels. No deployable gain measured."
+  }
+}

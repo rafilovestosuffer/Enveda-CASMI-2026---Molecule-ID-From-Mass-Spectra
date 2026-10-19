@@ -1,0 +1,37 @@
+{
+  "complete_full_panel": false,
+  "reasons": [
+    "full nospec absent; existing nospec is only 10-molecule smoke",
+    "existing panel gate also refuses 3 lib and 4 dbdrop short lists; coverage audit needed"
+  ],
+  "panels": [
+    {
+      "directory": "enveda-exp002-npx-lib-full",
+      "mask": "lib",
+      "n": 250,
+      "smoke": false,
+      "healthy": true,
+      "short_final_lists": 3,
+      "exposed_channels": 8
+    },
+    {
+      "directory": "enveda-exp002-npx-nospec",
+      "mask": "nospec",
+      "n": 10,
+      "smoke": true,
+      "healthy": true,
+      "short_final_lists": 0,
+      "exposed_channels": 8
+    },
+    {
+      "directory": "enveda-exp002-npx-dbdrop-full",
+      "mask": "dbdrop",
+      "n": 250,
+      "smoke": false,
+      "healthy": true,
+      "short_final_lists": 4,
+      "exposed_channels": 8
+    }
+  ],
+  "submission_authorized": false
+}

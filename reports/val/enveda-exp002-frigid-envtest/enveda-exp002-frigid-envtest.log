@@ -1,0 +1,53 @@
+[{"stream_name":"stdout","time":1.444626311,"data":"[      0s] FRIGID-STEP 1_unpack START\n"}
+,{"stream_name":"stdout","time":1.502024138,"data":"[      0s] $ tar -xf /kaggle/input/notebooks/rhrhrhrhrh/enveda-exp002-frigid-envbuild/frigid_env.tar -C /\n"}
+,{"stream_name":"stdout","time":113.557289415,"data":"[    112s] $ /kaggle/tmp/fenv/bin/python -c \"import torch, sys, safe, rdkit, mist, dlm; print(sys.version.split()[0], torch.__version__)\"\n"}
+,{"stream_name":"stdout","time":140.794027986,"data":"    3.10.22 2.6.0+cu124\n"}
+,{"stream_name":"stdout","time":140.794065616,"data":"[    139s] FRIGID-STEP 1_unpack OK {\"untar_seconds\": 112, \"checkpoints_linked\": 0, \"versions\": \"3.10.22 2.6.0+cu124\"}\n"}
+,{"stream_name":"stdout","time":140.795003823,"data":"[    139s] FRIGID-STEP 3_dataset START\n"}
+,{"stream_name":"stdout","time":140.79539763,"data":"[    139s] $ /kaggle/tmp/fenv/bin/python /kaggle/tmp/build_ds.py /kaggle/tmp/FRIGID /kaggle/tmp/npx_canopus\n"}
+,{"stream_name":"stdout","time":191.947119356,"data":"    STUBBED ['dgl', 'torch_geometric']\n"}
+,{"stream_name":"stdout","time":191.947333269,"data":"    LAST-RESORT stub roots (absent): ['dgl', 'hyperopt', 'optuna', 'pygm', 'pygmtools', 'ray', 'tensorboard', 'tensorboardX', 'torch_cluster', 'torch_geometric', 'torch_sparse']\n"}
+,{"stream_name":"stdout","time":191.947351129,"data":"    STUBBED at ms-pred import: ['dgl', 'ray']\n"}
+,{"stream_name":"stdout","time":191.947355717,"data":"    DATASET {\"structures\": 210, \"spectra_rows\": 569, \"null_subformula\": 0}\n"}
+,{"stream_name":"stdout","time":191.949475645,"data":"[    191s] FRIGID-STEP 3_dataset OK {\"structures\": 210, \"spectra_rows\": 569, \"null_subformula\": 0}\n"}
+,{"stream_name":"stdout","time":191.950474473,"data":"[    191s] FRIGID-STEP 4_bench START\n"}
+,{"stream_name":"stdout","time":191.953170517,"data":"[    191s] $ /kaggle/tmp/fenv/bin/python scripts/benchmark_spec2mol.py --config /kaggle/tmp/FRIGID/configs/spec2mol_npx.yaml --mist-checkpoint /kaggle/tmp/FRIGID/checkpoints/mist_canopus.pt --dlm-checkpoint /kaggle/tmp/FRIGID/checkpoints/DLM.ckpt --data-dir /kaggle/tmp/npx_canopus --split test --max-spectra 1 --max-attempts 1 --output-dir /kaggle/working/bench_npx\n"}
+,{"stream_name":"stdout","time":440.265761106,"data":"    Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":440.265876454,"data":"      File \"/kaggle/tmp/FRIGID/scripts/benchmark_spec2mol.py\", line 928, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":440.265889459,"data":"        sys.exit(main())\n"}
+,{"stream_name":"stdout","time":440.265896751,"data":"      File \"/kaggle/tmp/FRIGID/scripts/benchmark_spec2mol.py\", line 911, in main\n"}
+,{"stream_name":"stdout","time":440.265904304,"data":"        sampler = load_dlm_sampler(config['dlm'], args.use_shared_cross_attention)\n"}
+,{"stream_name":"stdout","time":440.265910943,"data":"      File \"/kaggle/tmp/FRIGID/scripts/benchmark_spec2mol.py\", line 289, in load_dlm_sampler\n"}
+,{"stream_name":"stdout","time":440.265919684,"data":"        sampler = Sampler(checkpoint_path, config_overrides=config_overrides)\n"}
+,{"stream_name":"stdout","time":440.265926242,"data":"      File \"/kaggle/tmp/FRIGID/src/dlm/sampler.py\", line 165, in __init__\n"}
+,{"stream_name":"stdout","time":440.265932789,"data":"        self.model = load_model_from_path(path, config_overrides=config_overrides)\n"}
+,{"stream_name":"stdout","time":440.265939204,"data":"      File \"/kaggle/tmp/FRIGID/src/dlm/sampler.py\", line 134, in load_model_from_path\n"}
+,{"stream_name":"stdout","time":440.265945926,"data":"        model = _load_checkpoint_with_fallback(path, map_location=target_device)\n"}
+,{"stream_name":"stdout","time":440.265952882,"data":"      File \"/kaggle/tmp/FRIGID/src/dlm/sampler.py\", line 68, in _load_checkpoint_with_fallback\n"}
+,{"stream_name":"stdout","time":440.265990644,"data":"        return DLM.load_from_checkpoint(path, map_location=map_location, strict=True, **kwargs)\n"}
+,{"stream_name":"stdout","time":440.26599683,"data":"      File \"/kaggle/tmp/fenv/lib/python3.10/site-packages/lightning/pytorch/utilities/model_helpers.py\", line 125, in wrapper\n"}
+,{"stream_name":"stdout","time":440.266002057,"data":"        return self.method(cls, *args, **kwargs)\n"}
+,{"stream_name":"stdout","time":440.266006668,"data":"      File \"/kaggle/tmp/fenv/lib/python3.10/site-packages/lightning/pytorch/core/module.py\", line 1581, in load_from_checkpoint\n"}
+,{"stream_name":"stdout","time":440.266011496,"data":"        loaded = _load_from_checkpoint(\n"}
+,{"stream_name":"stdout","time":440.266024136,"data":"      File \"/kaggle/tmp/fenv/lib/python3.10/site-packages/lightning/pytorch/core/saving.py\", line 91, in _load_from_checkpoint\n"}
+,{"stream_name":"stdout","time":440.266029413,"data":"        model = _load_state(cls, checkpoint, strict=strict, **kwargs)\n"}
+,{"stream_name":"stdout","time":440.266036259,"data":"      File \"/kaggle/tmp/fenv/lib/python3.10/site-packages/lightning/pytorch/core/saving.py\", line 165, in _load_state\n"}
+,{"stream_name":"stdout","time":440.266040979,"data":"        obj = instantiator(cls, _cls_kwargs) if instantiator else cls(**_cls_kwargs)\n"}
+,{"stream_name":"stdout","time":440.266046297,"data":"      File \"/kaggle/tmp/FRIGID/src/dlm/model.py\", line 49, in __init__\n"}
+,{"stream_name":"stdout","time":440.266051902,"data":"        self.tokenizer = get_tokenizer()\n"}
+,{"stream_name":"stdout","time":440.266057632,"data":"      File \"/kaggle/tmp/FRIGID/src/dlm/utils/utils_data.py\", line 82, in get_tokenizer\n"}
+,{"stream_name":"stdout","time":440.266063271,"data":"        tk = SAFETokenizer.from_pretrained(\n"}
+,{"stream_name":"stdout","time":440.266068322,"data":"      File \"/kaggle/tmp/fenv/lib/python3.10/site-packages/safe/tokenizer.py\", line 634, in from_pretrained\n"}
+,{"stream_name":"stdout","time":440.266073122,"data":"        if not os.path.isfile(file_path):\n"}
+,{"stream_name":"stdout","time":440.266077694,"data":"      File \"/root/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/genericpath.py\", line 30, in isfile\n"}
+,{"stream_name":"stdout","time":440.266082221,"data":"        st = os.stat(path)\n"}
+,{"stream_name":"stdout","time":440.266086648,"data":"    TypeError: stat: path should be string, bytes, os.PathLike or integer, not NoneType\n"}
+,{"stream_name":"stdout","time":440.266404468,"data":"[    439s] FRIGID-STEP 4_bench OK {\"rc\": 1, \"seconds\": 248, \"aggregate\": null}\n"}
+,{"stream_name":"stdout","time":440.266948873,"data":"[    439s] FRIGID-ENVTEST DONE {\"1_unpack\": true, \"3_dataset\": true, \"4_bench\": true}\n"}
+,{"stream_name":"stderr","time":443.824042366,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":443.824078985,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":444.442583892,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":444.442725055,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":447.179022312,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":448.724800341,"data":"[NbConvertApp] Writing 312058 bytes to __results__.html\n"}
+]

@@ -1,0 +1,45 @@
+{
+ "rule": "expA87 diagnosis (docstring); counts only",
+ "unreachable_missed": 57,
+ "classes": {
+  "no_neighbour": 12,
+  "isomer": 6,
+  "two_step_combo": 26,
+  "other": 8,
+  "three_step_combo": 5
+ },
+ "other_gap_top": [
+  [
+   "-57.07",
+   1
+  ],
+  [
+   "-10.98",
+   1
+  ],
+  [
+   "+0.98",
+   1
+  ],
+  [
+   "-57.02",
+   1
+  ],
+  [
+   "-117.04",
+   1
+  ],
+  [
+   "+101.03",
+   1
+  ],
+  [
+   "-138.93",
+   1
+  ],
+  [
+   "-125.90",
+   1
+  ]
+ ]
+}

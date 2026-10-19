@@ -1,0 +1,286 @@
+{
+ "mode": "stages",
+ "mix": {},
+ "variants": [
+  {
+   "name": "kernel",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "combo4",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.0,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.8,
+    "FUSE_N": 80,
+    "ICE_LAM": 0.5
+   }
+  },
+  {
+   "name": "combo FRAG0+a0.8",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.0,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.8
+   }
+  },
+  {
+   "name": "combo FRAG0+a0.8+N80",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.0,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.8,
+    "FUSE_N": 80
+   }
+  },
+  {
+   "name": "FRAG_LAM 0.25",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.25,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "combo4 + FUSE_N 120",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.0,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.8,
+    "FUSE_N": 120,
+    "ICE_LAM": 0.5
+   }
+  },
+  {
+   "name": "combo4 + ICE 0.25",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.0,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.8,
+    "FUSE_N": 80,
+    "ICE_LAM": 0.25
+   }
+  },
+  {
+   "name": "combo4 + GL 0.5",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.0,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.8,
+    "FUSE_N": 80,
+    "ICE_LAM": 0.5,
+    "GL_LAM": 0.5
+   }
+  },
+  {
+   "name": "combo4 + alpha 0.7",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.0,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.7,
+    "FUSE_N": 80,
+    "ICE_LAM": 0.5
+   }
+  },
+  {
+   "name": "combo4 + POP_MU 0.3",
+   "cfg": {
+    "POP_MU": 0.3,
+    "FRAG_LAM": 0.0,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.8,
+    "FUSE_N": 80,
+    "ICE_LAM": 0.5
+   }
+  }
+ ],
+ "rows": [
+  {
+   "variant": "kernel",
+   "all": {
+    "mrr25": 0.8136,
+    "top1": 0.7676,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "combo4",
+   "all": {
+    "mrr25": 0.8196,
+    "top1": 0.7718,
+    "delta": 0.006,
+    "ci": [
+     -0.0048,
+     0.0181
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "combo FRAG0+a0.8",
+   "all": {
+    "mrr25": 0.8214,
+    "top1": 0.7801,
+    "delta": 0.0078,
+    "ci": [
+     -0.0007,
+     0.0183
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "combo FRAG0+a0.8+N80",
+   "all": {
+    "mrr25": 0.8234,
+    "top1": 0.7842,
+    "delta": 0.0099,
+    "ci": [
+     0.0007,
+     0.021
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "FRAG_LAM 0.25",
+   "all": {
+    "mrr25": 0.8211,
+    "top1": 0.7801,
+    "delta": 0.0075,
+    "ci": [
+     0.0001,
+     0.0171
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "combo4 + FUSE_N 120",
+   "all": {
+    "mrr25": 0.8196,
+    "top1": 0.7718,
+    "delta": 0.006,
+    "ci": [
+     -0.0048,
+     0.0181
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "combo4 + ICE 0.25",
+   "all": {
+    "mrr25": 0.8207,
+    "top1": 0.7718,
+    "delta": 0.0071,
+    "ci": [
+     -0.0042,
+     0.0193
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "combo4 + GL 0.5",
+   "all": {
+    "mrr25": 0.8233,
+    "top1": 0.7801,
+    "delta": 0.0098,
+    "ci": [
+     -0.0023,
+     0.0238
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "combo4 + alpha 0.7",
+   "all": {
+    "mrr25": 0.8196,
+    "top1": 0.7718,
+    "delta": 0.0061,
+    "ci": [
+     -0.0048,
+     0.0182
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "combo4 + POP_MU 0.3",
+   "all": {
+    "mrr25": 0.8185,
+    "top1": 0.7718,
+    "delta": 0.0049,
+    "ci": [
+     -0.006,
+     0.0169
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  }
+ ],
+ "decision": {
+  "variant": "combo FRAG0+a0.8+N80",
+  "mask": "all",
+  "mrr25": 0.8234,
+  "top1": 0.7842,
+  "delta": 0.0099,
+  "ci": [
+   0.0007,
+   0.021
+  ],
+  "kernel": null,
+  "action": "hold",
+  "reason": "best variant has no built kernel; do not submit the reference again"
+ }
+}

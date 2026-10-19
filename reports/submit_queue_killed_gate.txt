@@ -1,0 +1,3 @@
+enveda-exp002-c017-c016-e1pc|1|reports/val/enveda-exp002-c017-c016-e1pc/submission.csv|exp002 child-017 = c016 + GLACIER-E1 (all adducts) in the PubChem reorder only; leak-free HOLD-180 PC-list MRR +0.030 over c015 ordering, clean E1 decoys 0.79->0.92 (2 seeds)
+enveda-exp002-c018-c017-e1neg|1|reports/val/enveda-exp002-c018-c017-e1neg/submission.csv|exp002 child-018 = c017 + GLACIER-E1 fallback re-rank where neither GL nor ICE scores (negative-only molecules), lib_max<0.9; leak-free neg +0.117
+enveda-exp002-c019-c018-pc100|1|reports/val/enveda-exp002-c019-c018-pc100/submission.csv|exp002 child-019 = c018 + PubChem depth 25->100 (ranks 26-100 scored by GLACIER [M+H]+ and E1); leak-free HOLD-180 +0.018 [0.010,0.025] over c017 ordering

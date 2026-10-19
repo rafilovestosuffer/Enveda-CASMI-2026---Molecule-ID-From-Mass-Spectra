@@ -1,0 +1,81 @@
+[{"stream_name":"stdout","time":1.20833269,"data":"[    0.5s] training code /kaggle/input/datasets/ahmedberatozer/casmi26-training-code | spec cache /kaggle/input/datasets/ahmedberatozer/casmi26-spec-cache/cache | pool /kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool\n"}
+,{"stream_name":"stdout","time":1.250750725,"data":"[    0.5s] using attached /kaggle/input/notebooks/rafiurrahman01/enveda-exp002-dreams-ssl-ckpt/ssl_model.ckpt\n"}
+,{"stream_name":"stdout","time":15.543855316,"data":"[   14.8s] ssl_model.ckpt md5 4deee91dd4486c2b6cbcde1f200b8f50\n"}
+,{"stream_name":"stderr","time":22.366086212,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":22.366345587,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":22.366354941,"data":"    import torch, torch_xla, numba; print(torch.__version__, torch_xla.__version__)\n"}
+,{"stream_name":"stderr","time":22.366358867,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":22.366362285,"data":"ModuleNotFoundError: No module named 'torch_xla'\n"}
+,{"stream_name":"stdout","time":25.023899403,"data":"[   24.3s] === phase 0: cudatest\n"}
+,{"stream_name":"stdout","time":25.107683779,"data":"19:04:40 [dfp] cfg {\"name\": \"cudatest\", \"device\": \"cuda\", \"steps\": 300, \"bs\": 32, \"n_peaks\": 100, \"lr_backbone\": 3e-05, \"lr_head\": 0.0003, \"wd_backbone\": 0.01, \"wd_head\": 0.05, \"warm\": 50, \"lr_end\": 0.05, \"K\": 63, \"lam\": 1.0, \"mu\": 0.1, \"merge_p\": 0.5, \"ema\": 0.999, \"seed\": 12, \"neg_arm\": \"control\", \"dropout\": 0.1, \"holdout\": \"np,nplib,syn,plusk,twin\", \"workers\": 4, \"prefetch\": 4, \"log_every\": 25, \"eval_every\": 0, \"eval_final\": true, \"eval_bs\": 128, \"save_every\": 0, \"max_minutes\": 25, \"out_dir\": \"/kaggle/working/dfp_out\", \"work\": \"/tmp/dfpwork\", \"tc\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-training-code\", \"ssl_ckpt\": \"/tmp/dfpwork/ssl_model.ckpt\", \"init_ckpt\": \"\", \"nprocs\": 0, \"eval_ema\": true, \"resume\": false, \"eval_limit\": 150, \"cond_instr\": false, \"eval_instr\": -1, \"eval_extra\": true, \"baselines\": {\"A\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/fpnet_0.pt\"}, \"fourier\": \"exact\", \"eval_ckpt\": \"\", \"sc\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-spec-cache/cache\", \"pool\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool\"}\n"}
+,{"stream_name":"stdout","time":62.512043571,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":62.62092102,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":63.295906618,"data":"19:05:18 [dfp] world 2; train spectra 2,409,534; positives 268,839; nbits 10226; holdout ('np', 'nplib', 'syn', 'plusk', 'twin')\n"}
+,{"stream_name":"stdout","time":64.790343117,"data":"[dreams] loaded 64 tensors (95.55M params) from /tmp/dfpwork/ssl_model.ckpt; missing 0, unexpected 0; ssl heads skipped (3 keys); step 71500\n"}
+,{"stream_name":"stdout","time":65.577403887,"data":"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py:433: UserWarning: Got pickle error when attempting to start a worker Process. This might be because the worker Process arguments are not picklable. Python 3.14+ changed the multiprocessing start method in non-Mac POSIX platforms to 'forkserver', which requires the worker Process arguments to be picklable. You can also try multiprocessing.set_start_method('fork').\n"}
+,{"stream_name":"stdout","time":65.577458945,"data":"  return _MultiProcessingDataLoaderIter(self)\n"}
+,{"stream_name":"stdout","time":65.595493043,"data":"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py:433: UserWarning: Got pickle error when attempting to start a worker Process. This might be because the worker Process arguments are not picklable. Python 3.14+ changed the multiprocessing start method in non-Mac POSIX platforms to 'forkserver', which requires the worker Process arguments to be picklable. You can also try multiprocessing.set_start_method('fork').\n"}
+,{"stream_name":"stdout","time":65.595531296,"data":"  return _MultiProcessingDataLoaderIter(self)\n"}
+,{"stream_name":"stdout","time":66.541744532,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":66.542732439,"data":"  File \"/tmp/dfpwork/dfp_train.py\", line 611, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":66.542759726,"data":"    main()\n"}
+,{"stream_name":"stdout","time":66.542765963,"data":"    ~~~~^^\n"}
+,{"stream_name":"stdout","time":66.542770985,"data":"  File \"/tmp/dfpwork/dfp_train.py\", line 603, in main\n"}
+,{"stream_name":"stdout","time":66.542776169,"data":"    torch.multiprocessing.spawn(worker, args=(cfg,), nprocs=n, join=True)\n"}
+,{"stream_name":"stdout","time":66.542780853,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":66.542785353,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/multiprocessing/spawn.py\", line 340, in spawn\n"}
+,{"stream_name":"stdout","time":66.542790273,"data":"    return start_processes(fn, args, nprocs, join, daemon, start_method=\"spawn\")\n"}
+,{"stream_name":"stdout","time":66.54279487,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/multiprocessing/spawn.py\", line 296, in start_processes\n"}
+,{"stream_name":"stdout","time":66.542799792,"data":"    while not context.join():\n"}
+,{"stream_name":"stdout","time":66.542803879,"data":"              ~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stdout","time":66.542808137,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/multiprocessing/spawn.py\", line 211, in join\n"}
+,{"stream_name":"stdout","time":66.542813145,"data":"    raise ProcessRaisedException(msg, error_index, failed_process.pid)\n"}
+,{"stream_name":"stdout","time":66.542817931,"data":"torch.multiprocessing.spawn.ProcessRaisedException: \n"}
+,{"stream_name":"stdout","time":66.542822667,"data":"\n"}
+,{"stream_name":"stdout","time":66.542827155,"data":"-- Process 1 terminated with the following error:\n"}
+,{"stream_name":"stdout","time":66.542831537,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":66.542836142,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/multiprocessing/spawn.py\", line 87, in _wrap\n"}
+,{"stream_name":"stdout","time":66.542841001,"data":"    fn(i, *args)\n"}
+,{"stream_name":"stdout","time":66.542845504,"data":"    ~~^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":66.54285006,"data":"  File \"/tmp/dfpwork/dfp_train.py\", line 437, in worker\n"}
+,{"stream_name":"stdout","time":66.542854743,"data":"    it = iter(pl.MpDeviceLoader(loader, dev)) if xla else iter(loader)\n"}
+,{"stream_name":"stdout","time":66.542859487,"data":"                                                          ~~~~^^^^^^^^\n"}
+,{"stream_name":"stdout","time":66.54286425,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 495, in __iter__\n"}
+,{"stream_name":"stdout","time":66.542879591,"data":"    self._iterator = self._get_iterator()\n"}
+,{"stream_name":"stdout","time":66.542883764,"data":"                     ~~~~~~~~~~~~~~~~~~^^\n"}
+,{"stream_name":"stdout","time":66.542887313,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 433, in _get_iterator\n"}
+,{"stream_name":"stdout","time":66.542891045,"data":"    return _MultiProcessingDataLoaderIter(self)\n"}
+,{"stream_name":"stdout","time":66.542910317,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/data/dataloader.py\", line 1192, in __init__\n"}
+,{"stream_name":"stdout","time":66.542913299,"data":"    w.start()\n"}
+,{"stream_name":"stdout","time":66.542915496,"data":"    ~~~~~~~^^\n"}
+,{"stream_name":"stdout","time":66.542917717,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 121, in start\n"}
+,{"stream_name":"stdout","time":66.542920098,"data":"    self._popen = self._Popen(self)\n"}
+,{"stream_name":"stdout","time":66.54292238,"data":"                  ~~~~~~~~~~~^^^^^^\n"}
+,{"stream_name":"stdout","time":66.542925124,"data":"  File \"/usr/lib/python3.13/multiprocessing/context.py\", line 230, in _Popen\n"}
+,{"stream_name":"stdout","time":66.542927718,"data":"    return _default_context.get_context().Process._Popen(process_obj)\n"}
+,{"stream_name":"stdout","time":66.542930034,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":66.542932449,"data":"  File \"/usr/lib/python3.13/multiprocessing/context.py\", line 295, in _Popen\n"}
+,{"stream_name":"stdout","time":66.542934825,"data":"    return Popen(process_obj)\n"}
+,{"stream_name":"stdout","time":66.542937081,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_spawn_posix.py\", line 32, in __init__\n"}
+,{"stream_name":"stdout","time":66.542939476,"data":"    super().__init__(process_obj)\n"}
+,{"stream_name":"stdout","time":66.542941827,"data":"    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":66.542944021,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 20, in __init__\n"}
+,{"stream_name":"stdout","time":66.542946429,"data":"    self._launch(process_obj)\n"}
+,{"stream_name":"stdout","time":66.542948652,"data":"    ~~~~~~~~~~~~^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":66.542950949,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_spawn_posix.py\", line 47, in _launch\n"}
+,{"stream_name":"stdout","time":66.542953345,"data":"    reduction.dump(process_obj, fp)\n"}
+,{"stream_name":"stdout","time":66.542955616,"data":"    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":66.542957845,"data":"  File \"/usr/lib/python3.13/multiprocessing/reduction.py\", line 60, in dump\n"}
+,{"stream_name":"stdout","time":66.542960315,"data":"    ForkingPickler(file, protocol).dump(obj)\n"}
+,{"stream_name":"stdout","time":66.54296262,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n"}
+,{"stream_name":"stdout","time":66.542964913,"data":"AttributeError: Can't get local object 'make_stream.\u003clocals\u003e.Stream'\n"}
+,{"stream_name":"stdout","time":66.542967437,"data":"\n"}
+,{"stream_name":"stdout","time":66.894707794,"data":"[   66.2s] === phase 0 exit 1\n"}
+,{"stream_name":"stdout","time":66.894921983,"data":"[   66.2s] launcher done\n"}
+,{"stream_name":"stderr","time":68.937362244,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":68.937391426,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":69.204562725,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":69.204588397,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":69.981724318,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":70.909869048,"data":"[NbConvertApp] Writing 390820 bytes to __results__.html\n"}
+]

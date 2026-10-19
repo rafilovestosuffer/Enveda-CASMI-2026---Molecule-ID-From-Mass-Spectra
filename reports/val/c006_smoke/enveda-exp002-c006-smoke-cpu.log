@@ -1,0 +1,256 @@
+[{"stream_name":"stdout","time":5.65760855,"data":"models ['/kaggle/input/datasets/rafiurrahman01/enveda-s1-ranker/trees_seed0.json', '/kaggle/input/datasets/rafiurrahman01/enveda-s1-ranker/trees_seed1.json', '/kaggle/input/datasets/rafiurrahman01/enveda-s1-ranker/trees_seed2.json']\n"}
+,{"stream_name":"stdout","time":1505.706284473,"data":"RUNNER TIMEOUT\n"}
+,{"stream_name":"stdout","time":1505.706460663,"data":"re2.py\", line 386 in probe_one\n"}
+,{"stream_name":"stdout","time":1505.706466883,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 125 in worker\n"}
+,{"stream_name":"stdout","time":1505.706471653,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108 in run\n"}
+,{"stream_name":"stdout","time":1505.706476303,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313 in _bootstrap\n"}
+,{"stream_name":"stdout","time":1505.706480463,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 84 in _launch\n"}
+,{"stream_name":"stdout","time":1505.706484623,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 20 in __init__\n"}
+,{"stream_name":"stdout","time":1505.706488753,"data":"  File \"__init__\", line ??? in __init__\n"}
+,{"stream_name":"stdout","time":1505.706492703,"data":"  \u003cinvalid frame\u003e\n"}
+,{"stream_name":"stdout","time":1505.706516123,"data":"Timeout (0:04:00)!\n"}
+,{"stream_name":"stdout","time":1505.706520723,"data":"Thread 0x0000790b1346c080 (most recent call first):\n"}
+,{"stream_name":"stdout","time":1505.706524853,"data":"  File \"/kaggle/working/probe_core2.py\", line 286 in probe_one_s1\n"}
+,{"stream_name":"stdout","time":1505.706528983,"data":"  File \"/kaggle/working/probe_core2.py\", line 386 in probe_one\n"}
+,{"stream_name":"stdout","time":1505.706533153,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 125 in worker\n"}
+,{"stream_name":"stdout","time":1505.706537493,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108 in run\n"}
+,{"stream_name":"stdout","time":1505.706541683,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313 in _bootstrap\n"}
+,{"stream_name":"stdout","time":1505.706545763,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 84 in _launch\n"}
+,{"stream_name":"stdout","time":1505.706549763,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 20 in __init__\n"}
+,{"stream_name":"stdout","time":1505.706553943,"data":"  File \"__init__\", line ??? in __init__\n"}
+,{"stream_name":"stdout","time":1505.706558143,"data":"  \u003cinvalid frame\u003e\n"}
+,{"stream_name":"stdout","time":1505.706562333,"data":"Timeout (0:04:00)!\n"}
+,{"stream_name":"stdout","time":1505.706566223,"data":"Thread 0x0000790b1346c080 (most recent call first):\n"}
+,{"stream_name":"stdout","time":1505.706570403,"data":"  File \"/kaggle/working/probe_core2.py\", line 286 in probe_one_s1\n"}
+,{"stream_name":"stdout","time":1505.706574693,"data":"  File \"/kaggle/working/probe_core2.py\", line 386 in probe_one\n"}
+,{"stream_name":"stdout","time":1505.706578803,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 125 in worker\n"}
+,{"stream_name":"stdout","time":1505.706599023,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108 in run\n"}
+,{"stream_name":"stdout","time":1505.706603633,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313 in _bootstrap\n"}
+,{"stream_name":"stdout","time":1505.706607773,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 84 in _launch\n"}
+,{"stream_name":"stdout","time":1505.706612083,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 20 in __init__\n"}
+,{"stream_name":"stdout","time":1505.706631753,"data":"  File \"__init__\", line ??? in __init__\n"}
+,{"stream_name":"stdout","time":1505.706634903,"data":"  \u003cinvalid frame\u003e\n"}
+,{"stream_name":"stdout","time":1505.706637683,"data":"probed m_5c8d41 20.5 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706642193,"data":"probed m_5da1ef 23.8 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706645143,"data":"probed m_5dda21 23.0 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706647953,"data":"probed m_5fef1c 22.7 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706650783,"data":"probed m_6007c7 26.9 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706653563,"data":"probed m_60e7b1 21.1 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706656403,"data":"probed m_6105c1 22.2 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706659213,"data":"probed m_610a9f 25.1 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706662063,"data":"probed m_612431 18.5 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706682853,"data":"probed m_62973b 16.5 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706686093,"data":"probed m_62dd85 20.2 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706688953,"data":"probed m_637284 23.1 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706691703,"data":"probed m_64030c 25.0 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706694543,"data":"  pubchem 150/400 991s\n"}
+,{"stream_name":"stdout","time":1505.706697243,"data":"probed m_64306c 27.5 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706700063,"data":"probed m_6b66aa 12.7 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706702873,"data":"probed m_6817b1 19.7 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706712533,"data":"probed m_65a7ff 37.8 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706715453,"data":"probed m_6d3dc0 22.6 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706718313,"data":"probed m_6d224e 23.2 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706721163,"data":"probed m_6d9287 19.1 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706723953,"data":"probed m_6e1c94 25.5 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706726743,"data":"probed m_6f127a 25.1 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706729653,"data":"probed m_6f3a5c 27.2 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706732353,"data":"probed m_6ebcf9 28.9 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706735073,"data":"probed m_6f414f 21.7 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706737833,"data":"probed m_70464b 15.9 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706740593,"data":"probed m_70fe91 19.0 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706743363,"data":"probed m_6f45e5 23.5 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706746123,"data":"probed m_7108be 16.7 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706764033,"data":"probed m_70ff2a 26.1 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706767103,"data":"probed m_741f2c 17.5 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706769933,"data":"probed m_7125ae 18.6 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706772693,"data":"probed m_75100f 27.3 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706775453,"data":"probed m_762dcf 23.1 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706778253,"data":"probed m_75dece 26.0 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706781093,"data":"probed m_76b47b 28.8 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706783923,"data":"probed m_773a95 16.2 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706786723,"data":"probed m_76ffc5 18.4 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706794093,"data":"  pubchem 175/400 1133s\n"}
+,{"stream_name":"stdout","time":1505.706796873,"data":"probed m_77b2b0 27.3 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706799613,"data":"probed m_7874d0 26.5 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706802333,"data":"probed m_78c402 17.6 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706805403,"data":"probed m_78cd05 18.8 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.706808513,"data":"Timeout (0:04:00)!\n"}
+,{"stream_name":"stdout","time":1505.706811313,"data":"Thread 0x0000790b1346c080 (most recent call first):\n"}
+,{"stream_name":"stdout","time":1505.706814153,"data":"  File \"/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py\", line 295 in raw_fingerprint\n"}
+,{"stream_name":"stdout","time":1505.706817323,"data":"  File \"/kaggle/working/probe_core2.py\", line 304 in probe_one_s1\n"}
+,{"stream_name":"stdout","time":1505.706820183,"data":"  File \"/kaggle/working/probe_core2.py\", line 386 in probe_one\n"}
+,{"stream_name":"stdout","time":1505.706822953,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 125 in worker\n"}
+,{"stream_name":"stdout","time":1505.706825923,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108 in run\n"}
+,{"stream_name":"stdout","time":1505.706828783,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313 in _bootstrap\n"}
+,{"stream_name":"stdout","time":1505.706856203,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 84 in _launch\n"}
+,{"stream_name":"stdout","time":1505.706860953,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 20 in __init__\n"}
+,{"stream_name":"stdout","time":1505.706864073,"data":"  File \"/usr/lib/python3.13/multiprocessing/context.py\", line 288 in _Popen\n"}
+,{"stream_name":"stdout","time":1505.706866993,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 121 in start\n"}
+,{"stream_name":"stdout","time":1505.706869853,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 329 in _repopulate_pool_static\n"}
+,{"stream_name":"stdout","time":1505.706872993,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 306 in _repopulate_pool\n"}
+,{"stream_name":"stdout","time":1505.706876463,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 215 in __init__\n"}
+,{"stream_name":"stdout","time":1505.706879393,"data":"  File \"/usr/lib/python3.13/multiprocessing/context.py\", line 119 in Pool\n"}
+,{"stream_name":"stdout","time":1505.706882393,"data":"  File \"/kaggle/working/pc_runner.py\", line 73 in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":1505.706885453,"data":"Timeout (0:04:00)!\n"}
+,{"stream_name":"stdout","time":1505.706888153,"data":"Thread 0x0000790b1346c080 (most recent call first):\n"}
+,{"stream_name":"stdout","time":1505.706890973,"data":"  File \"/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py\", line 293 in raw_fingerprint\n"}
+,{"stream_name":"stdout","time":1505.706894073,"data":"  File \"/kaggle/working/probe_core2.py\", line 304 in probe_one_s1\n"}
+,{"stream_name":"stdout","time":1505.706897463,"data":"  File \"/kaggle/working/probe_core2.py\", line 386 in probe_one\n"}
+,{"stream_name":"stdout","time":1505.706901023,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 125 in worker\n"}
+,{"stream_name":"stdout","time":1505.706904163,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108 in run\n"}
+,{"stream_name":"stdout","time":1505.706907233,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313 in _bootstrap\n"}
+,{"stream_name":"stdout","time":1505.706910263,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 84 in _launch\n"}
+,{"stream_name":"stdout","time":1505.706964243,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 20 in __init__\n"}
+,{"stream_name":"stdout","time":1505.706971473,"data":"  File \"__init__\", line ??? in __init__\n"}
+,{"stream_name":"stdout","time":1505.706974693,"data":"  \u003cinvalid frame\u003e\n"}
+,{"stream_name":"stdout","time":1505.706977633,"data":"Timeout (0:04:00)!\n"}
+,{"stream_name":"stdout","time":1505.706980443,"data":"Thread 0x0000790b1346c080 (most recent call first):\n"}
+,{"stream_name":"stdout","time":1505.706983403,"data":"  File \"/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py\", line 295 in raw_fingerprint\n"}
+,{"stream_name":"stdout","time":1505.706986553,"data":"  File \"/kaggle/working/probe_core2.py\", line 304 in probe_one_s1\n"}
+,{"stream_name":"stdout","time":1505.706989773,"data":"  File \"/kaggle/working/probe_core2.py\", line 386 in probe_one\n"}
+,{"stream_name":"stdout","time":1505.706992753,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 125 in worker\n"}
+,{"stream_name":"stdout","time":1505.706995923,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108 in run\n"}
+,{"stream_name":"stdout","time":1505.706998823,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313 in _bootstrap\n"}
+,{"stream_name":"stdout","time":1505.707001773,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 84 in _launch\n"}
+,{"stream_name":"stdout","time":1505.707004553,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 20 in __init__\n"}
+,{"stream_name":"stdout","time":1505.707007413,"data":"  File \"__init__\", line ??? in __init__\n"}
+,{"stream_name":"stdout","time":1505.707010213,"data":"  \u003cinvalid frame\u003e\n"}
+,{"stream_name":"stdout","time":1505.707013423,"data":"Timeout (0:04:00)!\n"}
+,{"stream_name":"stdout","time":1505.707016963,"data":"Thread 0x0000790b1346c080 (most recent call first):\n"}
+,{"stream_name":"stdout","time":1505.707020263,"data":"  File \"/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py\", line 290 in raw_fingerprint\n"}
+,{"stream_name":"stdout","time":1505.707023483,"data":"  File \"/kaggle/working/probe_core2.py\", line 304 in probe_one_s1\n"}
+,{"stream_name":"stdout","time":1505.707026463,"data":"  File \"/kaggle/working/probe_core2.py\", line 386 in probe_one\n"}
+,{"stream_name":"stdout","time":1505.707049383,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 125 in worker\n"}
+,{"stream_name":"stdout","time":1505.707052693,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108 in run\n"}
+,{"stream_name":"stdout","time":1505.707055663,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313 in _bootstrap\n"}
+,{"stream_name":"stdout","time":1505.707058623,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 84 in _launch\n"}
+,{"stream_name":"stdout","time":1505.707061733,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 20 in __init__\n"}
+,{"stream_name":"stdout","time":1505.707064883,"data":"  File \"__init__\", line ??? in __init__\n"}
+,{"stream_name":"stdout","time":1505.707067803,"data":"  \u003cinvalid frame\u003e\n"}
+,{"stream_name":"stdout","time":1505.707070653,"data":"probed m_79cf07 21.9 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707073543,"data":"probed m_7d4c58 18.6 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707076323,"data":"probed m_7b993b 23.6 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707079033,"data":"probed m_7e912f 24.8 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707086533,"data":"probed m_7ee70f 17.1 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707089403,"data":"probed m_80401f 18.0 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707092183,"data":"probed m_8071e1 19.4 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707094973,"data":"probed m_808712 20.8 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707097863,"data":"probed m_82f2e2 21.6 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707100673,"data":"probed m_8114e3 26.6 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707103443,"data":"probed m_80b537 28.2 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707106233,"data":"probed m_83ac87 19.4 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707109103,"data":"probed m_847112 15.6 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707111913,"data":"probed m_83fdb3 18.5 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707131973,"data":"probed m_875d74 19.2 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707135903,"data":"probed m_83e861 25.8 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707139373,"data":"probed m_88505f 19.0 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707142343,"data":"probed m_88a263 20.2 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707145153,"data":"probed m_89a6f2 23.3 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707148093,"data":"probed m_895051 28.9 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707150853,"data":"probed m_89b9d2 20.3 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707153583,"data":"  pubchem 200/400 1268s\n"}
+,{"stream_name":"stdout","time":1505.707156313,"data":"probed m_8b6b8e 20.3 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707159033,"data":"probed m_8bb047 20.9 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707161773,"data":"probed m_8c72d4 27.5 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707164723,"data":"probed m_8d19fa 25.6 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707167643,"data":"probed m_8d374f 25.4 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707170543,"data":"probed m_8db7e3 5.0 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707173363,"data":"probed m_8d75c7 15.3 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707176313,"data":"probed m_8e45f7 17.9 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707179013,"data":"probed m_9068e1 15.8 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707181743,"data":"probed m_907412 16.8 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707184483,"data":"probed m_8eaf01 17.9 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707187173,"data":"probed m_91512a 19.2 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707189973,"data":"probed m_921c43 21.7 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707192693,"data":"probed m_90baa7 27.6 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707195423,"data":"probed m_916daf 29.2 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707217363,"data":"probed m_930a3b 18.9 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707220843,"data":"probed m_935b22 17.7 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707223433,"data":"probed m_93b6a1 18.1 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707226213,"data":"probed m_94a765 20.1 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707229003,"data":"probed m_95e8da 18.5 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707231633,"data":"probed m_966da0 16.5 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707234563,"data":"probed m_97693a 26.0 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707237173,"data":"probed m_987cff 18.3 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707245283,"data":"probed m_97cca9 26.1 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707248043,"data":"probed m_982aac 25.3 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707250703,"data":"  pubchem 225/400 1395s\n"}
+,{"stream_name":"stdout","time":1505.707253703,"data":"Timeout (0:04:00)!\n"}
+,{"stream_name":"stdout","time":1505.707256373,"data":"Thread 0x0000790b1346c080 (most recent call first):\n"}
+,{"stream_name":"stdout","time":1505.707259103,"data":"  File \"/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py\", line 293 in raw_fingerprint\n"}
+,{"stream_name":"stdout","time":1505.707262883,"data":"  File \"/kaggle/working/probe_core2.py\", line 304 in probe_one_s1\n"}
+,{"stream_name":"stdout","time":1505.707265813,"data":"  File \"/kaggle/working/probe_core2.py\", line 386 in probe_one\n"}
+,{"stream_name":"stdout","time":1505.707268563,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 125 in worker\n"}
+,{"stream_name":"stdout","time":1505.707271423,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108 in run\n"}
+,{"stream_name":"stdout","time":1505.707274223,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313 in _bootstrap\n"}
+,{"stream_name":"stdout","time":1505.707277243,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 84 in _launch\n"}
+,{"stream_name":"stdout","time":1505.707280633,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 20 in __init__\n"}
+,{"stream_name":"stdout","time":1505.707300183,"data":"  File \"/usr/lib/python3.13/multiprocessing/context.py\", line 288 in _Popen\n"}
+,{"stream_name":"stdout","time":1505.707303763,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 121 in start\n"}
+,{"stream_name":"stdout","time":1505.707306803,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 329 in _repopulate_pool_static\n"}
+,{"stream_name":"stdout","time":1505.707309993,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 306 in _repopulate_pool\n"}
+,{"stream_name":"stdout","time":1505.707313033,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 215 in __init__\n"}
+,{"stream_name":"stdout","time":1505.707316183,"data":"  File \"/usr/lib/python3.13/multiprocessing/context.py\", line 119 in Pool\n"}
+,{"stream_name":"stdout","time":1505.707319273,"data":"  File \"/kaggle/working/pc_runner.py\", line 73 in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":1505.707322573,"data":"Timeout (0:04:00)!\n"}
+,{"stream_name":"stdout","time":1505.707325673,"data":"Thread 0x0000790b1346c080 (most recent call first):\n"}
+,{"stream_name":"stdout","time":1505.707328733,"data":"  File \"/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py\", line 295 in raw_fingerprint\n"}
+,{"stream_name":"stdout","time":1505.707332023,"data":"  File \"/kaggle/working/probe_core2.py\", line 304 in probe_one_s1\n"}
+,{"stream_name":"stdout","time":1505.707335103,"data":"  File \"/kaggle/working/probe_core2.py\", line 386 in probe_one\n"}
+,{"stream_name":"stdout","time":1505.707338043,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 125 in worker\n"}
+,{"stream_name":"stdout","time":1505.707341023,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108 in run\n"}
+,{"stream_name":"stdout","time":1505.707344023,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313 in _bootstrap\n"}
+,{"stream_name":"stdout","time":1505.707347013,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 84 in _launch\n"}
+,{"stream_name":"stdout","time":1505.707350003,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 20 in __init__\n"}
+,{"stream_name":"stdout","time":1505.707357053,"data":"  File \"__init__\", line ??? in __init__\n"}
+,{"stream_name":"stdout","time":1505.707360143,"data":"  \u003cinvalid frame\u003e\n"}
+,{"stream_name":"stdout","time":1505.707363063,"data":"Timeout (0:04:00)!\n"}
+,{"stream_name":"stdout","time":1505.707365943,"data":"Thread 0x0000790b1346c080 (most recent call first):\n"}
+,{"stream_name":"stdout","time":1505.707384843,"data":"  File \"/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py\", line 295 in raw_fingerprint\n"}
+,{"stream_name":"stdout","time":1505.707388173,"data":"  File \"/kaggle/working/probe_core2.py\", line 304 in probe_one_s1\n"}
+,{"stream_name":"stdout","time":1505.707392043,"data":"  File \"/kaggle/working/probe_core2.py\", line 386 in probe_one\n"}
+,{"stream_name":"stdout","time":1505.707395083,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 125 in worker\n"}
+,{"stream_name":"stdout","time":1505.707398093,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108 in run\n"}
+,{"stream_name":"stdout","time":1505.707401053,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313 in _bootstrap\n"}
+,{"stream_name":"stdout","time":1505.707404113,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 84 in _launch\n"}
+,{"stream_name":"stdout","time":1505.707407233,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 20 in __init__\n"}
+,{"stream_name":"stdout","time":1505.707410223,"data":"  File \"__init__\", line ??? in __init__\n"}
+,{"stream_name":"stdout","time":1505.707413193,"data":"  \u003cinvalid frame\u003e\n"}
+,{"stream_name":"stdout","time":1505.707416193,"data":"Timeout (0:04:00)!\n"}
+,{"stream_name":"stdout","time":1505.707419253,"data":"Thread 0x0000790b1346c080 (most recent call first):\n"}
+,{"stream_name":"stdout","time":1505.707422403,"data":"  File \"/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py\", line 293 in raw_fingerprint\n"}
+,{"stream_name":"stdout","time":1505.707425443,"data":"  File \"/kaggle/working/probe_core2.py\", line 304 in probe_one_s1\n"}
+,{"stream_name":"stdout","time":1505.707428513,"data":"  File \"/kaggle/working/probe_core2.py\", line 386 in probe_one\n"}
+,{"stream_name":"stdout","time":1505.707431523,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 125 in worker\n"}
+,{"stream_name":"stdout","time":1505.707434543,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 108 in run\n"}
+,{"stream_name":"stdout","time":1505.707437513,"data":"  File \"/usr/lib/python3.13/multiprocessing/process.py\", line 313 in _bootstrap\n"}
+,{"stream_name":"stdout","time":1505.707440723,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 84 in _launch\n"}
+,{"stream_name":"stdout","time":1505.707443953,"data":"  File \"/usr/lib/python3.13/multiprocessing/popen_fork.py\", line 20 in __init__\n"}
+,{"stream_name":"stdout","time":1505.707446973,"data":"  File \"__init__\", line ??? in __init__\n"}
+,{"stream_name":"stdout","time":1505.707465583,"data":"  \u003cinvalid frame\u003e\n"}
+,{"stream_name":"stdout","time":1505.707468743,"data":"probed m_997dbc 10.5 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707471663,"data":"probed m_99e777 18.9 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707474843,"data":"probed m_9910fd 27.0 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707477613,"data":"probed m_9b41d0 16.7 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707480393,"data":"probed m_9b8030 21.8 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707483333,"data":"probed m_9c4788 18.7 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707490313,"data":"probed m_9dc5c4 24.0 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707493183,"data":"probed m_9b95d4 29.2 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707496113,"data":"probed m_9f1fb6 12.4 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707499123,"data":"probed m_9e99f7 26.6 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707502163,"data":"probed m_9fcc62 20.5 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707504963,"data":"probed m_a0edff 21.2 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707507913,"data":"probed m_a06450 25.0 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707510793,"data":"probed m_a12514 24.7 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707513743,"data":"probed m_a3c949 19.5 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707516683,"data":"probed m_a5509a 21.9 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707519663,"data":"probed m_a5bb0e 25.6 s 1 None\n"}
+,{"stream_name":"stdout","time":1505.707522783,"data":"\n"}
+,{"stream_name":"stdout","time":1505.707525723,"data":"runner rc None 1500 s\n"}
+,{"stream_name":"stderr","time":1509.105293562,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1509.105371962,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1509.405979059,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1509.406049399,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1510.45976696,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1511.619999039,"data":"[NbConvertApp] Writing 353825 bytes to __results__.html\n"}
+]

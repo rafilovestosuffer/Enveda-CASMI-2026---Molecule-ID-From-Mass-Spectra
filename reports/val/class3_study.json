@@ -1,0 +1,46 @@
+{
+ "panel": "enveda-exp002-npx-dbdrop-full",
+ "molecules": 250,
+ "pc_purge": {
+  "lists": 242,
+  "removed": 242,
+  "top1_removed": 223
+ },
+ "truth_in_base": 89,
+ "truth_in_base_generated": 89,
+ "base_rank_hist": {
+  "1": 55,
+  "2": 12,
+  "3": 4,
+  "4": 5,
+  "5": 3,
+  "6": 1,
+  "7": 4,
+  "8": 1,
+  "9": 1,
+  "10": 2,
+  "13": 1
+ },
+ "c027r": {
+  "n": 250,
+  "mrr": 0.14326346793303316,
+  "top1": 0.064,
+  "hit25": 0.348,
+  "generated_truths": 89,
+  "generated_final_top1": 16,
+  "generated_final_top25": 87,
+  "generated_base_top1": 55,
+  "generated_lost_after_base_top3": 20
+ },
+ "e1all_lock": {
+  "n": 250,
+  "mrr": 0.15190789934702978,
+  "top1": 0.076,
+  "hit25": 0.348,
+  "generated_truths": 89,
+  "generated_final_top1": 19,
+  "generated_final_top25": 87,
+  "generated_base_top1": 55,
+  "generated_lost_after_base_top3": 20
+ }
+}

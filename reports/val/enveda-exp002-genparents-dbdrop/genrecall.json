@@ -1,0 +1,64 @@
+{
+ "mask": "dbdrop",
+ "configs": {
+  "D_parents30": {
+   "gen_n_analog": 30,
+   "gen_min_sim": 0.15,
+   "gen_max_per_parent": 60,
+   "gen_max_total": 600
+  }
+ },
+ "results": [
+  {
+   "cfg": "A_production",
+   "seconds": 0,
+   "molecules": 250,
+   "gen_any": 160,
+   "truth_base": 89,
+   "truth_gen": 89,
+   "truth_gen_top1": 55,
+   "gen_top1": 66,
+   "gen_top1_wrong": 11,
+   "rank_hist": {
+    "2": 12,
+    "1": 55,
+    "3": 4,
+    "13": 1,
+    "10": 2,
+    "4": 5,
+    "7": 4,
+    "5": 4,
+    "9": 1,
+    "8": 1
+   },
+   "gen_n_mean": 11.23
+  },
+  {
+   "cfg": "D_parents30",
+   "seconds": 4058,
+   "molecules": 250,
+   "gen_any": 212,
+   "truth_base": 128,
+   "truth_gen": 128,
+   "truth_gen_top1": 80,
+   "gen_top1": 91,
+   "gen_top1_wrong": 11,
+   "rank_hist": {
+    "9": 4,
+    "1": 80,
+    "6": 6,
+    "14": 2,
+    "3": 7,
+    "2": 16,
+    "8": 2,
+    "4": 2,
+    "17": 1,
+    "15": 2,
+    "26": 1,
+    "5": 2,
+    "7": 3
+   },
+   "gen_n_mean": 19.62
+  }
+ ]
+}

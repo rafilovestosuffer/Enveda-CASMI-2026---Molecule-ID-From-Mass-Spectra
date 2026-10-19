@@ -1,0 +1,5 @@
+[
+ {"name": "cpudbg", "device": "cpu", "steps": 3, "bs": 8, "log_every": 1, "warm": 2, "workers": 2, "prefetch": 2,
+  "eval_final": true, "eval_every": 2, "eval_limit": 25, "eval_bs": 32,
+  "baselines": {"A": "__FIND__fpnet_0.pt"}}
+]

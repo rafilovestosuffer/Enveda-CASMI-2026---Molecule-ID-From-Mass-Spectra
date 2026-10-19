@@ -1,0 +1,15 @@
+{
+ "molecules": 250,
+ "recovered": 89,
+ "reachable": 193,
+ "recovered_and_reachable": 89,
+ "reachable_missed": 104,
+ "unreachable_missed": 57,
+ "recovered_but_no_parent_found": 0,
+ "missed_best_parent_tanimoto_quartiles": [
+  0.675,
+  0.769,
+  0.82
+ ],
+ "seconds": 4947
+}

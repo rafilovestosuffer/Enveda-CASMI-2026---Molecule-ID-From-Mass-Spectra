@@ -1,0 +1,626 @@
+{
+ "panels": [
+  {
+   "dir": "enveda-exp002-npx-lib-full",
+   "mask": "lib",
+   "e1_molecules": 250,
+   "c009": {
+    "n": 250,
+    "mrr": 0.9623676691729324,
+    "top1": 0.944,
+    "hit25": 1.0,
+    "merge": {
+     "untouched": 63,
+     "gentle": 183,
+     "aggressive": 0,
+     "no_pc": 4,
+     "promoted": 0
+    },
+    "short_lists": 3,
+    "hedge": null
+   },
+   "c020": {
+    "n": 250,
+    "mrr": 0.9623676691729324,
+    "top1": 0.944,
+    "hit25": 1.0,
+    "merge": {
+     "untouched": 63,
+     "gentle": 183,
+     "aggressive": 0,
+     "no_pc": 4,
+     "promoted": 0
+    },
+    "short_lists": 3,
+    "hedge": null
+   },
+   "c009_rel150": {
+    "n": 250,
+    "mrr": 0.9623676691729324,
+    "top1": 0.944,
+    "hit25": 1.0,
+    "merge": {
+     "untouched": 63,
+     "gentle": 183,
+     "aggressive": 0,
+     "no_pc": 4,
+     "promoted": 0
+    },
+    "short_lists": 3,
+    "hedge": null
+   },
+   "c020_rel150": {
+    "n": 250,
+    "mrr": 0.9623676691729324,
+    "top1": 0.944,
+    "hit25": 1.0,
+    "merge": {
+     "untouched": 63,
+     "gentle": 183,
+     "aggressive": 0,
+     "no_pc": 4,
+     "promoted": 0
+    },
+    "short_lists": 3,
+    "hedge": null
+   },
+   "c020_e2r2": {
+    "n": 250,
+    "mrr": 0.9623676691729324,
+    "top1": 0.944,
+    "hit25": 1.0,
+    "merge": {
+     "untouched": 63,
+     "gentle": 183,
+     "aggressive": 0,
+     "no_pc": 4,
+     "promoted": 0
+    },
+    "short_lists": 3,
+    "hedge": {
+     "rows": 250,
+     "x1_missing": 0,
+     "x1_invalid": 0,
+     "same_as_r1": 222,
+     "guess": 28
+    }
+   },
+   "contrasts": {
+    "c009_rel150_vs_c009": {
+     "delta": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "wins": 0,
+     "losses": 0,
+     "top1_changes": 0
+    },
+    "c020_rel150_vs_c020": {
+     "delta": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "wins": 0,
+     "losses": 0,
+     "top1_changes": 0
+    },
+    "c020_e2r2_vs_c020": {
+     "delta": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "wins": 0,
+     "losses": 0,
+     "top1_changes": 0
+    }
+   }
+  },
+  {
+   "dir": "enveda-exp002-npx-dbdrop-full",
+   "mask": "dbdrop",
+   "e1_molecules": 250,
+   "c009": {
+    "n": 250,
+    "mrr": 0.42322464646464647,
+    "top1": 0.196,
+    "hit25": 0.94,
+    "merge": {
+     "untouched": 8,
+     "gentle": 238,
+     "aggressive": 0,
+     "no_pc": 4,
+     "promoted": 89
+    },
+    "short_lists": 4,
+    "hedge": null
+   },
+   "c020": {
+    "n": 250,
+    "mrr": 0.4235204906204906,
+    "top1": 0.196,
+    "hit25": 0.936,
+    "merge": {
+     "untouched": 8,
+     "gentle": 238,
+     "aggressive": 0,
+     "no_pc": 4,
+     "promoted": 89
+    },
+    "short_lists": 4,
+    "hedge": null
+   },
+   "c009_rel150": {
+    "n": 250,
+    "mrr": 0.42355797979797977,
+    "top1": 0.196,
+    "hit25": 0.94,
+    "merge": {
+     "untouched": 8,
+     "gentle": 238,
+     "aggressive": 0,
+     "no_pc": 4,
+     "promoted": 90
+    },
+    "short_lists": 4,
+    "hedge": null
+   },
+   "c020_rel150": {
+    "n": 250,
+    "mrr": 0.4238538239538239,
+    "top1": 0.196,
+    "hit25": 0.936,
+    "merge": {
+     "untouched": 8,
+     "gentle": 238,
+     "aggressive": 0,
+     "no_pc": 4,
+     "promoted": 90
+    },
+    "short_lists": 4,
+    "hedge": null
+   },
+   "c020_e2r2": {
+    "n": 250,
+    "mrr": 0.40662525252525256,
+    "top1": 0.196,
+    "hit25": 0.936,
+    "merge": {
+     "untouched": 8,
+     "gentle": 238,
+     "aggressive": 0,
+     "no_pc": 4,
+     "promoted": 89
+    },
+    "short_lists": 4,
+    "hedge": {
+     "rows": 250,
+     "x1_missing": 0,
+     "x1_invalid": 0,
+     "same_as_r1": 104,
+     "guess": 146
+    }
+   },
+   "contrasts": {
+    "c009_rel150_vs_c009": {
+     "delta": 0.0003333333333333334,
+     "ci": [
+      0.0,
+      0.0013333333333333335
+     ],
+     "wins": 1,
+     "losses": 0,
+     "top1_changes": 0
+    },
+    "c020_rel150_vs_c020": {
+     "delta": 0.0003333333333333334,
+     "ci": [
+      0.0,
+      0.0013333333333333335
+     ],
+     "wins": 1,
+     "losses": 0,
+     "top1_changes": 0
+    },
+    "c020_e2r2_vs_c020": {
+     "delta": -0.0168952380952381,
+     "ci": [
+      -0.02276261904761905,
+      -0.011799761904761907
+     ],
+     "wins": 0,
+     "losses": 37,
+     "top1_changes": 0
+    }
+   }
+  },
+  {
+   "dir": "enveda-exp002-val-fold0np-lib-e1",
+   "mask": "enveda-exp002-val-fold0np-lib-e1",
+   "e1_molecules": 238,
+   "c009": {
+    "n": 241,
+    "mrr": 0.811251607395127,
+    "top1": 0.7593360995850622,
+    "hit25": 0.9004149377593361,
+    "merge": {
+     "untouched": 145,
+     "gentle": 80,
+     "aggressive": 0,
+     "no_pc": 16,
+     "promoted": 0
+    },
+    "short_lists": 10,
+    "hedge": null
+   },
+   "c020": {
+    "n": 241,
+    "mrr": 0.8119431703273539,
+    "top1": 0.7593360995850622,
+    "hit25": 0.9004149377593361,
+    "merge": {
+     "untouched": 145,
+     "gentle": 80,
+     "aggressive": 0,
+     "no_pc": 16,
+     "promoted": 0
+    },
+    "short_lists": 10,
+    "hedge": null
+   },
+   "c009_rel150": {
+    "n": 241,
+    "mrr": 0.811251607395127,
+    "top1": 0.7593360995850622,
+    "hit25": 0.9004149377593361,
+    "merge": {
+     "untouched": 145,
+     "gentle": 80,
+     "aggressive": 0,
+     "no_pc": 16,
+     "promoted": 0
+    },
+    "short_lists": 10,
+    "hedge": null
+   },
+   "c020_rel150": {
+    "n": 241,
+    "mrr": 0.8119431703273539,
+    "top1": 0.7593360995850622,
+    "hit25": 0.9004149377593361,
+    "merge": {
+     "untouched": 145,
+     "gentle": 80,
+     "aggressive": 0,
+     "no_pc": 16,
+     "promoted": 0
+    },
+    "short_lists": 10,
+    "hedge": null
+   },
+   "c020_e2r2": {
+    "n": 241,
+    "mrr": 0.807793792733993,
+    "top1": 0.7593360995850622,
+    "hit25": 0.9004149377593361,
+    "merge": {
+     "untouched": 145,
+     "gentle": 80,
+     "aggressive": 0,
+     "no_pc": 16,
+     "promoted": 0
+    },
+    "short_lists": 10,
+    "hedge": {
+     "rows": 241,
+     "x1_missing": 2,
+     "x1_invalid": 0,
+     "same_as_r1": 192,
+     "guess": 47
+    }
+   },
+   "contrasts": {
+    "c009_rel150_vs_c009": {
+     "delta": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "wins": 0,
+     "losses": 0,
+     "top1_changes": 0
+    },
+    "c020_rel150_vs_c020": {
+     "delta": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "wins": 0,
+     "losses": 0,
+     "top1_changes": 0
+    },
+    "c020_e2r2_vs_c020": {
+     "delta": -0.004149377593360996,
+     "ci": [
+      -0.00760719225449516,
+      -0.0013831258644536654
+     ],
+     "wins": 0,
+     "losses": 6,
+     "top1_changes": 0
+    }
+   }
+  },
+  {
+   "dir": "enveda-exp002-val-fold0np-nospec-fs-e1",
+   "mask": "enveda-exp002-val-fold0np-nospec-fs-e1",
+   "e1_molecules": 242,
+   "c009": {
+    "n": 244,
+    "mrr": 0.5737131849432323,
+    "top1": 0.38934426229508196,
+    "hit25": 0.9016393442622951,
+    "merge": {
+     "untouched": 29,
+     "gentle": 200,
+     "aggressive": 0,
+     "no_pc": 15,
+     "promoted": 0
+    },
+    "short_lists": 10,
+    "hedge": null
+   },
+   "c020": {
+    "n": 244,
+    "mrr": 0.5727288226190678,
+    "top1": 0.38524590163934425,
+    "hit25": 0.9016393442622951,
+    "merge": {
+     "untouched": 29,
+     "gentle": 200,
+     "aggressive": 0,
+     "no_pc": 15,
+     "promoted": 0
+    },
+    "short_lists": 10,
+    "hedge": null
+   },
+   "c009_rel150": {
+    "n": 244,
+    "mrr": 0.5737131849432323,
+    "top1": 0.38934426229508196,
+    "hit25": 0.9016393442622951,
+    "merge": {
+     "untouched": 29,
+     "gentle": 200,
+     "aggressive": 0,
+     "no_pc": 15,
+     "promoted": 0
+    },
+    "short_lists": 10,
+    "hedge": null
+   },
+   "c020_rel150": {
+    "n": 244,
+    "mrr": 0.5727288226190678,
+    "top1": 0.38524590163934425,
+    "hit25": 0.9016393442622951,
+    "merge": {
+     "untouched": 29,
+     "gentle": 200,
+     "aggressive": 0,
+     "no_pc": 15,
+     "promoted": 0
+    },
+    "short_lists": 10,
+    "hedge": null
+   },
+   "c020_e2r2": {
+    "n": 244,
+    "mrr": 0.5561987679742589,
+    "top1": 0.38524590163934425,
+    "hit25": 0.9016393442622951,
+    "merge": {
+     "untouched": 29,
+     "gentle": 200,
+     "aggressive": 0,
+     "no_pc": 15,
+     "promoted": 0
+    },
+    "short_lists": 10,
+    "hedge": {
+     "rows": 244,
+     "x1_missing": 2,
+     "x1_invalid": 0,
+     "same_as_r1": 78,
+     "guess": 164
+    }
+   },
+   "contrasts": {
+    "c009_rel150_vs_c009": {
+     "delta": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "wins": 0,
+     "losses": 0,
+     "top1_changes": 0
+    },
+    "c020_rel150_vs_c020": {
+     "delta": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "wins": 0,
+     "losses": 0,
+     "top1_changes": 0
+    },
+    "c020_e2r2_vs_c020": {
+     "delta": -0.016530054644808747,
+     "ci": [
+      -0.02301912568306011,
+      -0.010858948087431704
+     ],
+     "wins": 0,
+     "losses": 29,
+     "top1_changes": 0
+    }
+   }
+  },
+  {
+   "dir": "enveda-exp002-val-fold0np-dbdrop-e1",
+   "mask": "enveda-exp002-val-fold0np-dbdrop-e1",
+   "e1_molecules": 242,
+   "c009": {
+    "n": 244,
+    "mrr": 0.09245533610287708,
+    "top1": 0.012295081967213115,
+    "hit25": 0.3729508196721312,
+    "merge": {
+     "untouched": 29,
+     "gentle": 199,
+     "aggressive": 1,
+     "no_pc": 15,
+     "promoted": 1
+    },
+    "short_lists": 10,
+    "hedge": null
+   },
+   "c020": {
+    "n": 244,
+    "mrr": 0.10638948135255391,
+    "top1": 0.01639344262295082,
+    "hit25": 0.4098360655737705,
+    "merge": {
+     "untouched": 29,
+     "gentle": 199,
+     "aggressive": 1,
+     "no_pc": 15,
+     "promoted": 1
+    },
+    "short_lists": 10,
+    "hedge": null
+   },
+   "c009_rel150": {
+    "n": 244,
+    "mrr": 0.09245533610287708,
+    "top1": 0.012295081967213115,
+    "hit25": 0.3729508196721312,
+    "merge": {
+     "untouched": 29,
+     "gentle": 199,
+     "aggressive": 1,
+     "no_pc": 15,
+     "promoted": 2
+    },
+    "short_lists": 10,
+    "hedge": null
+   },
+   "c020_rel150": {
+    "n": 244,
+    "mrr": 0.10638948135255391,
+    "top1": 0.01639344262295082,
+    "hit25": 0.4098360655737705,
+    "merge": {
+     "untouched": 29,
+     "gentle": 199,
+     "aggressive": 1,
+     "no_pc": 15,
+     "promoted": 2
+    },
+    "short_lists": 10,
+    "hedge": null
+   },
+   "c020_e2r2": {
+    "n": 244,
+    "mrr": 0.0938494221882497,
+    "top1": 0.01639344262295082,
+    "hit25": 0.4098360655737705,
+    "merge": {
+     "untouched": 29,
+     "gentle": 199,
+     "aggressive": 1,
+     "no_pc": 15,
+     "promoted": 1
+    },
+    "short_lists": 10,
+    "hedge": {
+     "rows": 244,
+     "x1_missing": 2,
+     "x1_invalid": 0,
+     "same_as_r1": 85,
+     "guess": 157
+    }
+   },
+   "contrasts": {
+    "c009_rel150_vs_c009": {
+     "delta": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "wins": 0,
+     "losses": 0,
+     "top1_changes": 0
+    },
+    "c020_rel150_vs_c020": {
+     "delta": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ],
+     "wins": 0,
+     "losses": 0,
+     "top1_changes": 0
+    },
+    "c020_e2r2_vs_c020": {
+     "delta": -0.012540059164304203,
+     "ci": [
+      -0.017371489687333087,
+      -0.00800231880931838
+     ],
+     "wins": 0,
+     "losses": 31,
+     "top1_changes": 0
+    }
+   }
+  }
+ ],
+ "rule_panels": [
+  "enveda-exp002-npx-lib-full",
+  "enveda-exp002-npx-dbdrop-full",
+  "enveda-exp002-val-fold0np-lib-e1",
+  "enveda-exp002-val-fold0np-nospec-fs-e1",
+  "enveda-exp002-val-fold0np-dbdrop-e1"
+ ],
+ "pooled": {
+  "c009_rel150_vs_c009": {
+   "pooled_delta": 6.780580417683754e-05,
+   "n": 1229,
+   "panels_ci_below_0": [],
+   "adoptable": true
+  },
+  "c020_rel150_vs_c020": {
+   "pooled_delta": 6.780580417683754e-05,
+   "n": 1229,
+   "panels_ci_below_0": [],
+   "adoptable": true
+  },
+  "c020_e2r2_vs_c020": {
+   "pooled_delta": -0.010021901784567194,
+   "n": 1229,
+   "panels_ci_below_0": [
+    "enveda-exp002-npx-dbdrop-full",
+    "enveda-exp002-val-fold0np-lib-e1",
+    "enveda-exp002-val-fold0np-nospec-fs-e1",
+    "enveda-exp002-val-fold0np-dbdrop-e1"
+   ],
+   "adoptable": false
+  }
+ }
+}

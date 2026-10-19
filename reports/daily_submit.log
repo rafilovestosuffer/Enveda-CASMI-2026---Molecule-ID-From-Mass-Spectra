@@ -1,0 +1,144 @@
+2026-10-12T10:08:28Z could not read submissions
+Mon 10/12/2026 16:08:28.14 run-ok rc=0 
+Mon 10/12/2026 16:09:54.37 run-ok rc=0 
+Mon 10/12/2026 17:04:04.94 run-ok rc=0 
+Mon 10/12/2026 21:04:07.70 run-ok rc=0 
+Mon 10/12/2026 23:04:48.47 run-ok rc=0 
+2026-10-12T18:04:02Z could not read submissions
+Tue 10/13/2026  0:04:03.01 run-ok rc=0 
+Tue 10/13/2026  1:04:04.80 run-ok rc=0 
+Tue 10/13/2026  5:23:23.23 run-ok rc=0 
+2026-10-13T00:04:05Z could not read submissions
+Tue 10/13/2026  7:04:06.09 run-ok rc=0 
+Tue 10/13/2026  8:04:06.69 run-ok rc=0 
+Tue 10/13/2026  9:04:07.41 run-ok rc=0 
+Tue 10/13/2026 10:04:07.96 run-ok rc=0 
+Tue 10/13/2026 11:04:06.40 run-ok rc=0 
+Tue 10/13/2026 19:04:01.82 run-ok rc=0 
+Tue 10/13/2026 20:04:07.10 run-ok rc=0 
+Tue 10/13/2026 21:04:24.37 run-ok rc=0 
+Tue 10/13/2026 23:04:16.67 run-ok rc=0 
+Wed 10/14/2026  4:04:09.95 run-ok rc=0 
+Wed 10/14/2026  5:04:06.99 run-ok rc=0 
+Wed 10/14/2026 16:04:07.20 run-ok rc=0 
+Wed 10/14/2026 21:46:16.13 run-ok rc=0 
+Wed 10/14/2026 22:04:04.57 run-ok rc=0 
+Thu 10/15/2026  0:04:12.59 run-ok rc=0 
+Thu 10/15/2026  1:04:05.60 run-ok rc=0 
+Thu 10/15/2026  4:51:18.15 run-ok rc=0 
+Thu 10/15/2026  5:04:26.99 run-ok rc=0 
+Thu 10/15/2026  6:48:43.80 run-ok rc=0 
+Thu 10/15/2026 13:04:14.82 run-ok rc=0 
+Thu 10/15/2026 14:04:09.68 run-ok rc=0 
+2026-10-15T09:07:10Z could not read submissions (3 tries)
+Thu 10/15/2026 15:07:10.35 run-ok rc=0 
+Thu 10/15/2026 16:04:10.91 run-ok rc=0 
+Thu 10/15/2026 17:04:30.50 run-ok rc=0 
+2026-10-15T11:53:32Z SUBMITTED enveda-exp002-c012-c009-relpromo150p0 v1 (manual, expA67 calibration)
+Thu 10/15/2026 19:04:12.43 run-ok rc=0 
+Thu 10/15/2026 21:04:05.72 run-ok rc=0 
+Thu 10/15/2026 22:05:07.35 run-ok rc=0 
+Fri 10/16/2026  2:04:05.98 run-ok rc=0 
+Fri 10/16/2026  3:04:04.82 run-ok rc=0 
+Fri 10/16/2026  4:04:06.35 run-ok rc=0 
+Fri 10/16/2026  5:04:06.21 run-ok rc=0 
+Fri 10/16/2026  6:04:04.63 run-ok rc=0 
+Fri 10/16/2026  7:04:09.01 run-ok rc=0 
+Fri 10/16/2026  8:04:10.35 run-ok rc=0 
+Fri 10/16/2026  9:04:05.22 run-ok rc=0 
+Fri 10/16/2026 13:14:26.82 run-ok rc=0 
+Fri 10/16/2026 14:04:07.94 run-ok rc=0 
+Fri 10/16/2026 15:04:06.60 run-ok rc=0 
+Fri 10/16/2026 16:04:13.49 run-ok rc=0 
+Fri 10/16/2026 17:04:07.50 run-ok rc=0 
+Fri 10/16/2026 18:04:09.00 run-ok rc=0 
+Fri 10/16/2026 19:53:59.72 run-ok rc=0 
+Fri 10/16/2026 20:04:07.86 run-ok rc=0 
+Fri 10/16/2026 21:09:36.18 run-ok rc=0 
+Fri 10/16/2026 22:04:06.38 run-ok rc=0 
+Fri 10/16/2026 23:04:07.16 run-ok rc=0 
+Sat 10/17/2026  0:04:35.11 run-ok rc=0 
+Sat 10/17/2026  1:04:17.22 run-ok rc=0 
+Sat 10/17/2026  2:04:07.51 run-ok rc=0 
+Sat 10/17/2026  3:04:06.24 run-ok rc=0 
+Sat 10/17/2026  4:04:06.87 run-ok rc=0 
+Sat 10/17/2026  5:04:05.67 run-ok rc=0 
+Sat 10/17/2026  6:04:08.45 run-ok rc=0 
+Sat 10/17/2026  7:04:04.94 run-ok rc=0 
+Sat 10/17/2026  8:04:05.81 run-ok rc=0 
+Sat 10/17/2026  9:04:05.18 run-ok rc=0 
+Sat 10/17/2026 10:04:05.00 run-ok rc=0 
+2026-10-17T06:05:00Z SUBMITTED enveda-exp002-probe-final-top1 v1 | 4 submissions remaining today.
+2026-10-17T06:05:30Z SUBMITTED enveda-exp002-probe-genlock-top1 v1 | 3 submissions remaining today.
+2026-10-17T06:05:57Z GATE FAIL enveda-exp002-probe-pclock-top1
+2026-10-17T06:06:25Z GATE FAIL enveda-exp002-probe-e2swap-top1
+2026-10-17T06:06:33Z GATE FAIL rhrhrhrhrh/enveda-exp002-c027-c026-fraggap
+Sat 10/17/2026 12:06:33.57 run-ok rc=0 
+Sat 10/17/2026 13:04:05.75 run-ok rc=0 
+Sat 10/17/2026 14:04:05.95 run-ok rc=0 
+Sat 10/17/2026 15:04:06.45 run-ok rc=0 
+Sat 10/17/2026 16:04:06.90 run-ok rc=0 
+Sat 10/17/2026 18:04:19.73 run-ok rc=0 
+Sat 10/17/2026 19:04:14.64 run-ok rc=0 
+Sat 10/17/2026 20:04:05.85 run-ok rc=0 
+Sat 10/17/2026 21:04:08.38 run-ok rc=0 
+Sat 10/17/2026 22:04:14.40 run-ok rc=0 
+Sat 10/17/2026 23:04:07.17 run-ok rc=0 
+Sun 10/18/2026  0:04:08.25 run-ok rc=0 
+Sun 10/18/2026  1:04:11.35 run-ok rc=0 
+Sun 10/18/2026  2:04:10.09 run-ok rc=0 
+Sun 10/18/2026  3:04:05.08 run-ok rc=0 
+Sun 10/18/2026  4:04:06.64 run-ok rc=0 
+Sun 10/18/2026  5:04:06.67 run-ok rc=0 
+2026-10-18T00:04:22Z SUBMITTED rhrhrhrhrh/enveda-exp002-c040-c027-arbnoc-genr2 v1 | 4 submissions remaining today.
+2026-10-18T00:04:36Z SUBMITTED rhrhrhrhrh/enveda-exp002-c042-c040-gend v1 | 3 submissions remaining today.
+2026-10-18T00:04:52Z SUBMITTED rhrhrhrhrh/enveda-exp002-c038-c027-arbnoc v1 | 2 submissions remaining today.
+2026-10-18T00:05:08Z SUBMITTED rhrhrhrhrh/enveda-exp002-c029-c027-genr2 v1 | 1 submissions remaining today.
+2026-10-18T00:05:22Z SUBMITTED enveda-exp002-probe-final-c027-top1 v1 | 0 submissions remaining today.
+Sun 10/18/2026  6:05:22.54 run-ok rc=0 
+Sun 10/18/2026  7:04:05.92 run-ok rc=0 
+Sun 10/18/2026  8:04:05.11 run-ok rc=0 
+Sun 10/18/2026  9:04:05.07 run-ok rc=0 
+Sun 10/18/2026 10:04:05.21 run-ok rc=0 
+Sun 10/18/2026 11:04:04.29 run-ok rc=0 
+Sun 10/18/2026 12:04:04.78 run-ok rc=0 
+Sun 10/18/2026 13:04:07.77 run-ok rc=0 
+Sun 10/18/2026 14:04:05.75 run-ok rc=0 
+Sun 10/18/2026 15:04:20.00 run-ok rc=0 
+Sun 10/18/2026 16:04:11.68 run-ok rc=0 
+Sun 10/18/2026 17:04:12.20 run-ok rc=0 
+Sun 10/18/2026 18:05:12.28 run-ok rc=0 
+Sun 10/18/2026 19:04:07.09 run-ok rc=0 
+Sun 10/18/2026 20:04:07.92 run-ok rc=0 
+Sun 10/18/2026 21:04:10.84 run-ok rc=0 
+Sun 10/18/2026 22:04:14.61 run-ok rc=0 
+Sun 10/18/2026 23:04:10.40 run-ok rc=0 
+Mon 10/19/2026  1:03:07.26 run-ok rc=0 
+Mon 10/19/2026  1:04:06.94 run-ok rc=0 
+Mon 10/19/2026  2:04:07.16 run-ok rc=0 
+Mon 10/19/2026  3:04:05.03 run-ok rc=0 
+Mon 10/19/2026  4:04:05.88 run-ok rc=0 
+Mon 10/19/2026  5:04:05.64 run-ok rc=0 
+2026-10-19T00:04:20Z SUBMITTED enveda-exp002-c052-v14-pcl v1 | 4 submissions remaining today.
+2026-10-19T00:04:34Z SUBMITTED rhrhrhrhrh/enveda-exp002-c053-c027-pcl v1 | 3 submissions remaining today.
+2026-10-19T00:04:49Z SUBMITTED rhrhrhrhrh/enveda-exp002-c053-c047-pcl v1 | 2 submissions remaining today.
+2026-10-19T00:05:03Z SUBMITTED rhrhrhrhrh/enveda-exp002-c053-c047c028-pcl v1 | 1 submissions remaining today.
+2026-10-19T00:05:16Z SUBMITTED rhrhrhrhrh/enveda-exp002-c053-c050-pcl v1 | 0 submissions remaining today.
+Mon 10/19/2026  6:05:16.60 run-ok rc=0 
+Mon 10/19/2026  7:04:07.57 run-ok rc=0 
+Mon 10/19/2026  8:04:04.52 run-ok rc=0 
+Mon 10/19/2026  9:04:05.32 run-ok rc=0 
+Mon 10/19/2026 10:04:04.82 run-ok rc=0 
+Mon 10/19/2026 11:04:05.31 run-ok rc=0 
+Mon 10/19/2026 12:04:06.14 run-ok rc=0 
+Mon 10/19/2026 13:04:07.53 run-ok rc=0 
+Mon 10/19/2026 14:24:02.08 run-ok rc=0 
+Mon 10/19/2026 15:04:04.01 run-ok rc=0 
+Mon 10/19/2026 16:04:04.99 run-ok rc=0 
+Mon 10/19/2026 17:04:05.48 run-ok rc=0 
+Mon 10/19/2026 20:11:23.19 run-ok rc=0 
+Mon 10/19/2026 21:04:22.80 run-ok rc=0 
+Mon 10/19/2026 22:04:11.87 run-ok rc=0 
+Mon 10/19/2026 23:04:04.39 run-ok rc=0 
+Tue 10/20/2026  0:04:05.79 run-ok rc=0 
+Tue 10/20/2026  3:04:09.39 run-ok rc=0 

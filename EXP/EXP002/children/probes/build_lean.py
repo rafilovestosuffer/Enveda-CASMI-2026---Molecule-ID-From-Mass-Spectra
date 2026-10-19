@@ -1,0 +1,96 @@
+"""Lean CPU 'gensub' probes (NOT submission candidates): engine 1 only, one generator config, the submission = engine 1's
+generated base candidates in base order (as the gensub probes of D-2026-10-18-08), 'CCO' when none. Built from c053-c027.
+
+    .venv/Scripts/python.exe EXP/EXP002/children/probes/build_lean.py <cfg> [owner]
+        cfg: A (production) | D | DF12 (D + 12 fingerprint parents from DreamsFP D2, <= 300 extra products)
+
+Kept cells of c053-c027, byte-identical: setup, SMOKE switch, v1 engine code + spectrum cache, v1 engine (EngineCfg line
+patched by EXP/EXP002/patches/gen_patch.py for D / DF12), base lists. For DF12 one cell after the engine cell =
+gen_patch.FP_PATCH (the expA89 / expA95 fingerprint-parent wrapper) with the parent-search logits taken from D2 instead of
+the engine bank (two literal replacements, asserted). Dropped: engine 2, PubChem channel, ICEBERG / GLACIER, merge, fusion,
+overlays -- none of them changes engine 1's base list. CPU kernel (no GPU quota); a CPU notebook is a valid submission
+(Code Requirements: CPU <= 9 h). Same molecule order as sample_submission.csv. A probe is never a final pick.
+"""
+import json
+import importlib.util
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[4]
+CFG = sys.argv[1] if len(sys.argv) > 1 else "D"
+OWNER = sys.argv[2] if len(sys.argv) > 2 else "rhrhrhrhrh"
+assert CFG in ("A", "D", "DF12"), CFG
+SRC_DIR = ROOT / "EXP/EXP002/kernels/c053_c027_pcl"
+SRC = next(SRC_DIR.glob("*.ipynb"))
+_s = importlib.util.spec_from_file_location("gen_patch_lean", ROOT / "EXP/EXP002/patches/gen_patch.py")
+GP = importlib.util.module_from_spec(_s); _s.loader.exec_module(GP)
+KEEP = ("'''CASMI26 v4n = v4i", "'''SMOKE switch:", "'''v1 engine code (the 0.358 model's engine)",
+        "'''v1 engine exactly as in v3.6", "'''all molecules -> base lists")
+D2_HEAD = '''# ---- lean probe DF12: the fingerprint-parent search uses DreamsFP D2's molecule logits (not the engine bank)
+_fpd2 = sorted(glob.glob('/kaggle/input/**/dreamsfp_d2.pt', recursive=True))
+assert _fpd2, 'dreamsfp_d2.pt not attached'
+sys.path.insert(0, os.path.dirname(_fpd2[0]))
+import dreams_model as _fpdm
+_fpdm.patch_fpnet_load_model()
+_FPB = fpnet.ModelBank([_fpd2[0]], device=dev)
+print('lean DF12: fingerprint parents from', _fpd2[0], type(_FPB.models[0]).__name__, flush=True)
+'''
+PROBE = '''# ---- LEAN PROBE (gensub, generator config __CFG__): engine 1's generated base candidates only. NOT a submission candidate.
+_lss = pd.read_csv(os.path.join(COMP, 'sample_submission.csv'), dtype=str, keep_default_na=False)
+_lrows, _ln = [], 0
+for _lm in _lss.molecule_id:
+    _v = BASE.get(_lm) or BASE.get(str(_lm))
+    _lst = [s for s, t in zip(_v[0], _v[4]) if str(t).endswith('|gen')] if (_v and len(_v) > 4) else []
+    _seen, _out = set(), []
+    for _x in _lst:
+        _k = chem.score_key(_x)
+        if _k is not None and _k not in _seen:
+            _seen.add(_k); _out.append(_x)
+        if len(_out) == 25:
+            break
+    _ln += int(bool(_out))
+    _lrows.append((_lm, ';'.join(_out) if _out else 'CCO'))
+_lr = pd.DataFrame(_lrows, columns=['molecule_id', 'smiles'])
+assert _lr.molecule_id.is_unique and _lr.smiles.map(lambda v: 1 <= len(v.split(';')) <= 25).all()
+_lr.to_csv('submission.csv', index=False)
+print('LEAN_PROBE_APPLIED', json.dumps(dict(cfg='__CFG__', molecules=len(_lr), with_generated=_ln)), flush=True)
+'''
+
+src = lambda c: "".join(c["source"])
+nb = json.loads(SRC.read_text(encoding="utf-8"))
+code = [c for c in nb["cells"] if c["cell_type"] == "code"]
+kept = [c for c in code if any(src(c).startswith(k) for k in KEEP)]
+assert [sum(src(c).startswith(k) for c in kept) for k in KEEP] == [1] * len(KEEP), "a needed cell is missing or duplicated"
+lean = dict(nb, cells=[dict(cell_type="markdown", metadata={}, source=[
+    f"**LEAN PROBE gensub, generator config {CFG}** (engine 1 only, CPU). The submission lists engine 1's generated base "
+    "candidates only. Not a submission candidate. Built from c053-c027 by EXP/EXP002/children/probes/build_lean.py."])]
+            + [dict(c, outputs=[], execution_count=None) for c in kept])
+if CFG in ("D", "DF12"):
+    assert GP.apply(lean, "D") == 0
+if CFG == "DF12":
+    eng = [i for i, c in enumerate(lean["cells"]) if "# generator config D (expA84/86/89)" in src(c)]
+    assert len(eng) == 1
+    patch = GP.FP_PATCH
+    for old, new in (("    zs, _ = E.bank.logits_el(its)\n", "    zs, _ = _FPB.logits_el(its)\n"),
+                     ("    zm, _ = E.bank.logits_el(itm)\n", "    zm, _ = _FPB.logits_el(itm)\n")):
+        assert patch.count(old) == 1, old
+        patch = patch.replace(old, new)
+    cell = D2_HEAD + patch + "FP_K, FP_MAX = 12, 300\nprint('generator config DF12: fingerprint parents', FP_K, 'max extra', FP_MAX, flush=True)\n"
+    lean["cells"].insert(eng[0] + 1, dict(cell_type="code", metadata={}, outputs=[], execution_count=None, source=[cell]))
+lean["cells"].append(dict(cell_type="code", metadata={}, outputs=[], execution_count=None,
+                          source=PROBE.replace("__CFG__", CFG).splitlines(keepends=True)))
+for c in lean["cells"]:
+    if c["cell_type"] == "code":
+        compile("".join(l for l in "".join(c["source"]).splitlines(keepends=True) if not l.lstrip().startswith(("!", "%"))),
+                "cell", "exec")
+meta = json.loads((SRC_DIR / "kernel-metadata.json").read_text())
+slug = f"enveda-exp002-probe-lean-gensub-{CFG.lower()}"
+meta.update(id=f"{OWNER}/{slug}", title=slug.replace("-", " "), code_file=f"{slug}.ipynb", enable_gpu=False)
+meta.pop("machine_shape", None)
+if CFG == "DF12" and "ahmedberatozer/casmi26-dreamsfp-d2" not in meta["dataset_sources"]:
+    meta["dataset_sources"] = list(meta["dataset_sources"]) + ["ahmedberatozer/casmi26-dreamsfp-d2"]
+out = (ROOT / "tmp" if OWNER == "rhrhrhrhrh" else ROOT / "EXP/EXP002/kernels") / f"probe_lean_gensub_{CFG.lower()}{'_rhrh' if OWNER == 'rhrhrhrhrh' else ''}"
+out.mkdir(parents=True, exist_ok=True)
+(out / f"{slug}.ipynb").write_text(json.dumps(lean, indent=1, ensure_ascii=False), encoding="utf-8")
+(out / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
+print("built", out, "cells", len(lean["cells"]))

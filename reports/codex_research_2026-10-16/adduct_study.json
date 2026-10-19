@@ -1,0 +1,322 @@
+{
+  "experiment": "expA78_codex_adduct",
+  "primary": "equal",
+  "secondary_diagnostic_only": "norm",
+  "halves": [
+    {
+      "panel": "enveda-exp002-fwd-hold",
+      "reconstruction": {
+        "passed": true,
+        "finite_pairs": 37401,
+        "missing_mismatches": 0,
+        "max_absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-06
+      },
+      "n": 1200,
+      "unique_identities": 1200,
+      "truth_present": 838,
+      "equal": {
+        "n": 1200,
+        "unique_identities": 1200,
+        "reference_mrr": 0.5429165540843173,
+        "variant_mrr": 0.5419522683700315,
+        "delta": -0.0009642857142857142,
+        "identity_mean_delta": -0.0009642857142857144,
+        "ci": [
+          -0.00273921130952381,
+          0.0006656994047619045
+        ],
+        "wins": 8,
+        "losses": 10,
+        "reference_top1": 0.4575,
+        "variant_top1": 0.4558333333333333,
+        "polarity": {
+          "mixed": {
+            "n": 447,
+            "unique_identities": 447,
+            "reference_mrr": 0.6016306648856984,
+            "variant_mrr": 0.5991538352276606,
+            "delta": -0.0024768296580377114,
+            "identity_mean_delta": -0.002476829658037712,
+            "ci": [
+              -0.007161766272504528,
+              0.0018333865984872537
+            ],
+            "wins": 8,
+            "losses": 9,
+            "reference_top1": 0.5212527964205816,
+            "variant_top1": 0.5167785234899329
+          },
+          "neg": {
+            "n": 59,
+            "unique_identities": 59,
+            "reference_mrr": 0.3560337026438722,
+            "variant_mrr": 0.3560337026438722,
+            "delta": 0.0,
+            "identity_mean_delta": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "losses": 0,
+            "reference_top1": 0.2711864406779661,
+            "variant_top1": 0.2711864406779661
+          },
+          "pos": {
+            "n": 694,
+            "unique_identities": 694,
+            "reference_mrr": 0.5209869873793732,
+            "variant_mrr": 0.5209149412698632,
+            "delta": -7.204610951008645e-05,
+            "identity_mean_delta": -7.204610951008645e-05,
+            "ci": [
+              -0.0002161383285302593,
+              0.0
+            ],
+            "wins": 0,
+            "losses": 1,
+            "reference_top1": 0.4322766570605187,
+            "variant_top1": 0.4322766570605187
+          }
+        },
+        "polarity_guard": true
+      },
+      "norm": {
+        "n": 1200,
+        "unique_identities": 1200,
+        "reference_mrr": 0.5429165540843173,
+        "variant_mrr": 0.541496249851513,
+        "delta": -0.0014203042328042325,
+        "identity_mean_delta": -0.0014203042328042325,
+        "ci": [
+          -0.004149966931216931,
+          0.001372395833333328
+        ],
+        "wins": 14,
+        "losses": 18,
+        "reference_top1": 0.4575,
+        "variant_top1": 0.4558333333333333,
+        "polarity": {
+          "mixed": {
+            "n": 447,
+            "unique_identities": 447,
+            "reference_mrr": 0.6016306648856984,
+            "variant_mrr": 0.5990268866107793,
+            "delta": -0.0026037782749192143,
+            "identity_mean_delta": -0.0026037782749192143,
+            "ci": [
+              -0.009112802279748592,
+              0.0038351798586697904
+            ],
+            "wins": 13,
+            "losses": 14,
+            "reference_top1": 0.5212527964205816,
+            "variant_top1": 0.5167785234899329
+          },
+          "neg": {
+            "n": 59,
+            "unique_identities": 59,
+            "reference_mrr": 0.3560337026438722,
+            "variant_mrr": 0.3560337026438722,
+            "delta": 0.0,
+            "identity_mean_delta": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "losses": 0,
+            "reference_top1": 0.2711864406779661,
+            "variant_top1": 0.2711864406779661
+          },
+          "pos": {
+            "n": 694,
+            "unique_identities": 694,
+            "reference_mrr": 0.5209869873793732,
+            "variant_mrr": 0.5202082032432404,
+            "delta": -0.0007787841361328393,
+            "identity_mean_delta": -0.0007787841361328394,
+            "ci": [
+              -0.0031288596130094686,
+              0.0014546452586798409
+            ],
+            "wins": 1,
+            "losses": 4,
+            "reference_top1": 0.4322766570605187,
+            "variant_top1": 0.4322766570605187
+          }
+        },
+        "polarity_guard": true
+      },
+      "primary_pass": false,
+      "input_sha256": {
+        "mols.parquet": "95560617fa34ee542ca4cb0d4d0ffb6c3f7d3f4b5e9715c172a81417ef01f848",
+        "cands.parquet": "1e9a57b03f0f8cf6f0188c69e8893346ed63bc715f265e34122d6b858c545657",
+        "gl_e1.json": "c5ae22ce17b9b65facb937c2c89e68e1f1ff74bc7ede14d9c9c86763540fd70e",
+        "gl_e1_by_adduct.json": "35f6018fe1bb41e2bb27a380058b85f2b5509766cc78c12649550abd11ae69d7"
+      }
+    },
+    {
+      "panel": "enveda-exp002-fwd-hold-h180",
+      "reconstruction": {
+        "passed": true,
+        "finite_pairs": 37497,
+        "missing_mismatches": 0,
+        "max_absolute_error": 2.220446049250313e-16,
+        "tolerance": 1e-06
+      },
+      "n": 1200,
+      "unique_identities": 1200,
+      "truth_present": 826,
+      "equal": {
+        "n": 1200,
+        "unique_identities": 1200,
+        "reference_mrr": 0.5304629448030183,
+        "variant_mrr": 0.529873415935916,
+        "delta": -0.0005895288671023965,
+        "identity_mean_delta": -0.0005895288671023965,
+        "ci": [
+          -0.001897740380874572,
+          0.0007365142584811694
+        ],
+        "wins": 4,
+        "losses": 12,
+        "reference_top1": 0.4375,
+        "variant_top1": 0.4375,
+        "polarity": {
+          "mixed": {
+            "n": 443,
+            "unique_identities": 443,
+            "reference_mrr": 0.5902488760741316,
+            "variant_mrr": 0.5894044035974059,
+            "delta": -0.0008444724767258296,
+            "identity_mean_delta": -0.0008444724767258297,
+            "ci": [
+              -0.004448408219570748,
+              0.0025446955494010993
+            ],
+            "wins": 4,
+            "losses": 10,
+            "reference_top1": 0.5079006772009029,
+            "variant_top1": 0.5079006772009029
+          },
+          "neg": {
+            "n": 78,
+            "unique_identities": 78,
+            "reference_mrr": 0.38927091427091426,
+            "variant_mrr": 0.38927091427091426,
+            "delta": 0.0,
+            "identity_mean_delta": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "losses": 0,
+            "reference_top1": 0.28205128205128205,
+            "variant_top1": 0.28205128205128205
+          },
+          "pos": {
+            "n": 679,
+            "unique_identities": 679,
+            "reference_mrr": 0.5076762155370403,
+            "variant_mrr": 0.5071852975203491,
+            "delta": -0.0004909180166912126,
+            "identity_mean_delta": -0.0004909180166912126,
+            "ci": [
+              -0.0013500245459008345,
+              0.0
+            ],
+            "wins": 0,
+            "losses": 2,
+            "reference_top1": 0.40942562592047127,
+            "variant_top1": 0.40942562592047127
+          }
+        },
+        "polarity_guard": true
+      },
+      "norm": {
+        "n": 1200,
+        "unique_identities": 1200,
+        "reference_mrr": 0.5304629448030183,
+        "variant_mrr": 0.5301119497332732,
+        "delta": -0.0003509950697450698,
+        "identity_mean_delta": -0.00035099506974506996,
+        "ci": [
+          -0.0030648396164021166,
+          0.00228428857022607
+        ],
+        "wins": 11,
+        "losses": 19,
+        "reference_top1": 0.4375,
+        "variant_top1": 0.43833333333333335,
+        "polarity": {
+          "mixed": {
+            "n": 443,
+            "unique_identities": 443,
+            "reference_mrr": 0.5902488760741316,
+            "variant_mrr": 0.5909911016188403,
+            "delta": 0.0007422255447086148,
+            "identity_mean_delta": 0.0007422255447086151,
+            "ci": [
+              -0.006256953402128347,
+              0.008080607550838916
+            ],
+            "wins": 11,
+            "losses": 15,
+            "reference_top1": 0.5079006772009029,
+            "variant_top1": 0.510158013544018
+          },
+          "neg": {
+            "n": 78,
+            "unique_identities": 78,
+            "reference_mrr": 0.38927091427091426,
+            "variant_mrr": 0.38927091427091426,
+            "delta": 0.0,
+            "identity_mean_delta": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "wins": 0,
+            "losses": 0,
+            "reference_top1": 0.28205128205128205,
+            "variant_top1": 0.28205128205128205
+          },
+          "pos": {
+            "n": 679,
+            "unique_identities": 679,
+            "reference_mrr": 0.5076762155370403,
+            "variant_mrr": 0.5065716499994851,
+            "delta": -0.0011045655375552283,
+            "identity_mean_delta": -0.0011045655375552283,
+            "ci": [
+              -0.00233186057928326,
+              -0.00012272950417280317
+            ],
+            "wins": 0,
+            "losses": 4,
+            "reference_top1": 0.40942562592047127,
+            "variant_top1": 0.40942562592047127
+          }
+        },
+        "polarity_guard": true
+      },
+      "primary_pass": false,
+      "input_sha256": {
+        "mols.parquet": "3c1656d28c43cb5b2842977a889f7fb071919b1f01c68f464e6c68769a8901c9",
+        "cands.parquet": "eb3ac25585b95577dedcd911c2748ea78abc3a5966ff1292ce2031b0ca17414d",
+        "gl_e1.json": "c32e284e428dcd39e3a480c9b3ecf931aed42b1b4e15af189047679996a5d947",
+        "gl_e1_by_adduct.json": "b63014eb05d58ead8f6748abe0f0e33a76872cd5ebd5c3afdb08e14b12cb2162"
+      }
+    }
+  ],
+  "cross_half_identity_overlap": 0,
+  "candidate_study_pass": false,
+  "decision": "STOP_AGGREGATION_PROPOSAL",
+  "code_sha256": "d0ba37be84bde2913efaaa5876f226d638cdc752748914cd23bff45c4c8da3e0",
+  "evaluator_sha256": "ca8115e9a829eaa131651e5e0602ff2fecbfbb5a85c1cf24f2034cfed2acddba",
+  "prereg_sha256": "206d9d47710b9802cdea84a340dbc8a9f4e2bbe39bbb0429b92243dd3fe2968b",
+  "scope": "Cached HOLD-180 candidate lists only; no final-pipeline or public-score claim"
+}

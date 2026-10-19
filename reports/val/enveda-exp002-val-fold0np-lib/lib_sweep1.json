@@ -1,0 +1,584 @@
+{
+ "mode": "stages",
+ "mix": {},
+ "variants": [
+  {
+   "name": "kernel",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "NP_BONUS 0.5",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "NP_BONUS": 0.5
+   }
+  },
+  {
+   "name": "no PubChem (REL_TH 1e9)",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "REL_TH": 1000000000.0
+   }
+  },
+  {
+   "name": "REL_TH 300",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "REL_TH": 300.0
+   }
+  },
+  {
+   "name": "REL_TH 1200",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "REL_TH": 1200.0
+   }
+  },
+  {
+   "name": "POP_MU 0",
+   "cfg": {
+    "POP_MU": 0.0,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "POP_MU 0.5",
+   "cfg": {
+    "POP_MU": 0.5,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "POP_MU 0.15",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "FUSE_KRR 1",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "FUSE_KRR": 1.0
+   }
+  },
+  {
+   "name": "FUSE_KRR 10",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "FUSE_KRR": 10.0
+   }
+  },
+  {
+   "name": "alpha 0.8",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.8
+   }
+  },
+  {
+   "name": "alpha 1.0",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 1.0
+   }
+  },
+  {
+   "name": "FRAG_LAM 0",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.0,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "FRAG_LAM 1",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 1.0,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "LIB_TAU 0.8",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "LIB_TAU": 0.8
+   }
+  },
+  {
+   "name": "LIB_TAU 0.95",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "LIB_TAU": 0.95
+   }
+  },
+  {
+   "name": "ICE_LAM_LIB 0.5",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.5,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "GL_LAM_LIB 0.5",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.5,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "ICE_LAM 0.5",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "ICE_LAM": 0.5
+   }
+  },
+  {
+   "name": "GL_LAM 2",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "GL_LAM": 2.0
+   }
+  },
+  {
+   "name": "FILL_25",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "FILL_25": true
+   }
+  },
+  {
+   "name": "FUSE_N 80",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "FUSE_N": 80
+   }
+  }
+ ],
+ "rows": [
+  {
+   "variant": "kernel",
+   "all": {
+    "mrr25": 0.8136,
+    "top1": 0.7676,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "NP_BONUS 0.5",
+   "all": {
+    "mrr25": 0.8064,
+    "top1": 0.751,
+    "delta": -0.0071,
+    "ci": [
+     -0.016,
+     0.0004
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "no PubChem (REL_TH 1e9)",
+   "all": {
+    "mrr25": 0.8136,
+    "top1": 0.7676,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "REL_TH 300",
+   "all": {
+    "mrr25": 0.8136,
+    "top1": 0.7676,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "REL_TH 1200",
+   "all": {
+    "mrr25": 0.8136,
+    "top1": 0.7676,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "POP_MU 0",
+   "all": {
+    "mrr25": 0.8022,
+    "top1": 0.751,
+    "delta": -0.0114,
+    "ci": [
+     -0.027,
+     0.003
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "POP_MU 0.5",
+   "all": {
+    "mrr25": 0.8081,
+    "top1": 0.7552,
+    "delta": -0.0055,
+    "ci": [
+     -0.0191,
+     0.0081
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "POP_MU 0.15",
+   "all": {
+    "mrr25": 0.8124,
+    "top1": 0.7635,
+    "delta": -0.0012,
+    "ci": [
+     -0.0099,
+     0.0059
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "FUSE_KRR 1",
+   "all": {
+    "mrr25": 0.8141,
+    "top1": 0.7718,
+    "delta": 0.0005,
+    "ci": [
+     -0.0062,
+     0.0079
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "FUSE_KRR 10",
+   "all": {
+    "mrr25": 0.8128,
+    "top1": 0.7635,
+    "delta": -0.0008,
+    "ci": [
+     -0.0134,
+     0.0114
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "alpha 0.8",
+   "all": {
+    "mrr25": 0.8181,
+    "top1": 0.7759,
+    "delta": 0.0046,
+    "ci": [
+     -0.0002,
+     0.0115
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "alpha 1.0",
+   "all": {
+    "mrr25": 0.8138,
+    "top1": 0.7676,
+    "delta": 0.0003,
+    "ci": [
+     -0.0075,
+     0.0088
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "FRAG_LAM 0",
+   "all": {
+    "mrr25": 0.8188,
+    "top1": 0.7759,
+    "delta": 0.0053,
+    "ci": [
+     0.0004,
+     0.0122
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "FRAG_LAM 1",
+   "all": {
+    "mrr25": 0.8028,
+    "top1": 0.751,
+    "delta": -0.0108,
+    "ci": [
+     -0.0205,
+     -0.0026
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "LIB_TAU 0.8",
+   "all": {
+    "mrr25": 0.806,
+    "top1": 0.7552,
+    "delta": -0.0076,
+    "ci": [
+     -0.0165,
+     -0.0002
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "LIB_TAU 0.95",
+   "all": {
+    "mrr25": 0.8112,
+    "top1": 0.7676,
+    "delta": -0.0024,
+    "ci": [
+     -0.0118,
+     0.0061
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "ICE_LAM_LIB 0.5",
+   "all": {
+    "mrr25": 0.8122,
+    "top1": 0.7635,
+    "delta": -0.0014,
+    "ci": [
+     -0.0062,
+     0.0021
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "GL_LAM_LIB 0.5",
+   "all": {
+    "mrr25": 0.8084,
+    "top1": 0.7593,
+    "delta": -0.0052,
+    "ci": [
+     -0.0121,
+     -0.0003
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "ICE_LAM 0.5",
+   "all": {
+    "mrr25": 0.8166,
+    "top1": 0.7676,
+    "delta": 0.003,
+    "ci": [
+     -0.0038,
+     0.0098
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "GL_LAM 2",
+   "all": {
+    "mrr25": 0.8029,
+    "top1": 0.751,
+    "delta": -0.0106,
+    "ci": [
+     -0.0224,
+     -0.0011
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "FILL_25",
+   "all": {
+    "mrr25": 0.8136,
+    "top1": 0.7676,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "FUSE_N 80",
+   "all": {
+    "mrr25": 0.8179,
+    "top1": 0.7759,
+    "delta": 0.0043,
+    "ci": [
+     -0.0,
+     0.0106
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  }
+ ],
+ "decision": {
+  "variant": "FRAG_LAM 0",
+  "mask": "all",
+  "mrr25": 0.8188,
+  "top1": 0.7759,
+  "delta": 0.0053,
+  "ci": [
+   0.0004,
+   0.0122
+  ],
+  "kernel": null,
+  "action": "hold",
+  "reason": "best variant has no built kernel; do not submit the reference again"
+ }
+}

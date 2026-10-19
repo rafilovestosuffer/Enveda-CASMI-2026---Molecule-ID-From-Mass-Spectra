@@ -1,3 +1,34 @@
+# Current cycle — 17 Oct, independent confirmation alongside Claude
+
+Latest decisions are in `HANDOFF.md` and `reports/CODEX_PROGRESS_2026-10-16_ADDUCT_CLASS3.md`. Best official score remains c026 0.450; gold is not won. Existing scheduled experiments and their gates retain priority.
+
+| Path | Current work | Evidence gate |
+| --- | --- | --- |
+| Solid | c028 E1 agree-lock and c029 generated rank-2 protection; independently confirm the selected generator config with true pre-inference database removal on HOLD-244 | Existing NPX/class-1/nospece2 gates, plus full healthy paired HOLD inference with unchanged query/model provenance and CI lower > 0. HOLD-244 smoke/full packages built, not run; instrument shift limits interpretation. |
+| Explosive | Claude's wider spectral/fingerprint parent search and E1-big training, already running or armed | Select one generator config on NPX before HOLD confirmation. E1-big requires both fixed HOLD halves and the all-adduct guard; no promotion from isolated candidate recall or intensity loss. |
+
+Equal-adduct E1 aggregation (expA78_codex_adduct) failed on both 1,200-query halves and is closed. The contrastive E1-v3 pilot also failed; do not repeat it. No new weights, transforms or thresholds are selected on HOLD-244.
+
+# Previous cycle — 14 Oct medal decision
+
+Read `reports/MEDAL_DECISION_2026-10-14.md`. c020 public is **0.439** (neutral); c022 stays held pending final-list evidence, not an automatic post-reset submit. Complete full nospec and verify model exposure before fitting a new final ranker. No new model gain is claimed.
+
+| Path | Concrete next experiment | Evidence gate |
+| --- | --- | --- |
+| Solid | Complete candidate groups for a source-aware final ranker over pool, generated, engine-2 and PubChem; keep zero-positive groups and use identity-disjoint/source-held-out evidence | Final MRR on untouched data, full NPX per-mask do-no-harm, exact notebook replay; no training on current exposed NPX exports |
+| Explosive | Bounded retrieval-aligned E1 fine-tuning against real same-formula/mass-window hard negatives, preserving a reconstruction term | <=30-minute pilot on free Kaggle GPU; test final MRR and library-supported losses, not only intensity loss or isolated PC-list MRR |
+
+The audit found 178/185 retained-truth dbdrop errors are same-formula, with both E1 scores already present on 172/185. Formula expansion and another PC-order child are lower priority. No fusion-off or c016 gate revival.
+
+# Previous cycle — 13 Oct independent audit
+
+Read `reports/GM_REVIEW_2026-10-13.md` (D-2026-10-13-01). Earlier status rows below are historical.
+
+| path | hypothesis | current evidence and action |
+| --- | --- | --- |
+| **Solid** | Preserve E1 through PubChem ordering and measure the actual submitted ranking pipeline | c021 fixes a demonstrated overwrite; PC-list +0.026/+0.029, but final-list dbdrop vs c020 essentially flat. Smoke pushed, submission HOLD. Prepare production-matched validation using actual 250-NPX manifest before depth100/weight2 |
+| **Explosive** | A final candidate ranker over pool + PubChem can retain useful evidence at high ranks | Design only until validation parity is established. Cross-fit by metric structure on complete candidate groups; include pool-absent cases, forward scores and missingness, with source-held-out checks. Do not retrain the killed lead gate on the same synthetic masks |
+
 # Cycle 2 — solid + explosive (from 9 Oct 2026, EXP002, `docs/STRATEGY.md`)
 
 | path | name | hypothesis | status |

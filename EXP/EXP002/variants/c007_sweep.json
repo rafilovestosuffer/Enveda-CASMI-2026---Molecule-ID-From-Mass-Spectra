@@ -1,0 +1,283 @@
+[
+ {
+  "name": "c007",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95
+  }
+ },
+ {
+  "name": "FUSE_SKIP_LIB 0.95",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "FUSE_SKIP_LIB": 0.95
+  }
+ },
+ {
+  "name": "FUSE_SKIP_LIB 0.98",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "FUSE_SKIP_LIB": 0.98
+  }
+ },
+ {
+  "name": "POP_LIB_OFF",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "POP_LIB_OFF": true
+  }
+ },
+ {
+  "name": "POP_MU 0.25",
+  "cfg": {
+   "POP_MU": 0.25,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95
+  }
+ },
+ {
+  "name": "POP_MU 0.05",
+  "cfg": {
+   "POP_MU": 0.05,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95
+  }
+ },
+ {
+  "name": "alpha 0.8",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.8,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95
+  }
+ },
+ {
+  "name": "alpha 0.4",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.4,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95
+  }
+ },
+ {
+  "name": "KRR 1",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "FUSE_KRR": 1.0
+  }
+ },
+ {
+  "name": "KRR 6",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "FUSE_KRR": 6.0
+  }
+ },
+ {
+  "name": "FUSE_N 80",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "FUSE_N": 80
+  }
+ },
+ {
+  "name": "FUSE_ENG_K 20",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "FUSE_ENG_K": 20
+  }
+ },
+ {
+  "name": "ICE 0.5",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "ICE_LAM": 0.5
+  }
+ },
+ {
+  "name": "GL 0.5",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "GL_LAM": 0.5
+  }
+ },
+ {
+  "name": "GL 1.5",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "GL_LAM": 1.5
+  }
+ },
+ {
+  "name": "POST_GL 0",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "POST_GL_LAM": 0.0
+  }
+ },
+ {
+  "name": "POST_GL 0.5",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "POST_GL_LAM": 0.5
+  }
+ },
+ {
+  "name": "FRAG 0.25 gap",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.25,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "FRAG_MODE": "gap"
+  }
+ },
+ {
+  "name": "TOPN 40",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "TOPN": 40
+  }
+ },
+ {
+  "name": "TOPN 100",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "TOPN": 100
+  }
+ },
+ {
+  "name": "LIB_TAU 0.85",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "LIB_TAU": 0.85
+  }
+ },
+ {
+  "name": "LIB_TAU 0.95",
+  "cfg": {
+   "POP_MU": 0.15,
+   "FRAG_LAM": 0.0,
+   "FUSE_ALPHA": 0.6,
+   "POST_ICE_LAM": 0.0,
+   "ICE_LAM_LIB": 0.0,
+   "GL_LAM_LIB": 0.0,
+   "GATE_TAU": 0.95,
+   "LIB_TAU": 0.95
+  }
+ }
+]

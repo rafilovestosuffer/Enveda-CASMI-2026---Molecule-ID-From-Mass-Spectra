@@ -1,0 +1,10 @@
+[{"stream_name":"stdout","time":1.438430994,"data":"downloading https://huggingface.co/roman-bushuiev/DreaMS/resolve/main/ssl_model.ckpt\n"}
+,{"stream_name":"stdout","time":13.24267564,"data":"ok https://huggingface.co/roman-bushuiev/DreaMS/resolve/main/ssl_model.ckpt 12s\n"}
+,{"stream_name":"stdout","time":16.612342865,"data":"done 15s\n"}
+,{"stream_name":"stderr","time":20.345645332,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":20.345692532,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":21.065630778,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":21.065666967,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":24.345953193,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":26.392203844,"data":"[NbConvertApp] Writing 279788 bytes to __results__.html\n"}
+]

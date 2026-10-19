@@ -1,0 +1,133 @@
+[{"stream_name":"stdout","time":0.591695956,"data":"[      0s] FRIGID-STEP 1_clone START\n"}
+,{"stream_name":"stdout","time":0.591750968,"data":"[      0s] $ git clone --recurse-submodules https://github.com/coleygroup/FRIGID /kaggle/tmp/FRIGID\n"}
+,{"stream_name":"stdout","time":4.723719429,"data":"    Submodule path 'ms-pred': checked out 'e446eebb0f83e53ede016c62522ac2dd371801de'\n"}
+,{"stream_name":"stdout","time":4.723749798,"data":"    Cloning into '/kaggle/tmp/FRIGID'...\n"}
+,{"stream_name":"stdout","time":4.723755615,"data":"    Submodule 'ms-pred' (https://github.com/coleygroup/ms-pred.git) registered for path 'ms-pred'\n"}
+,{"stream_name":"stdout","time":4.723759483,"data":"    Cloning into '/kaggle/tmp/FRIGID/ms-pred'...\n"}
+,{"stream_name":"stdout","time":4.723818276,"data":"[      4s] $ git rev-parse HEAD\n"}
+,{"stream_name":"stdout","time":4.72918597,"data":"    d242a2c06d671e0fb6fbc1a5b31f0e19e24b456d\n"}
+,{"stream_name":"stdout","time":4.729204494,"data":"[      4s] $ git submodule status\n"}
+,{"stream_name":"stdout","time":4.767843294,"data":"    e446eebb0f83e53ede016c62522ac2dd371801de ms-pred (v1.0.0-42-ge446eeb)\n"}
+,{"stream_name":"stdout","time":4.767899574,"data":"[      4s] FRIGID-STEP 1_clone OK {\"commit\": \"d242a2c06d671e0fb6fbc1a5b31f0e19e24b456d\", \"submodules\": \"e446eebb0f83e53ede016c62522ac2dd371801de ms-pred (v1.0.0-42-ge446eeb)\"}\n"}
+,{"stream_name":"stdout","time":4.769058749,"data":"[      4s] FRIGID-STEP 2_venv START\n"}
+,{"stream_name":"stdout","time":4.7690745020000005,"data":"[      4s] $ /usr/bin/python3 -m venv /kaggle/tmp/fenv\n"}
+,{"stream_name":"stdout","time":4.932499909,"data":"    Error: Command '['/kaggle/tmp/fenv/bin/python3', '-m', 'ensurepip', '--upgrade', '--default-pip']' returned non-zero exit status 1.\n"}
+,{"stream_name":"stdout","time":4.9325233090000005,"data":"[      4s] FRIGID-STEP 2_venv FAILED AssertionError()\n"}
+,{"stream_name":"stdout","time":4.932835158,"data":"[      4s] FRIGID-STEP 3_checkpoints START\n"}
+,{"stream_name":"stdout","time":4.933107606,"data":"[      4s] $ wget -q -O /kaggle/tmp/frigid_ckpt.tar.gz 'https://zenodo.org/api/records/19685145/files/frigid_pretrained_checkpoints.tar.gz/content'\n"}
+,{"stream_name":"stdout","time":853.561775379,"data":"[    853s] $ tar -xzf /kaggle/tmp/frigid_ckpt.tar.gz -C /kaggle/tmp/FRIGID/checkpoints\n"}
+,{"stream_name":"stdout","time":886.232965644,"data":"    ckpt DLM.ckpt 2676432167\n"}
+,{"stream_name":"stdout","time":886.233001343,"data":"    ckpt checkpoints/iceberg/iceberg_canopus_model1.ckpt 41535788\n"}
+,{"stream_name":"stdout","time":886.233007408,"data":"    ckpt checkpoints/iceberg/iceberg_canopus_model2.ckpt 40591444\n"}
+,{"stream_name":"stdout","time":886.233012633,"data":"    ckpt checkpoints/iceberg/iceberg_msg_model1.ckpt 41525358\n"}
+,{"stream_name":"stdout","time":886.233017476,"data":"    ckpt checkpoints/iceberg/iceberg_msg_model2.ckpt 40589012\n"}
+,{"stream_name":"stdout","time":886.233022326,"data":"    ckpt mist_canopus.pt 90329204\n"}
+,{"stream_name":"stdout","time":886.233027105,"data":"    ckpt mist_msg.pt 114206138\n"}
+,{"stream_name":"stdout","time":886.23543602,"data":"[    886s] FRIGID-STEP 3_checkpoints OK {\"n_files\": 7, \"md5\": \"ok\", \"total_gb\": 3.05}\n"}
+,{"stream_name":"stdout","time":886.235752126,"data":"[    886s] FRIGID-STEP 4_canopus START\n"}
+,{"stream_name":"stdout","time":886.235880376,"data":"[    886s] $ bash data_processing/01_download_canopus_data.sh\n"}
+,{"stream_name":"stdout","time":2505.414629685,"data":"    4001800K .......... .......... .......... .......... .......... 99%  337M 1s\n"}
+,{"stream_name":"stdout","time":2505.41468922,"data":"    4001850K .......... .......... .......... .......... .......... 99%  322M 1s\n"}
+,{"stream_name":"stdout","time":2505.414717035,"data":"    4001900K .......... .......... .......... .......... .......... 99%  203M 1s\n"}
+,{"stream_name":"stdout","time":2505.4147221,"data":"    4001950K .......... .......... .......... .......... .......... 99%  509K 1s\n"}
+,{"stream_name":"stdout","time":2505.414726526,"data":"    4002000K .......... .......... .......... .......... .......... 99%  248M 1s\n"}
+,{"stream_name":"stdout","time":2505.414730827,"data":"    4002050K .......... .......... .......... .......... .......... 99%  335M 1s\n"}
+,{"stream_name":"stdout","time":2505.41473474,"data":"    4002100K .......... .......... .......... .......... .......... 99%  344M 1s\n"}
+,{"stream_name":"stdout","time":2505.414738336,"data":"    4002150K .......... .......... .......... .......... .......... 99%  327M 1s\n"}
+,{"stream_name":"stdout","time":2505.414742907,"data":"    4002200K .......... .......... .......... .......... .......... 99%  196M 1s\n"}
+,{"stream_name":"stdout","time":2505.414747235,"data":"    4002250K .......... .......... .......... .......... .......... 99%  509K 1s\n"}
+,{"stream_name":"stdout","time":2505.414751612,"data":"    4002300K .......... .......... .......... .......... .......... 99%  268M 1s\n"}
+,{"stream_name":"stdout","time":2505.414755485,"data":"    4002350K .......... .......... .......... .......... .......... 99%  230M 1s\n"}
+,{"stream_name":"stdout","time":2505.41476022,"data":"    4002400K .......... .......... .......... .......... .......... 99%  251M 1s\n"}
+,{"stream_name":"stdout","time":2505.414764304,"data":"    4002450K .......... .......... .......... .......... .......... 99%  226M 1s\n"}
+,{"stream_name":"stdout","time":2505.414768347,"data":"    4002500K .......... .......... .......... .......... .......... 99%  295M 1s\n"}
+,{"stream_name":"stdout","time":2505.414776958,"data":"    4002550K .......... .......... .......... .......... .......... 99%  268M 1s\n"}
+,{"stream_name":"stdout","time":2505.414780762,"data":"    4002600K .......... .......... .......... .......... .......... 99%  332M 1s\n"}
+,{"stream_name":"stdout","time":2505.414784715,"data":"    4002650K .......... .......... .......... .......... .......... 99%  511K 1s\n"}
+,{"stream_name":"stdout","time":2505.41478884,"data":"    4002700K .......... .......... .......... .......... .......... 99%  318M 1s\n"}
+,{"stream_name":"stdout","time":2505.414793134,"data":"    4002750K .......... .......... .......... .......... .......... 99%  336M 1s\n"}
+,{"stream_name":"stdout","time":2505.414797467,"data":"    4002800K .......... .......... .......... .......... .......... 99%  310M 1s\n"}
+,{"stream_name":"stdout","time":2505.414801808,"data":"    4002850K .......... .......... .......... .......... .......... 99%  235M 1s\n"}
+,{"stream_name":"stdout","time":2505.414806014,"data":"    4002900K .......... .......... .......... .......... .......... 99% 44.3M 1s\n"}
+,{"stream_name":"stdout","time":2505.414810727,"data":"    4002950K .......... .......... .......... .......... .......... 99%  515K 1s\n"}
+,{"stream_name":"stdout","time":2505.414814791,"data":"    4003000K .......... .......... .......... .......... .......... 99%  324M 1s\n"}
+,{"stream_name":"stdout","time":2505.414819215,"data":"    4003050K .......... .......... .......... .......... .......... 99%  332M 1s\n"}
+,{"stream_name":"stdout","time":2505.414823262,"data":"    4003100K .......... .......... .......... .......... .......... 99%  329M 1s\n"}
+,{"stream_name":"stdout","time":2505.414828773,"data":"    4003150K .......... .......... .......... .......... .......... 99% 16.9M 1s\n"}
+,{"stream_name":"stdout","time":2505.414832847,"data":"    4003200K .......... .......... .......... .......... .......... 99%  168M 1s\n"}
+,{"stream_name":"stdout","time":2505.414840793,"data":"    4003250K .......... .......... .......... .......... .......... 99%  521K 1s\n"}
+,{"stream_name":"stdout","time":2505.414845116,"data":"    4003300K .......... .......... .......... .......... .......... 99%  234M 1s\n"}
+,{"stream_name":"stdout","time":2505.414848785,"data":"    4003350K .......... .......... .......... .......... .......... 99%  342M 1s\n"}
+,{"stream_name":"stdout","time":2505.414852722,"data":"    4003400K .......... .......... .......... .......... .......... 99%  336M 0s\n"}
+,{"stream_name":"stdout","time":2505.414856797,"data":"    4003450K .......... .......... .......... .......... .......... 99% 33.9M 0s\n"}
+,{"stream_name":"stdout","time":2505.414860868,"data":"    4003500K .......... .......... .......... .......... .......... 99%  516K 0s\n"}
+,{"stream_name":"stdout","time":2505.414884565,"data":"    4003550K .......... .......... .......... .......... .......... 99%  216M 0s\n"}
+,{"stream_name":"stdout","time":2505.414889444,"data":"    4003600K .......... .......... .......... .......... .......... 99%  332M 0s\n"}
+,{"stream_name":"stdout","time":2505.414893954,"data":"    4003650K .......... .......... .......... .......... .......... 99%  335M 0s\n"}
+,{"stream_name":"stdout","time":2505.414901419,"data":"    4003700K .......... .......... .......... .......... .......... 99%  324M 0s\n"}
+,{"stream_name":"stdout","time":2505.414905818,"data":"    4003750K .......... .......... .......... .......... .......... 99%  508K 0s\n"}
+,{"stream_name":"stdout","time":2505.414909358,"data":"    4003800K .......... .......... .......... .......... .......... 99%  156M 0s\n"}
+,{"stream_name":"stdout","time":2505.416002785,"data":"    4003850K .......... .......... .......... .......... .......... 99%  327M 0s\n"}
+,{"stream_name":"stdout","time":2505.416017807,"data":"    4003900K .......... .......... .......... .......... .......... 99%  338M 0s\n"}
+,{"stream_name":"stdout","time":2505.416021721,"data":"    4003950K .......... .......... .......... .......... .......... 99%  197M 0s\n"}
+,{"stream_name":"stdout","time":2505.416025069,"data":"    4004000K .......... .......... .......... .......... .......... 99%  511K 0s\n"}
+,{"stream_name":"stdout","time":2505.416028467,"data":"    4004050K .......... .......... .......... .......... .......... 99%  263M 0s\n"}
+,{"stream_name":"stdout","time":2505.416033369,"data":"    4004100K .......... .......... .......... .......... .......... 99%  281M 0s\n"}
+,{"stream_name":"stdout","time":2505.41604024,"data":"    4004150K .......... .......... .......... .......... .......... 99%  226M 0s\n"}
+,{"stream_name":"stdout","time":2505.416042646,"data":"    4004200K .......... .......... .......... .......... .......... 99%  509K 0s\n"}
+,{"stream_name":"stdout","time":2505.416045236,"data":"    4004250K .......... .......... .......... .......... .......... 99%  156M 0s\n"}
+,{"stream_name":"stdout","time":2505.416060071,"data":"    4004300K .......... .......... .......... .......... .......... 99%  190M 0s\n"}
+,{"stream_name":"stdout","time":2505.416064029,"data":"    4004350K .......... .......... .......... .......... .......... 99%  219M 0s\n"}
+,{"stream_name":"stdout","time":2505.416067373,"data":"    4004400K .......... .......... .......... .......... .......... 99%  316M 0s\n"}
+,{"stream_name":"stdout","time":2505.416071644,"data":"    4004450K .......... .......... .......... .......... .......... 99%  309M 0s\n"}
+,{"stream_name":"stdout","time":2505.416075488,"data":"    4004500K .......... .......... .......... .......... .......... 99%  428K 0s\n"}
+,{"stream_name":"stdout","time":2505.416078959,"data":"    4004550K .......... .......... .......... .......... .......... 99% 34.4M 0s\n"}
+,{"stream_name":"stdout","time":2505.416082271,"data":"    4004600K .......... .......... .......... .......... .......... 99% 12.8M 0s\n"}
+,{"stream_name":"stdout","time":2505.416092298,"data":"    4004650K .......... .......... .......... ..........           100% 73.5M=26m26s\n"}
+,{"stream_name":"stdout","time":2505.416095802,"data":"    \n"}
+,{"stream_name":"stdout","time":2505.41609909,"data":"    2026-10-17 06:49:53 (2.47 MB/s) - ‘canopus_train_export.tar’ saved [4100802560/4100802560]\n"}
+,{"stream_name":"stdout","time":2505.42826681,"data":"    labels.tsv header + row: dataset\tspec\tname\tionization\tformula\tsmiles\tinchikey\tinstrument | canopus_train\tCCMSLIB00000001563\t\t[M+H]+\tC41H55N5O7\tCC(C)CC1OC(=O)C2CCCN2C(=O)C(Cc2ccccc2)NC(=O)C(Cc2ccccc2)NC(=O)C(CC(C)C)N(C)C(=O)C2CCCN2C1=O\tGWGKNTICBPKKKW-UHFFFAOYSA-N\tQ-ToF (LCMS)\n"}
+,{"stream_name":"stdout","time":2505.525695171,"data":"    one spec file: CCMSLIB00000001563.ms\n"}
+,{"stream_name":"stdout","time":2505.52595514,"data":"      \u003ecompound Exumolide A M+H\n"}
+,{"stream_name":"stdout","time":2505.525969049,"data":"      \u003eformula C41H55N5O7\n"}
+,{"stream_name":"stdout","time":2505.525972868,"data":"      \u003eparentmass 730.4174255520904\n"}
+,{"stream_name":"stdout","time":2505.525976296,"data":"      \u003eionization [M + H]+\n"}
+,{"stream_name":"stdout","time":2505.525979645,"data":"      \u003eInChi None\n"}
+,{"stream_name":"stdout","time":2505.525982978,"data":"      \u003eInChIKey GWGKNTICBPKKKW-UHFFFAOYSA-N\n"}
+,{"stream_name":"stdout","time":2505.525986396,"data":"      #smiles CC(C)CC1C(=O)NC(C(=O)NC(C(=O)N2CCCC2C(=O)OC(C(=O)N3CCCC3C(=O)N1C)CC(C)C)CC4=CC=CC=C4)CC5=CC=CC=C5\n"}
+,{"stream_name":"stdout","time":2505.525991549,"data":"      #scans 1\n"}
+,{"stream_name":"stdout","time":2505.525998886,"data":"      #instrumentation Q-ToF (LCMS)\n"}
+,{"stream_name":"stdout","time":2505.526001303,"data":"      #submituser mwang87\n"}
+,{"stream_name":"stdout","time":2505.526003534,"data":"      #_FILE CCMSLIB00000001563\n"}
+,{"stream_name":"stdout","time":2505.526005715,"data":"      #filename A5.mgf\n"}
+,{"stream_name":"stdout","time":2505.526007845,"data":"      #spectrumid CCMSLIB00000001563\n"}
+,{"stream_name":"stdout","time":2505.526010764,"data":"      #_FILE_PATH data/raw/svm_training_data/public_data/CCMSLIB00000001563.ms\n"}
+,{"stream_name":"stdout","time":2505.526026615,"data":"      #InChI InChI=1S/C41H55N5O7/c1-26(2)22-34-37(48)42-30(24-28-14-8-6-9-15-28)36(47)43-31(25-29-16-10-7-11-17-29)38(49)46-21-13-19-33(46)41(52)53-35(23-27(3)4)40(51)45-20-12-18-32(45)39(50)44(34)5/h6-11,14-17,26-27,30-35H,12-13,18-25H2,1-5H3,(H,42,48)(H,43,47)\n"}
+,{"stream_name":"stdout","time":2505.526032744,"data":"      #organism GNPS-LIBRARY\n"}
+,{"stream_name":"stdout","time":2505.526036623,"data":"      #seq *..*\n"}
+,{"stream_name":"stdout","time":2505.526040564,"data":"      #datacollector Max\n"}
+,{"stream_name":"stdout","time":2505.526044596,"data":"      #pi Fenical-Jensen-Moore\n"}
+,{"stream_name":"stdout","time":2505.526048357,"data":"      #source file:/home/kaidu/fingerid/fingerid_120/./ms/CCMSLIB00000001563.ms\n"}
+,{"stream_name":"stdout","time":2505.526051751,"data":"      #libraryquality 1\n"}
+,{"stream_name":"stdout","time":2505.526054941,"data":"      \n"}
+,{"stream_name":"stdout","time":2505.526058039,"data":"      \u003ems2peaks\n"}
+,{"stream_name":"stdout","time":2505.526061294,"data":"      100.075676 495.747986\n"}
+,{"stream_name":"stdout","time":2505.526064543,"data":"      100.112137 15535.5\n"}
+,{"stream_name":"stdout","time":2505.62718032,"data":"    one subformula json: /kaggle/tmp/FRIGID/data/canopus/subformulae/subformulae_default/CCMSLIB00000001563.json\n"}
+,{"stream_name":"stdout","time":2505.627278795,"data":"      {     \"cand_form\": \"C41H55N5O7\",     \"cand_ion\": \"[M+H]+\",     \"output_tbl\": {         \"mz\": [             194.11705,             212.127548,             730.41748,             195.116516,             281.185699,             100.112137,             184.132523,             339.227753,             243.169876,             120.080475,             166.121994,             309.180634,             340.228912,             282.188751,             172.111572,             213.13092,             116.070168,             218.117416,             537.306763,             538.320312,             196.122177,             275.175049,             702.42157,             126.054535,             263.138245,             314.175201,             185.1362,             244.172577,             436.281189,             383.232971,             583.348999,             408.285583,             310.183594,             224.163315,             390.238159,             152.069885,             222.127075,             422.244141,             151.061996,             200.107101,             247.180878,             217.133179,             428.254028,             365.184845,             539.328735,             188.142303,             584.352905,             123.067177,             267.148712,             486.295898,             245.128586,             341.225861,             685.395752,             359.196381,             225.162186,             121.083824,             437.28479         ],         \"ms2_inten\": [            \n"}
+,{"stream_name":"stdout","time":2505.628134255,"data":"    split canopus_hplus_100_0.tsv | name\tsplit / CCMSLIB00000001563\ttrain / CCMSLIB00000001574\ttrain\n"}
+,{"stream_name":"stdout","time":2505.628913961,"data":"    split canopus_hplus_100_1.tsv | name\tsplit / CCMSLIB00000001563\ttrain / CCMSLIB00000001574\ttest\n"}
+,{"stream_name":"stdout","time":2505.629507026,"data":"    split canopus_hplus_100_2.tsv | name\tsplit / CCMSLIB00000001563\ttrain / CCMSLIB00000001574\ttrain\n"}
+,{"stream_name":"stdout","time":2505.63241504,"data":"    ms-pred subformula tools: ['ms-pred/data_scripts/all_assign_subform.sh', 'ms-pred/data_scripts/dag/dag_to_subform.py', 'ms-pred/data_scripts/forms/01_assign_subformulae.py']\n"}
+,{"stream_name":"stdout","time":2505.656404869,"data":"[   2505s] FRIGID-STEP 4_canopus OK {\"n_labels\": 10709, \"n_specs\": 10709, \"subformula_tools\": [\"ms-pred/data_scripts/all_assign_subform.sh\", \"ms-pred/data_scripts/dag/dag_to_subform.py\", \"ms-pred/data_scripts/forms/01_assign_subformulae.py\"]}\n"}
+,{"stream_name":"stdout","time":2505.656761299,"data":"[   2505s] FRIGID-STEP 6_bundle START\n"}
+,{"stream_name":"stdout","time":2506.712488666,"data":"[   2506s] $ tar --exclude=checkpoints --exclude=data --exclude=.git -czf /kaggle/working/frigid_bundle/frigid_repo.tar.gz -C /kaggle/tmp FRIGID\n"}
+,{"stream_name":"stdout","time":2507.913168989,"data":"[   2507s] FRIGID-STEP 6_bundle FAILED FileNotFoundError(2, 'No such file or directory')\n"}
+,{"stream_name":"stdout","time":2507.913494062,"data":"[   2507s] FRIGID-SETUP DONE {\"1_clone\": true, \"2_venv\": false, \"3_checkpoints\": true, \"4_canopus\": true, \"6_bundle\": false}\n"}
+,{"stream_name":"stderr","time":2528.878807478,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2528.878838435,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2529.183562196,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2529.183588565,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2530.447549155,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2531.391630782,"data":"[NbConvertApp] Writing 319034 bytes to __results__.html\n"}
+]

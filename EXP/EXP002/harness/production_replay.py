@@ -141,11 +141,13 @@ def load_npx_stage(stage):
                 gl_fuse=load_module(fwd / "gl_fuse.py", f"npx_gl_{tag}"))
 
 
-def replay(data, variant, cells=None):
+def replay(data, variant, cells=None, observer=None):
     """Execute the production ranking cells; return local predictions and aggregate stage stats.
 
     c021_singlepass is an unsubmitted experiment: skip the second PubChem-only
     within-formula pass when E1 is covered. Other lists/gates are unchanged.
+    observer(stage, namespace), when supplied, is read-only diagnostic instrumentation.
+    It runs inside the temporary replay directory; it must not mutate the namespace.
     """
     if variant not in {"c009", "c015", "c020", "c021_singlepass"}:
         raise ValueError(variant)
@@ -179,16 +181,24 @@ def replay(data, variant, cells=None):
                     if ns["C15_STATS"]["errors"]:
                         raise ValueError("Cross-formula reorder failed")
                 cross_pc = {m: list(p.get("pc", [])) for m, p in ns["PC"].items()}
+                if observer is not None:
+                    observer("pc_cross", ns)
                 within = cells["within"]
                 if variant == "c021_singlepass":
                     assert within.count(OLD_PC_IF) == 1
                     within = within.replace(OLD_PC_IF, NEW_PC_IF)
                 exec(compile(within, "notebook_within", "exec"), ns)
                 final_pc = {m: list(p.get("pc", [])) for m, p in ns["PC"].items()}
+                if observer is not None:
+                    observer("pc_within", ns)
                 exec(compile(cells["merge"], "notebook_merge", "exec"), ns)
                 ns["sub"].to_csv("submission.csv", index=False)
+                if observer is not None:
+                    observer("merge", ns)
                 merge_stats = dict(ns["stats"])
                 exec(compile(cells["fuse"], "notebook_fuse", "exec"), ns)
+                if observer is not None:
+                    observer("legacy_fusion", ns)
                 exec(compile(cells["metric"], "notebook_metric", "exec"), ns)
                 # Cache the same pinned metric key; composition remains the notebook's function.
                 ns["canonicalize_smiles_to_ik14"] = data["key"]
@@ -211,8 +221,14 @@ def replay(data, variant, cells=None):
                     ns["assert_monotone"](old, new)
                     revised.append((m, ";".join(new)))
                 pd.DataFrame(revised, columns=["molecule_id", "smiles"]).to_csv("submission.csv", index=False)
+                if observer is not None:
+                    observer("metric_tail", ns)
                 exec(compile(cells["overlay"], "notebook_overlay", "exec"), ns)
+                if observer is not None:
+                    observer("metric_fusion", ns)
                 exec(compile(cells["consensus"], "notebook_consensus", "exec"), ns)
+                if observer is not None:
+                    observer("consensus", ns)
                 result = pd.read_csv("submission.csv", dtype={"molecule_id": str})
             if "failed" in captured.getvalue().lower():
                 raise RuntimeError("A notebook ranking stage failed; raw diagnostics suppressed")

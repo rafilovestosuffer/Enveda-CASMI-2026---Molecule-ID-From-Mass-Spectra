@@ -1,0 +1,6 @@
+true_smiles,name,pred_smiles_1
+CC(C)(O)C1OC2CCC3(C)C(O)(CCC4Cc5c([nH]c6ccccc56)C43C)C2=CC1=O,npx0000,c1ccc2ccccc2c1
+CCCCC(=O)N(Cc1ccc(-c2ccccc2-c2nn[nH]n2)cc1)C(C(=O)O)C(C)C,npx0001,CCC(=O)OCN1CCCCCC[O+]1c1ccc(-c2ccccc2-c2nn[nH]n2)cc1
+COc1cc2c(cc1OC)C(=O)C(CC1CCN(Cc3ccccc3)CC1)C2,npx0002,COc1cc2c(cc1OC)C(=O)C(C1CCN(Cc3ccccc3)CC1)C2
+CCC1OC(=O)C(C)C(OC2CC(C)(OC)C(O)C(C)O2)C(C)C(OC2OC(C)CC(N(C)C)C2O)C(C)(OC)CC(C)C(=O)C(C)C(O)C1(C)O,npx0003,CCC1OC(=O)C(OOC)C(C)(O)CC(C)C(OC)OC(=O)C(C)C(C)CC(C)CC(C)C(OC2OC(C)CC(N(C)C)C2O)C1(C)O
+COc1ccc(C2CC(=O)c3c(O)cc(O)cc3O2)cc1O,npx0004,COc1c(C)c(O)c(C(=O)C=CC2=CC=C2O)c(O)c1O

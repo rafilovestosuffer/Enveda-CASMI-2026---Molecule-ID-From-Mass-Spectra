@@ -1,0 +1,604 @@
+[{"stream_name":"stdout","time":10.95460743,"data":"[      4s] rdkit 2026.03.3\n"}
+,{"stream_name":"stdout","time":12.621328821,"data":"[      6s] shard 1 / 40 population hold structures 1429 | excluded val 244 | workers 4\n"}
+,{"stream_name":"stdout","time":71.855889281,"data":"[     65s] molecules with spectra 1398 spectra 5989\n"}
+,{"stream_name":"stdout","time":75.993681232,"data":"[     69s] tasks 1398 workers 4\n"}
+,{"stream_name":"stderr","time":1806.476378829,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":1806.476816323,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":1806.476829759,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":1806.476836597,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":1806.477000062,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":1806.477012079,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":1806.477307786,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":1806.477914339,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":1806.477929289,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":1806.47793527,"data":"\n"}
+,{"stream_name":"stderr","time":1806.477940595,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":1806.477946384,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":1806.477952725,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 426 in _send_bytes\n"}
+,{"stream_name":"stderr","time":1806.477958825,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":1806.477964403,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":1806.477969947,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":1806.47797588,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":1806.477981298,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":1806.477986766,"data":"\n"}
+,{"stream_name":"stderr","time":1806.477992403,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":1806.477998323,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":1806.47800414,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":1806.478009755,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":1806.478015465,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":1806.478020992,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":1806.478027119,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":1806.478033369,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":1806.478058363,"data":"\n"}
+,{"stream_name":"stderr","time":1806.478062992,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":1806.478067412,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":1806.478071822,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":1806.478076445,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":1806.478099774,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":1806.478104912,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":2037.97593738,"data":"[   2031s] probed 100 / 1398 | truth in window 95 | in shortlist 81\n"}
+,{"stream_name":"stderr","time":3606.47821181,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":3606.478268352,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":3606.47827654,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":3606.47828327,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":3606.478289648,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":3606.478295375,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":3606.481250425,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":3606.48128282,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":3606.481294504,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":3606.481300105,"data":"\n"}
+,{"stream_name":"stderr","time":3606.4813056,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":3606.481659415,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":3606.481673015,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 426 in _send_bytes\n"}
+,{"stream_name":"stderr","time":3606.48167947,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":3606.481685502,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":3606.481691665,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":3606.48169786,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":3606.481703961,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":3606.481709111,"data":"\n"}
+,{"stream_name":"stderr","time":3606.481714222,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":3606.481720086,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":3606.481725507,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":3606.481730846,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":3606.4817789,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":3606.481785017,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":3606.481790127,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":3606.48179523,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":3606.481800193,"data":"\n"}
+,{"stream_name":"stderr","time":3606.481804608,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":3606.481810811,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":3606.482258863,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":3606.482495979,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":3606.482769454,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":3606.482985237,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":4351.549864288,"data":"[   4345s] probed 200 / 1398 | truth in window 186 | in shortlist 157\n"}
+,{"stream_name":"stderr","time":5406.483889293,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":5406.483965768,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":5406.483974364,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":5406.483981104,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":5406.483987268,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":5406.483993625,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":5406.483999437,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":5406.484005475,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":5406.484011518,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":5406.484017344,"data":"\n"}
+,{"stream_name":"stderr","time":5406.484022648,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":5406.484028124,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":5406.484033455,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 426 in _send_bytes\n"}
+,{"stream_name":"stderr","time":5406.484039136,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":5406.484044488,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":5406.484050112,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":5406.484055784,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":5406.484061545,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":5406.484067037,"data":"\n"}
+,{"stream_name":"stderr","time":5406.484136407,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":5406.484144564,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":5406.484149952,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":5406.484155062,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":5406.484160217,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":5406.48416513,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":5406.48417021,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":5406.484175161,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":5406.484180194,"data":"\n"}
+,{"stream_name":"stderr","time":5406.484184679,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":5406.484189329,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":5406.484194187,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":5406.484199034,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":5406.484203988,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":5406.484210319,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":6620.306003871,"data":"[   6614s] probed 300 / 1398 | truth in window 273 | in shortlist 226\n"}
+,{"stream_name":"stderr","time":7206.483961575,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":7206.484016626,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":7206.484023243,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":7206.484029136,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":7206.484034816,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":7206.484040392,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":7206.484045946,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":7206.484051547,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":7206.484057348,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":7206.484062772,"data":"\n"}
+,{"stream_name":"stderr","time":7206.484072318,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":7206.484077795,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":7206.484101596,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 426 in _send_bytes\n"}
+,{"stream_name":"stderr","time":7206.484107476,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":7206.484112996,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":7206.484135333,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":7206.48414054,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":7206.484146651,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":7206.484151238,"data":"\n"}
+,{"stream_name":"stderr","time":7206.484155236,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":7206.48415948,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":7206.484164267,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":7206.484169861,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":7206.484186308,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":7206.484270471,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":7206.484304031,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":7206.484309227,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":7206.484313616,"data":"\n"}
+,{"stream_name":"stderr","time":7206.484317709,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":7206.484321966,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":7206.484326539,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":7206.484340101,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":7206.484358126,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":7206.484377978,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":9006.484788596,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":9006.48527504,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":9006.485288283,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":9006.485413541,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":9006.485428465,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":9006.485434288,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":9006.485440326,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":9006.485446191,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":9006.485452199,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":9006.485458455,"data":"\n"}
+,{"stream_name":"stderr","time":9006.485463958,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":9006.485475575,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":9006.485500769,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 432 in _send_bytes\n"}
+,{"stream_name":"stderr","time":9006.48550595,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":9006.485510998,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":9006.485516071,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":9006.485520721,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":9006.485525268,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":9006.485529733,"data":"\n"}
+,{"stream_name":"stderr","time":9006.485534082,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":9006.485538482,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":9006.485542951,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":9006.485548032,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":9006.485553035,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":9006.48555832,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":9006.485563039,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":9006.485568075,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":9006.485573103,"data":"\n"}
+,{"stream_name":"stderr","time":9006.485577696,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":9006.485582461,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":9006.485587446,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":9006.485592625,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":9006.485609073,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":9006.485613849,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":9057.350205589,"data":"[   9051s] probed 400 / 1398 | truth in window 366 | in shortlist 294\n"}
+,{"stream_name":"stderr","time":10806.48554219,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":10806.486017713,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":10806.486029382,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":10806.486036055,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":10806.48628468,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":10806.486303133,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":10806.48630955,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":10806.486395815,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":10806.48640213,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":10806.486432583,"data":"\n"}
+,{"stream_name":"stderr","time":10806.486437336,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":10806.486442272,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":10806.48644752,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 432 in _send_bytes\n"}
+,{"stream_name":"stderr","time":10806.48645275,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":10806.48645798,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":10806.48646333,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":10806.48646809,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":10806.48647315,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":10806.486478058,"data":"\n"}
+,{"stream_name":"stderr","time":10806.486482606,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":10806.486487422,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":10806.486516145,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":10806.486521414,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":10806.486526352,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":10806.486531246,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":10806.48653633,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":10806.486541413,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":10806.4865465,"data":"\n"}
+,{"stream_name":"stderr","time":10806.486551367,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":10806.486556823,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":10806.486561646,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":10806.486566757,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":10806.486572094,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":10806.486599247,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":11377.236942881,"data":"[  11371s] probed 500 / 1398 | truth in window 459 | in shortlist 371\n"}
+,{"stream_name":"stderr","time":12606.486497338,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":12606.489598418,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":12606.489625466,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":12606.48964848,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":12606.489654209,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":12606.489668884,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":12606.489674531,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":12606.489679593,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":12606.489716105,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":12606.48972243,"data":"\n"}
+,{"stream_name":"stderr","time":12606.489727098,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":12606.48973198,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":12606.489737193,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 426 in _send_bytes\n"}
+,{"stream_name":"stderr","time":12606.489742146,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":12606.489747048,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":12606.489751982,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":12606.489756828,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":12606.489761573,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":12606.489766534,"data":"\n"}
+,{"stream_name":"stderr","time":12606.489770823,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":12606.48977549,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":12606.489780162,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":12606.489785213,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":12606.489790218,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":12606.489795379,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":12606.489800092,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":12606.489805144,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":12606.489810093,"data":"\n"}
+,{"stream_name":"stderr","time":12606.48981458,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":12606.489819327,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":12606.489824253,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":12606.489829175,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":12606.489834302,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":12606.489839303,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":13369.938808198,"data":"[  13363s] probed 600 / 1398 | truth in window 548 | in shortlist 441\n"}
+,{"stream_name":"stderr","time":14406.48718548,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":14406.487730267,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":14406.487744605,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":14406.487751878,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":14406.488251744,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":14406.488525494,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":14406.489240943,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":14406.489272072,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":14406.489278772,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":14406.489285574,"data":"\n"}
+,{"stream_name":"stderr","time":14406.48929139,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":14406.489297215,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":14406.489306583,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 426 in _send_bytes\n"}
+,{"stream_name":"stderr","time":14406.489313683,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":14406.489319696,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":14406.489325872,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":14406.489332049,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":14406.489338341,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":14406.489344583,"data":"\n"}
+,{"stream_name":"stderr","time":14406.489350389,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":14406.489356378,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":14406.4893638,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":14406.489369863,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":14406.489375985,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":14406.489381817,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":14406.489387878,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":14406.489393862,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":14406.489400226,"data":"\n"}
+,{"stream_name":"stderr","time":14406.489405806,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":14406.48941169,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":14406.489434495,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":14406.489441245,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":14406.489446417,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":14406.489451957,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":15657.659672352,"data":"[  15651s] probed 700 / 1398 | truth in window 638 | in shortlist 516\n"}
+,{"stream_name":"stderr","time":16206.489385545,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":16206.489971894,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":16206.489986386,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":16206.489993396,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":16206.491239672,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":16206.491270495,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":16206.49149809,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":16206.491806455,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":16206.492125811,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":16206.492147115,"data":"\n"}
+,{"stream_name":"stderr","time":16206.492260931,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":16206.492591352,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":16206.492894735,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 432 in _send_bytes\n"}
+,{"stream_name":"stderr","time":16206.493191229,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":16206.49349795,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":16206.493841907,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":16206.494120428,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":16206.494396813,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":16206.494416987,"data":"\n"}
+,{"stream_name":"stderr","time":16206.494541353,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":16206.494815992,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":16206.495154195,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":16206.497174908,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":16206.497245982,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":16206.497253158,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":16206.497301757,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":16206.497307538,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":16206.497312123,"data":"\n"}
+,{"stream_name":"stderr","time":16206.497316672,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":16206.497321291,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":16206.497326858,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":16206.497604389,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":16206.497912191,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":16206.498242041,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":17980.634451036,"data":"[  17974s] probed 800 / 1398 | truth in window 734 | in shortlist 589\n"}
+,{"stream_name":"stderr","time":18006.498612029,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":18006.498658347,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":18006.498666177,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":18006.498672642,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":18006.498680906,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":18006.498990872,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":18006.499348166,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":18006.499719092,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":18006.500138149,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":18006.500163856,"data":"\n"}
+,{"stream_name":"stderr","time":18006.500266299,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":18006.502417329,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":18006.502694715,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 426 in _send_bytes\n"}
+,{"stream_name":"stderr","time":18006.503258694,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":18006.503275974,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":18006.503282866,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":18006.503289137,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":18006.503294963,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":18006.503300944,"data":"\n"}
+,{"stream_name":"stderr","time":18006.503306706,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":18006.503312473,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":18006.503338327,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":18006.503343814,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":18006.503349142,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":18006.503354236,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":18006.503359167,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":18006.503364254,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":18006.503369092,"data":"\n"}
+,{"stream_name":"stderr","time":18006.503373622,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":18006.503378514,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":18006.503383586,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":18006.503388692,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":18006.503393692,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":18006.503398514,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":19806.503572297,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":19806.504143899,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":19806.504182476,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":19806.504342124,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":19806.504641046,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":19806.504887218,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":19806.505217924,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":19806.505783799,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":19806.505800666,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":19806.505806821,"data":"\n"}
+,{"stream_name":"stderr","time":19806.505812421,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":19806.505818338,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":19806.50584517,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 426 in _send_bytes\n"}
+,{"stream_name":"stderr","time":19806.505851964,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":19806.505857861,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":19806.50586371,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":19806.50586934,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":19806.505977356,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":19806.505983712,"data":"\n"}
+,{"stream_name":"stderr","time":19806.505988434,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":19806.505993285,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":19806.505997859,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":19806.506002755,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":19806.506007396,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":19806.506012001,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":19806.506016674,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":19806.506021433,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":19806.506026164,"data":"\n"}
+,{"stream_name":"stderr","time":19806.506030421,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":19806.506035163,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":19806.506039936,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":19806.506044813,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":19806.506049355,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":19806.506105352,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":20281.693557618,"data":"[  20275s] probed 900 / 1398 | truth in window 823 | in shortlist 662\n"}
+,{"stream_name":"stderr","time":21606.50611557,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":21606.506657043,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":21606.506668608,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":21606.50680687,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":21606.506960531,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":21606.507076241,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":21606.510293902,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":21606.510323403,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":21606.510414425,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":21606.510423727,"data":"\n"}
+,{"stream_name":"stderr","time":21606.510529942,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":21606.510609259,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":21606.510712965,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 426 in _send_bytes\n"}
+,{"stream_name":"stderr","time":21606.510932465,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":21606.510941193,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":21606.511050631,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":21606.511138429,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":21606.51132365,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":21606.511331313,"data":"\n"}
+,{"stream_name":"stderr","time":21606.511335993,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":21606.511427402,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":21606.511769301,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":21606.511779324,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":21606.511784204,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":21606.511788903,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":21606.511793493,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":21606.511798124,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":21606.511802859,"data":"\n"}
+,{"stream_name":"stderr","time":21606.51180711,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":21606.511811367,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":21606.5118159,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":21606.511820572,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":21606.511825207,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":21606.511829872,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":22641.726625922,"data":"[  22635s] probed 1000 / 1398 | truth in window 917 | in shortlist 743\n"}
+,{"stream_name":"stderr","time":23406.512130858,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":23406.512655505,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":23406.5126672,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":23406.512696258,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":23406.51302825,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":23406.513297381,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":23406.513566003,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":23406.513846123,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":23406.51406744,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":23406.514196746,"data":"\n"}
+,{"stream_name":"stderr","time":23406.51420559,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":23406.51448109,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":23406.51716546,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 426 in _send_bytes\n"}
+,{"stream_name":"stderr","time":23406.517192484,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":23406.517197786,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":23406.517202465,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":23406.517207188,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":23406.517212048,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":23406.517217256,"data":"\n"}
+,{"stream_name":"stderr","time":23406.517221657,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":23406.517226408,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":23406.517230711,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":23406.517234964,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":23406.51723919,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":23406.517243535,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":23406.5172642,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":23406.517407003,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":23406.517442156,"data":"\n"}
+,{"stream_name":"stderr","time":23406.517515037,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":23406.517750076,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":23406.517993213,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":23406.518346997,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":23406.518359168,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":23406.518364601,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":25079.778121515,"data":"[  25073s] probed 1100 / 1398 | truth in window 1004 | in shortlist 815\n"}
+,{"stream_name":"stderr","time":25206.518668118,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":25206.518728851,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":25206.518736356,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":25206.5187427,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":25206.518856341,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":25206.51891174,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":25206.519412118,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":25206.51942929,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":25206.519434817,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":25206.51944094,"data":"\n"}
+,{"stream_name":"stderr","time":25206.519445551,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":25206.519450508,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":25206.519455721,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 426 in _send_bytes\n"}
+,{"stream_name":"stderr","time":25206.519465865,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":25206.519471135,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":25206.519476337,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":25206.519481318,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":25206.5194862,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":25206.51949095,"data":"\n"}
+,{"stream_name":"stderr","time":25206.519495228,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":25206.51949981,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":25206.519504668,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":25206.519509214,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":25206.519513733,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":25206.519518526,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":25206.519522926,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":25206.519527183,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":25206.519532018,"data":"\n"}
+,{"stream_name":"stderr","time":25206.519536433,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":25206.519541063,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":25206.519545781,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":25206.519550676,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":25206.519555646,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":25206.519560731,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":27006.520454213,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":27006.521043256,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":27006.521167095,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":27006.521314017,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":27006.521325445,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":27006.52133047,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":27006.521335145,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":27006.521339661,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":27006.521344272,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":27006.52134902,"data":"\n"}
+,{"stream_name":"stderr","time":27006.52135329,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":27006.52135841,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":27006.521362933,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 432 in _send_bytes\n"}
+,{"stream_name":"stderr","time":27006.521367303,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":27006.521371702,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":27006.521376488,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":27006.521381013,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":27006.521385741,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":27006.521390511,"data":"\n"}
+,{"stream_name":"stderr","time":27006.521394863,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":27006.5213995,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":27006.521403706,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":27006.521410392,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":27006.521415196,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":27006.521656102,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":27006.521665148,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":27006.521670228,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":27006.52167519,"data":"\n"}
+,{"stream_name":"stderr","time":27006.521679758,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":27006.521684455,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":27006.521689405,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":27006.521694272,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":27006.521944665,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":27006.521955578,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":27314.060960575,"data":"[  27307s] probed 1200 / 1398 | truth in window 1095 | in shortlist 887\n"}
+,{"stream_name":"stderr","time":28806.522433716,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":28806.523065629,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":28806.52449852,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":28806.524861671,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":28806.525200284,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":28806.525669584,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":28806.525988554,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":28806.526283237,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":28806.526593239,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":28806.526604189,"data":"\n"}
+,{"stream_name":"stderr","time":28806.52722005,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":28806.527237744,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":28806.527244763,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 432 in _send_bytes\n"}
+,{"stream_name":"stderr","time":28806.527250774,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":28806.527256278,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":28806.52726206,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":28806.52726763,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":28806.527273133,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":28806.527278971,"data":"\n"}
+,{"stream_name":"stderr","time":28806.5272842,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":28806.527289355,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":28806.527294444,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":28806.527300427,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":28806.527306434,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":28806.527311671,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":28806.527317209,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":28806.527322757,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":28806.527431184,"data":"\n"}
+,{"stream_name":"stderr","time":28806.527437288,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":28806.527441944,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":28806.527446909,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":28806.527451627,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":28806.527456788,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":28806.527461951,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":29765.745502731,"data":"[  29759s] probed 1300 / 1398 | truth in window 1188 | in shortlist 964\n"}
+,{"stream_name":"stderr","time":30606.527606104,"data":"Timeout (0:30:00)!\n"}
+,{"stream_name":"stderr","time":30606.528456036,"data":"Thread 0x00007eabf85fc6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":30606.528497973,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 400 in _recv\n"}
+,{"stream_name":"stderr","time":30606.528506134,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 435 in _recv_bytes\n"}
+,{"stream_name":"stderr","time":30606.530267286,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 255 in recv\n"}
+,{"stream_name":"stderr","time":30606.530587053,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 579 in _handle_results\n"}
+,{"stream_name":"stderr","time":30606.530798039,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":30606.531579538,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":30606.531597302,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":30606.531603982,"data":"\n"}
+,{"stream_name":"stderr","time":30606.531609331,"data":"Thread 0x00007eabf8dfd6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":30606.531647831,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 389 in _send\n"}
+,{"stream_name":"stderr","time":30606.531653685,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 426 in _send_bytes\n"}
+,{"stream_name":"stderr","time":30606.531659968,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 211 in send\n"}
+,{"stream_name":"stderr","time":30606.531666222,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 540 in _handle_tasks\n"}
+,{"stream_name":"stderr","time":30606.531672599,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":30606.531678664,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":30606.531684514,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":30606.531690462,"data":"\n"}
+,{"stream_name":"stderr","time":30606.531695958,"data":"Thread 0x00007eabf95fe6c0 (most recent call first):\n"}
+,{"stream_name":"stderr","time":30606.531701819,"data":"  File \"/usr/lib/python3.13/selectors.py\", line 398 in select\n"}
+,{"stream_name":"stderr","time":30606.531731774,"data":"  File \"/usr/lib/python3.13/multiprocessing/connection.py\", line 1174 in wait\n"}
+,{"stream_name":"stderr","time":30606.531737891,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 502 in _wait_for_updates\n"}
+,{"stream_name":"stderr","time":30606.531889856,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 522 in _handle_workers\n"}
+,{"stream_name":"stderr","time":30606.531897006,"data":"  File \"/usr/lib/python3.13/threading.py\", line 995 in run\n"}
+,{"stream_name":"stderr","time":30606.531901828,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1044 in _bootstrap_inner\n"}
+,{"stream_name":"stderr","time":30606.531906678,"data":"  File \"/usr/lib/python3.13/threading.py\", line 1015 in _bootstrap\n"}
+,{"stream_name":"stderr","time":30606.531911318,"data":"\n"}
+,{"stream_name":"stderr","time":30606.531915294,"data":"Thread 0x00007eac7a008080 (most recent call first):\n"}
+,{"stream_name":"stderr","time":30606.531919878,"data":"  File \"/usr/lib/python3.13/threading.py\", line 359 in wait\n"}
+,{"stream_name":"stderr","time":30606.531930736,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 861 in next\n"}
+,{"stream_name":"stderr","time":30606.531935841,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 358 in run_parallel\n"}
+,{"stream_name":"stderr","time":30606.531940422,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 250 in main\n"}
+,{"stream_name":"stderr","time":30606.531945313,"data":"  File \"/kaggle/working/pc_dump_run.py\", line 375 in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":31829.848647508,"data":"[  31823s] DONE molecules 1398 parts 14 | truth in window 1277 | truth in shortlist 1042\n"}
+,{"stream_name":"stdout","time":31831.734222501,"data":"pc_dump subprocess exit 0\n"}
+,{"stream_name":"stderr","time":31835.993022265,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":31835.993107192,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":31836.784325887,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":31836.784370789,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":31838.725518154,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":31840.707714441,"data":"[NbConvertApp] Writing 416481 bytes to __results__.html\n"}
+]

@@ -1,0 +1,76 @@
+{
+  "rdkit": "2026.03.3",
+  "overlay_sha256": "4e9e26abfa1c70911662b0b900f3a30a57a1e9710e1b0cab21a1f156b91181a3",
+  "training_authorized": false,
+  "submission_authorized": false,
+  "panels": [],
+  "database": {
+    "database": "tmp\\codex_engine2_coverage\\bio_structures.parquet",
+    "database_sha256": "6bef7106d640ed370046e79d67b86932ba26da3a3632e6901e3b040fad56aa88",
+    "manifest_sha256": "3bc3fc55e9af72efe14bf3c93efe8b00c28984c222b98e938594f23235bdd3f9",
+    "database_rows": 98433,
+    "finite_mass_rows": 98433,
+    "npx_identities": 250,
+    "stored_key_overlap": 239,
+    "official_metric_overlap": 240,
+    "supported_fraction": 0.96,
+    "support_witness_rows": 240,
+    "by_first_witness_source": {
+      "ChEBI": 239,
+      "LIPID MAPS LMSD": 1
+    },
+    "by_adduct": {
+      "[M+CH2O2-H]-": {
+        "molecules": 40,
+        "supported_molecules": 39
+      },
+      "[M+Cl]-": {
+        "molecules": 5,
+        "supported_molecules": 5
+      },
+      "[M+H]+": {
+        "molecules": 210,
+        "supported_molecules": 202
+      },
+      "[M+K]+": {
+        "molecules": 16,
+        "supported_molecules": 16
+      },
+      "[M+NH4]+": {
+        "molecules": 36,
+        "supported_molecules": 34
+      },
+      "[M+Na]+": {
+        "molecules": 60,
+        "supported_molecules": 60
+      },
+      "[M-2H2O+H]+": {
+        "molecules": 7,
+        "supported_molecules": 7
+      },
+      "[M-H2O+H]+": {
+        "molecules": 22,
+        "supported_molecules": 22
+      },
+      "[M-H2O-H]-": {
+        "molecules": 1,
+        "supported_molecules": 1
+      },
+      "[M-H]-": {
+        "molecules": 122,
+        "supported_molecules": 115
+      }
+    },
+    "scan_stats": {
+      "checked": 98433,
+      "unparsed": 0,
+      "composition_hits": 654,
+      "canonicalized": 654
+    },
+    "seconds": 158.36,
+    "interpretation": "Potential BIO support only. No engine run, no recall or MRR claim. One verified witness per identity; source counts assign the first witness, not all overlapping memberships. COCONUT merge and mass-window behavior still require kernel audit."
+  },
+  "panel_query_instances": 0,
+  "panel_unique_identities": 0,
+  "pooling_note": "No pooled efficacy estimate: masks reuse identities and hidden class weights are unknown."
+}

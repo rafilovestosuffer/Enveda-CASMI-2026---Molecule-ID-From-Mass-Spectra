@@ -1,0 +1,12 @@
+{
+  "genr2": {
+    "class3_share_break_even_point": 0.02815285121352195,
+    "lower_endpoint_stress": 0.12405506347429929,
+    "note": "Two-population sensitivity only; endpoint stress is not a joint confidence interval"
+  },
+  "genlock": {
+    "class3_share_break_even_point": 0.12278630751107542,
+    "lower_endpoint_stress": 0.2667015445549303,
+    "note": "Two-population sensitivity only; endpoint stress is not a joint confidence interval"
+  }
+}

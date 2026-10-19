@@ -1,0 +1,1 @@
+rhrhrhrhrh/enveda-exp002-c042-c040-gend|1|reports/val/enveda-exp002-c042-c040-gend/submission.csv|exp002 child-042 = child-040 + engine-1 generator config D (arbiter refit on the D panels); MEASUREMENT of D next to child-040 (D-2026-10-17-06: Pick B only if >= +2 public molecules over c040); expA109 vs c040: lib -0.008 (rule FAIL), nospece2 -0.001, dbdrop +0.033, class-3 +0.113

@@ -1,0 +1,6 @@
+{
+  "parent": "child-009",
+  "ISO_MAX_LIB": 0.5,
+  "ISO_MARGIN": 0.02,
+  "where": "final cell, after metric-fusion overlays"
+}

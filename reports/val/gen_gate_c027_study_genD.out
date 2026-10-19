@@ -1,0 +1,8 @@
+{
+ "candidate": false,
+ "npx-dbdrop": 0.0231,
+ "npx-class3": 0.0716,
+ "npx-lib": -0.0012,
+ "nospece2_exact": -0.0052
+} gated (lib_max < T) molecules: {'npx-dbdrop': 208, 'npx-class3': 208, 'npx-lib': 56, 'nospece2_exact': 208}
+exit 0

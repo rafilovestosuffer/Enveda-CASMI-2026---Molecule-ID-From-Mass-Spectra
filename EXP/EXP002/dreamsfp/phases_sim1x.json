@@ -1,0 +1,4 @@
+[{"name": "sim1x", "entry": "dfp_sim1x_eval.py", "device": "cpu", "fourier": "original",
+  "sim1x": "__FIND__sim1x_oof_np_nplib.parquet", "v3mod": "__DIR__casmi26-v3-models/fpnet_0.pt",
+  "fed": "__FIND__casmi26-v4b-models/fe_D.pt", "d2": "__FIND__casmi26-dreamsfp-d2/dreamsfp_d2.pt",
+  "lsid": "__FIND__pool_lsid.npy", "lpmid": "__FIND__pool_lpmid.npy", "out_dir": "/kaggle/working/dfp_out"}]

@@ -1,0 +1,3 @@
+[{"name": "fed20k", "device": "cpu", "workers": 1, "eval_extra": true, "fourier": "original",
+  "eval_ckpt": "__FIND__casmi26-v4b-models/fe_D.pt",
+  "baselines": {"A": "__FIND__casmi26-v3-models/fpnet_0.pt", "B": "__FIND__casmi26-v3-models/fpnet_1.pt"}}]

@@ -19,7 +19,7 @@
 | FPNet | Spectrum → fingerprint transformer. `fpnet-full1` is trained on all train data (leaky for validation). The fold-safe FPNet (`dmitriigluzdov/casmi26-fold-safe-fpnet`) holds out fold0 and np-examples |
 | NPX | The 250 `enveda-np-examples` structures (1,184 timsTOF spectra). The domain-matched validation population |
 | FS | The fold-safe held-out identities of the fold-safe FPNet split (~12k). The high-power validation population |
-| fold0_np | The validation slice used by the `val_fold0np_*` kernels (244 molecules) |
+| fold0_np | Catalogue-flagged fold-safe HOLD structures, **not organizer NPX**. Fresh 13 Oct audit: lib 241, nospec/dbdrop 244; each has zero overlap with the 250 NPX structures; lib overlaps the other masks by only 8 structures. See `reports/val/validation_contract_gm.json` |
 | class `lib` | Mask: the molecule's own spectra are hidden, other libraries' spectra of the same structure stay visible |
 | class `nospec` | Mask: every reference spectrum of the structure is hidden; the structure stays in the pool |
 | class `dbdrop` | Mask: every spectrum is hidden and the structure is removed from the pool, so only the PubChem tier can answer |

@@ -1,0 +1,8 @@
+{
+  "experiment": "metric_fusion_consensus_backfill",
+  "changed_molecules": 0,
+  "changed_top1": 0,
+  "reference_sha256": "3c4a4c88a52fe9d9b9a2e9e6da7105858e4a71261ef54ffbb0223d2f48417bd0",
+  "submission_sha256": "3c4a4c88a52fe9d9b9a2e9e6da7105858e4a71261ef54ffbb0223d2f48417bd0",
+  "measured_score": null
+}

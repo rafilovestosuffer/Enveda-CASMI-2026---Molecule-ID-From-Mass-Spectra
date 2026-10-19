@@ -1,0 +1,62 @@
+{
+ "scores": {
+  "c052": 0.455,
+  "c053_c027": 0.454,
+  "c053_c047": 0.447,
+  "c053_full": 0.448,
+  "c053_c050": 0.455
+ },
+ "molecules": {
+  "c052": 58,
+  "c053_c027": 58,
+  "c053_c047": 57,
+  "c053_full": 57,
+  "c053_c050": 58
+ },
+ "pcl_effect": {
+  "readings": [
+   0.004,
+   0.003
+  ],
+  "mean": 0.0035,
+  "reading": "PCL enters the base"
+ },
+ "e2deep_effect": {
+  "readings": [
+   -0.007
+  ],
+  "mean": -0.007,
+  "reading": "drop the e2deep recipe"
+ },
+ "base_for_20oct": {
+  "allowed": {
+   "c053_c027": 0.454
+  },
+  "outside": {
+   "c052": 0.455,
+   "c053_c050": 0.455
+  },
+  "base": "c053_c027"
+ },
+ "e1gap_20oct": "smoke + queue c053-c028 in c028's slot as a second reading; hold the c027-based c028",
+ "c052_v14": {
+  "score": 0.455,
+  "reproduced": true
+ },
+ "e1gap_on_c053_c047": {
+  "delta": 0.001,
+  "reading": "no change"
+ },
+ "leaderboard": {
+  "teams": 3612,
+  "rank16_score": "0.463",
+  "gold_rank": 17,
+  "gold_score": "0.463",
+  "ours": [
+   {
+    "Rank": "227",
+    "Score": "0.455"
+   }
+  ]
+ }
+}

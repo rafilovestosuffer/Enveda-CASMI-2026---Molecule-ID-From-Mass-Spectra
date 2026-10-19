@@ -1,0 +1,17 @@
+{
+  "focused_tests_passed": 31,
+  "production_equal_panels": 3,
+  "candidate_rows": 41934,
+  "export_hashes_verified": true,
+  "generated_source_feature_present": true,
+  "queue_empty": true,
+  "frozen_hashes": {
+    "splits/FROZEN": "afaf8f63a836931567de2a72c1b7839d168438a38374535de1e97255c5e356f0",
+    "splits/cv_v1.json": "100a54eecdf834fba19210b947032b148b997a4768c8d66ef13592ed6d642950"
+  },
+  "seconds": [
+    109.6,
+    87.78,
+    3.36
+  ]
+}

@@ -1,0 +1,1 @@
+enveda-exp002-c030-c028-genlock|1|reports/val/enveda-exp002-c030-c028-genlock/submission.csv|exp002 child-030 = c028 + engine-1 generated top-1 locked at final rank 1; CALIBRATION PROBE of the hidden class-3/PubChem-only share (expA76 class-3 sim +0.094, NPX dbdrop +0.042, fold0_np lib -0.013: not a candidate)

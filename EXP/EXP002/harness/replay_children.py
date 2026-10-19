@@ -14,6 +14,7 @@ Variants (fusion_core.build_submission; the gate is a final step on the submissi
   c016    c015 + child-016 PubChem-lead gate (gate_params.json, threshold and k_lead from the file)
   c017    + PC_XREORDER {ice 1, gl 1, e1 1} + gate
   c018    c017 + E1_FALLBACK_LIB 0.9 + gate
+  c020    c015 + PC_XREORDER {ice 1, gl 1, e1 1}, no gate (the public gate in c016/c017/c018 scored 0.415)
 Gate features as child-016 (lib_max; max ICE / GL over base top-3 and PubChem top-3; differences; missing -> median).
 The PubChem list the gate reads is the cross-formula reordered one (fusion_core.pc_xreorder), as in the gate_study
 rows the gate was fitted on; production reads it after the within-formula pass as well.
@@ -52,6 +53,7 @@ VARIANTS = {
     "c016": (dict(V18, PC_XREORDER=X15), True),
     "c017": (dict(V18, PC_XREORDER=X17), True),
     "c018": (dict(V18, PC_XREORDER=X17, E1_FALLBACK_LIB=0.9), True),
+    "c020": (dict(V18, PC_XREORDER=X17), False),
 }
 
 

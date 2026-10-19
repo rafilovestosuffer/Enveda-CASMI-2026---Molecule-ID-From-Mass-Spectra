@@ -1,0 +1,20 @@
+{
+ "c027r": {
+  "complete": true,
+  "candidate": false,
+  "reported_only": false,
+  "npx-dbdrop": 0.0324,
+  "npx-class3": 0.0873,
+  "npx-lib": -0.0016,
+  "nospece2_exact": -0.0036
+ },
+ "c027r_r2": {
+  "complete": true,
+  "candidate": null,
+  "reported_only": true,
+  "npx-dbdrop": 0.0322,
+  "npx-class3": 0.0874,
+  "npx-lib": -0.0016,
+  "nospece2_exact": -0.0036
+ }
+}

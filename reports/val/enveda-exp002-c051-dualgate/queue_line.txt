@@ -1,0 +1,1 @@
+enveda-exp002-c051-dualgate|1|reports/val/enveda-exp002-c051-dualgate/submission.csv|exp002 child-051 (dualgate) = child-027 + SpectraForge parts (dualgate; mayankraaz v53, flexonafft runner-up, antriksharya E2R2); D-2026-10-18-10

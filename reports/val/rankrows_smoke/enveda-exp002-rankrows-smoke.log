@@ -1,0 +1,70 @@
+[{"stream_name":"stderr","time":6.96325542,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":6.963308018,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.077494875,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.077545557,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.077551958,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.077555702,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.819212444,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.819251018,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.819256133,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.819260216,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.718141411,"data":"[     0s] rdkit wheel: ['/kaggle/input/datasets/metric/rdkit-2026-3-3-wheel/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl', '/kaggle/input/datasets/eveliaveldrine/rdkit-wheels/rdkit-2025.3.6-cp313-cp313-manylinux_2_28_x86_64.whl']\n"}
+,{"stream_name":"stdout","time":16.078665522,"data":" \n"}
+,{"stream_name":"stdout","time":16.078741396,"data":"[     6s] rdkit 2026.03.3\n"}
+,{"stream_name":"stdout","time":43.467367389,"data":"[    33s] V4CODE /kaggle/input/datasets/ahmedberatozer/casmi26-v4b-models/code | V4MOD /kaggle/input/datasets/ahmedberatozer/casmi26-v4b-models | V3CODE /kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code | POOL /kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool | PC /kaggle/input/datasets/ahmedberatozer/casmi26-pubchem-tier | COMP /kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra\n"}
+,{"stream_name":"stdout","time":43.469086788,"data":"[    33s] 64 files match MANIFEST.json; families ['derivation', 'frag2', 'analog_struct', 'model_views', 'fragnet']\n"}
+,{"stream_name":"stdout","time":44.466216366,"data":"[    34s] embedded sources: ['eng/casmi_engine.py', 'eng/eng_runner.py', 'eng/pv.py', 'eng/pv_fp.py', 'frag_rescore.py', 'fusion_core.py', 'pc/pc_runner.py', 'pc/probe_core2.py', 'pc_join.py', 'ranker_infer.py', 'surrogate.py']\n"}
+,{"stream_name":"stdout","time":184.143713539,"data":"[   174s] rows shard 0/1: 54858 eligible structures (multi-library 5422), held 40, query libs {'enveda-180': 22, 'pluskal_ms2': 6, 'gnps': 5, 'spectraverse': 5, 'msdial': 1, 'massbank': 1}, train rows removed 275\n"}
+,{"stream_name":"stdout","time":184.185066118,"data":"[   174s] VALIDATION fold0_np: 40 held-out molecules / 166 spectra, purge=lib (139s)\n"}
+,{"stream_name":"stdout","time":184.186374065,"data":"[   174s] RERUN False | sig 654e030e4173780e945252b4a5adf70b | COMP /kaggle/working/val_comp | ICE_BUDGET 5400 | FULL_ON_COMMIT False | VALIDATION True\n"}
+,{"stream_name":"stdout","time":184.259573542,"data":"[   174s] pubchem lists 0 | deep lists for the join 0\n"}
+,{"stream_name":"stdout","time":197.928500881,"data":"rg 0: 131053 spectra, 8054898 peaks, total peaks 8054898, 12s\n"}
+,{"stream_name":"stdout","time":203.226681433,"data":"rg 1: 131062 spectra, 7943134 peaks, total peaks 15998032, 17s\n"}
+,{"stream_name":"stdout","time":208.533022683,"data":"rg 2: 131070 spectra, 7940829 peaks, total peaks 23938861, 23s\n"}
+,{"stream_name":"stdout","time":213.718119037,"data":"rg 3: 131066 spectra, 7901920 peaks, total peaks 31840781, 28s\n"}
+,{"stream_name":"stdout","time":218.974126186,"data":"rg 4: 131045 spectra, 7986826 peaks, total peaks 39827607, 33s\n"}
+,{"stream_name":"stdout","time":224.230579345,"data":"rg 5: 131028 spectra, 7929944 peaks, total peaks 47757551, 38s\n"}
+,{"stream_name":"stdout","time":229.442194992,"data":"rg 6: 131064 spectra, 7916491 peaks, total peaks 55674042, 43s\n"}
+,{"stream_name":"stdout","time":234.721509772,"data":"rg 7: 131044 spectra, 7906741 peaks, total peaks 63580783, 49s\n"}
+,{"stream_name":"stdout","time":239.769429281,"data":"rg 8: 131064 spectra, 8532275 peaks, total peaks 72113058, 54s\n"}
+,{"stream_name":"stdout","time":244.16884831,"data":"rg 9: 131059 spectra, 11066651 peaks, total peaks 83179709, 58s\n"}
+,{"stream_name":"stdout","time":247.674250704,"data":"rg 10: 131069 spectra, 6944012 peaks, total peaks 90123721, 62s\n"}
+,{"stream_name":"stdout","time":253.370513136,"data":"rg 11: 131070 spectra, 11047506 peaks, total peaks 101171227, 67s\n"}
+,{"stream_name":"stdout","time":256.282281492,"data":"rg 12: 131072 spectra, 4306455 peaks, total peaks 105477682, 70s\n"}
+,{"stream_name":"stdout","time":259.265912202,"data":"rg 13: 131064 spectra, 4384739 peaks, total peaks 109862421, 73s\n"}
+,{"stream_name":"stdout","time":262.306186987,"data":"rg 14: 131072 spectra, 4353287 peaks, total peaks 114215708, 76s\n"}
+,{"stream_name":"stdout","time":265.271022234,"data":"rg 15: 131009 spectra, 4388830 peaks, total peaks 118604538, 79s\n"}
+,{"stream_name":"stdout","time":268.237687334,"data":"rg 16: 131072 spectra, 3587033 peaks, total peaks 122191571, 82s\n"}
+,{"stream_name":"stdout","time":271.238559378,"data":"rg 17: 131072 spectra, 3264195 peaks, total peaks 125455766, 85s\n"}
+,{"stream_name":"stdout","time":274.155651403,"data":"rg 18: 131072 spectra, 3297555 peaks, total peaks 128753321, 88s\n"}
+,{"stream_name":"stdout","time":275.384494147,"data":"rg 19: 48022 spectra, 4308193 peaks, total peaks 133061514, 89s\n"}
+,{"stream_name":"stdout","time":275.670999969,"data":"rg 20: 1184 spectra, 152902 peaks, total peaks 133214416, 90s\n"}
+,{"stream_name":"stdout","time":278.658069518,"data":"spectra 2539333 peaks 133214416 sid\u003c0: 0 nm nan: 339\n"}
+,{"stream_name":"stdout","time":278.658111414,"data":"done 93s\n"}
+,{"stream_name":"stdout","time":278.658116929,"data":"[   268s] casmi from /kaggle/input/datasets/ahmedberatozer/casmi26-v4b-models/code/casmi/__init__.py\n"}
+,{"stream_name":"stdout","time":288.064961685,"data":"[Library] 2,539,333 spectra, 275,810 structures, 133,214,416 peaks (1.5s)\n"}
+,{"stream_name":"stdout","time":301.452232687,"data":"[Pool] 710,701 structures, nbits 10226, frag yes (13.4s)\n"}
+,{"stream_name":"stdout","time":307.214399758,"data":"[   297s] engine FP bank: ['/kaggle/input/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet/fpnet_fold0.pt']\n"}
+,{"stream_name":"stdout","time":307.873322966,"data":"[Engine] reps 445,634 (0.7s)\n"}
+,{"stream_name":"stdout","time":308.041350756,"data":"[   298s] fe_v4 models ['/kaggle/input/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet/fpnet_fold0.pt', '/kaggle/input/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet/fpnet_fold0.pt', '/kaggle/input/datasets/ahmedberatozer/casmi26-v4b-models/fe_D.pt']\n"}
+,{"stream_name":"stdout","time":326.220332711,"data":"[   316s] derivation prior self-test mismatches: 0\n"}
+,{"stream_name":"stdout","time":326.46590442,"data":"[   316s] engine ready; ranker features 160 boosters 4\n"}
+,{"stream_name":"stdout","time":456.314249031,"data":"[   446s]   25/40 molecules\n"}
+,{"stream_name":"stdout","time":513.83195373,"data":"[   504s]   40/40 molecules\n"}
+,{"stream_name":"stdout","time":513.833319505,"data":"[   504s] base lists done, errors 0 | RANKER public gate None fallbacks 0 | ungated top-1 differs from the public ranker (commit runs): 0 | PC join: injected rows 0 in 0 molecules, failures 0\n"}
+,{"stream_name":"stdout","time":513.929436649,"data":"[   504s] ranker rows written /kaggle/working/rank_rows_s0_p000.parquet 3219 rows 39 molecules\n"}
+,{"stream_name":"stdout","time":519.794168357,"data":"[   510s] frag scores 40 molecules 6s\n"}
+,{"stream_name":"stdout","time":519.7951254,"data":"[   510s] ICE molecules 0 | GL molecules 0 | FRAG molecules 40\n"}
+,{"stream_name":"stdout","time":520.041675626,"data":"[   510s] popularity prior loaded /kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior (710701,)\n"}
+,{"stream_name":"stdout","time":520.045115664,"data":"[   510s] fusion stats {'ice': {'molecules': 0, 'changed_top25': 0, 'changed_top1': 0}, 'gl': {'molecules': 0}, 'merge': {'untouched': 0, 'gentle': 0, 'aggressive': 0, 'no_pc': 40}, 'fuse': {'top1_changed': 0, 'ice_reordered': 0}, 'pop': {'molecules': 39}}\n"}
+,{"stream_name":"stdout","time":520.049324119,"data":"[   510s] done (40, 2)\n"}
+,{"stream_name":"stdout","time":521.596367459,"data":"[   511s] VALIDATION MRR@25 = 0.9563 | top1 0.950 | hit@25 0.975 | n 40\n"}
+,{"stream_name":"stderr","time":528.769505338,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":528.769538599,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":528.989110119,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":528.989140327,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":530.038503338,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":530.157103919,"data":"[NbConvertApp] Writing 224347 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":533.544800377,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":534.570715461,"data":"[NbConvertApp] Writing 880611 bytes to __results__.html\n"}
+]

@@ -1,0 +1,220 @@
+{
+ "tag": "d2",
+ "frag_source_sha256": "eeacdcf0afb173a8b438054d93c30f061df7c9c69d1ae32db3530b2916f2e6a7",
+ "panels": [
+  {
+   "panel": "enveda-exp002-npx-lib-full",
+   "molecules": 250,
+   "gap_molecules": 34,
+   "gap_with_dfp": 30,
+   "c027r": {
+    "n": 250,
+    "mrr": 0.9597010025062657,
+    "top1": 0.94,
+    "hit25": 1.0
+   },
+   "dfpgap": {
+    "n": 250,
+    "mrr": 0.9623676691729324,
+    "top1": 0.944,
+    "hit25": 1.0
+   },
+   "dfpfrag": {
+    "n": 250,
+    "mrr": 0.9623676691729324,
+    "top1": 0.944,
+    "hit25": 1.0
+   },
+   "dfpall_lock": {
+    "n": 250,
+    "mrr": 0.9606611111111112,
+    "top1": 0.94,
+    "hit25": 1.0
+   },
+   "dfpgap_vs_c027r": {
+    "delta": 0.002666666666666667,
+    "ci": [
+     0.0,
+     0.010666666666666668
+    ],
+    "wins": 1,
+    "losses": 0,
+    "changed_lists": 30,
+    "gap_delta": 0.019607843137254905
+   },
+   "dfpfrag_vs_c027r": {
+    "delta": 0.002666666666666667,
+    "ci": [
+     0.0,
+     0.010666666666666668
+    ],
+    "wins": 1,
+    "losses": 0,
+    "changed_lists": 30,
+    "gap_delta": 0.019607843137254905
+   },
+   "dfpall_lock_vs_c027r": {
+    "delta": 0.000960108604845447,
+    "ci": [
+     -0.008628179824561403,
+     0.011061889097744327
+    ],
+    "wins": 5,
+    "losses": 2,
+    "changed_lists": 31,
+    "gap_delta": 0.019607843137254905
+   }
+  },
+  {
+   "panel": "enveda-exp002-npx-dbdrop-full",
+   "molecules": 250,
+   "gap_molecules": 34,
+   "gap_with_dfp": 30,
+   "c027r": {
+    "n": 250,
+    "mrr": 0.40471534272490794,
+    "top1": 0.196,
+    "hit25": 0.94
+   },
+   "dfpgap": {
+    "n": 250,
+    "mrr": 0.4139725465178096,
+    "top1": 0.204,
+    "hit25": 0.94
+   },
+   "dfpfrag": {
+    "n": 250,
+    "mrr": 0.4173092218892219,
+    "top1": 0.208,
+    "hit25": 0.94
+   },
+   "dfpall_lock": {
+    "n": 250,
+    "mrr": 0.44819666099384226,
+    "top1": 0.252,
+    "hit25": 0.944
+   },
+   "dfpgap_vs_c027r": {
+    "delta": 0.009257203792901734,
+    "ci": [
+     0.0031559909534909537,
+     0.017381103640194025
+    ],
+    "wins": 17,
+    "losses": 3,
+    "changed_lists": 30,
+    "gap_delta": 0.06806767494780687
+   },
+   "dfpfrag_vs_c027r": {
+    "delta": 0.012593879164313947,
+    "ci": [
+     0.004793794089968004,
+     0.02249082721626199
+    ],
+    "wins": 16,
+    "losses": 3,
+    "changed_lists": 30,
+    "gap_delta": 0.09260205267877902
+   },
+   "dfpall_lock_vs_c027r": {
+    "delta": 0.04348131826893437,
+    "ci": [
+     0.02060187224110599,
+     0.06697586150347759
+    ],
+    "wins": 54,
+    "losses": 20,
+    "changed_lists": 187,
+    "gap_delta": 0.0565589639119051
+   }
+  },
+  {
+   "panel": "enveda-exp002-npx-nospece2-ccby",
+   "molecules": 250,
+   "gap_molecules": 34,
+   "gap_with_dfp": 30,
+   "c027r": {
+    "n": 250,
+    "mrr": 0.9391071428571429,
+    "top1": 0.904,
+    "hit25": 1.0
+   },
+   "dfpgap": {
+    "n": 250,
+    "mrr": 0.9371071428571429,
+    "top1": 0.9,
+    "hit25": 1.0
+   },
+   "dfpfrag": {
+    "n": 250,
+    "mrr": 0.9371071428571429,
+    "top1": 0.9,
+    "hit25": 1.0
+   },
+   "dfpall_lock": {
+    "n": 250,
+    "mrr": 0.9055001035196688,
+    "top1": 0.852,
+    "hit25": 1.0
+   },
+   "dfpgap_vs_c027r": {
+    "delta": -0.002,
+    "ci": [
+     -0.010016666666666667,
+     0.006000000000000001
+    ],
+    "wins": 1,
+    "losses": 2,
+    "changed_lists": 30,
+    "gap_delta": -0.014705882352941176
+   },
+   "dfpfrag_vs_c027r": {
+    "delta": -0.002,
+    "ci": [
+     -0.010016666666666667,
+     0.006000000000000001
+    ],
+    "wins": 1,
+    "losses": 2,
+    "changed_lists": 30,
+    "gap_delta": -0.014705882352941176
+   },
+   "dfpall_lock_vs_c027r": {
+    "delta": -0.03360703933747412,
+    "ci": [
+     -0.05643656314699793,
+     -0.013266666666666668
+    ],
+    "wins": 5,
+    "losses": 21,
+    "changed_lists": 105,
+    "gap_delta": -0.014705882352941176
+   }
+  }
+ ],
+ "pooled": {
+  "dfpgap": {
+   "pooled_delta": 0.0033079568198561334,
+   "n": 750,
+   "panels_ci_below_0": [],
+   "rule_pass": true
+  },
+  "dfpfrag": {
+   "pooled_delta": 0.004420181943660205,
+   "n": 750,
+   "panels_ci_below_0": [],
+   "rule_pass": true
+  },
+  "dfpall_lock": {
+   "pooled_delta": 0.0036114625121018993,
+   "n": 750,
+   "panels_ci_below_0": [
+    "enveda-exp002-npx-nospece2-ccby"
+   ],
+   "rule_pass": false
+  }
+ },
+ "decision": {
+  "choice": "dfpgap"
+ }
+}

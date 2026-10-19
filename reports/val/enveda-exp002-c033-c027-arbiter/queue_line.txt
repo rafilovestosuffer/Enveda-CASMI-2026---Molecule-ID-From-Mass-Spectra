@@ -1,0 +1,1 @@
+rhrhrhrhrh/enveda-exp002-c033-c027-arbiter|1|reports/val/enveda-exp002-c033-c027-arbiter/submission.csv|exp002 child-033 = c027 + E1 scores (features only) + expA99 class-aware rank-1 arbiter (DELTA 0.10); panels vs c027r: lib +0.001, nospece2 +0.015, dbdrop +0.203, class-3 +0.100 (same 250 NPX molecules: calibration)

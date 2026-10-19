@@ -1,0 +1,43 @@
+{
+ "scores": {
+  "c040": 0.441,
+  "c042": 0.434,
+  "c038": 0.441,
+  "genr2": 0.45,
+  "probe_c027": 0.417
+ },
+ "c040_vs_c027": {
+  "delta": -0.009,
+  "reading": "stop this line (<= -1 molecule)"
+ },
+ "c038_vs_c027": {
+  "delta": -0.009,
+  "reading": "stop this line (<= -1 molecule)"
+ },
+ "genr2": {
+  "readings": [
+   0.0,
+   0.0
+  ],
+  "keep": true
+ },
+ "e1_rerank": {
+  "c027_top1": 0.417,
+  "c028_top1": 0.393,
+  "reading": "E1 rerank hurts at rank 1"
+ },
+ "config_D": {
+  "delta_vs_c040": -0.007,
+  "reading": "stays a measurement; re-test the class-3 route on Codex's HOLD-244"
+ },
+ "leaderboard": {
+  "teams": 3509,
+  "rank16_score": "0.461",
+  "ours": [
+   {
+    "Rank": "394",
+    "Score": "0.450"
+   }
+  ]
+ }
+}

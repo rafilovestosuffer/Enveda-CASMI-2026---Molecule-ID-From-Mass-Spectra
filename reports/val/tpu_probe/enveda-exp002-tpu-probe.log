@@ -1,0 +1,20 @@
+[{"stream_name":"stdout","time":4.0220691,"data":"python 3.12.14 | platform Linux-6.6.157+-x86_64-with-glibc2.41\n"}
+,{"stream_name":"stdout","time":4.02212716,"data":"cpu_count 224\n"}
+,{"stream_name":"stdout","time":5.190357821,"data":"ram_gb 405.7\n"}
+,{"stream_name":"stdout","time":5.190392231,"data":"disk_free_gb 20.9\n"}
+,{"stream_name":"stdout","time":20.376895056,"data":"torch 2.8.0+cpu\n"}
+,{"stream_name":"stderr","time":28.818574153,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/experimental/gru.py:113: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":28.818607593,"data":"  * **h_n**: tensor of shape :math:`(D * \\text{num\\_layers}, H_{out})` or\n"}
+,{"stream_name":"stderr","time":49.466956471,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stderr","time":49.467005121,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":53.965669936,"data":"torch_xla 2.8.0\n"}
+,{"stream_name":"stderr","time":62.674603876,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stderr","time":62.674639516,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":66.535667209,"data":"jax 0.11.0\n"}
+,{"stream_name":"stdout","time":66.535706149,"data":"numpy 2.5.3\n"}
+,{"stream_name":"stdout","time":79.355723574,"data":"pandas 3.0.6\n"}
+,{"stream_name":"stdout","time":79.355768434,"data":"pyarrow 25.0.1\n"}
+,{"stream_name":"stdout","time":79.355774194,"data":"inputs ['competitions']\n"}
+,{"stream_name":"stderr","time":94.343090553,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":94.935239474,"data":"[NbConvertApp] Writing 277047 bytes to __results__.html\n"}
+]

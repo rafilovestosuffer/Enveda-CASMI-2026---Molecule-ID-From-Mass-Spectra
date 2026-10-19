@@ -1,0 +1,25 @@
+{
+ "parity": "PASS",
+ "panels": {
+  "npx-lib": {
+   "molecules": 250,
+   "identical": 250,
+   "arbiter_changed_top1": 5
+  },
+  "nospece2": {
+   "molecules": 250,
+   "identical": 250,
+   "arbiter_changed_top1": 19
+  },
+  "npx-dbdrop": {
+   "molecules": 250,
+   "identical": 250,
+   "arbiter_changed_top1": 30
+  },
+  "npx-class3": {
+   "molecules": 250,
+   "identical": 250,
+   "arbiter_changed_top1": 46
+  }
+ }
+}

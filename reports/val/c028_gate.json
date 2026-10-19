@@ -1,0 +1,44 @@
+{
+ "rule": "16 Oct 2026, before any nospece2 number exists. child-028 passes iff ALL hold:\n  (1) the nospece2 run is healthy: npx_summary/channel_health.json healthy == True and engine2_pool_complete == True\n      (every held-out identity in the engine-2 pool), and its stage dump loads;\n  (2) on nospece2, e1all_lock minus c027r (the c027 replay) >= -0.003 and its paired 95% CI is not entirely below 0;\n  (3) the expA72 rule still holds over the six panels (NPX lib/dbdrop/nospece2 + fold0_np lib/nospec/dbdrop): no\n      panel's paired CI for e1all_lock vs c027r entirely below 0, molecule-pooled delta > 0.\n-3e-3 is the MEDAL_DECISION do-no-harm threshold for a full NPX mask. The gate never submits; it prints PASS/FAIL and\nwrites reports/val/c028_gate.json. Aggregates only.",
+ "panel": "enveda-exp002-npx-nospece2-ccby",
+ "health": {
+  "healthy": true,
+  "engine2_pool_complete": true,
+  "engine2_pool_add": {
+   "mask": "nospece2",
+   "pool_rows_before": 788566,
+   "pool_rows_after": 788574,
+   "truth_identities_present_before": 242,
+   "truth_rows_added": 8,
+   "add_failed": 0,
+   "truth_identities_present_after": 250,
+   "npx_identities": 250
+  },
+  "short_final_lists": 4
+ },
+ "study_returncode": 0,
+ "nospece2": {
+  "delta": -0.018938515406162468,
+  "ci": [
+   -0.03996721288515406,
+   -0.0007959628851540833
+  ],
+  "wins": 7,
+  "losses": 17,
+  "c027r": 0.9391071428571429,
+  "e1all_lock": 0.9201686274509805,
+  "c009r": 0.9431071428571429,
+  "c026r": 0.9391071428571429
+ },
+ "six_panel": {
+  "pooled_delta": 0.0062673715355533255,
+  "panels_ci_below_0": [
+   "enveda-exp002-npx-nospece2-ccby"
+  ],
+  "n": 1479
+ },
+ "healthy_ok": true,
+ "nospece2_ok": false,
+ "six_panel_ok": false,
+ "passed": false
+}

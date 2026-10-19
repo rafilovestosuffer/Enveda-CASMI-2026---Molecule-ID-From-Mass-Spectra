@@ -1,0 +1,1 @@
+rhrhrhrhrh/enveda-exp002-c048-c040-gen3|1|reports/val/enveda-exp002-c048-c040-gen3/submission.csv|exp002 child-048 = child-040 + expA117 H3 (engine-1 first generated candidate at rank 3 when the final top-1 is not generated); panels on child-042: class-3 +0.015, dbdrop +0.009, lib -0.001, nospece2 -0.002; D-2026-10-18-04

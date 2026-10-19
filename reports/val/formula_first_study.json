@@ -1,0 +1,55 @@
+{
+ "rule": "expA112 pre-registered 17 Oct 2026 ~17:50 UTC (docstring)",
+ "panels": {
+  "npx-lib": {
+   "mrr_c027r": 0.9597010025062657,
+   "mrr_ff": 0.9597126984126985,
+   "delta": 1.1695906432748537e-05,
+   "ci": [
+    0.0,
+    3.508771929824561e-05
+   ],
+   "wins": 1,
+   "losses": 0,
+   "lists_changed": 118
+  },
+  "nospece2": {
+   "mrr_c027r": 0.9391071428571429,
+   "mrr_ff": 0.9391438596491227,
+   "delta": 3.671679197994987e-05,
+   "ci": [
+    0.0,
+    9.686716791979949e-05
+   ],
+   "wins": 2,
+   "losses": 0,
+   "lists_changed": 127
+  },
+  "npx-dbdrop": {
+   "mrr_c027r": 0.40471534272490794,
+   "mrr_ff": 0.4052249084249084,
+   "delta": 0.0005095657000004823,
+   "ci": [
+    -0.004201364372342633,
+    0.005503139575400441
+   ],
+   "wins": 12,
+   "losses": 4,
+   "lists_changed": 122
+  },
+  "npx-class3": {
+   "mrr_c027r": 0.14326346793303316,
+   "mrr_ff": 0.14340408480408479,
+   "delta": 0.00014061687105165367,
+   "ci": [
+    2.5641025641025606e-05,
+    0.0002978544643762035
+   ],
+   "wins": 4,
+   "losses": 0,
+   "lists_changed": 125
+  }
+ },
+ "candidate": true,
+ "note": "decides on the c027r stack; the child-040 composition is a follow-up only if this passes"
+}

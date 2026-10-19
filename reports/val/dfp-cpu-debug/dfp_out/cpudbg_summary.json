@@ -1,0 +1,150 @@
+{
+ "cfg": {
+  "name": "cpudbg",
+  "device": "cpu",
+  "steps": 3,
+  "bs": 8,
+  "n_peaks": 100,
+  "lr_backbone": 3e-05,
+  "lr_head": 0.0003,
+  "wd_backbone": 0.01,
+  "wd_head": 0.05,
+  "warm": 2,
+  "lr_end": 0.05,
+  "K": 63,
+  "lam": 1.0,
+  "mu": 0.1,
+  "merge_p": 0.5,
+  "ema": 0.999,
+  "seed": 12,
+  "neg_arm": "control",
+  "dropout": 0.1,
+  "holdout": "np,nplib,syn,plusk,twin",
+  "workers": 2,
+  "prefetch": 2,
+  "log_every": 1,
+  "eval_every": 2,
+  "eval_final": true,
+  "eval_bs": 32,
+  "save_every": 0,
+  "max_minutes": 0.0,
+  "out_dir": "/kaggle/working/dfp_out",
+  "work": "/tmp/dfpwork",
+  "tc": "/kaggle/input/datasets/ahmedberatozer/casmi26-training-code",
+  "ssl_ckpt": "/tmp/dfpwork/ssl_model.ckpt",
+  "init_ckpt": "",
+  "nprocs": 0,
+  "eval_ema": true,
+  "resume": false,
+  "eval_limit": 25,
+  "cond_instr": false,
+  "eval_instr": -1,
+  "eval_extra": true,
+  "baselines": {
+   "A": "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/fpnet_0.pt"
+  }
+ },
+ "steps_done": 3,
+ "train_secs": 15.492777347564697,
+ "secs": 97.34325885772705,
+ "evals": {
+  "2": {
+   "score": 0.1759,
+   "nplib_merged": 0.2886,
+   "nplib_molecule": 0.2906,
+   "nplib_single": 0.3517
+  },
+  "3": {
+   "score": 0.1963,
+   "nplib_merged": 0.3238,
+   "nplib_molecule": 0.3177,
+   "nplib_single": 0.3927
+  },
+  "baselines_at_best": {
+   "ours": {
+    "nplib_merged": 0.3238,
+    "nplib_molecule": 0.3177,
+    "nplib_single": 0.3927
+   },
+   "A": {
+    "nplib_merged": 0.466,
+    "nplib_molecule": 0.5104,
+    "nplib_single": 0.5286
+   },
+   "A+ours": {
+    "nplib_merged": 0.4667,
+    "nplib_molecule": 0.5113,
+    "nplib_single": 0.5282
+   }
+  }
+ },
+ "best_step": 3,
+ "hist": [
+  {
+   "step": 1,
+   "bce": 0.7042171359062195,
+   "ctr": 4.152292251586914,
+   "el": 2.2854247093200684,
+   "top1": 0.0,
+   "gn": 6.193231105804443,
+   "spec_s": 1.172917456009258,
+   "secs": 6.820599317550659
+  },
+  {
+   "step": 2,
+   "bce": 0.6925041079521179,
+   "ctr": 4.202401638031006,
+   "el": 2.09212589263916,
+   "top1": 0.0,
+   "gn": 5.998281002044678,
+   "spec_s": 1.9204898588348809,
+   "secs": 10.98620319366455
+  },
+  {
+   "step": 3,
+   "bce": 0.6655104160308838,
+   "ctr": 4.137608528137207,
+   "el": 0.9557996988296509,
+   "top1": 0.0,
+   "gn": 5.8250017166137695,
+   "spec_s": 1.869182214620957,
+   "secs": 15.266149759292603
+  }
+ ],
+ "load_report": {
+  "missing": [],
+  "unexpected": [],
+  "dropped_duplicate": [
+   "fourier_enc.Fourier frequencies"
+  ],
+  "ssl_head_keys": [
+   "ff_out.ff.0.weight",
+   "ff_out.ff.0.bias",
+   "ro_out.weight"
+  ],
+  "ssl_heads_loaded": false,
+  "n_tensors": 64,
+  "n_params_loaded": 95549381,
+  "fourier_b_maxdiff_vs_recomputed": 0.0,
+  "global_step": 71500,
+  "epoch": 6,
+  "ckpt_args": {
+   "dropout": 0.1,
+   "att_dropout": 0.1,
+   "residual_dropout": 0.1,
+   "ff_dropout": 0.1,
+   "max_peaks_n": 60,
+   "frac_masks": 0.3,
+   "mask_val": -1,
+   "mask_prec": false,
+   "mask_peaks": true,
+   "mask_intens_strategy": "intens_p",
+   "focal_loss_gamma": 5.0,
+   "ret_order_loss_w": 0.2,
+   "mz_shift_aug_p": 0.2,
+   "mz_shift_aug_max": 50.0,
+   "lr": 0.0001,
+   "batch_size": 256
+  }
+ }
+}

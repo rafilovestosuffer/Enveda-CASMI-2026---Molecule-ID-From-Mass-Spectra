@@ -1,0 +1,1 @@
+enveda-exp002-c022-c020-pc100|1|reports/val/enveda-exp002-c022-c020-pc100/submission.csv|exp002 child-022 = c020 + PubChem depth 100 (ranks 26-100 scored by GL [M+H]+ and E1), no gate; leak-free HOLD-180 +0.018 [0.010,0.025]; one change vs c020

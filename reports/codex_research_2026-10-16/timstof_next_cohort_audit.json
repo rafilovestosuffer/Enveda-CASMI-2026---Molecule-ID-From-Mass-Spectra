@@ -1,0 +1,11 @@
+{
+  "population": "existing HOLD180 second half; metadata audit only",
+  "queries": 1200,
+  "official_identities": 1200,
+  "stored_in_withheld_hold": 1200,
+  "with_timsTOF": 1200,
+  "source_spectra_match": 1200,
+  "official_overlap_npx": 0,
+  "official_overlap_current_class3": 0,
+  "no_query_selection_by_outcome": true
+}

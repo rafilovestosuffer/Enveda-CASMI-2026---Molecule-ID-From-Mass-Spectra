@@ -1,0 +1,24 @@
+{
+ "candidate": false,
+ "npx-lib": [
+  0.0,
+  0,
+  0
+ ],
+ "nospece2": [
+  -0.0032,
+  0,
+  3
+ ],
+ "npx-dbdrop": [
+  0.0011,
+  6,
+  3
+ ],
+ "npx-class3": [
+  0.0007,
+  4,
+  1
+ ]
+}
+exit 0

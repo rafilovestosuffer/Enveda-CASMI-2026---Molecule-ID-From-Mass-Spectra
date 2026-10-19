@@ -1,0 +1,130 @@
+{
+ "rule": "expA84 pre-registered 16 Oct 2026 (see docstring)",
+ "comparable": {
+  "dbdrop": {
+   "shared": 250,
+   "same_truth_rank": 250,
+   "frac": 1.0,
+   "mean_top25_overlap": 0.99
+  },
+  "lib": {
+   "shared": 250,
+   "same_truth_rank": 249,
+   "frac": 0.996,
+   "mean_top25_overlap": 0.9897
+  },
+  "nospec": {
+   "shared": 10,
+   "same_truth_rank": 10,
+   "frac": 1.0,
+   "mean_top25_overlap": 0.9923
+  }
+ },
+ "comparable_ok": true,
+ "seconds_A_dbdrop": 2267,
+ "A": {
+  "dbdrop": {
+   "cfg": "A_production",
+   "seconds": 0,
+   "molecules": 250,
+   "gen_any": 160,
+   "truth_base": 89,
+   "truth_gen": 89,
+   "truth_gen_top1": 55,
+   "gen_top1": 66,
+   "gen_top1_wrong": 11,
+   "rank_hist": {
+    "2": 12,
+    "1": 55,
+    "3": 4,
+    "13": 1,
+    "10": 2,
+    "4": 5,
+    "7": 4,
+    "5": 3,
+    "9": 1,
+    "8": 1,
+    "6": 1
+   },
+   "gen_n_mean": 11.21
+  },
+  "lib": {
+   "cfg": "A_production",
+   "seconds": 0,
+   "molecules": 250,
+   "gen_any": 208,
+   "truth_base": 250,
+   "truth_gen": 0,
+   "truth_gen_top1": 0,
+   "gen_top1": 0,
+   "gen_top1_wrong": 0,
+   "rank_hist": {
+    "1": 232,
+    "2": 11,
+    "4": 4,
+    "6": 1,
+    "3": 2
+   },
+   "gen_n_mean": 20.44
+  },
+  "nospec": {
+   "cfg": "A_production",
+   "seconds": 0,
+   "molecules": 250,
+   "gen_any": 150,
+   "truth_base": 250,
+   "truth_gen": 0,
+   "truth_gen_top1": 0,
+   "gen_top1": 1,
+   "gen_top1_wrong": 1,
+   "rank_hist": {
+    "1": 236,
+    "2": 9,
+    "26": 1,
+    "3": 4
+   },
+   "gen_n_mean": 10.9
+  }
+ },
+ "verdict": {
+  "B_parents12": {
+   "dbdrop_truth_gen": 21,
+   "dbdrop_truth_gen_top1": 12,
+   "cost": {
+    "lib": {
+     "gen_top1_wrong": 0,
+     "truth_base": 0
+    },
+    "nospec": {
+     "gen_top1_wrong": 0,
+     "truth_base": 0
+    }
+   },
+   "time_ratio": 1.08,
+   "gain": true,
+   "cost_ok": true,
+   "time_ok": true,
+   "pass_": true
+  },
+  "C_parents12_cap": {
+   "dbdrop_truth_gen": 23,
+   "dbdrop_truth_gen_top1": 11,
+   "cost": {
+    "lib": {
+     "gen_top1_wrong": 0,
+     "truth_base": 0
+    },
+    "nospec": {
+     "gen_top1_wrong": 0,
+     "truth_base": 0
+    }
+   },
+   "time_ratio": 1.29,
+   "gain": true,
+   "cost_ok": true,
+   "time_ok": true,
+   "pass_": true
+  }
+ },
+ "choice": "B_parents12"
+}

@@ -1,0 +1,1 @@
+rhrhrhrhrh/enveda-exp002-c027-c026-fraggap|1|reports/val/enveda-exp002-c027-c026-fraggap/submission.csv|exp002 child-027 = c026 + v7c MetFrag-lite FragGap (molecules without GLACIER/ICEBERG evidence; public v7a 0.440 -> v7c 0.441); calibration of known public variant

@@ -6,6 +6,10 @@ Apache License 2.0 (Kaggle default for public notebooks). Datasets are used unde
 the licenses their owners declare (see reports/license_audit.md).
 
 Forked notebook lineage (Apache 2.0):
+- nursrijan/casmi26-metric-fusion-consensus-backfill (metric-identity fusion and consensus backfill;
+  inherited by child-009/020/021 and executed by the conditional production-ranking replay)
+- samanyu1808/casmi26-iceberg-where-glacier-is-blind (larger fusion window and ICE-only fallback,
+  inherited through child-009)
 - huseyinemreaksoy/casmi26-v4n-fusion-pubchem-on-public-0-421 (PubChem join, fusion_core)
 - huseyinemreaksoy/casmi26-sub-v4b-0-409-on-the-public
 - seyitkaangunes/casmi26-v4n-engine-fusion-union-lb-0-399 (engine fusion + union forward rescoring)

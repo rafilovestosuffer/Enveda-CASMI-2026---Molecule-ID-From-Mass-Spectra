@@ -1,0 +1,6 @@
+{
+  "parent": "EXP\\EXP002\\kernels\\c020_c015_e1pc\\enveda-exp002-c020-c015-e1pc.ipynb",
+  "parent_sha256": "7d4322001452cea01cc296602ebd1b13e54e1f2debddf69dc91280bcf736894a",
+  "status": "BUILT_NOT_PUSHED_NOT_QUEUED",
+  "sole_change": "skip second PC reorder only when E1 covers >=2 candidates"
+}

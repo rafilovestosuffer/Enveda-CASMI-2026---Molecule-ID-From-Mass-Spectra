@@ -1,0 +1,9 @@
+{
+  "kernel": "rafiurrahman01/enveda-e1-single-pass-diagnostic",
+  "version": 1,
+  "state": "PUSHED_COMMIT_SMOKE_ONLY",
+  "submit_queue_changed": false,
+  "public_score": null,
+  "decision": "HOLD: no material full-list gain vs c020; E1 lib missing in current replay",
+  "evidence_report": "reports/GM_REVIEW_2026-10-13.md"
+}

@@ -1,0 +1,51 @@
+{
+ "candidate": true,
+ "npx-lib": {
+  "delta": 0.0007,
+  "ci": [
+   -0.01,
+   0.0113
+  ],
+  "sw": {
+   "win": 3,
+   "loss": 3,
+   "both_wrong": 0
+  }
+ },
+ "nospece2": {
+  "delta": 0.0173,
+  "ci": [
+   0.0013,
+   0.0353
+  ],
+  "sw": {
+   "win": 11,
+   "loss": 4,
+   "both_wrong": 0
+  }
+ },
+ "npx-dbdrop": {
+  "delta": -0.0001,
+  "ci": [
+   -0.0067,
+   0.0072
+  ],
+  "sw": {
+   "win": 1,
+   "loss": 1,
+   "both_wrong": 22
+  }
+ },
+ "npx-class3": {
+  "delta": 0.1026,
+  "ci": [
+   0.0743,
+   0.1325
+  ],
+  "sw": {
+   "win": 39,
+   "loss": 0,
+   "both_wrong": 13
+  }
+ }
+}

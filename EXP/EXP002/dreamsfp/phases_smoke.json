@@ -1,0 +1,4 @@
+[
+ {"name": "smoke1", "device": "xla", "nprocs": 1, "steps": 20, "bs": 64, "log_every": 5, "warm": 10, "eval_final": false, "workers": 3},
+ {"name": "smoke8", "device": "xla", "nprocs": 0, "steps": 150, "bs": 64, "log_every": 25, "warm": 50, "eval_final": true, "eval_limit": 400, "workers": 4}
+]

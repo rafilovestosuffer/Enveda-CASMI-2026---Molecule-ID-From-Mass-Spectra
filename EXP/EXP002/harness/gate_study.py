@@ -106,7 +106,7 @@ def main(argv=None) -> int:
     from sklearn.model_selection import GroupKFold
     D = pd.concat([per_molecule(s, d, a.k).assign(cls=c) for c, (s, d) in CLASSES.items()], ignore_index=True)
     F = ["lib_max", "pc_top", "rel", "ice_b", "ice_p", "gl_b", "gl_p",
-         "ice_d", "gl_d", "base_pop", "same_form"]
+         "ice_d", "gl_d", "same_form"]
     if a.model == "gbm":
         from sklearn.ensemble import HistGradientBoostingClassifier
     X = D[F].fillna(D[F].median()).to_numpy()

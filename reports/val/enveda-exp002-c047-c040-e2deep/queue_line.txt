@@ -1,0 +1,1 @@
+rhrhrhrhrh/enveda-exp002-c047-c040-e2deep|1|reports/val/enveda-exp002-c047-c040-e2deep/submission.csv|exp002 child-047 = child-040 + public v51 engine-2 ranker recipe (max_depth 7, seed bags 6/8; dmitriigluzdov v51 / ghazarosbarseghyan91 v14); D-2026-10-18-03

@@ -1,0 +1,107 @@
+{
+ "rule": "expA89 pre-registered 16 Oct 2026 (see docstring)",
+ "determinism": {
+  "dbdrop": false,
+  "lib": true,
+  "nospec": true
+ },
+ "seconds_A_dbdrop": 2339,
+ "B": {
+  "dbdrop": {
+   "truth_base": 110,
+   "truth_gen": 110,
+   "truth_gen_top1": 68,
+   "gen_top1": 81,
+   "gen_top1_wrong": 13
+  },
+  "lib": {
+   "truth_base": 250,
+   "truth_gen": 0,
+   "truth_gen_top1": 0,
+   "gen_top1": 0,
+   "gen_top1_wrong": 0
+  },
+  "nospec": {
+   "truth_base": 250,
+   "truth_gen": 0,
+   "truth_gen_top1": 0,
+   "gen_top1": 1,
+   "gen_top1_wrong": 1
+  }
+ },
+ "verdict": {
+  "F_B_fp6": {
+   "dbdrop_truth_gen": 23,
+   "dbdrop_truth_gen_top1": 6,
+   "cost": {
+    "lib": {
+     "gen_top1_wrong": 0,
+     "truth_base": 0
+    },
+    "nospec": {
+     "gen_top1_wrong": -1,
+     "truth_base": 0
+    }
+   },
+   "time_ratio": 1.67,
+   "fp_stats": {
+    "dbdrop": {
+     "queries": 250,
+     "parents": 1396,
+     "products": 9011
+    },
+    "lib": {
+     "queries": 250,
+     "parents": 1395,
+     "products": 8890
+    },
+    "nospec": {
+     "queries": 250,
+     "parents": 1395,
+     "products": 8776
+    }
+   },
+   "gain": true,
+   "cost_ok": true,
+   "time_ok": true,
+   "pass_": false
+  },
+  "G_B_fp12": {
+   "dbdrop_truth_gen": 30,
+   "dbdrop_truth_gen_top1": 5,
+   "cost": {
+    "lib": {
+     "gen_top1_wrong": 0,
+     "truth_base": 0
+    },
+    "nospec": {
+     "gen_top1_wrong": -1,
+     "truth_base": 0
+    }
+   },
+   "time_ratio": 2.03,
+   "fp_stats": {
+    "dbdrop": {
+     "queries": 250,
+     "parents": 2830,
+     "products": 17304
+    },
+    "lib": {
+     "queries": 250,
+     "parents": 2831,
+     "products": 17115
+    },
+    "nospec": {
+     "queries": 250,
+     "parents": 2831,
+     "products": 17084
+    }
+   },
+   "gain": true,
+   "cost_ok": true,
+   "time_ok": true,
+   "pass_": false
+  }
+ },
+ "choice": "B_parents12"
+}

@@ -1,0 +1,71 @@
+[
+ {
+  "panel": "npx-lib",
+  "molecules": 250,
+  "mrr": 0.9609410256410257,
+  "oracle_head_mrr": 0.9716076923076923,
+  "headroom": 0.010666666666666602,
+  "patterns": {
+   "final right": 236,
+   "final wrong, only eng2 right": 3,
+   "final wrong, only pre right": 2,
+   "no head right, all agree": 6,
+   "no head right": 3
+  }
+ },
+ {
+  "panel": "f0-lib",
+  "molecules": 241,
+  "mrr": 0.7991834467975548,
+  "oracle_head_mrr": 0.8273992144324095,
+  "headroom": 0.02821576763485467,
+  "patterns": {
+   "final right": 180,
+   "no head right": 31,
+   "no head right, all agree": 18,
+   "final wrong, pre+eng2 right": 4,
+   "final wrong, only eng2 right": 3,
+   "final wrong, only pre right": 5
+  }
+ },
+ {
+  "panel": "f0-nospec",
+  "molecules": 244,
+  "mrr": 0.5515269886737747,
+  "oracle_head_mrr": 0.7897119253218261,
+  "headroom": 0.2381849366480514,
+  "patterns": {
+   "no head right, all agree": 19,
+   "final wrong, only pre right": 90,
+   "final right": 95,
+   "no head right": 40
+  }
+ },
+ {
+  "panel": "npx-dbdrop",
+  "molecules": 250,
+  "mrr": 0.44505791096939434,
+  "oracle_head_mrr": 0.6080289660580965,
+  "headroom": 0.1629710550887022,
+  "patterns": {
+   "final wrong, only pre right": 47,
+   "no head right, all agree": 47,
+   "final right": 63,
+   "final wrong, only pre right (generated)": 17,
+   "no head right": 76
+  }
+ },
+ {
+  "panel": "npx-class3",
+  "molecules": 250,
+  "mrr": 0.15190789934702978,
+  "oracle_head_mrr": 0.24644758188671234,
+  "headroom": 0.09453968253968256,
+  "patterns": {
+   "no head right, all agree": 73,
+   "no head right": 123,
+   "final wrong, only pre right (generated)": 35,
+   "final right": 19
+  }
+ }
+]

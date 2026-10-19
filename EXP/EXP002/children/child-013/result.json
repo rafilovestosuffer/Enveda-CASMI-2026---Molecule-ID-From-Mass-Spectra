@@ -1,0 +1,10 @@
+{
+  "parent_cfg": {"POP_MU": 0.15, "FRAG_LAM": 0.0, "FUSE_ALPHA": 0.6, "POST_ICE_LAM": 0.0},
+  "child_cfg": {"ISO_MAX_LIB": 0.5, "ISO_MARGIN": 0.02},
+  "source": "scripts/npx_harness.py score_stages on the fold-safe fold0_np dumps, popularity prior loaded",
+  "lib": {"mrr25": 0.7842, "delta": 0.0, "ci": [0.0, 0.0], "n": 241, "flips": 0},
+  "nospec": {"mrr25": 0.5353, "delta": 0.0, "ci": [-0.0068, 0.0075], "n": 244, "flips": 6},
+  "dbdrop": {"mrr25": 0.1073, "delta": 0.0238, "ci": [0.0089, 0.0407], "n": 244, "flips": 16, "top1": 0.0451},
+  "margin_0_killed": "lib delta -0.0069 CI [-0.0152, -0.0007]",
+  "keep_or_kill": "keep as the next one-knob submit; lib lists unchanged, dbdrop rank-1 moves"
+}

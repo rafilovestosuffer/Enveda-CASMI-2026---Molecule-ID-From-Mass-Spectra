@@ -1,0 +1,37 @@
+{
+ "1_clone": {
+  "ok": true,
+  "info": {
+   "commit": "d242a2c06d671e0fb6fbc1a5b31f0e19e24b456d",
+   "submodules": "e446eebb0f83e53ede016c62522ac2dd371801de ms-pred (v1.0.0-42-ge446eeb)"
+  }
+ },
+ "2_venv": {
+  "ok": false,
+  "error": "AssertionError()"
+ },
+ "3_checkpoints": {
+  "ok": true,
+  "info": {
+   "n_files": 7,
+   "md5": "ok",
+   "total_gb": 3.05
+  }
+ },
+ "4_canopus": {
+  "ok": true,
+  "info": {
+   "n_labels": 10709,
+   "n_specs": 10709,
+   "subformula_tools": [
+    "ms-pred/data_scripts/all_assign_subform.sh",
+    "ms-pred/data_scripts/dag/dag_to_subform.py",
+    "ms-pred/data_scripts/forms/01_assign_subformulae.py"
+   ]
+  }
+ },
+ "6_bundle": {
+  "ok": false,
+  "error": "FileNotFoundError(2, 'No such file or directory')"
+ }
+}

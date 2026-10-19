@@ -1,0 +1,19 @@
+{
+  "id": "rhrhrhrhrh/enveda-exp002-frigid-envbuild",
+  "title": "enveda exp002 frigid envbuild",
+  "code_file": "frigid_envbuild.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "kernel_sources": [
+    "rhrhrhrhrh/enveda-exp002-frigid-setup"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": []
+}

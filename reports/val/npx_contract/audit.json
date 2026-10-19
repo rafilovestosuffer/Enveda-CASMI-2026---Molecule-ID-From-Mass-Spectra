@@ -1,0 +1,28 @@
+{
+  "population": "organizer enveda-np-examples",
+  "spectra": 1184,
+  "stored_structures": 250,
+  "metric_structures": 250,
+  "instruments": {
+    "timsTOF": 1184
+  },
+  "np_fpnet_withheld": true,
+  "manifest_sha256": "db5d3fe8a829220c1904ddf08c5d837342c26c7e13dc2782dcbae0161325ccee",
+  "labels_sha256": "3aa8c572f76219cd362456ba827d7c22852ed48a07c06aca4c7e2af97e249c6c",
+  "fpnet_split_sha256": "dd62549f81b9540890e0da17a06d0dcd216a2781b2c31687bd333445fe57d45e",
+  "frozen_hashes": {
+    "FROZEN": "afaf8f63a836931567de2a72c1b7839d168438a38374535de1e97255c5e356f0",
+    "cv_v1.json": "100a54eecdf834fba19210b947032b148b997a4768c8d66ef13592ed6d642950"
+  },
+  "masks_reuse_identical_queries": [
+    "lib",
+    "nospec",
+    "dbdrop"
+  ],
+  "remaining_requirements": [
+    "Purge references/pools by metric identity, including aliases",
+    "Run production-matched candidate generation and scoring",
+    "Audit engine-2, ranker and forward-model training exposure independently",
+    "No end-to-end MRR has been measured on this new manifest"
+  ]
+}

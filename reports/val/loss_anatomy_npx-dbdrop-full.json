@@ -1,0 +1,140 @@
+{
+ "rule": "expA94 diagnostic (docstring); counts only",
+ "dbdrop_dump": "enveda-exp002-npx-dbdrop-full",
+ "panels": {
+  "npx-dbdrop": {
+   "c028": {
+    "outcomes": {
+     "absent": 7,
+     "lost": 9,
+     "ok1": 63,
+     "top25:gen": 2,
+     "top25:pc": 4,
+     "top25:pool": 165
+    },
+    "generated_truths": {
+     "generated": 89,
+     "base_rank1": 55,
+     "prefusion_rank1": 62,
+     "final_rank1": 22,
+     "final_top2": 38
+    }
+   },
+   "c029": {
+    "outcomes": {
+     "absent": 7,
+     "lost": 9,
+     "ok1": 63,
+     "top25:gen": 2,
+     "top25:pc": 4,
+     "top25:pool": 165
+    },
+    "generated_truths": {
+     "generated": 89,
+     "base_rank1": 55,
+     "prefusion_rank1": 62,
+     "final_rank1": 22,
+     "final_top2": 48
+    }
+   },
+   "c030": {
+    "outcomes": {
+     "absent": 7,
+     "lost": 9,
+     "ok1": 79,
+     "top25:gen": 5,
+     "top25:pc": 4,
+     "top25:pool": 146
+    },
+    "generated_truths": {
+     "generated": 89,
+     "base_rank1": 55,
+     "prefusion_rank1": 62,
+     "final_rank1": 39,
+     "final_top2": 48
+    }
+   }
+  },
+  "npx-class3": {
+   "c028": {
+    "outcomes": {
+     "absent": 161,
+     "lost": 2,
+     "ok1": 19,
+     "top25:gen": 1,
+     "top25:pc": 1,
+     "top25:pool": 66
+    },
+    "generated_truths": {
+     "generated": 89,
+     "base_rank1": 55,
+     "prefusion_rank1": 52,
+     "final_rank1": 19,
+     "final_top2": 33
+    }
+   },
+   "c029": {
+    "outcomes": {
+     "absent": 161,
+     "lost": 2,
+     "ok1": 19,
+     "top25:gen": 1,
+     "top25:pc": 1,
+     "top25:pool": 66
+    },
+    "generated_truths": {
+     "generated": 89,
+     "base_rank1": 55,
+     "prefusion_rank1": 52,
+     "final_rank1": 19,
+     "final_top2": 57
+    }
+   },
+   "c030": {
+    "outcomes": {
+     "absent": 161,
+     "lost": 2,
+     "ok1": 54,
+     "top25:gen": 1,
+     "top25:pool": 32
+    },
+    "generated_truths": {
+     "generated": 89,
+     "base_rank1": 55,
+     "prefusion_rank1": 52,
+     "final_rank1": 54,
+     "final_top2": 57
+    }
+   }
+  },
+  "npx-lib": {
+   "c028": {
+    "outcomes": {
+     "lost": 2,
+     "ok1": 236,
+     "top25:pc": 2,
+     "top25:pool": 10
+    },
+    "generated_truths": {}
+   },
+   "c029": {
+    "outcomes": {
+     "lost": 2,
+     "ok1": 236,
+     "top25:pc": 2,
+     "top25:pool": 10
+    },
+    "generated_truths": {}
+   },
+   "c030": {
+    "outcomes": {
+     "lost": 2,
+     "ok1": 236,
+     "top25:pc": 2,
+     "top25:pool": 10
+    },
+    "generated_truths": {}
+   }
+  }
+ }
+}

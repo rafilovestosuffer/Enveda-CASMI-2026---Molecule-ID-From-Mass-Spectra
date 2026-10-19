@@ -1,0 +1,294 @@
+[
+  {
+    "dir": "enveda-exp002-npx-lib",
+    "mask": "lib",
+    "smoke": true,
+    "cells_match_kernel": true,
+    "equality": {
+      "c009": {
+        "n_a": 10,
+        "n_b": 10,
+        "common": 10,
+        "equal": 10,
+        "differ": 0,
+        "top1_differ": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "identical": true
+      },
+      "c015": {
+        "n_a": 10,
+        "n_b": 10,
+        "common": 10,
+        "equal": 10,
+        "differ": 0,
+        "top1_differ": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "identical": true
+      },
+      "c020": {
+        "n_a": 10,
+        "n_b": 10,
+        "common": 10,
+        "equal": 10,
+        "differ": 0,
+        "top1_differ": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "identical": true
+      },
+      "c021_singlepass": {
+        "n_a": 10,
+        "n_b": 10,
+        "common": 10,
+        "equal": 10,
+        "differ": 0,
+        "top1_differ": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "identical": true
+      },
+      "c020_vs_production": {
+        "n_a": 10,
+        "n_b": 10,
+        "common": 10,
+        "equal": 10,
+        "differ": 0,
+        "top1_differ": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "identical": true
+      }
+    },
+    "scores": {
+      "c009": {
+        "n": 10,
+        "mrr": 1.0,
+        "top1": 1.0,
+        "hit25": 1.0
+      },
+      "c015": {
+        "n": 10,
+        "mrr": 1.0,
+        "top1": 1.0,
+        "hit25": 1.0
+      },
+      "c020": {
+        "n": 10,
+        "mrr": 1.0,
+        "top1": 1.0,
+        "hit25": 1.0
+      },
+      "c021_singlepass": {
+        "n": 10,
+        "mrr": 1.0,
+        "top1": 1.0,
+        "hit25": 1.0
+      }
+    },
+    "paired": {
+      "c009_vs_c020": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      },
+      "c015_vs_c020": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      },
+      "c015_vs_c009": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      },
+      "c020_vs_c009": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      },
+      "c021_singlepass_vs_c020": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      },
+      "c021_singlepass_vs_c009": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "all_equal": true
+  },
+  {
+    "dir": "enveda-exp002-npx-nospec",
+    "mask": "nospec",
+    "smoke": true,
+    "cells_match_kernel": true,
+    "equality": {
+      "c009": {
+        "n_a": 10,
+        "n_b": 10,
+        "common": 10,
+        "equal": 10,
+        "differ": 0,
+        "top1_differ": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "identical": true
+      },
+      "c015": {
+        "n_a": 10,
+        "n_b": 10,
+        "common": 10,
+        "equal": 10,
+        "differ": 0,
+        "top1_differ": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "identical": true
+      },
+      "c020": {
+        "n_a": 10,
+        "n_b": 10,
+        "common": 10,
+        "equal": 10,
+        "differ": 0,
+        "top1_differ": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "identical": true
+      },
+      "c021_singlepass": {
+        "n_a": 10,
+        "n_b": 10,
+        "common": 10,
+        "equal": 10,
+        "differ": 0,
+        "top1_differ": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "identical": true
+      },
+      "c020_vs_production": {
+        "n_a": 10,
+        "n_b": 10,
+        "common": 10,
+        "equal": 10,
+        "differ": 0,
+        "top1_differ": 0,
+        "only_in_a": 0,
+        "only_in_b": 0,
+        "identical": true
+      }
+    },
+    "scores": {
+      "c009": {
+        "n": 10,
+        "mrr": 0.6833333333333333,
+        "top1": 0.4,
+        "hit25": 1.0
+      },
+      "c015": {
+        "n": 10,
+        "mrr": 0.6833333333333333,
+        "top1": 0.4,
+        "hit25": 1.0
+      },
+      "c020": {
+        "n": 10,
+        "mrr": 0.6833333333333333,
+        "top1": 0.4,
+        "hit25": 1.0
+      },
+      "c021_singlepass": {
+        "n": 10,
+        "mrr": 0.6833333333333333,
+        "top1": 0.4,
+        "hit25": 1.0
+      }
+    },
+    "paired": {
+      "c009_vs_c020": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      },
+      "c015_vs_c020": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      },
+      "c015_vs_c009": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      },
+      "c020_vs_c009": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      },
+      "c021_singlepass_vs_c020": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      },
+      "c021_singlepass_vs_c009": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "all_equal": true
+  }
+]

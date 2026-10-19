@@ -1,0 +1,1 @@
+rhrhrhrhrh/enveda-exp002-c040-c027-arbnoc-genr2|1|reports/val/enveda-exp002-c040-c027-arbnoc-genr2/submission.csv|exp002 child-040 = child-038 (c027 + expA105 arbiter, rank-1 switch only to pool/generated structures) + engine-1 generated top-1 at rank 2 (child-029 cell); expA107 panels vs c027r: lib +0.001, nospece2 +0.017, dbdrop +0.010, class-3 +0.103

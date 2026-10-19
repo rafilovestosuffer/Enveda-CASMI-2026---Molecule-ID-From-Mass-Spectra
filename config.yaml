@@ -10,7 +10,7 @@ metric: mrr@25
 k: 25
 rdkit_pypi: "2026.3.3"
 rdkit_competition_pin: "2026.03.3"
-daily_submit_limit: 2  # Rafi 8 Oct 2026 budget (Kaggle cap may be higher)
+daily_submit_limit: 5  # Kaggle cap; Rafi 17 Oct 2026 "Everything is allowed" (D-2026-10-17-01; was 2 from 8 Oct)
 kernel_timeout_hours: 9
 internet_in_scoring_notebook: false
 

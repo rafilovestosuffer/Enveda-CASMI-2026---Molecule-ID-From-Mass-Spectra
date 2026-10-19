@@ -1,0 +1,102 @@
+[{"stream_name":"stderr","time":9.120536155,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.120738095,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.120756376,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.12075989,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.976017031,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.97605873,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.976070746,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.976074052,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.227141673,"data":"v17 popularity prior 0.25 200 /kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior\n"}
+,{"stream_name":"stdout","time":12.227202322,"data":"rdkit wheel: ['/kaggle/input/datasets/metric/rdkit-2026-3-3-wheel/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl']\n"}
+,{"stream_name":"stdout","time":16.936694865,"data":" \n"}
+,{"stream_name":"stdout","time":16.936756204,"data":"rdkit 2026.03.3\n"}
+,{"stream_name":"stdout","time":34.473527539,"data":"V4CODE /kaggle/input/datasets/ahmedberatozer/casmi26-v4b-models/code \n"}
+,{"stream_name":"stdout","time":34.473577069,"data":"V4MOD /kaggle/input/datasets/ahmedberatozer/casmi26-v4b-models \n"}
+,{"stream_name":"stdout","time":34.473594891,"data":"V3CODE /kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code \n"}
+,{"stream_name":"stdout","time":34.473599929,"data":"POOL /kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool \n"}
+,{"stream_name":"stdout","time":34.473604245,"data":"PC /kaggle/input/datasets/ahmedberatozer/casmi26-pubchem-tier \n"}
+,{"stream_name":"stdout","time":34.473608533,"data":"COMP /kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra\n"}
+,{"stream_name":"stdout","time":34.473613787,"data":"64 files match MANIFEST.json; families ['derivation', 'frag2', 'analog_struct', 'model_views', 'fragnet'] 23s\n"}
+,{"stream_name":"stdout","time":34.637522175,"data":"Simulator RDKit wheel: /kaggle/input/datasets/eveliaveldrine/rdkit-wheels/rdkit-2025.3.6-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":36.225584093,"data":"RERUN False | sig 654e030e4173780e945252b4a5adf70b | COMP /kaggle/working/smoke_comp | ICE_BUDGET 300\n"}
+,{"stream_name":"stdout","time":475.806006222,"data":"npx lib full | molecules 250 | spectra 1184 | train rows dropped 1184 | 440s\n"}
+,{"stream_name":"stdout","time":490.918621193,"data":"rg 0: 131072 spectra, 8056471 peaks, total peaks 8056471, 13s\n"}
+,{"stream_name":"stdout","time":497.8482561,"data":"rg 1: 131072 spectra, 7943857 peaks, total peaks 16000328, 20s\n"}
+,{"stream_name":"stdout","time":503.899094648,"data":"rg 2: 131072 spectra, 7940932 peaks, total peaks 23941260, 26s\n"}
+,{"stream_name":"stdout","time":509.532763513,"data":"rg 3: 131072 spectra, 7902093 peaks, total peaks 31843353, 32s\n"}
+,{"stream_name":"stdout","time":515.131020496,"data":"rg 4: 131072 spectra, 7987759 peaks, total peaks 39831112, 37s\n"}
+,{"stream_name":"stdout","time":520.869402494,"data":"rg 5: 131072 spectra, 7932300 peaks, total peaks 47763412, 43s\n"}
+,{"stream_name":"stdout","time":526.564933392,"data":"rg 6: 131072 spectra, 7917009 peaks, total peaks 55680421, 49s\n"}
+,{"stream_name":"stdout","time":532.398489522,"data":"rg 7: 131072 spectra, 7907716 peaks, total peaks 63588137, 55s\n"}
+,{"stream_name":"stdout","time":537.980947701,"data":"rg 8: 131072 spectra, 8532604 peaks, total peaks 72120741, 60s\n"}
+,{"stream_name":"stdout","time":542.697968992,"data":"rg 9: 131072 spectra, 11067599 peaks, total peaks 83188340, 65s\n"}
+,{"stream_name":"stdout","time":546.484949499,"data":"rg 10: 131072 spectra, 6944108 peaks, total peaks 90132448, 69s\n"}
+,{"stream_name":"stdout","time":552.589441097,"data":"rg 11: 131072 spectra, 11047607 peaks, total peaks 101180055, 75s\n"}
+,{"stream_name":"stdout","time":555.644783502,"data":"rg 12: 131072 spectra, 4306455 peaks, total peaks 105486510, 78s\n"}
+,{"stream_name":"stdout","time":558.910300152,"data":"rg 13: 131072 spectra, 4384884 peaks, total peaks 109871394, 81s\n"}
+,{"stream_name":"stdout","time":562.177129543,"data":"rg 14: 131072 spectra, 4353287 peaks, total peaks 114224681, 84s\n"}
+,{"stream_name":"stdout","time":565.372579575,"data":"rg 15: 131072 spectra, 4390836 peaks, total peaks 118615517, 88s\n"}
+,{"stream_name":"stdout","time":568.491974234,"data":"rg 16: 131072 spectra, 3587033 peaks, total peaks 122202550, 91s\n"}
+,{"stream_name":"stdout","time":571.701132344,"data":"rg 17: 131072 spectra, 3264195 peaks, total peaks 125466745, 94s\n"}
+,{"stream_name":"stdout","time":574.825069495,"data":"rg 18: 131072 spectra, 3297555 peaks, total peaks 128764300, 97s\n"}
+,{"stream_name":"stdout","time":576.181749132,"data":"rg 19: 48056 spectra, 4310906 peaks, total peaks 133075206, 98s\n"}
+,{"stream_name":"stdout","time":576.404427996,"data":"rg 20: 0 spectra, 0 peaks, total peaks 133075206, 99s\n"}
+,{"stream_name":"stdout","time":579.615503798,"data":"spectra 2538424 peaks 133075206 sid\u003c0: 0 nm nan: 339\n"}
+,{"stream_name":"stdout","time":579.615549509,"data":"done 102s\n"}
+,{"stream_name":"stdout","time":579.615556601,"data":"casmi from /kaggle/input/datasets/ahmedberatozer/casmi26-v4b-models/code/casmi/__init__.py\n"}
+,{"stream_name":"stdout","time":579.6155622,"data":"cache built 568s\n"}
+,{"stream_name":"stdout","time":590.344565987,"data":"[Library] 2,538,424 spectra, 275,810 structures, 133,075,206 peaks (1.6s)\n"}
+,{"stream_name":"stdout","time":600.567523442,"data":"[Pool] 710,701 structures, nbits 10226, frag yes (10.2s)\n"}
+,{"stream_name":"stdout","time":604.823386071,"data":"engine FP bank: /kaggle/input/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet/fpnet_fold0.pt\n"}
+,{"stream_name":"stdout","time":605.479030863,"data":"[Engine] reps 445,306 (0.7s)\n"}
+,{"stream_name":"stdout","time":621.366095572,"data":"derivation prior self-test mismatches: 0\n"}
+,{"stream_name":"stdout","time":621.366128267,"data":"engine ready; ranker features 160 boosters 4 610s\n"}
+,{"stream_name":"stdout","time":622.15906306,"data":"v19 pool popularity re-rank, mu 0.15 pool 710701\n"}
+,{"stream_name":"stdout","time":866.175496055,"data":"  25/250 molecules 855s\n"}
+,{"stream_name":"stdout","time":1129.526296312,"data":"  50/250 molecules 1118s\n"}
+,{"stream_name":"stdout","time":1393.955737482,"data":"  75/250 molecules 1382s\n"}
+,{"stream_name":"stdout","time":1727.057428237,"data":"  100/250 molecules 1716s\n"}
+,{"stream_name":"stdout","time":1892.888636548,"data":"  125/250 molecules 1881s\n"}
+,{"stream_name":"stdout","time":2161.683200777,"data":"  150/250 molecules 2150s\n"}
+,{"stream_name":"stdout","time":2413.24466012,"data":"  175/250 molecules 2402s\n"}
+,{"stream_name":"stdout","time":2662.762799365,"data":"  200/250 molecules 2651s\n"}
+,{"stream_name":"stdout","time":2964.257521673,"data":"  225/250 molecules 2953s\n"}
+,{"stream_name":"stdout","time":3133.376602331,"data":"  250/250 molecules 3122s\n"}
+,{"stream_name":"stdout","time":3133.379019405,"data":"errors 0 | popularity re-ranked lists 250\n"}
+,{"stream_name":"stdout","time":3155.638445036,"data":"GENRECALL {\"cfg\": \"A_production\", \"seconds\": 0, \"molecules\": 250, \"gen_any\": 208, \"truth_base\": 250, \"truth_gen\": 0, \"truth_gen_top1\": 0, \"gen_top1\": 0, \"gen_top1_wrong\": 0, \"rank_hist\": {\"1\": 232, \"2\": 11, \"4\": 4, \"6\": 1, \"3\": 2}, \"gen_n_mean\": 20.44}\n"}
+,{"stream_name":"stdout","time":3156.267691554,"data":"v19 pool popularity re-rank, mu 0.15 pool 710701\n"}
+,{"stream_name":"stdout","time":3386.431577863,"data":"  25/250 molecules 3375s\n"}
+,{"stream_name":"stdout","time":3769.409366911,"data":"  50/250 molecules 3758s\n"}
+,{"stream_name":"stdout","time":4074.552967673,"data":"  75/250 molecules 4063s\n"}
+,{"stream_name":"stdout","time":4513.122910367,"data":"  100/250 molecules 4502s\n"}
+,{"stream_name":"stdout","time":4707.876515949,"data":"  125/250 molecules 4696s\n"}
+,{"stream_name":"stdout","time":5044.222692827,"data":"  150/250 molecules 5033s\n"}
+,{"stream_name":"stdout","time":5368.570589962,"data":"  175/250 molecules 5357s\n"}
+,{"stream_name":"stdout","time":5727.442429327,"data":"  200/250 molecules 5716s\n"}
+,{"stream_name":"stdout","time":6069.840583682,"data":"  225/250 molecules 6058s\n"}
+,{"stream_name":"stdout","time":6246.525582335,"data":"  250/250 molecules 6235s\n"}
+,{"stream_name":"stdout","time":6246.660453769,"data":"errors 0 | popularity re-ranked lists 250\n"}
+,{"stream_name":"stdout","time":6246.660512823,"data":"GENRECALL {\"cfg\": \"B_parents12\", \"seconds\": 3091, \"molecules\": 250, \"gen_any\": 220, \"truth_base\": 250, \"truth_gen\": 0, \"truth_gen_top1\": 0, \"gen_top1\": 0, \"gen_top1_wrong\": 0, \"rank_hist\": {\"1\": 231, \"2\": 10, \"3\": 2, \"4\": 4, \"5\": 2, \"9\": 1}, \"gen_n_mean\": 22.53}\n"}
+,{"stream_name":"stdout","time":6247.250375261,"data":"v19 pool popularity re-rank, mu 0.15 pool 710701\n"}
+,{"stream_name":"stdout","time":6505.773097551,"data":"  25/250 molecules 6494s\n"}
+,{"stream_name":"stdout","time":7008.694659103,"data":"  50/250 molecules 6997s\n"}
+,{"stream_name":"stdout","time":7425.092693888,"data":"  75/250 molecules 7414s\n"}
+,{"stream_name":"stdout","time":7985.607542707,"data":"  100/250 molecules 7974s\n"}
+,{"stream_name":"stdout","time":8191.989497302,"data":"  125/250 molecules 8180s\n"}
+,{"stream_name":"stdout","time":8704.849599821,"data":"  150/250 molecules 8693s\n"}
+,{"stream_name":"stdout","time":9136.31697065,"data":"  175/250 molecules 9125s\n"}
+,{"stream_name":"stdout","time":9595.658310223,"data":"  200/250 molecules 9584s\n"}
+,{"stream_name":"stdout","time":10066.731666479,"data":"  225/250 molecules 10055s\n"}
+,{"stream_name":"stdout","time":10249.590795952,"data":"  250/250 molecules 10238s\n"}
+,{"stream_name":"stdout","time":10249.66790577,"data":"errors 0 | popularity re-ranked lists 250\n"}
+,{"stream_name":"stdout","time":10249.667969778,"data":"GENRECALL {\"cfg\": \"C_parents12_cap\", \"seconds\": 4003, \"molecules\": 250, \"gen_any\": 220, \"truth_base\": 250, \"truth_gen\": 0, \"truth_gen_top1\": 0, \"gen_top1\": 0, \"gen_top1_wrong\": 0, \"rank_hist\": {\"1\": 231, \"2\": 10, \"4\": 5, \"6\": 1, \"9\": 1, \"5\": 1, \"3\": 1}, \"gen_n_mean\": 22.69}\n"}
+,{"stream_name":"stdout","time":10249.67529658,"data":"GENRECALL DONE\n"}
+,{"stream_name":"stderr","time":10257.433930774,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":10257.433979509,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":10257.834395736,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":10257.834544892,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":10259.062068831,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":10259.194514321,"data":"[NbConvertApp] Writing 74584 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":10263.04437344,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":10264.045003229,"data":"[NbConvertApp] Writing 431898 bytes to __results__.html\n"}
+]

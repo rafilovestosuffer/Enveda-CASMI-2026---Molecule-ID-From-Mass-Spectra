@@ -1,0 +1,16 @@
+{
+ "0.1": {
+  "candidate": false,
+  "npx-lib": -0.0047,
+  "nospece2": 0.0296,
+  "npx-dbdrop": 0.1791,
+  "npx-class3": 0.0977
+ },
+ "0.0": {
+  "candidate": false,
+  "npx-lib": -0.0047,
+  "nospece2": 0.039,
+  "npx-dbdrop": 0.1809,
+  "npx-class3": 0.0953
+ }
+}

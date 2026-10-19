@@ -1,0 +1,65 @@
+{
+ "fold": "nplib",
+ "regime": "c3",
+ "molecules": 400,
+ "sample_seed": 2026,
+ "recovered": 68,
+ "reachable": 141,
+ "recovered_and_reachable": 56,
+ "reachable_missed": 85,
+ "unreachable_missed": 247,
+ "recovered_but_no_parent_found": 12,
+ "nn_tanimoto_q10_25_50_75_90": [
+  0.456,
+  0.582,
+  0.739,
+  0.932,
+  1.0
+ ],
+ "nn_tanimoto_ge": {
+  "0.5": 348,
+  "0.6": 287,
+  "0.7": 220,
+  "0.8": 158,
+  "0.9": 109
+ },
+ "reachable_by_nn_bin": {
+  "[0,0.5)": {
+   "n": 52,
+   "reachable": 0,
+   "recovered": 3
+  },
+  "[0.5,0.6)": {
+   "n": 61,
+   "reachable": 6,
+   "recovered": 5
+  },
+  "[0.6,0.7)": {
+   "n": 67,
+   "reachable": 13,
+   "recovered": 4
+  },
+  "[0.7,0.8)": {
+   "n": 62,
+   "reachable": 31,
+   "recovered": 18
+  },
+  "[0.8,0.9)": {
+   "n": 49,
+   "reachable": 31,
+   "recovered": 16
+  },
+  "[0.9,1.01)": {
+   "n": 109,
+   "reachable": 60,
+   "recovered": 22
+  }
+ },
+ "engine1_any_generated": 201,
+ "missed_best_parent_tanimoto_quartiles": [
+  0.706,
+  0.824,
+  0.938
+ ],
+ "seconds": 10491
+}

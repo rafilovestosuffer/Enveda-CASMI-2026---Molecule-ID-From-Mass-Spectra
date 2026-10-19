@@ -1,0 +1,18 @@
+{
+  "verified_at_utc": "2026-10-17T05:11:21.107526+00:00",
+  "teams": 3456,
+  "rank_reference": 16,
+  "rank_reference_score": 0.459,
+  "team": [
+    {
+      "Rank": 234,
+      "TeamId": 16908878,
+      "TeamName": "CUET_AL_Masaar",
+      "LastSubmissionDate": "2026-10-16 00:06:38",
+      "Score": 0.45,
+      "SubmissionCount": 19,
+      "TeamMemberUserNames": "rafiurrahman01,rhrhrhrhrh"
+    }
+  ],
+  "private_score_verified": false
+}

@@ -1,0 +1,1 @@
+rhrhrhrhrh/enveda-exp002-probe-lean-gensub-df12|1|reports/val/enveda-exp002-probe-lean-gensub-df12/submission.csv|exp002 PROBE lean-gensub-df12: engine 1 generated candidates only, generator D + 12 DreamsFP D2 fingerprint parents (D-2026-10-20-06). Not a final pick.

@@ -1,0 +1,10 @@
+{
+ "pool_rows": 788339,
+ "dropped_rows": 0,
+ "match": {
+  "checked": 788339,
+  "unparsed": 0,
+  "composition_hits": 84757,
+  "matches": 0
+ }
+}

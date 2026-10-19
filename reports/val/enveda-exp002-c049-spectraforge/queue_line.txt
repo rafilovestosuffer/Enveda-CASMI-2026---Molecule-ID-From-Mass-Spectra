@@ -1,0 +1,1 @@
+enveda-exp002-c049-spectraforge|1|reports/val/enveda-exp002-c049-spectraforge/submission.csv|exp002 child-049 = verbatim fork of mayankraaz SpectraForge (title claims 0.458+; dual-gate PubChem promotion, library shield, engine-2 runner-up); public calibration, D-2026-10-18-09

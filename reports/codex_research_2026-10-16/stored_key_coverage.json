@@ -1,0 +1,9 @@
+{
+  "database_rows": 98433,
+  "stored_key_overlap": 239,
+  "overlap_by_source": {
+    "ChEBI": 238,
+    "LIPID MAPS LMSD": 1
+  },
+  "note": "stored keys only; official tautomer coverage scan running"
+}

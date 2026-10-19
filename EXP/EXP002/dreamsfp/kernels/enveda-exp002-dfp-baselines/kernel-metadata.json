@@ -1,0 +1,22 @@
+{
+  "id": "rafiurrahman01/enveda-exp002-dfp-baselines",
+  "title": "enveda exp002 dfp baselines",
+  "code_file": "enveda_exp002_dfp_baselines.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "ahmedberatozer/casmi26-training-code",
+    "ahmedberatozer/casmi26-spec-cache",
+    "ahmedberatozer/casmi26-v2-pool",
+    "ahmedberatozer/casmi26-v3-models"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "rafiurrahman01/enveda-exp002-dreams-ssl-ckpt"
+  ],
+  "model_sources": []
+}

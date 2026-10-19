@@ -1,0 +1,10 @@
+{
+ "mask": "nospece2",
+ "pool_rows_before": 788566,
+ "pool_rows_after": 788574,
+ "truth_identities_present_before": 242,
+ "truth_rows_added": 8,
+ "add_failed": 0,
+ "truth_identities_present_after": 250,
+ "npx_identities": 250
+}

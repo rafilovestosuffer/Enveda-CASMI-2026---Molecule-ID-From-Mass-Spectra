@@ -1,0 +1,404 @@
+2026-10-16T13:53:51Z push genrecall_dbdrop: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-genrecall-dbdrop 
+2026-10-16T13:54:04Z push genrecall_lib: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-genrecall-lib 
+2026-10-16T13:54:20Z push genrecall_nospec: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-genrecall-nospec 
+2026-10-16T16:54:40Z genfp dbdrop: fp dump yes
+{
+ "rule": "expA86 analysis (docstring); counts only",
+ "molecules_with_parent": 0,
+ "no_analog_dump": 193,
+ "recovered": {},
+ "missed": {},
+ "product_cap": {
+  "recovered": {},
+  "missed": {}
+ },
+ "sanity_recovered_in_A": 0.0,
+ "sanity_ok": false,
+ "fp_parents": {
+  "fz": {
+   "recovered": {
+    "<6": 30,
+    "<30": 18,
+    "<200": 6,
+    "<100": 17,
+    "absent": 9,
+    "<12": 9
+   },
+   "missed": {
+    "absent": 23,
+    "<6": 27,
+    "<100": 19,
+    "<12": 10,
+    "<30": 19,
+    "<200": 6
+   },
+   "union_spectral12_or_fp_topk": {
+    "6": {
+     "missed": 27,
+     "recovered": 30
+    },
+    "12": {
+     "missed": 37,
+     "recovered": 39
+    },
+    "30": {
+     "missed": 56,
+     "recovered": 57
+    },
+    "100": {
+     "missed": 75,
+     "recovered": 74
+    }
+   }
+  },
+  "ptan": {
+   "recovered": {
+    "<100": 9,
+    "absent": 65,
+    "<200": 9,
+    "<30": 3,
+    "<12": 1,
+    "<6": 2
+   },
+   "missed": {
+    "<30": 2,
+    "absent": 81,
+    "<200": 9,
+    "<100": 9,
+    "<6": 1,
+    "<12": 2
+   },
+   "union_spectral12_or_fp_topk": {
+    "6": {
+     "missed": 1,
+     "recovered": 2
+    },
+    "12": {
+     "missed": 3,
+     "recovered": 3
+    },
+    "30": {
+     "missed": 5,
+     "recovered": 6
+    },
+    "100": {
+     "missed": 14,
+     "recovered": 15
+    }
+   }
+  }
+ }
+}
+2026-10-16T16:54:41Z gen_parent_rank (with fp) exit 0
+2026-10-16T16:55:06Z genrecall dbdrop: [('A_production', 89, 55, 66, 11, 11.21), ('B_parents12', 110, 67, 80, 13, 14.2), ('C_parents12_cap', 112, 66, 78, 12, 14.22)]
+2026-10-16T17:00:38Z genrecall lib: [('A_production', 0, 0, 0, 0, 20.44), ('B_parents12', 0, 0, 0, 0, 22.53), ('C_parents12_cap', 0, 0, 0, 0, 22.69)]
+2026-10-16T17:01:02Z genrecall nospec: [('A_production', 0, 0, 1, 1, 10.9), ('B_parents12', 0, 0, 1, 1, 13.84), ('C_parents12_cap', 0, 0, 1, 1, 13.84)]
+2026-10-16T17:20:57Z genparents dbdrop: analogs yes, genrecall yes
+{
+ "rule": "expA86 analysis (docstring); counts only",
+ "molecules_with_parent": 193,
+ "no_analog_dump": 0,
+ "recovered": {
+  "A": 70,
+  "B": 3,
+  "deep": 3,
+  "absent": 9,
+  "D": 4
+ },
+ "missed": {
+  "B": 20,
+  "absent": 45,
+  "deep": 23,
+  "D": 15,
+  "A": 1
+ },
+ "product_cap": {
+  "recovered": {
+   "truth_index_lt_60": 80
+  },
+  "missed": {
+   "truth_index_lt_60": 56,
+   "truth_index_ge_60": 3
+  }
+ },
+ "sanity_recovered_in_A": 0.787,
+ "sanity_ok": false,
+ "fp_parents": {
+  "fz": {
+   "recovered": {
+    "<6": 30,
+    "<30": 18,
+    "<200": 6,
+    "<100": 17,
+    "absent": 9,
+    "<12": 9
+   },
+   "missed": {
+    "absent": 23,
+    "<6": 27,
+    "<100": 19,
+    "<12": 10,
+    "<30": 19,
+    "<200": 6
+   },
+   "union_spectral12_or_fp_topk": {
+    "6": {
+     "missed": 39,
+     "recovered": 77
+    },
+    "12": {
+     "missed": 47,
+     "recovered": 79
+    },
+    "30": {
+     "missed": 62,
+     "recovered": 83
+    },
+    "100": {
+     "missed": 79,
+     "recovered": 86
+    }
+   }
+  },
+  "ptan": {
+   "recovered": {
+    "<100": 9,
+    "absent": 65,
+    "<200": 9,
+    "<30": 3,
+    "<12": 1,
+    "<6": 2
+   },
+   "missed": {
+    "<30": 2,
+    "absent": 81,
+    "<200": 9,
+    "<100": 9,
+    "<6": 1,
+    "<12": 2
+   },
+   "union_spectral12_or_fp_topk": {
+    "6": {
+     "missed": 22,
+     "recovered": 73
+    },
+    "12": {
+     "missed": 22,
+     "recovered": 73
+    },
+    "30": {
+     "missed": 22,
+     "recovered": 73
+    },
+    "100": {
+     "missed": 28,
+     "recovered": 73
+    }
+   }
+  }
+ }
+}
+2026-10-16T17:20:58Z gen_parent_rank exit 0
+2026-10-16T19:47:29Z genparents lib: [('A_production', 250, 0, 0, 20.44, 0), ('D_parents30', 250, 0, 0, 25.91, 4388)]
+2026-10-16T19:47:51Z genparents nospec: [('A_production', 250, 1, 1, 10.91, 0), ('D_parents30', 249, 1, 1, 19.17, 3789)]
+2026-10-16T19:47:52Z gen_select (after D cost side): D_parents30 genD ['D_parents30', 'B_parents12', 'C_parents12_cap']
+2026-10-16T21:50:21Z genfpgen dbdrop: [('A_production', 89, 55, 66, 11, 0), ('B_parents12', 110, 68, 81, 13, 2509), ('F_B_fp6', 133, 74, 87, 13, 3905), ('G_B_fp12', 140, 73, 87, 14, 4746)]
+2026-10-16T21:50:46Z genfpgen lib: [('A_production', 0, 0, 0, 0, 0), ('B_parents12', 0, 0, 0, 0, 2935), ('F_B_fp6', 0, 0, 0, 0, 4410), ('G_B_fp12', 0, 0, 0, 0, 5166)]
+2026-10-16T21:51:10Z genfpgen nospec: [('A_production', 0, 0, 1, 1, 0), ('B_parents12', 0, 0, 1, 1, 2563), ('F_B_fp6', 0, 0, 0, 0, 4094), ('G_B_fp12', 0, 0, 0, 0, 4940)]
+2026-10-16T21:51:10Z genfp_gate exit 0 choice B_parents12
+2026-10-16T23:39:17Z genfpgend dbdrop: [('A_production', 89, 55, 66, 11, 0), ('D_parents30', 128, 80, 91, 11, 3938), ('H_D_fp6', 142, 81, 96, 15, 5109)]
+2026-10-16T23:39:38Z genfpgend lib: [('A_production', 0, 0, 0, 0, 0), ('D_parents30', 0, 0, 0, 0, 4334), ('H_D_fp6', 0, 0, 0, 0, 5463)]
+2026-10-16T23:40:02Z genfpgend nospec: [('A_production', 0, 0, 1, 1, 0), ('D_parents30', 0, 0, 1, 1, 4013), ('H_D_fp6', 0, 0, 0, 0, 5236)]
+2026-10-16T23:40:05Z genh_gate exit 0 pass False
+2026-10-17T00:01:47Z reset time reached
+2026-10-17T00:01:57Z push tmp/c028_rhrh: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-c028-c027-e1alllock 
+2026-10-17T00:02:04Z push EXP/EXP002/kernels/npx_nospece2_ccby: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-npx-nospece2-ccby 
+2026-10-17T00:03:55Z push EXP/EXP002/kernels/c029_c028_genr2: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-c029-c028-genr2 
+2026-10-17T00:06:12Z e1big push: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-e1big 
+2026-10-17T00:15:09Z gen-npx: config genD (choice D_parents30 | ranking ['D_parents30', 'B_parents12', 'C_parents12_cap'] | follow_up None)
+2026-10-17T00:25:29Z gen-npx push rhrh tmp/npx_dbdrop_genD_rhrh: Kernel push error: Maximum batch GPU session count of 2 reached. 
+2026-10-17T00:29:00Z rhrhrhrhrh/enveda-exp002-c028-c027-e1alllock child-028 E1 molecules scored 12
+2026-10-17T00:29:00Z rhrhrhrhrh/enveda-exp002-c028-c027-e1alllock v1 smoke checks PASS; NOT queued (NO_QUEUE); line saved to reports/val/enveda-exp002-c028-c027-e1alllock/queue_line.txt
+2026-10-17T00:32:41Z enveda-exp002-c029-c028-genr2 v1 smoke checks PASS (E1 scored 12); queue line saved, NOT queued yet
+2026-10-17T00:32:49Z push EXP/EXP002/kernels/c030_c028_genlock: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-c030-c028-genlock 
+2026-10-17T00:35:37Z gen-npx push rhrh tmp/npx_dbdrop_genD_rhrh: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-npx-dbdrop-gend 
+2026-10-17T00:52:22Z probe chain: starting (c030 status: rafiurrahman01/enveda-exp002-c030-c028-genlock has status "KernelWorkerStatus.CO)
+2026-10-17T00:52:29Z push EXP/EXP002/kernels/probe_final_top1: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-probe-final-top1 
+2026-10-17T00:55:13Z enveda-exp002-c030-c028-genlock v1 smoke checks PASS (E1 scored 12); queue line saved, NOT queued yet
+2026-10-17T01:15:13Z enveda-exp002-probe-final-top1 v1 probe smoke PASS; line saved
+2026-10-17T01:15:21Z push EXP/EXP002/kernels/probe_genlock_top1: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-probe-genlock-top1 
+2026-10-17T01:35:50Z enveda-exp002-probe-genlock-top1 v1 probe smoke PASS; line saved
+2026-10-17T01:35:58Z push EXP/EXP002/kernels/probe_pclock_top1: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-probe-pclock-top1 
+2026-10-17T01:58:32Z enveda-exp002-probe-pclock-top1 v1 probe smoke PASS; line saved
+2026-10-17T01:58:38Z push EXP/EXP002/kernels/probe_e2swap_top1: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-probe-e2swap-top1 
+2026-10-17T02:21:13Z enveda-exp002-probe-e2swap-top1 v1 probe smoke PASS; line saved
+2026-10-17T04:49:45Z gen-npx push rafi EXP/EXP002/kernels/npx_lib_genD: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-npx-lib-gend 
+2026-10-17T04:49:59Z push EXP/EXP002/kernels/npx_nospece2_ccby_genD (expA90 exact nospece2 clause): Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-npx-nospece2-ccby-gend
+2026-10-17T05:10:01Z copied npx/fwd/fuse.py from the dbdrop panel (missing in download)
+2026-10-17T05:27:56Z push frigid setup (rhrh): Kernel push error: Maximum batch GPU session count of 2 reached. 
+2026-10-17T05:38:17Z push frigid setup (rhrh): Kernel push error: Maximum batch GPU session count of 2 reached. 
+2026-10-17T05:42:58Z C028 GATE FAIL {"panel": "enveda-exp002-npx-nospece2-ccby", "health": {"healthy": true, "engine2_pool_complete": true, "engine2_pool_add": {"mask": "nospece2", "pool_rows_before": 788566, "pool_rows_after": 788574, "truth_identities_present_before": 242, "truth_rows_added": 8, "add_failed": 0, "truth_identities_present_after": 250, "npx_identities": 250}, "short_final_lists": 4}, "study_returncode": 0, "nospece2": {"delta": -0.018938515406162468, "ci": [-0.03996721288515406, -0.0007959628851540833], "wins": 7, "losses": 17, "c027r": 0.9391071428571429, "e1all_lock": 0.9201686274509805, "c009r": 0.9431071428571429, "c026r": 0.9391071428571429}, "six_panel": {"pooled_delta": 0.0062673715355533255, "panels_ci_below_0": ["enveda-exp002-npx-nospece2-ccby"], "n": 1479}, "healthy_ok": true, "nospece2_ok": false, "six_panel_ok": false, "passed": false}
+2026-10-17T05:42:58Z child-028 NOT queued (gate did not pass)
+2026-10-17T05:44:59Z re-queued c027 (best stack passing the c028 reference; 5/day allows it; D-2026-10-17-01)
+2026-10-17T05:45:24Z C029 GATE FAIL | C030 GATE FAIL null
+2026-10-17T05:45:24Z enveda-exp002-c029-c028-genr2 NOT queued (gate)
+2026-10-17T05:45:24Z enveda-exp002-c030-c028-genlock NOT queued (gate)
+2026-10-17T05:46:28Z queued 4 probe lines at the front (child-028 not in the queue)
+2026-10-17T05:46:51Z c032: arbiter parity PASS
+2026-10-17T05:46:59Z push tmp/probe_arbiter_top1_rhrh: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-probe-arbiter-top1 
+2026-10-17T05:48:25Z push frigid setup (rhrh): Kernel push error: Maximum batch GPU session count of 2 reached. 
+2026-10-17T05:58:31Z push frigid setup (rhrh): Kernel push error: Maximum batch GPU session count of 2 reached. 
+2026-10-17T06:04:32Z hedge_study (expA80) done: FINAL { -> reports/val/hedge_study.json
+2026-10-17T06:08:26Z arbiter_data (expA82) rebuilt with nospece2 -> tmp/arbiter/heads.parquet
+2026-10-17T06:08:38Z push frigid setup (rhrh): Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-frigid-setup 
+2026-10-17T06:09:22Z re-queued pclock / e2swap / c027 after raising config.yaml daily_submit_limit 2 -> 5 (gate had refused on its own cap)
+2026-10-17T06:10:07Z queued rhrhrhrhrh/enveda-exp002-probe-arbiter-top1 v1 at the end
+2026-10-17T06:10:27Z push tmp/c032_c028_arbiter_rhrh: Kernel push error: Maximum batch GPU session count of 2 reached. 
+2026-10-17T06:14:00Z c033 push waiting (rhrh: Kernel push error: Maximum batch GPU session count of 2 reac | rafi: Kernel push error: Maximum batch GPU session count of 2 reac)
+2026-10-17T06:20:33Z push tmp/c032_c028_arbiter_rhrh: Kernel push error: Maximum batch GPU session count of 2 reached. 
+2026-10-17T06:23:22Z gen-npx fetched rhrhrhrhrh/enveda-exp002-npx-dbdrop-genD: stage_cache yes
+2026-10-17T06:24:13Z c033 push waiting (rhrh: Kernel push error: Maximum batch GPU session count of 2 reac | rafi: Kernel push error: Maximum batch GPU session count of 2 reac)
+2026-10-17T06:30:39Z push tmp/c032_c028_arbiter_rhrh: Kernel push error: Maximum batch GPU session count of 2 reached. 
+2026-10-17T06:34:26Z c033 push waiting (rhrh: Kernel push error: Maximum batch GPU session count of 2 reac | rafi: Kernel push error: Maximum batch GPU session count of 2 reac)
+2026-10-17T06:40:45Z push tmp/c032_c028_arbiter_rhrh: Kernel push error: Maximum batch GPU session count of 2 reached. 
+2026-10-17T06:44:39Z c033 push waiting (rhrh: Kernel push error: Maximum batch GPU session count of 2 reac | rafi: Kernel push error: Maximum batch GPU session count of 2 reac)
+2026-10-17T06:50:54Z push tmp/c032_c028_arbiter_rhrh: Kernel push error: Maximum batch GPU session count of 2 reached. 
+2026-10-17T06:54:42Z frigid setup KernelWorkerStatus.COMPLETE: {"1_clone":{"ok":true,"info":{"commit":"d242a2c06d671e0fb6fbc1a5b31f0e19e24b456d","submodules":"e446eebb0f83e53ede016c62522ac2dd371801dems-pred(v1.0.0-42-ge446eeb)"}},"2_venv":{"ok":false,"error":"AssertionError()"},"3_checkpoints":{"ok":true,"info":{"n_files":7,"md5":"ok","total_gb":3.05}},"4_canop
+2026-10-17T06:54:46Z c033 pushed on rhrh v1
+2026-10-17T07:01:00Z push tmp/c032_c028_arbiter_rhrh: Kernel push error: Maximum batch GPU session count of 2 reached. 
+2026-10-17T07:11:13Z push tmp/c032_c028_arbiter_rhrh: Kernel push error: Maximum batch GPU session count of 2 reached. 
+2026-10-17T07:17:15Z e1big done: clean_guard_pass=True
+2026-10-17T07:17:31Z e1big-eval push: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-e1big-eval 
+2026-10-17T07:21:19Z push tmp/c032_c028_arbiter_rhrh: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-c032-c028-arbiter 
+2026-10-17T07:21:23Z queued rhrhrhrhrh/enveda-exp002-c033-c027-arbiter v1 at the end
+2026-10-17T07:30:10Z push frigid npx (rhrh): Kernel push error: Maximum batch GPU session count of 2 reached. 
+2026-10-17T07:40:16Z push frigid npx (rhrh): Kernel push error: Maximum batch GPU session count of 2 reached. 
+2026-10-17T07:43:34Z queued rhrhrhrhrh/enveda-exp002-c032-c028-arbiter v1 at the end
+2026-10-17T07:50:21Z push frigid npx (rhrh): Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-frigid-npx 
+2026-10-17T08:21:06Z frigid npx KernelWorkerStatus.COMPLETE: {"1_restore":{"ok":true,"info":{"bundle":["/kaggle/input/enveda-exp002-frigid-setup/frigid_bundle"],"repo":"bundle","checkpoints":"zenodo","ckpt_files":["DLM.ckpt","checkpoints/iceberg/iceberg_canopus_model1.ckpt","checkpoints/iceberg/iceberg_canopus_model2.ckpt","checkpoints/iceberg/iceberg_msg_model1.ckpt","checkpoints/iceberg/iceberg_msg_model2.ckpt","mist_canopus.pt","mist_msg.pt"]}},"2_env":{
+2026-10-17T08:22:55Z push frigid npx v2 (torch_scatter + stubs + DLM.ckpt): Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-frigid-npx
+2026-10-17T08:54:15Z frigid npx KernelWorkerStatus.COMPLETE: {"1_restore":{"ok":true,"info":{"bundle":["/kaggle/input/enveda-exp002-frigid-setup/frigid_bundle"],"repo":"bundle","checkpoints":"zenodo","ckpt_files":["DLM.ckpt","checkpoints/iceberg/iceberg_canopus_model1.ckpt","checkpoints/iceberg/iceberg_canopus_model2.ckpt","checkpoints/iceberg/iceberg_msg_model1.ckpt","checkpoints/iceberg/iceberg_msg_model2.ckpt","mist_canopus.pt","mist_msg.pt"]}},"2_env":{"ok":true,"info":{"versions":"3.10.222.6.0+cu124True"}},"3_dataset":{"ok":false,"error":"AssertionEr
+2026-10-17T08:55:14Z push frigid npx v3 (meta-path stub for dgl submodules): Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-frigid-npx
+2026-10-17T08:57:17Z c035 push waiting (rhrh: Kernel push error: Maximum batch GPU session count of 2 reac | rafi: Kernel push error: Maximum batch GPU session count of 2 reac)
+2026-10-17T09:07:31Z c035 push waiting (rhrh: Kernel push error: Maximum batch GPU session count of 2 reac | rafi: Kernel push error: Maximum batch GPU session count of 2 reac)
+2026-10-17T09:18:03Z c035 push waiting (rhrh: Expecting value: line 1 column 1 (char 0) | rafi: Kernel push error: Maximum batch GPU session count of 2 reac)
+2026-10-17T09:21:32Z frigid npx KernelWorkerStatus.COMPLETE: {"1_restore":{"ok":true,"info":{"bundle":["/kaggle/input/enveda-exp002-frigid-setup/frigid_bundle"],"repo":"bundle","checkpoints":"zenodo","ckpt_files":["DLM.ckpt","checkpoints/iceberg/iceberg_canopus_model1.ckpt","checkpoints/iceberg/iceberg_canopus_model2.ckpt","checkpoints/iceberg/iceberg_msg_model1.ckpt","checkpoints/iceberg/iceberg_msg_model2.ckpt","mist_canopus.pt","mist_msg.pt"]}},"2_env":{"ok":true,"info":{"versions":"3.10.222.6.0+cu124True"}},"3_dataset":{"ok":false,"error":"AssertionEr
+2026-10-17T09:22:36Z push frigid npx v4 (stub __file__ + dunder AttributeError): Kernel version 4 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-frigid-npx
+2026-10-17T09:28:19Z c035 push waiting (rhrh: Kernel push error: Maximum batch GPU session count of 2 reac | rafi: Kernel push error: Maximum batch GPU session count of 2 reac)
+2026-10-17T09:38:19Z frigid npx KernelWorkerStatus.COMPLETE: {"1_restore":{"ok":true,"info":{"bundle":["/kaggle/input/enveda-exp002-frigid-setup/frigid_bundle"],"repo":"bundle","checkpoints":"zenodo","ckpt_files":["DLM.ckpt","checkpoints/iceberg/iceberg_canopus_model1.ckpt","checkpoints/iceberg/iceberg_canopus_model2.ckpt","checkpoints/iceberg/iceberg_msg_model1.ckpt","checkpoints/iceberg/iceberg_msg_model2.ckpt","mist_canopus.pt","mist_msg.pt"]}},"2_env":{"ok":true,"info":{"versions":"3.10.222.6.0+cu124True"}},"3_dataset":{"ok":false,"error":"AssertionEr
+2026-10-17T09:38:37Z c035 pushed on rhrh v1
+2026-10-17T09:39:40Z push frigid npx CPU debug (last-resort import stub; 5 spectra; no GPU): Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-frigid-npx-cpu
+2026-10-17T09:41:10Z gen-npx fetched rafiurrahman01/enveda-exp002-npx-lib-genD (gate files): stage_cache MISSING
+2026-10-17T10:01:50Z queued rhrhrhrhrh/enveda-exp002-c035-c027-arbr2 v1 at the end
+2026-10-17T10:07:25Z gen-npx fetched rafiurrahman01/enveda-exp002-npx-lib-genD (gate files): stage_cache yes
+2026-10-17T10:08:51Z push frigid npx CPU debug v2 (allow-listed stubs only): Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-frigid-npx-cpu
+2026-10-17T10:21:53Z push codex class3 smoke: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-codex-class3-hold-smoke 
+2026-10-17T10:25:06Z gen-npx fetched rafiurrahman01/enveda-exp002-npx-nospece2-ccby-genD (gate files): stage_cache yes
+2026-10-17T10:27:07Z codex class3 smoke FAILED: rafiurrahman01/enveda-exp002-codex-class3-hold-smoke has status "KernelWorkerStatus.ERROR"
+2026-10-17T10:27:26Z codex class3 smoke fetched: enveda-exp002-codex-class3-hold-smoke.log npx_code smoke_comp 
+2026-10-17T10:30:29Z e1big compare: hold within/fz E1 0.5429 E1-big 0.5478 d +0.0049 [+0.0005, +0.0096] W/L 47/20 h180 within/fz E1 0.5305 E1-big 0.5356 d +0.0052 [+0.0006, +0.0098] W/L 54/27 clean guard True | RULE PASS 
+2026-10-17T10:39:57Z frigid npx CPU KernelWorkerStatus.COMPLETE: {"1_restore":{"ok":true,"info":{"bundle":["/kaggle/input/notebooks/rhrhrhrhrh/enveda-exp002-frigid-setup/frigid_bundle"],"repo":"bundle","checkpoints":"zenodo","ckpt_files":["DLM.ckpt","checkpoints/iceberg/iceberg_canopus_model1.ckpt","checkpoints/iceberg/iceberg_canopus_model2.ckpt","checkpoints/iceberg/iceberg_msg_model1.ckpt","checkpoints/iceberg/iceberg_msg_model2.ckpt","mist_canopus.pt","mist_msg.pt"]}},"2_env":{"ok":true,"info":{"versions":"3.10.222.6.0+cu124False"}},"3_dataset":{"ok":fals
+2026-10-17T10:50:36Z probe scores: {"scored":{"e2swap":0.322,"pclock":0.307,"genlock":0.401,"final":0.393},"n_public_candidates":[],"n_public_used":null}
+     ref  fileName        date                            status                     publicScore  pri
+--------  --------------  ------------------------------  -------------------------  -----------  ---
+57298381  submission.csv  2026-10-17 06:                  SubmissionStatus.COMPLETE  0.450           
+57298370  submission.csv  2026-10-17 06:                  SubmissionStatus.COMPLETE  0.322           
+57298361  submission.csv  2026-10-17 06:                  SubmissionStatus.COMPLETE  0.307           
+57298215  submission.csv  2026-10-17 06:                  SubmissionStatus.COMPLETE  0.401           
+57298200  submission.csv  2026-10-17 06:                  SubmissionStatus.COMPLETE  0.393           
+57248046  submission.csv  2026-10-16 00:                  SubmissionStatus.COMPLETE  0.450           
+2026-10-17T10:54:03Z queue: c032/c033/c035 moved to reports/submit_queue_hold_arbiter.txt after the 17 Oct probes (pclock -0.086, e2swap -0.071, genlock +0.008 vs final 0.393); probe-arbiter-top1 kept as the one measurement
+2026-10-17T10:54:18Z c031_chain stopped by PID: c029 lineage (c028 E1 rerank) failed its nospece2 gate, so c031 = c029 + D cannot be queued; config D goes to c036 = c027 + D via expA102
+2026-10-17T11:03:32Z c038 pushed on rhrh v1
+2026-10-17T11:03:53Z push frigid npx CPU debug v3 (fresh clone: bundle lacked src/mist/data; class stubs; split.tsv + default_subformulae; 5 spectra / 3 attempts): Kernel version 3 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-frigid-npx-cpu
+2026-10-17T11:05:03Z gen-npx: gen_cfg_study genD exit 0 -> reports/val/gen_cfg_study_genD.json (report only)
+2026-10-17T11:09:50Z arbiter_study --tag genD (c028 base) exit 0
+2026-10-17T11:15:02Z arbiter_study --tag genD (c027r base) exit 0
+2026-10-17T11:16:30Z enveda-exp002-c029-c027-genr2 pushed on rafi v1
+2026-10-17T11:17:56Z expA102 gen_cfg_c027_study genD exit 0: "c027r":{"complete":true,"candidate":false,"reported_only":false,"npx-dbdrop":0.0324,"npx-class3":0.0873,"npx-lib":-0.0016,"nospece2_exact":-0.0036}
+2026-10-17T11:20:00Z enveda-exp002-probe-final-c027-top1 pushed on rafi v1
+2026-10-17T11:22:13Z c036: expA102 verdict for child-027 + D: no
+2026-10-17T11:23:42Z frigid npx CPU KernelWorkerStatus.COMPLETE: {"1_restore":{"ok":true,"info":{"bundle":["/kaggle/input/notebooks/rhrhrhrhrh/enveda-exp002-frigid-setup/frigid_bundle"],"repo":"clone","checkpoints":"zenodo","ckpt_files":["DLM.ckpt","checkpoints/iceberg/iceberg_canopus_model1.ckpt","checkpoints/iceberg/iceberg_canopus_model2.ckpt","checkpoints/iceberg/iceberg_msg_model1.ckpt","checkpoints/iceberg/iceberg_msg_model2.ckpt","mist_canopus.pt","mist_msg.pt"]}},"2_env":{"ok":true,"info":{"versions":"3.10.222.6.0+cu124False"}},"3_dataset":{"ok":false
+2026-10-17T11:28:03Z queued rhrhrhrhrh/enveda-exp002-c038-c027-arbnoc v1 at the end
+2026-10-17T11:30:44Z push frigid npx CPU debug v4 (last-resort stubs only for roots absent at runtime: pytorch_lightning compat import): Kernel version 4 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-frigid-npx-cpu
+2026-10-17T11:36:58Z c040 pushed on rhrh v1
+2026-10-17T11:41:44Z queued enveda-exp002-probe-final-c027-top1 v1 at the end
+2026-10-17T11:57:39Z queued rhrhrhrhrh/enveda-exp002-c040-c027-arbnoc-genr2 v1 at the end
+2026-10-17T12:07:24Z c042 pushed on rhrh v1
+2026-10-17T12:15:35Z frigid npx CPU KernelWorkerStatus.COMPLETE: {"1_restore":{"ok":true,"info":{"bundle":["/kaggle/input/notebooks/rhrhrhrhrh/enveda-exp002-frigid-setup/frigid_bundle"],"repo":"clone","checkpoints":"zenodo","ckpt_files":["DLM.ckpt","checkpoints/iceberg/iceberg_canopus_model1.ckpt","checkpoints/iceberg/iceberg_canopus_model2.ckpt","checkpoints/iceberg/iceberg_msg_model1.ckpt","checkpoints/iceberg/iceberg_msg_model2.ckpt","mist_canopus.pt","mist_msg.pt"]}},"2_env":{"ok":true,"info":{"versions":"3.10.222.6.0+cu124False"}},"3_dataset":{"ok":true,
+2026-10-17T12:17:00Z push frigid npx GPU pilot (rhrh, 120 spectra): Kernel version 5 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-frigid-npx 
+2026-10-17T12:17:11Z note: frigid npx GPU pilot v5 runs MAX_SPECTRA 60 x MAX_ATTEMPTS 30 (the push line's '120 spectra' label is stale); decoder from the bundle (no Zenodo re-download)
+2026-10-17T12:30:10Z queued rhrhrhrhrh/enveda-exp002-c042-c040-gend v1 at the end
+2026-10-17T12:33:09Z enveda-exp002-c029-c027-genr2 (rhrh copy) pushed on rhrh v1
+2026-10-17T12:55:41Z queued rhrhrhrhrh/enveda-exp002-c029-c027-genr2 v1 at the end (rhrh copy)
+2026-10-17T13:03:33Z frigid npx KernelWorkerStatus.COMPLETE: {"1_restore":{"ok":true,"info":{"bundle":["/kaggle/input/enveda-exp002-frigid-setup/frigid_bundle"],"repo":"clone","checkpoints":"bundle","ckpt_files":["DLM.ckpt","checkpoints/iceberg/iceberg_canopus_model1.ckpt","checkpoints/iceberg/iceberg_canopus_model2.ckpt","checkpoints/iceberg/iceberg_msg_model1.ckpt","checkpoints/iceberg/iceberg_msg_model2.ckpt","mist_canopus.pt","mist_msg.pt"]}},"2_env":{"ok":true,"info":{"versions":"3.10.222.6.0+cu124True"}},"3_dataset":{"ok":true,"info":{"structures":2
+2026-10-17T14:08:41Z enveda-exp002-c029-c027-genr2 already queued
+2026-10-17T14:55:37Z push frigid tims (60 obscure timsTOF identities, true formula, 30 attempts; D-2026-10-17-08): Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-frigid-tims
+2026-10-17T17:51:07Z enveda-exp002-probe-pcdemote-c027-top1 pushed on rafi v1
+2026-10-17T17:52:30Z push frigid envbuild (CPU, internet on: pack venv + uv python 3.10 + repo for an offline scoring notebook): Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-frigid-envbuild
+2026-10-17T18:03:50Z frigid envbuild KernelWorkerStatus.COMPLETE: {"1_restore":{"ok":true,"info":{"bundle":["/kaggle/input/notebooks/rhrhrhrhrh/enveda-exp002-frigid-setup/frigid_bundle"],"repo":"clone","checkpoints":"bundle","ckpt_files":["DLM.ckpt","checkpoints/iceberg/iceberg_canopus_model1.ckpt","checkpoints/iceberg/iceberg_canopus_model2.ckpt","checkpoints/iceberg/iceberg_msg_model1.ckpt","checkpoints/iceberg/iceberg_msg_model2.ckpt","mist_canopus.pt","mist_
+2026-10-17T18:03:56Z push frigid envtest (internet OFF): Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-frigid-envtest
+2026-10-17T18:14:31Z frigid envtest KernelWorkerStatus.COMPLETE: {"1_unpack":{"ok":true,"info":{"untar_seconds":112,"checkpoints_linked":0,"versions":"3.10.222.6.0+cu124"}},"3_dataset":{"ok":true,"info":{"structures":210,"spectra_rows":569,"null_subformula":0}},"4_bench":{"ok":true,"info":{"rc":1,"seconds":248,"aggregate":null}}}
+2026-10-17T19:05:42Z frigid tims KernelWorkerStatus.COMPLETE: {"1_restore":{"ok":true,"info":{"bundle":["/kaggle/input/notebooks/rhrhrhrhrh/enveda-exp002-frigid-setup/frigid_bundle"],"repo":"clone","checkpoints":"bundle","ckpt_files":["DLM.ckpt","checkpoints/iceberg/iceberg_canopus_model1.ckpt","checkpoints/iceberg/iceberg_canopus_model2.ckpt","checkpoints/iceberg/iceberg_msg_model1.ckpt","checkpoints/iceberg/iceberg_msg_model2.ckpt","mist_canopus.pt","mist_msg.pt"]}},"2_env":{"ok":true,"info":{"versions":"3.10.222.6.0+cu124True"}},"3_dataset":{"ok":true,"
+2026-10-17T20:29:02Z queued enveda-exp002-probe-pcdemote-c027-top1 v1 at the end
+2026-10-17T21:05:27Z push EXP/EXP002/kernels/codex_class3_tims_full: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-codex-class3-tims-full 
+2026-10-17T21:05:35Z push EXP/EXP002/kernels/codex_class3_tims_full_gend: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-codex-class3-tims-full-gend 
+2026-10-17T21:14:48Z c047 pushed on rhrh: c027 v1, c040 v1
+2026-10-17T21:40:24Z enveda-exp002-c047-c027-e2deep v1 smoke OK vs base smoke: 11 lists / 0 top-1 differ of 400 (queue line written, NOT queued)
+2026-10-17T21:40:33Z c047-c042 pushed on rhrh v1
+2026-10-17T21:42:25Z enveda-exp002-c047-c040-e2deep v1 smoke OK vs base smoke: 11 lists / 0 top-1 differ of 400 (queue line written, NOT queued)
+2026-10-17T22:00:59Z enveda-exp002-c047-c042-e2deep v1 smoke OK vs base smoke: 12 lists / 0 top-1 differ of 400 (queue line written, NOT queued)
+2026-10-17T22:02:01Z c048-c040 pushed on rhrh v1
+2026-10-17T22:03:09Z c048-c042 pushed on rhrh v1
+2026-10-17T22:23:49Z enveda-exp002-c048-c040-gen3 v1 smoke OK: GEN3_APPLIED {\"eligible\": 9, \"changed\": 2, \"with_generated\": 10} | vs base smoke: 2 lists / 0 top-1 differ of 400 (queue line written, NOT queued)
+2026-10-17T22:27:47Z enveda-exp002-c048-c042-gen3 v1 smoke OK: GEN3_APPLIED {\"eligible\": 11, \"changed\": 3, \"with_generated\": 11} | vs base smoke: 4 lists / 0 top-1 differ of 400 (queue line written, NOT queued)
+2026-10-17T23:40:44Z queue reordered for 18 Oct: rhrhrhrhrh/enveda-exp002-c040-c027-arbnoc-genr2 rhrhrhrhrh/enveda-exp002-c042-c040-gend rhrhrhrhrh/enveda-exp002-c038-c027-arbnoc rhrhrhrhrh/enveda-exp002-c029-c027-genr2 enveda-exp002-probe-final-c027-top1 rhrhrhrhrh/enveda-exp002-probe-arbiter-top1 enveda-exp002-probe-pcdemote-c027-top1 
+2026-10-18T00:20:38Z 18 Oct submitter check: 5 submitted today, 0 scored
+2026-10-18T01:13:55Z tims full A: KernelWorkerStatus.COMPLETE | D: KernelWorkerStatus.COMPLETE
+2026-10-18T01:14:55Z fetched rafiurrahman01/enveda-exp002-codex-class3-tims-full: "healthy":false
+2026-10-18T01:15:43Z fetched rafiurrahman01/enveda-exp002-codex-class3-tims-full-gend: "healthy":false
+2026-10-18T01:15:46Z codex_tims_confirm exit 1: ness\codex_tims_confirm.py", line 29, in main     a, ha, pa, qa = C.checked_panel(args.reference, 250)                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^   File "C:\Users\Rafi\Desktop\ENVEDA-CASMI\EXP\EXP002\harness\class3_confirm.py", line 65, in checked_panel     require_full_panel(result, health, parity, expected_n)   File "C:\Users\Rafi\Desktop\ENVEDA-CASMI\EXP\EXP002\harness\class3_confirm.py", line 37, in require_full_panel     raise ValueError('Class-3 panel not ready: ' + ','.join(k for k, v in checks.items() if not v)) ValueError: Class-3 panel not ready: healthy,health 
+2026-10-18T04:52:10Z 18 Oct scores: 5/5 scored; running read_1018.py
+2026-10-18T04:52:18Z read_1018 exit 0: { "scores": {  "c040": 0.441,  "c042": 0.434,  "c038": 0.441,  "genr2": 0.45,  "probe_c027": 0.417 }, "c040_vs_c027": {  "delta": -0.009,  "reading": "stop this line (<= -1 molecule)" }, "c038_vs_c027": {  "delta": -0.009,  "reading": "stop this line (<= -1 molecule)" }, "genr2": {  "readings": [   0.0,   0.0  ],  "keep": true }, "e1_rerank": {  "c027_top1": 0.417,  "c028_top1": 0.393,  "reading": "E1 rerank hurts at rank 1" }, "config_D": {  "delta_vs_c040": -0.007,  "reading": "stays a measurement; re-test the class-3 route on Codex's HOLD-244" }, "leaderboard": {  "teams": 3509,  "rank16_score": "0.461",  "ours": [   {    "Rank": "394",    "Score": "0.450"   }  ] }}
+2026-10-18T04:59:13Z probes pushed on rhrh: pcdis v1, pcdisF v1
+2026-10-18T05:21:28Z queued enveda-exp002-probe-pcdis-c027-top1 v1 (visible test: 400 of 400 rows CCO)
+2026-10-18T05:23:01Z queued enveda-exp002-probe-pcdisf-c027-top1 v1 (visible test: 400 of 400 rows CCO)
+2026-10-18T05:23:13Z probes pushed on rhrh: e2dis v1, e2disF v1
+2026-10-18T05:43:25Z queued enveda-exp002-probe-e2dis-c027-top1 v1 (visible test: 399 of 400 rows CCO)
+2026-10-18T05:44:55Z queued enveda-exp002-probe-e2disf-c027-top1 v1 (visible test: 399 of 400 rows CCO)
+2026-10-18T05:45:02Z probe pushed on rhrh: final2 v1
+2026-10-18T06:05:07Z queued enveda-exp002-probe-final2-c027-top1 v1 (visible test: 388 of 400 rows CCO)
+2026-10-18T06:58:19Z probes pushed on rhrh: gensub-c027 v1, gensub-c036 v1
+2026-10-18T07:05:40Z push c049_spectraforge on rafi: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-c049-spectraforge 
+2026-10-18T07:05:47Z push c050_seyit_n1a on rafi: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-c050-seyit-n1a 
+2026-10-18T07:41:05Z queued enveda-exp002-probe-gensub-c027-top1 v1 (visible test: 390 of 400 rows CCO)
+2026-10-18T07:41:05Z enveda-exp002-c049-spectraforge smoke OK (rows 400); queue line written
+2026-10-18T07:42:34Z queued enveda-exp002-probe-gensub-c036-top1 v1 (visible test: 389 of 400 rows CCO)
+2026-10-18T07:42:40Z enveda-exp002-c050-seyit-n1a smoke OK (rows 400); queue line written
+2026-10-18T07:42:40Z queue rebuilt for 19 Oct: enveda-exp002-c049-spectraforge enveda-exp002-c050-seyit-n1a rhrhrhrhrh/enveda-exp002-c047-c027-e2deep enveda-exp002-probe-pcdemote-c027-top1 rhrhrhrhrh/enveda-exp002-probe-pcdis-c027-top1 
+2026-10-18T07:42:49Z probes pushed on rhrh: pcsub v1, poolsub v1
+2026-10-18T07:45:58Z c051 pushed on rafi: all3 v1, runnerup_shield v1
+2026-10-18T08:07:12Z queued enveda-exp002-probe-pcsub-c027-top1 v1 (visible test: 388 of 400 rows CCO)
+2026-10-18T08:08:41Z queued enveda-exp002-probe-poolsub-c027-top1 v1 (visible test: 388 of 400 rows CCO)
+2026-10-18T08:08:48Z probe pushed on rhrh: e2sub v1
+2026-10-18T08:14:19Z enveda-exp002-c051-all3 v1 smoke OK vs c027 smoke: 7 lists / 1 top-1 differ of 400 (queue line written, NOT queued)
+2026-10-18T08:15:00Z queue for 19 Oct: enveda-exp002-c049-spectraforge enveda-exp002-c050-seyit-n1a enveda-exp002-c051-all3 rhrhrhrhrh/enveda-exp002-c047-c027-e2deep enveda-exp002-probe-pcdemote-c027-top1 
+2026-10-18T08:17:44Z enveda-exp002-c051-runnerup-shield v1 smoke OK vs c027 smoke: 7 lists / 1 top-1 differ of 400 (queue line written, NOT queued)
+2026-10-18T08:17:50Z c051 pushed on rafi: dualgate v1
+2026-10-18T08:30:57Z queued enveda-exp002-probe-e2sub-c027-top1 v1 (visible test: 388 of 400 rows CCO)
+2026-10-18T08:39:56Z enveda-exp002-c051-dualgate v1 smoke OK vs c027 smoke: 0 lists / 0 top-1 differ of 400 (queue line written, NOT queued)
+2026-10-18T08:42:16Z push c028 e1gap_lock on rafi: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-c028-c027-e1gaplock 
+2026-10-18T09:29:44Z enveda-exp002-c028-c027-e1gaplock smoke OK; queued as the first 20 Oct slot
+2026-10-18T14:56:53Z enveda-exp002-c052-v14-pcl v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c027-c026-fraggap smoke: 12 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-18T14:58:45Z enveda-exp002-c053-c027-pcl v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c027-c026-fraggap smoke: 12 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-18T15:00:21Z enveda-exp002-c053-c047-pcl v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c047-c027-e2deep smoke: 12 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-18T21:41:28Z enveda-exp002-c053-c047c028-pcl v1 smoke OK (+ PubChemLite CC0 356,820 new structures;child-028 E1 molecules scored 12;v7c FRAG gap molecules 1 of 400;) vs c053-c047 smoke: 1 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-18T21:45:43Z enveda-exp002-c053-c050-pcl v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c050-seyit-n1a smoke: 12 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-19T00:20:26Z 19 Oct submitter check: 5 submitted today, 0 scored
+2026-10-19T04:21:48Z 19 Oct scores: 5/5 scored; running read_1019.py
+2026-10-19T04:21:59Z read_1019 exit 0: { "scores": {  "c052": 0.455,  "c053_c027": 0.454,  "c053_c047": 0.447,  "c053_full": 0.448,  "c053_c050": 0.455 }, "molecules": {  "c052": 58,  "c053_c027": 58,  "c053_c047": 57,  "c053_full": 57,  "c053_c050": 58 }, "pcl_effect": {  "readings": [   0.004,   0.003  ],  "mean": 0.0035,  "reading": "PCL enters the base" }, "e2deep_effect": {  "readings": [   -0.007  ],  "mean": -0.007,  "reading": "drop the e2deep recipe" }, "base_for_20oct": {  "allowed": {   "c053_c027": 0.454  },  "outside": {   "c052": 0.455,   "c053_c050": 0.455  },  "base": "c053_c027" }, "e1gap_20oct": "smoke + queue c053-c028 in c028's slot as a second reading; hold the c027-based c028", "c052_v14": {  "score": 0.455,  "reproduced": true }, "e1gap_on_c053_c047": {  "delta": 0.001,  "reading": "no change" }, "leaderboard": {  "teams": 3570,  "rank16_score": "0.463"
+2026-10-19T04:48:37Z enveda-exp002-c053-c028-pcl v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c053-c027-pcl smoke: 1 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-19T14:10:29Z enveda-exp002-c056-c053-c027-pcl v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c053-c027-pcl smoke: 1 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-19T15:08:03Z enveda-exp002-c054-c053-c027-fed20k v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c053-c027-pcl smoke: 1 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-19T20:23:11Z enveda-exp002-c057-c053-c027-d2gap v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c053-c027-pcl smoke: 2 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-19T20:42:04Z enveda-exp002-c054-c053-c027-d2 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c053-c027-pcl smoke: 1 lists / 0 top-1 differ (queue line written, NOT queued)

@@ -1,0 +1,20 @@
+[
+  {
+    "cohort": "npx_contract",
+    "digest": "3bc3fc55e9af72efe14bf3c93efe8b00c28984c222b98e938594f23235bdd3f9",
+    "expected": "3bc3fc55e9af72efe14bf3c93efe8b00c28984c222b98e938594f23235bdd3f9",
+    "nulls": 0
+  },
+  {
+    "cohort": "codex_class3_contract",
+    "digest": "dd1cd2cad618186aaf2f6c3094695c2b7cc3e7c4cd18ac1abc8b94129026e4dc",
+    "expected": "dd1cd2cad618186aaf2f6c3094695c2b7cc3e7c4cd18ac1abc8b94129026e4dc",
+    "nulls": 32
+  },
+  {
+    "cohort": "codex_class3_tims_contract",
+    "digest": "36f2f18839f5438a25b93b8125ec3da17b54dc4163a717951955c6750205a2d7",
+    "expected": "36f2f18839f5438a25b93b8125ec3da17b54dc4163a717951955c6750205a2d7",
+    "nulls": 0
+  }
+]

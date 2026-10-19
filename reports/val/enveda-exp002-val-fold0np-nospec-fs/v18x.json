@@ -1,0 +1,165 @@
+{
+ "mode": "stages",
+ "mix": {},
+ "variants": [
+  {
+   "name": "v18 exact",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0
+   }
+  },
+  {
+   "name": "v18 exact + lib ICE/GL 0",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0
+   }
+  },
+  {
+   "name": "v18 exact + lib GL 0",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "GL_LAM_LIB": 0.0
+   }
+  },
+  {
+   "name": "+ lib ICE/GL 0, GATE 0.8",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.8
+   }
+  },
+  {
+   "name": "+ lib ICE/GL 0, GATE 0.95",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "GATE_TAU": 0.95
+   }
+  },
+  {
+   "name": "+ lib ICE/GL 0.5",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.5,
+    "GL_LAM_LIB": 0.5
+   }
+  }
+ ],
+ "rows": [
+  {
+   "variant": "v18 exact",
+   "all": {
+    "mrr25": 0.5353,
+    "top1": 0.3361,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "v18 exact + lib ICE/GL 0",
+   "all": {
+    "mrr25": 0.5275,
+    "top1": 0.3238,
+    "delta": -0.0078,
+    "ci": [
+     -0.0193,
+     0.0017
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "v18 exact + lib GL 0",
+   "all": {
+    "mrr25": 0.5275,
+    "top1": 0.3238,
+    "delta": -0.0078,
+    "ci": [
+     -0.0202,
+     0.002
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "+ lib ICE/GL 0, GATE 0.8",
+   "all": {
+    "mrr25": 0.5306,
+    "top1": 0.3238,
+    "delta": -0.0047,
+    "ci": [
+     -0.0194,
+     0.0106
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "+ lib ICE/GL 0, GATE 0.95",
+   "all": {
+    "mrr25": 0.5345,
+    "top1": 0.332,
+    "delta": -0.0008,
+    "ci": [
+     -0.0075,
+     0.0056
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "+ lib ICE/GL 0.5",
+   "all": {
+    "mrr25": 0.5307,
+    "top1": 0.3279,
+    "delta": -0.0046,
+    "ci": [
+     -0.013,
+     0.0014
+    ],
+    "n": 244
+   },
+   "mix": 0.0
+  }
+ ],
+ "decision": {
+  "action": "hold",
+  "reason": "no variant beats the reference with a CI above 0",
+  "kernel": null,
+  "variant": "v18 exact",
+  "mask": "all",
+  "mrr25": 0.5353
+ }
+}

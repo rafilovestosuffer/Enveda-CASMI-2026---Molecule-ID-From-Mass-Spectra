@@ -1,0 +1,12 @@
+child-017 E1 input molecules 12 candidates 773\n
+child-017 E1 molecules scored 12\n
+child-015 PubChem reorder {'molecules': 12, 'top1_changed': 0, 'errors': 0}\n
+child-018 E1 fallback {'reranked': 0, 'top1_changed': 0, 'errors': 0}\n
+2026-10-13T00:01:55Z enveda-exp002-c018-c017-e1neg ready
+queued after enveda-exp002-c017-c016-e1pc:
+enveda-exp002-c016-c015-gate|1
+enveda-exp002-c015-c009-pcreorder|1
+enveda-exp002-c017-c016-e1pc|1
+enveda-exp002-c018-c017-e1neg|1
+enveda-exp002-c012-c009-alpha0p85|1
+enveda-exp002-c012-c009-alpha0p45|1

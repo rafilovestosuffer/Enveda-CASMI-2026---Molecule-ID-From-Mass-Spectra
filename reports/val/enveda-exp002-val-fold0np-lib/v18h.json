@@ -1,0 +1,232 @@
+{
+ "mode": "stages",
+ "mix": {},
+ "variants": [
+  {
+   "name": "v18-like",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "harness kernel",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "v18 + lib ICE/GL 0",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0
+   }
+  },
+  {
+   "name": "v18 + POP_MU 0.25",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "v18 + FRAG 0.25 gap",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.25,
+    "FUSE_ALPHA": 0.6,
+    "FRAG_MODE": "gap"
+   }
+  },
+  {
+   "name": "v18 + FRAG 0.5 gap",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.5,
+    "FUSE_ALPHA": 0.6,
+    "FRAG_MODE": "gap"
+   }
+  },
+  {
+   "name": "v18 + lib GL 0",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "GL_LAM_LIB": 0.0
+   }
+  },
+  {
+   "name": "v18 + lib ICE 0",
+   "cfg": {
+    "POP_MU": 0.15,
+    "FRAG_LAM": 0.0,
+    "FUSE_ALPHA": 0.6,
+    "ICE_LAM_LIB": 0.0
+   }
+  },
+  {
+   "name": "harness + FRAG 0.25",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.25,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  }
+ ],
+ "rows": [
+  {
+   "variant": "v18-like",
+   "all": {
+    "mrr25": 0.7777,
+    "top1": 0.7137,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "harness kernel",
+   "all": {
+    "mrr25": 0.8136,
+    "top1": 0.7676,
+    "delta": 0.0358,
+    "ci": [
+     0.0135,
+     0.0586
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "v18 + lib ICE/GL 0",
+   "all": {
+    "mrr25": 0.8164,
+    "top1": 0.7718,
+    "delta": 0.0386,
+    "ci": [
+     0.0201,
+     0.0608
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "v18 + POP_MU 0.25",
+   "all": {
+    "mrr25": 0.7803,
+    "top1": 0.7178,
+    "delta": 0.0025,
+    "ci": [
+     -0.0067,
+     0.0126
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "v18 + FRAG 0.25 gap",
+   "all": {
+    "mrr25": 0.7778,
+    "top1": 0.7137,
+    "delta": 0.0,
+    "ci": [
+     -0.0004,
+     0.0005
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "v18 + FRAG 0.5 gap",
+   "all": {
+    "mrr25": 0.7737,
+    "top1": 0.7054,
+    "delta": -0.004,
+    "ci": [
+     -0.0104,
+     0.0002
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "v18 + lib GL 0",
+   "all": {
+    "mrr25": 0.8074,
+    "top1": 0.7552,
+    "delta": 0.0297,
+    "ci": [
+     0.0129,
+     0.0483
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "v18 + lib ICE 0",
+   "all": {
+    "mrr25": 0.7849,
+    "top1": 0.7137,
+    "delta": 0.0072,
+    "ci": [
+     -0.0084,
+     0.0255
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "harness + FRAG 0.25",
+   "all": {
+    "mrr25": 0.8211,
+    "top1": 0.7801,
+    "delta": 0.0434,
+    "ci": [
+     0.0214,
+     0.0667
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  }
+ ],
+ "decision": {
+  "variant": "harness + FRAG 0.25",
+  "mask": "all",
+  "mrr25": 0.8211,
+  "top1": 0.7801,
+  "delta": 0.0434,
+  "ci": [
+   0.0214,
+   0.0667
+  ],
+  "kernel": null,
+  "action": "hold",
+  "reason": "best variant has no built kernel; do not submit the reference again"
+ }
+}

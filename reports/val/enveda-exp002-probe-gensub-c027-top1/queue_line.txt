@@ -1,0 +1,1 @@
+rhrhrhrhrh/enveda-exp002-probe-gensub-c027-top1|1|reports/val/enveda-exp002-probe-gensub-c027-top1/submission.csv|exp002 PROBE gensub-c027: engine-1 generated base candidates only (up to 25, base order), CCO elsewhere; MRR = generated mass (D-2026-10-18-08)

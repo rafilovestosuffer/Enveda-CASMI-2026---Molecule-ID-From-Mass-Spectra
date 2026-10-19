@@ -1,0 +1,4 @@
+[{"name": "pcwin_d2", "entry": "dfp_pcwin_eval.py", "device": "cpu", "workers": 4, "fourier": "original",
+  "panel": "__DIR__casmi26-natural-product-panel-benchmark/pubchem_candidates.parquet",
+  "pctier": "__DIR__pc_smiles.npy", "v3mod": "__DIR__casmi26-v3-models/fpnet_0.pt",
+  "ckpt": "__FIND__casmi26-dreamsfp-d2/dreamsfp_d2.pt", "out_dir": "/kaggle/working/dfp_out"}]

@@ -1,0 +1,166 @@
+{
+  "train_rows": 2539608,
+  "train_structures": 275810,
+  "train_sources": {
+    "drug_plus": {
+      "spectra": 2545,
+      "structures": 2539
+    },
+    "enveda-180": {
+      "spectra": 1153785,
+      "structures": 182941
+    },
+    "enveda-np-examples": {
+      "spectra": 1184,
+      "structures": 250
+    },
+    "gnps": {
+      "spectra": 220849,
+      "structures": 45750
+    },
+    "masaryk": {
+      "spectra": 652,
+      "structures": 416
+    },
+    "massbank": {
+      "spectra": 101727,
+      "structures": 9180
+    },
+    "mona": {
+      "spectra": 92416,
+      "structures": 11681
+    },
+    "msdial": {
+      "spectra": 40765,
+      "structures": 9127
+    },
+    "pluskal_ms2": {
+      "spectra": 527581,
+      "structures": 46821
+    },
+    "riken": {
+      "spectra": 347171,
+      "structures": 15892
+    },
+    "spectraverse": {
+      "spectra": 50933,
+      "structures": 9631
+    }
+  },
+  "visible_test": {
+    "spectra": 1213,
+    "molecules": 400,
+    "adducts": {
+      "[M+H]+": 959,
+      "[M-H]-": 193,
+      "[M+CH2O2-H]-": 31,
+      "[M+Na]+": 22,
+      "[M+NH4]+": 4,
+      "[M+K]+": 2,
+      "[M+Cl]-": 2
+    },
+    "instruments": {
+      "timsTOF": 1213
+    },
+    "role": "placeholder smoke input, not hidden evaluation population"
+  },
+  "organizer_npx_structures": 250,
+  "classes": {
+    "lib": {
+      "molecules": 241,
+      "distinct_structures": 241,
+      "organizer_npx_overlap": 0,
+      "organizer_npx_metric_overlap": 0,
+      "training_sources": {
+        "drug_plus": 35,
+        "gnps": 172,
+        "masaryk": 10,
+        "massbank": 98,
+        "mona": 164,
+        "msdial": 121,
+        "pluskal_ms2": 128,
+        "riken": 189
+      },
+      "structures_with_timstof": 0,
+      "upstream_settings": {
+        "VAL_SET": "fold0_np",
+        "VAL_LIB": "enveda-np-examples",
+        "PC_JOIN_N": 50,
+        "PC_POP_LAM": 0.0,
+        "FP_BANK": "fold0",
+        "RANKER": "public",
+        "FUSE_N": 40,
+        "USE_ENG": true
+      }
+    },
+    "nospec": {
+      "molecules": 244,
+      "distinct_structures": 244,
+      "organizer_npx_overlap": 0,
+      "organizer_npx_metric_overlap": 0,
+      "training_sources": {
+        "drug_plus": 13,
+        "enveda-180": 1,
+        "gnps": 134,
+        "masaryk": 3,
+        "massbank": 50,
+        "mona": 82,
+        "msdial": 61,
+        "pluskal_ms2": 69,
+        "riken": 108,
+        "spectraverse": 45
+      },
+      "structures_with_timstof": 1,
+      "upstream_settings": {
+        "VAL_SET": "fold0_np",
+        "VAL_LIB": "enveda-np-examples",
+        "PC_JOIN_N": 50,
+        "PC_POP_LAM": 0.0,
+        "FP_BANK": "fold0",
+        "RANKER": "public",
+        "FUSE_N": 40,
+        "USE_ENG": true
+      }
+    },
+    "dbdrop": {
+      "molecules": 244,
+      "distinct_structures": 244,
+      "organizer_npx_overlap": 0,
+      "organizer_npx_metric_overlap": 0,
+      "training_sources": {
+        "drug_plus": 13,
+        "enveda-180": 1,
+        "gnps": 134,
+        "masaryk": 3,
+        "massbank": 50,
+        "mona": 82,
+        "msdial": 61,
+        "pluskal_ms2": 69,
+        "riken": 108,
+        "spectraverse": 45
+      },
+      "structures_with_timstof": 1,
+      "upstream_settings": {
+        "VAL_SET": "fold0_np",
+        "VAL_LIB": "enveda-np-examples",
+        "PC_JOIN_N": 50,
+        "PC_POP_LAM": 0.0,
+        "FP_BANK": "fold0",
+        "RANKER": "public",
+        "FUSE_N": 40,
+        "USE_ENG": true
+      }
+    }
+  },
+  "pairwise_overlap": {
+    "lib/nospec": 8,
+    "lib/dbdrop": 8,
+    "nospec/dbdrop": 244
+  },
+  "pairwise_metric_overlap": {
+    "lib/nospec": 8,
+    "lib/dbdrop": 8,
+    "nospec/dbdrop": 244
+  },
+  "finding": "fold0_np is catalogue-listed fold-safe HOLD structures, not organizer NPX; source counts describe available train spectra, not necessarily selected queries"
+}

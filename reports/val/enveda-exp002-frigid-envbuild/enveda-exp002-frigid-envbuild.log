@@ -1,0 +1,134 @@
+[{"stream_name":"stdout","time":0.747604689,"data":"[      0s] FRIGID-STEP 1_restore START\n"}
+,{"stream_name":"stdout","time":0.792540109,"data":"[      0s] $ git clone --recurse-submodules https://github.com/coleygroup/FRIGID /kaggle/tmp/FRIGID\n"}
+,{"stream_name":"stdout","time":6.118635827,"data":"    Submodule path 'ms-pred': checked out 'e446eebb0f83e53ede016c62522ac2dd371801de'\n"}
+,{"stream_name":"stdout","time":6.118673116,"data":"    Cloning into '/kaggle/tmp/FRIGID'...\n"}
+,{"stream_name":"stdout","time":6.118679761,"data":"    Submodule 'ms-pred' (https://github.com/coleygroup/ms-pred.git) registered for path 'ms-pred'\n"}
+,{"stream_name":"stdout","time":6.118685112,"data":"    Cloning into '/kaggle/tmp/FRIGID/ms-pred'...\n"}
+,{"stream_name":"stdout","time":6.118690157,"data":"[      5s] $ git checkout d242a2c06d671e0fb6fbc1a5b31f0e19e24b456d\n"}
+,{"stream_name":"stdout","time":6.407368753,"data":"    Note: switching to 'd242a2c06d671e0fb6fbc1a5b31f0e19e24b456d'.\n"}
+,{"stream_name":"stdout","time":6.407397674,"data":"    \n"}
+,{"stream_name":"stdout","time":6.407403859,"data":"    You are in 'detached HEAD' state. You can look around, make experimental\n"}
+,{"stream_name":"stdout","time":6.407407637,"data":"    changes and commit them, and you can discard any commits you make in this\n"}
+,{"stream_name":"stdout","time":6.407410838,"data":"    state without impacting any branches by switching back to a branch.\n"}
+,{"stream_name":"stdout","time":6.407413941,"data":"    \n"}
+,{"stream_name":"stdout","time":6.407417038,"data":"    If you want to create a new branch to retain commits you create, you may\n"}
+,{"stream_name":"stdout","time":6.407421811,"data":"    do so (now or later) by using -c with the switch command. Example:\n"}
+,{"stream_name":"stdout","time":6.40742665,"data":"    \n"}
+,{"stream_name":"stdout","time":6.407431122,"data":"      git switch -c \u003cnew-branch-name\u003e\n"}
+,{"stream_name":"stdout","time":6.407436432,"data":"    \n"}
+,{"stream_name":"stdout","time":6.407441046,"data":"    Or undo this operation with:\n"}
+,{"stream_name":"stdout","time":6.407445701,"data":"    \n"}
+,{"stream_name":"stdout","time":6.407449953,"data":"      git switch -\n"}
+,{"stream_name":"stdout","time":6.407454228,"data":"    \n"}
+,{"stream_name":"stdout","time":6.407458607,"data":"    Turn off this advice by setting config variable advice.detachedHead to false\n"}
+,{"stream_name":"stdout","time":6.407478617,"data":"    \n"}
+,{"stream_name":"stdout","time":6.407483677,"data":"    HEAD is now at d242a2c Merge pull request #8 from tpinkhassik/bug/fix-formula-loss\n"}
+,{"stream_name":"stdout","time":6.407488714,"data":"[      6s] $ git submodule update --init --recursive\n"}
+,{"stream_name":"stdout","time":6.44803584,"data":"[      6s] $ git rev-parse HEAD\n"}
+,{"stream_name":"stdout","time":6.453470344,"data":"    d242a2c06d671e0fb6fbc1a5b31f0e19e24b456d\n"}
+,{"stream_name":"stdout","time":6.474227378,"data":"[      6s] FRIGID-STEP 1_restore OK {\"bundle\": [\"/kaggle/input/notebooks/rhrhrhrhrh/enveda-exp002-frigid-setup/frigid_bundle\"], \"repo\": \"clone\", \"checkpoints\": \"bundle\", \"ckpt_files\": [\"DLM.ckpt\", \"checkpoints/iceberg/iceberg_canopus_model1.ckpt\", \"checkpoints/iceberg/iceberg_canopus_model2.ckpt\", \"checkpoints/iceberg/iceberg_msg_model1.ckpt\", \"checkpoints/iceberg/iceberg_msg_model2.ckpt\", \"mist_canopus.pt\", \"mist_msg.pt\"]}\n"}
+,{"stream_name":"stdout","time":6.4745074129999995,"data":"[      6s] FRIGID-STEP 2_env START\n"}
+,{"stream_name":"stdout","time":6.474519133,"data":"[      6s] $ /usr/bin/python3 -m pip install -q uv\n"}
+,{"stream_name":"stdout","time":14.253399544,"data":"    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.3/17.3 MB 69.7 MB/s eta 0:00:00\n"}
+,{"stream_name":"stdout","time":14.253455536,"data":"[     14s] $ uv venv /kaggle/tmp/fenv --python 3.10\n"}
+,{"stream_name":"stdout","time":16.115525609,"data":"    warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?\n"}
+,{"stream_name":"stdout","time":16.115556279,"data":"    Downloading cpython-3.10.22-linux-x86_64-gnu (download) (28.0MiB)\n"}
+,{"stream_name":"stdout","time":16.115562771,"data":"     Downloaded cpython-3.10.22-linux-x86_64-gnu (download)\n"}
+,{"stream_name":"stdout","time":16.115568363,"data":"    Using CPython 3.10.22\n"}
+,{"stream_name":"stdout","time":16.115572463,"data":"    Creating virtual environment at: /kaggle/tmp/fenv\n"}
+,{"stream_name":"stdout","time":16.115576704,"data":"    Activate with: source /kaggle/tmp/fenv/bin/activate\n"}
+,{"stream_name":"stdout","time":16.115581271,"data":"[     15s] $ uv pip install --python /kaggle/tmp/fenv/bin/python -r /kaggle/tmp/FRIGID/env/requirements.txt\n"}
+,{"stream_name":"stdout","time":77.365644999,"data":"     + python-dateutil==2.9.0.post0\n"}
+,{"stream_name":"stdout","time":77.365710818,"data":"     + pytorch-lightning==2.6.6\n"}
+,{"stream_name":"stdout","time":77.365717806,"data":"     + pytz==2026.5\n"}
+,{"stream_name":"stdout","time":77.365723662,"data":"     + pyyaml==6.0.3\n"}
+,{"stream_name":"stdout","time":77.365729029,"data":"     + rdkit==2026.9.1\n"}
+,{"stream_name":"stdout","time":77.365734176,"data":"     + rdkit-pypi==2022.9.5\n"}
+,{"stream_name":"stdout","time":77.365739588,"data":"     + regex==2026.9.29\n"}
+,{"stream_name":"stdout","time":77.365745067,"data":"     + requests==2.34.2\n"}
+,{"stream_name":"stdout","time":77.365750182,"data":"     + rich==15.0.0\n"}
+,{"stream_name":"stdout","time":77.365756052,"data":"     + safe-mol==0.1.13\n"}
+,{"stream_name":"stdout","time":77.365761159,"data":"     + safetensors==0.8.0\n"}
+,{"stream_name":"stdout","time":77.365766768,"data":"     + scikit-learn==1.7.2\n"}
+,{"stream_name":"stdout","time":77.365772531,"data":"     + scipy==1.15.3\n"}
+,{"stream_name":"stdout","time":77.36577813,"data":"     + seaborn==0.13.2\n"}
+,{"stream_name":"stdout","time":77.365788189,"data":"     + selfies==2.2.0\n"}
+,{"stream_name":"stdout","time":77.365793418,"data":"     + sentry-sdk==2.72.0\n"}
+,{"stream_name":"stdout","time":77.365798704,"data":"     + setproctitle==1.3.8\n"}
+,{"stream_name":"stdout","time":77.365804108,"data":"     + setuptools==84.0.0\n"}
+,{"stream_name":"stdout","time":77.365809478,"data":"     + shellingham==1.5.4\n"}
+,{"stream_name":"stdout","time":77.365814522,"data":"     + shortuuid==1.0.13\n"}
+,{"stream_name":"stdout","time":77.36581978,"data":"     + six==1.17.0\n"}
+,{"stream_name":"stdout","time":77.365824895,"data":"     + smmap==5.0.3\n"}
+,{"stream_name":"stdout","time":77.365830002,"data":"     + sympy==1.13.1\n"}
+,{"stream_name":"stdout","time":77.365835108,"data":"     + threadpoolctl==3.7.0\n"}
+,{"stream_name":"stdout","time":77.365840334,"data":"     + tokenizers==0.22.2\n"}
+,{"stream_name":"stdout","time":77.365845441,"data":"     + torch==2.6.0\n"}
+,{"stream_name":"stdout","time":77.365850691,"data":"     + torchmetrics==1.9.0\n"}
+,{"stream_name":"stdout","time":77.365857752,"data":"     + tqdm==4.70.1\n"}
+,{"stream_name":"stdout","time":77.365862968,"data":"     + transformers==4.56.2\n"}
+,{"stream_name":"stdout","time":77.365868801,"data":"     + triton==3.2.0\n"}
+,{"stream_name":"stdout","time":77.365888282,"data":"     + typer==0.27.3\n"}
+,{"stream_name":"stdout","time":77.365892937,"data":"     + typing-extensions==4.16.0\n"}
+,{"stream_name":"stdout","time":77.365897342,"data":"     + tzdata==2026.5\n"}
+,{"stream_name":"stdout","time":77.365901581,"data":"     + universal-pathlib==0.2.6\n"}
+,{"stream_name":"stdout","time":77.365906289,"data":"     + urllib3==2.8.0\n"}
+,{"stream_name":"stdout","time":77.365910439,"data":"     + wadler-lindig==0.1.7\n"}
+,{"stream_name":"stdout","time":77.365915454,"data":"     + wandb==0.13.5\n"}
+,{"stream_name":"stdout","time":77.365919689,"data":"     + wrapt==2.5.1\n"}
+,{"stream_name":"stdout","time":77.36596816,"data":"     + xxhash==4.0.1\n"}
+,{"stream_name":"stdout","time":77.365991334,"data":"     + yarl==1.25.1\n"}
+,{"stream_name":"stdout","time":77.36604205,"data":"[     77s] $ uv pip install --python /kaggle/tmp/fenv/bin/python rdkit h5py tqdm\n"}
+,{"stream_name":"stdout","time":78.556566947,"data":"    Using Python 3.10.22 environment at: /kaggle/tmp/fenv\n"}
+,{"stream_name":"stdout","time":78.556596796,"data":"    Resolved 5 packages in 1.08s\n"}
+,{"stream_name":"stdout","time":78.556602444,"data":"    Downloading h5py (4.8MiB)\n"}
+,{"stream_name":"stdout","time":78.556606993,"data":"     Downloaded h5py\n"}
+,{"stream_name":"stdout","time":78.556611194,"data":"    Prepared 1 package in 78ms\n"}
+,{"stream_name":"stdout","time":78.556615623,"data":"    Installed 1 package in 3ms\n"}
+,{"stream_name":"stdout","time":78.556620449,"data":"     + h5py==3.16.0\n"}
+,{"stream_name":"stdout","time":78.556625206,"data":"[     78s] $ uv pip install --python /kaggle/tmp/fenv/bin/python torch_scatter -f https://data.pyg.org/whl/torch-2.6.0+cu124.html\n"}
+,{"stream_name":"stdout","time":79.832518229,"data":"    Using Python 3.10.22 environment at: /kaggle/tmp/fenv\n"}
+,{"stream_name":"stdout","time":79.832546342,"data":"    Resolved 1 package in 907ms\n"}
+,{"stream_name":"stdout","time":79.832552516,"data":"    Downloading torch-scatter (10.2MiB)\n"}
+,{"stream_name":"stdout","time":79.832557714,"data":"     Downloaded torch-scatter\n"}
+,{"stream_name":"stdout","time":79.832562439,"data":"    Prepared 1 package in 165ms\n"}
+,{"stream_name":"stdout","time":79.832566994,"data":"    Installed 1 package in 1ms\n"}
+,{"stream_name":"stdout","time":79.832571628,"data":"     + torch-scatter==2.1.2+pt26cu124\n"}
+,{"stream_name":"stdout","time":79.832576259,"data":"[     79s] $ bash env/patch_ms_pred.sh\n"}
+,{"stream_name":"stdout","time":79.848984988,"data":"    Applied instrument-profile patch on ms-pred@e446eeb.\n"}
+,{"stream_name":"stdout","time":79.849016445,"data":"    Use ICEBERG_INSTRUMENT_PROFILE=msg|canopus before ICEBERG inference.\n"}
+,{"stream_name":"stdout","time":79.849022268,"data":"[     79s] $ uv pip install --python /kaggle/tmp/fenv/bin/python --no-deps -e ./ms-pred\n"}
+,{"stream_name":"stdout","time":91.026893301,"data":"    Using Python 3.10.22 environment at: /kaggle/tmp/fenv\n"}
+,{"stream_name":"stdout","time":91.026930349,"data":"    Resolved 1 package in 4.97s\n"}
+,{"stream_name":"stdout","time":91.026936096,"data":"       Building ms-pred @ file:///kaggle/tmp/FRIGID/ms-pred\n"}
+,{"stream_name":"stdout","time":91.026941052,"data":"          Built ms-pred @ file:///kaggle/tmp/FRIGID/ms-pred\n"}
+,{"stream_name":"stdout","time":91.026945904,"data":"    Prepared 1 package in 6.01s\n"}
+,{"stream_name":"stdout","time":91.026950457,"data":"    Installed 1 package in 0.99ms\n"}
+,{"stream_name":"stdout","time":91.026955039,"data":"     + ms-pred==0.0.1 (from file:///kaggle/tmp/FRIGID/ms-pred)\n"}
+,{"stream_name":"stdout","time":91.026970483,"data":"[     90s] $ uv pip install --python /kaggle/tmp/fenv/bin/python --no-deps -e .\n"}
+,{"stream_name":"stdout","time":92.50376423,"data":"    Using Python 3.10.22 environment at: /kaggle/tmp/fenv\n"}
+,{"stream_name":"stdout","time":92.50380238,"data":"    Resolved 1 package in 971ms\n"}
+,{"stream_name":"stdout","time":92.503808212,"data":"       Building frigid @ file:///kaggle/tmp/FRIGID\n"}
+,{"stream_name":"stdout","time":92.503812965,"data":"          Built frigid @ file:///kaggle/tmp/FRIGID\n"}
+,{"stream_name":"stdout","time":92.503817188,"data":"    Prepared 1 package in 334ms\n"}
+,{"stream_name":"stdout","time":92.503821607,"data":"    Installed 1 package in 0.95ms\n"}
+,{"stream_name":"stdout","time":92.503826072,"data":"     + frigid==0.0.0 (from file:///kaggle/tmp/FRIGID)\n"}
+,{"stream_name":"stdout","time":92.503880704,"data":"[     92s] $ bash env/fix_safe_imports.sh\n"}
+,{"stream_name":"stdout","time":92.510136164,"data":"    Fixed safe package in environment: /kaggle/tmp/fenv\n"}
+,{"stream_name":"stdout","time":92.510157926,"data":"[     92s] $ /kaggle/tmp/fenv/bin/python -c \"import torch, sys, safe, rdkit; print(sys.version.split()[0], torch.__version__, torch.cuda.is_available())\"\n"}
+,{"stream_name":"stdout","time":100.408986782,"data":"    3.10.22 2.6.0+cu124 False\n"}
+,{"stream_name":"stdout","time":100.40904455,"data":"[    100s] $ uv pip freeze --python /kaggle/tmp/fenv/bin/python\n"}
+,{"stream_name":"stdout","time":100.436824324,"data":"    xxhash==4.0.1\n"}
+,{"stream_name":"stdout","time":100.436868244,"data":"    yarl==1.25.1\n"}
+,{"stream_name":"stdout","time":100.436874421,"data":"    Using Python 3.10.22 environment at: /kaggle/tmp/fenv\n"}
+,{"stream_name":"stdout","time":100.438344504,"data":"[    100s] FRIGID-STEP 2_env OK {\"versions\": \"3.10.22 2.6.0+cu124 False\"}\n"}
+,{"stream_name":"stdout","time":100.439188927,"data":"[    100s] FRIGID-STEP 3_pack START\n"}
+,{"stream_name":"stdout","time":148.307584383,"data":"[    148s] FRIGID-STEP 3_pack OK {\"tar_gb\": 6.79, \"roots\": [\"/kaggle/tmp/fenv\", \"/kaggle/tmp/FRIGID\", \"/root/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu\", \"/root/.local/share/uv/python/cpython-3.10.22-linux-x86_64-gnu\"]}\n"}
+,{"stream_name":"stdout","time":148.308107701,"data":"[    148s] FRIGID-ENVBUILD DONE {\"1_restore\": true, \"2_env\": true, \"3_pack\": true}\n"}
+,{"stream_name":"stderr","time":153.482097131,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":153.482139141,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":153.856484758,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":153.856521968,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":155.065194746,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":156.348999764,"data":"[NbConvertApp] Writing 328896 bytes to __results__.html\n"}
+]

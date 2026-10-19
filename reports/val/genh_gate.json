@@ -1,0 +1,68 @@
+{
+ "determinism": {
+  "dbdrop": true,
+  "lib": true,
+  "nospec": true
+ },
+ "D": {
+  "dbdrop": {
+   "truth_base": 128,
+   "truth_gen": 128,
+   "truth_gen_top1": 80,
+   "gen_top1": 91,
+   "gen_top1_wrong": 11
+  },
+  "lib": {
+   "truth_base": 250,
+   "truth_gen": 0,
+   "truth_gen_top1": 0,
+   "gen_top1": 0,
+   "gen_top1_wrong": 0
+  },
+  "nospec": {
+   "truth_base": 249,
+   "truth_gen": 0,
+   "truth_gen_top1": 0,
+   "gen_top1": 1,
+   "gen_top1_wrong": 1
+  }
+ },
+ "verdict": {
+  "dbdrop_truth_gen": 14,
+  "dbdrop_truth_gen_top1": 1,
+  "cost": {
+   "lib": {
+    "gen_top1_wrong": 0,
+    "truth_base": 0
+   },
+   "nospec": {
+    "gen_top1_wrong": -1,
+    "truth_base": 0
+   }
+  },
+  "time_ratio": 2.19,
+  "fp_stats": {
+   "dbdrop": {
+    "queries": 250,
+    "parents": 1343,
+    "products": 7947
+   },
+   "lib": {
+    "queries": 250,
+    "parents": 1341,
+    "products": 7788
+   },
+   "nospec": {
+    "queries": 250,
+    "parents": 1342,
+    "products": 8053
+   }
+  },
+  "determinism": true,
+  "gain": false,
+  "cost_ok": true,
+  "time_ok": true,
+  "pass_": false
+ },
+ "rule": "expA93 pre-registered 16 Oct 2026 (docstring)"
+}

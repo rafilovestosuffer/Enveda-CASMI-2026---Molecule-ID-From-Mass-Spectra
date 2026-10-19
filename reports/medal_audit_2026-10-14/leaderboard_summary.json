@@ -1,0 +1,17 @@
+{
+  "snapshot": "enveda-CASMI26-molecule-id-mass-spectra-publicleaderboard-2026-10-14T16:32:54.csv",
+  "teams": 3294,
+  "gold_rank": 16,
+  "gold_score": 0.454,
+  "silver_rank": 164,
+  "silver_score": 0.441,
+  "bronze_score": 0.441,
+  "at_0440": 300,
+  "own": [
+    {
+      "Rank": "647",
+      "Score": "0.439",
+      "SubmissionCount": "16"
+    }
+  ]
+}

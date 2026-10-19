@@ -1,0 +1,2 @@
+enveda-exp002-c009-mfcb-fuse80-iceonly|1|reports/val/enveda-exp002-c009-mfcb-fuse80-iceonly/submission.csv|exp002 child-009 nursrijan metric-fusion consensus-backfill (0.435 verbatim) + samanyu1808 fuse 80 + ICE-only; stacked public base vs 0.433
+enveda-exp002-c008-samanyu438|1|reports/val/enveda-exp002-c008-samanyu438/submission.csv|exp002 child-008 samanyu1808 iceberg-where-glacier-is-blind verbatim (claimed 0.438); calibration of the c009 pair

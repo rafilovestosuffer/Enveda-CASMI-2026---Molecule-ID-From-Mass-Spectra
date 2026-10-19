@@ -1,0 +1,67 @@
+{
+ "1_restore": {
+  "ok": true,
+  "info": {
+   "bundle": [
+    "/kaggle/input/notebooks/rhrhrhrhrh/enveda-exp002-frigid-setup/frigid_bundle"
+   ],
+   "repo": "clone",
+   "checkpoints": "bundle",
+   "ckpt_files": [
+    "DLM.ckpt",
+    "checkpoints/iceberg/iceberg_canopus_model1.ckpt",
+    "checkpoints/iceberg/iceberg_canopus_model2.ckpt",
+    "checkpoints/iceberg/iceberg_msg_model1.ckpt",
+    "checkpoints/iceberg/iceberg_msg_model2.ckpt",
+    "mist_canopus.pt",
+    "mist_msg.pt"
+   ]
+  }
+ },
+ "2_env": {
+  "ok": true,
+  "info": {
+   "versions": "3.10.22 2.6.0+cu124 True"
+  }
+ },
+ "3_dataset": {
+  "ok": true,
+  "info": {
+   "structures": 60,
+   "spectra_rows": 208,
+   "null_subformula": 0
+  }
+ },
+ "4_bench": {
+  "ok": true,
+  "info": {
+   "rc": 0,
+   "seconds": 2193,
+   "aggregate": {
+    "total_spectra": 57,
+    "elapsed_time_seconds": 2077.395124435425,
+    "spectra_per_second": 0.02743820822988161,
+    "exact_match_top1": 0.0,
+    "exact_match_top10": 0.0,
+    "tanimoto_top1_mean": 0.17273400985358053,
+    "tanimoto_top10_mean": 0.2094324338331557,
+    "mist_tanimoto_mean": 0.22061555714983688,
+    "avg_formula_matches": 2.0350877192982457,
+    "avg_predictions_collected": 10.0,
+    "avg_total_generated": 30.0,
+    "formula_match_success_rate": 0.7192982456140351,
+    "avg_attempts_to_match": 16.484610917537747,
+    "never_matched_rate": 0.2807017543859649,
+    "total_generation_time": 2074.5335941314697,
+    "generation_time_percentage": 99.86225392221748,
+    "total_elapsed_time_seconds": 2077.395124435425,
+    "proposal_source_counts": [
+     [
+      "formula",
+      57
+     ]
+    ]
+   }
+  }
+ }
+}

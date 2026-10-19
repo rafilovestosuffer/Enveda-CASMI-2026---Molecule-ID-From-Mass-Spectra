@@ -1,0 +1,607 @@
+logits for 400 molecules 198s
+worker init start 41
+worker init start 43
+worker init start 45
+worker init start 47
+worker init done 47 s1_off None
+worker init done 45 s1_off None
+worker init done 41 s1_off None
+worker init done 43 s1_off None
+probed m_005e53 19.2 s 1 None
+probed m_00b5aa 19.4 s 1 None
+probed m_01e922 20.4 s 1 None
+probed m_006153 26.3 s 1 None
+probed m_043e86 16.5 s 1 None
+probed m_02d188 24.4 s 1 None
+probed m_0318b5 23.4 s 1 None
+probed m_0259d4 24.8 s 1 None
+probed m_06e13d 12.9 s 1 None
+probed m_050bf1 19.1 s 1 None
+probed m_068354 23.7 s 1 None
+probed m_05b52e 24.3 s 1 None
+probed m_070985 16.3 s 1 None
+probed m_06f339 22.7 s 1 None
+probed m_08d7f1 9.0 s 1 None
+probed m_089267 20.1 s 1 None
+probed m_074e83 21.9 s 1 None
+probed m_0af51a 15.4 s 1 None
+probed m_0a8bf5 23.1 s 1 None
+probed m_0cc9ea 15.5 s 1 None
+probed m_0c4e10 22.5 s 1 None
+probed m_0d2197 14.3 s 1 None
+probed m_0d3550 17.5 s 1 None
+probed m_0d08be 22.6 s 1 None
+probed m_0d463f 18.4 s 1 None
+  pubchem 25/400 328s
+probed m_0f05e7 14.7 s 1 None
+probed m_0ee46b 21.8 s 1 None
+probed m_0ea8a3 27.9 s 1 None
+probed m_0fe9d9 16.9 s 1 None
+probed m_12945e 20.1 s 1 None
+probed m_108fdb 28.1 s 1 None
+probed m_13152b 24.8 s 1 None
+probed m_134d4a 24.2 s 1 None
+probed m_153108 11.6 s 1 None
+probed m_145679 19.8 s 1 None
+probed m_15dab4 22.7 s 1 None
+probed m_156305 29.0 s 1 None
+probed m_163bfd 20.0 s 1 None
+probed m_163da0 22.7 s 1 None
+probed m_1700bc 19.7 s 1 None
+probed m_1712db 19.2 s 1 None
+probed m_1777b7 22.9 s 1 None
+probed m_1a0749 11.5 s 1 None
+probed m_1813a1 24.8 s 1 None
+probed m_18f297 20.0 s 1 None
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py", line 293 in raw_fingerprint
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "/usr/lib/python3.13/multiprocessing/context.py", line 288 in _Popen
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 121 in start
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 329 in _repopulate_pool_static
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 306 in _repopulate_pool
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 215 in __init__
+  File "/usr/lib/python3.13/multiprocessing/context.py", line 119 in Pool
+  File "/kaggle/working/pc_runner.py", line 73 in <module>
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py", line 295 in raw_fingerprint
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py", line 293 in raw_fingerprint
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py", line 293 in raw_fingerprint
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+probed m_1a8b29 22.2 s 1 None
+probed m_1b1573 20.2 s 1 None
+probed m_1b27e6 20.3 s 1 None
+probed m_1beae5 21.5 s 1 None
+probed m_1de28b 16.9 s 1 None
+  pubchem 50/400 466s
+probed m_1f86e6 14.7 s 1 None
+probed m_1d7bdd 27.1 s 1 None
+probed m_214040 6.2 s 1 None
+probed m_20b8f2 21.4 s 1 None
+probed m_20c386 20.0 s 1 None
+probed m_21cd44 19.1 s 1 None
+probed m_217b19 21.8 s 1 None
+probed m_2363c0 24.8 s 1 None
+probed m_23ff71 17.3 s 1 None
+probed m_254f59 22.1 s 1 None
+probed m_25a38e 22.0 s 1 None
+probed m_25cfa1 21.1 s 1 None
+probed m_26bf54 19.7 s 1 None
+probed m_273696 19.7 s 1 None
+probed m_27df2d 23.9 s 1 None
+probed m_2a0e17 20.2 s 1 None
+probed m_293ec0 24.0 s 1 None
+probed m_2aa8ea 25.4 s 1 None
+probed m_2b524a 18.8 s 1 None
+probed m_2ac2ed 25.8 s 1 None
+probed m_2b7513 20.5 s 1 None
+probed m_2c2340 5.0 s 1 None
+probed m_2efd6f 15.2 s 1 None
+probed m_2c1f87 24.5 s 1 None
+probed m_2d1eba 18.9 s 1 None
+  pubchem 75/400 583s
+probed m_2e265c 22.5 s 1 None
+probed m_2f9ab1 16.0 s 1 None
+probed m_30024e 17.9 s 1 None
+probed m_2f1128 21.6 s 1 None
+probed m_328338 16.3 s 1 None
+probed m_31ebaa 28.6 s 1 None
+probed m_347e26 20.2 s 1 None
+probed m_34c00a 20.0 s 1 None
+probed m_36d3ce 18.4 s 1 None
+probed m_34c315 26.4 s 1 None
+probed m_370436 21.9 s 1 None
+probed m_3883ef 21.5 s 1 None
+probed m_3a5731 22.8 s 1 None
+probed m_38941f 30.4 s 1 None
+probed m_3ae355 21.7 s 1 None
+probed m_3aa487 27.5 s 1 None
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py", line 295 in raw_fingerprint
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "/usr/lib/python3.13/multiprocessing/context.py", line 288 in _Popen
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 121 in start
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 329 in _repopulate_pool_static
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 306 in _repopulate_pool
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 215 in __init__
+  File "/usr/lib/python3.13/multiprocessing/context.py", line 119 in Pool
+  File "/kaggle/working/pc_runner.py", line 73 in <module>
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py", line 293 in raw_fingerprint
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py", line 293 in raw_fingerprint
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py", line 293 in raw_fingerprint
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+probed m_3ba5ce 20.3 s 1 None
+probed m_3aecdc 22.5 s 1 None
+probed m_3d62dd 18.1 s 1 None
+probed m_3ce578 25.5 s 1 None
+probed m_3dc915 16.6 s 1 None
+probed m_3db789 22.4 s 1 None
+probed m_3f6bab 19.4 s 1 None
+probed m_3f8028 18.9 s 1 None
+probed m_402004 18.1 s 1 None
+  pubchem 100/400 726s
+probed m_3ff7be 22.8 s 1 None
+probed m_417c79 23.9 s 1 None
+probed m_436c77 7.2 s 1 None
+probed m_43683b 22.9 s 1 None
+probed m_436a8d 22.2 s 1 None
+probed m_444a56 18.6 s 1 None
+probed m_43e809 23.3 s 1 None
+probed m_44cb82 24.5 s 1 None
+probed m_451ad6 13.1 s 1 None
+probed m_466863 19.9 s 1 None
+probed m_45d613 23.3 s 1 None
+probed m_4690d3 19.9 s 1 None
+probed m_471696 23.6 s 1 None
+probed m_47617a 12.5 s 1 None
+probed m_478c2e 21.0 s 1 None
+probed m_47ae67 19.0 s 1 None
+probed m_48bfe1 20.3 s 1 None
+probed m_47e099 28.6 s 1 None
+probed m_4b55af 21.2 s 1 None
+probed m_4b86b5 23.1 s 1 None
+probed m_4bb17c 22.6 s 1 None
+probed m_4bc064 19.0 s 1 None
+probed m_4fb975 22.7 s 1 None
+probed m_517c87 26.7 s 1 None
+probed m_53dfe2 19.5 s 1 None
+  pubchem 125/400 850s
+probed m_55fde0 23.6 s 1 None
+probed m_5667e2 21.1 s 1 None
+probed m_568a04 21.1 s 1 None
+probed m_56bcbe 20.4 s 1 None
+probed m_572a36 26.3 s 1 None
+probed m_57bec0 28.5 s 1 None
+probed m_57f31b 23.6 s 1 None
+probed m_59b1bd 23.0 s 1 None
+probed m_59bced 18.0 s 1 None
+probed m_5c710b 20.9 s 1 None
+probed m_5ae66f 26.2 s 1 None
+probed m_5bfac3 25.7 s 1 None
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/working/probe_core2.py", line 286 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "/usr/lib/python3.13/multiprocessing/context.py", line 288 in _Popen
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 121 in start
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 329 in _repopulate_pool_static
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 306 in _repopulate_pool
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 215 in __init__
+  File "/usr/lib/python3.13/multiprocessing/context.py", line 119 in Pool
+  File "/kaggle/working/pc_runner.py", line 73 in <module>
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/working/probe_core2.py", line 286 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/working/probe_core2.py", line 286 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+probed m_5c8d41 20.5 s 1 None
+probed m_5da1ef 23.8 s 1 None
+probed m_5dda21 23.0 s 1 None
+probed m_5fef1c 22.7 s 1 None
+probed m_6007c7 26.9 s 1 None
+probed m_60e7b1 21.1 s 1 None
+probed m_6105c1 22.2 s 1 None
+probed m_610a9f 25.1 s 1 None
+probed m_612431 18.5 s 1 None
+probed m_62973b 16.5 s 1 None
+probed m_62dd85 20.2 s 1 None
+probed m_637284 23.1 s 1 None
+probed m_64030c 25.0 s 1 None
+  pubchem 150/400 991s
+probed m_64306c 27.5 s 1 None
+probed m_6b66aa 12.7 s 1 None
+probed m_6817b1 19.7 s 1 None
+probed m_65a7ff 37.8 s 1 None
+probed m_6d3dc0 22.6 s 1 None
+probed m_6d224e 23.2 s 1 None
+probed m_6d9287 19.1 s 1 None
+probed m_6e1c94 25.5 s 1 None
+probed m_6f127a 25.1 s 1 None
+probed m_6f3a5c 27.2 s 1 None
+probed m_6ebcf9 28.9 s 1 None
+probed m_6f414f 21.7 s 1 None
+probed m_70464b 15.9 s 1 None
+probed m_70fe91 19.0 s 1 None
+probed m_6f45e5 23.5 s 1 None
+probed m_7108be 16.7 s 1 None
+probed m_70ff2a 26.1 s 1 None
+probed m_741f2c 17.5 s 1 None
+probed m_7125ae 18.6 s 1 None
+probed m_75100f 27.3 s 1 None
+probed m_762dcf 23.1 s 1 None
+probed m_75dece 26.0 s 1 None
+probed m_76b47b 28.8 s 1 None
+probed m_773a95 16.2 s 1 None
+probed m_76ffc5 18.4 s 1 None
+  pubchem 175/400 1133s
+probed m_77b2b0 27.3 s 1 None
+probed m_7874d0 26.5 s 1 None
+probed m_78c402 17.6 s 1 None
+probed m_78cd05 18.8 s 1 None
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py", line 295 in raw_fingerprint
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "/usr/lib/python3.13/multiprocessing/context.py", line 288 in _Popen
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 121 in start
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 329 in _repopulate_pool_static
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 306 in _repopulate_pool
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 215 in __init__
+  File "/usr/lib/python3.13/multiprocessing/context.py", line 119 in Pool
+  File "/kaggle/working/pc_runner.py", line 73 in <module>
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py", line 293 in raw_fingerprint
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py", line 295 in raw_fingerprint
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py", line 290 in raw_fingerprint
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+probed m_79cf07 21.9 s 1 None
+probed m_7d4c58 18.6 s 1 None
+probed m_7b993b 23.6 s 1 None
+probed m_7e912f 24.8 s 1 None
+probed m_7ee70f 17.1 s 1 None
+probed m_80401f 18.0 s 1 None
+probed m_8071e1 19.4 s 1 None
+probed m_808712 20.8 s 1 None
+probed m_82f2e2 21.6 s 1 None
+probed m_8114e3 26.6 s 1 None
+probed m_80b537 28.2 s 1 None
+probed m_83ac87 19.4 s 1 None
+probed m_847112 15.6 s 1 None
+probed m_83fdb3 18.5 s 1 None
+probed m_875d74 19.2 s 1 None
+probed m_83e861 25.8 s 1 None
+probed m_88505f 19.0 s 1 None
+probed m_88a263 20.2 s 1 None
+probed m_89a6f2 23.3 s 1 None
+probed m_895051 28.9 s 1 None
+probed m_89b9d2 20.3 s 1 None
+  pubchem 200/400 1268s
+probed m_8b6b8e 20.3 s 1 None
+probed m_8bb047 20.9 s 1 None
+probed m_8c72d4 27.5 s 1 None
+probed m_8d19fa 25.6 s 1 None
+probed m_8d374f 25.4 s 1 None
+probed m_8db7e3 5.0 s 1 None
+probed m_8d75c7 15.3 s 1 None
+probed m_8e45f7 17.9 s 1 None
+probed m_9068e1 15.8 s 1 None
+probed m_907412 16.8 s 1 None
+probed m_8eaf01 17.9 s 1 None
+probed m_91512a 19.2 s 1 None
+probed m_921c43 21.7 s 1 None
+probed m_90baa7 27.6 s 1 None
+probed m_916daf 29.2 s 1 None
+probed m_930a3b 18.9 s 1 None
+probed m_935b22 17.7 s 1 None
+probed m_93b6a1 18.1 s 1 None
+probed m_94a765 20.1 s 1 None
+probed m_95e8da 18.5 s 1 None
+probed m_966da0 16.5 s 1 None
+probed m_97693a 26.0 s 1 None
+probed m_987cff 18.3 s 1 None
+probed m_97cca9 26.1 s 1 None
+probed m_982aac 25.3 s 1 None
+  pubchem 225/400 1395s
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py", line 293 in raw_fingerprint
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "/usr/lib/python3.13/multiprocessing/context.py", line 288 in _Popen
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 121 in start
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 329 in _repopulate_pool_static
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 306 in _repopulate_pool
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 215 in __init__
+  File "/usr/lib/python3.13/multiprocessing/context.py", line 119 in Pool
+  File "/kaggle/working/pc_runner.py", line 73 in <module>
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py", line 295 in raw_fingerprint
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py", line 295 in raw_fingerprint
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+Timeout (0:04:00)!
+Thread 0x0000790b1346c080 (most recent call first):
+  File "/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code/casmi/chem.py", line 293 in raw_fingerprint
+  File "/kaggle/working/probe_core2.py", line 304 in probe_one_s1
+  File "/kaggle/working/probe_core2.py", line 386 in probe_one
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 125 in worker
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313 in _bootstrap
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 84 in _launch
+  File "/usr/lib/python3.13/multiprocessing/popen_fork.py", line 20 in __init__
+  File "__init__", line ??? in __init__
+  <invalid frame>
+probed m_997dbc 10.5 s 1 None
+probed m_99e777 18.9 s 1 None
+probed m_9910fd 27.0 s 1 None
+probed m_9b41d0 16.7 s 1 None
+probed m_9b8030 21.8 s 1 None
+probed m_9c4788 18.7 s 1 None
+probed m_9dc5c4 24.0 s 1 None
+probed m_9b95d4 29.2 s 1 None
+probed m_9f1fb6 12.4 s 1 None
+probed m_9e99f7 26.6 s 1 None
+probed m_9fcc62 20.5 s 1 None
+probed m_a0edff 21.2 s 1 None
+probed m_a06450 25.0 s 1 None
+probed m_a12514 24.7 s 1 None
+probed m_a3c949 19.5 s 1 None
+probed m_a5509a 21.9 s 1 None
+probed m_a5bb0e 25.6 s 1 None
+probed m_a87b11 22.0 s 1 None
+Process ForkPoolWorker-4:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/multiprocessing/connection.py", line 205, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/connection.py", line 432, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/connection.py", line 389, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/multiprocessing/connection.py", line 205, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/connection.py", line 432, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/connection.py", line 389, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+probed m_a5d8e5 25.7 s 1 None
+Process ForkPoolWorker-1:
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/multiprocessing/connection.py", line 205, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/connection.py", line 432, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/connection.py", line 389, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.13/multiprocessing/connection.py", line 205, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/connection.py", line 432, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/multiprocessing/connection.py", line 389, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe

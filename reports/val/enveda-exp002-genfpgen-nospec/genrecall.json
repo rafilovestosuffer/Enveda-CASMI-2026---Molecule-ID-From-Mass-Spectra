@@ -1,0 +1,120 @@
+{
+ "mask": "nospec",
+ "configs": {
+  "B_parents12": {
+   "gen_n_analog": 12,
+   "gen_min_sim": 0.25,
+   "gen_max_total": 300
+  },
+  "F_B_fp6": {
+   "gen_n_analog": 12,
+   "gen_min_sim": 0.25,
+   "gen_max_total": 300,
+   "fp_k": 6,
+   "fp_max_total": 150
+  },
+  "G_B_fp12": {
+   "gen_n_analog": 12,
+   "gen_min_sim": 0.25,
+   "gen_max_total": 300,
+   "fp_k": 12,
+   "fp_max_total": 300
+  }
+ },
+ "results": [
+  {
+   "cfg": "A_production",
+   "seconds": 0,
+   "molecules": 250,
+   "gen_any": 150,
+   "truth_base": 249,
+   "truth_gen": 0,
+   "truth_gen_top1": 0,
+   "gen_top1": 1,
+   "gen_top1_wrong": 1,
+   "rank_hist": {
+    "1": 236,
+    "2": 9,
+    "3": 4
+   },
+   "gen_n_mean": 10.9
+  },
+  {
+   "cfg": "B_parents12",
+   "seconds": 2563,
+   "molecules": 250,
+   "gen_any": 171,
+   "truth_base": 250,
+   "truth_gen": 0,
+   "truth_gen_top1": 0,
+   "gen_top1": 1,
+   "gen_top1_wrong": 1,
+   "rank_hist": {
+    "1": 236,
+    "2": 10,
+    "26": 1,
+    "5": 1,
+    "4": 1,
+    "3": 1
+   },
+   "gen_n_mean": 13.84,
+   "fp_k": 0,
+   "fp_stats": {
+    "queries": 0,
+    "parents": 0,
+    "products": 0
+   }
+  },
+  {
+   "cfg": "F_B_fp6",
+   "seconds": 4094,
+   "molecules": 250,
+   "gen_any": 228,
+   "truth_base": 250,
+   "truth_gen": 0,
+   "truth_gen_top1": 0,
+   "gen_top1": 0,
+   "gen_top1_wrong": 0,
+   "rank_hist": {
+    "1": 238,
+    "2": 9,
+    "26": 1,
+    "5": 1,
+    "4": 1
+   },
+   "gen_n_mean": 21.77,
+   "fp_k": 6,
+   "fp_stats": {
+    "queries": 250,
+    "parents": 1395,
+    "products": 8776
+   }
+  },
+  {
+   "cfg": "G_B_fp12",
+   "seconds": 4940,
+   "molecules": 250,
+   "gen_any": 241,
+   "truth_base": 250,
+   "truth_gen": 0,
+   "truth_gen_top1": 0,
+   "gen_top1": 0,
+   "gen_top1_wrong": 0,
+   "rank_hist": {
+    "1": 238,
+    "2": 7,
+    "26": 1,
+    "3": 2,
+    "7": 1,
+    "5": 1
+   },
+   "gen_n_mean": 24.76,
+   "fp_k": 12,
+   "fp_stats": {
+    "queries": 250,
+    "parents": 2831,
+    "products": 17084
+   }
+  }
+ ]
+}

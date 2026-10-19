@@ -1,0 +1,235 @@
+{
+  "enveda-exp002-npx-lib": {
+    "molecules": 10,
+    "smoke": true,
+    "channels": {
+      "base": {
+        "recall": 1.0,
+        "top1": 1.0,
+        "mrr25": 1.0
+      },
+      "engine2": {
+        "recall": 1.0,
+        "top1": 1.0,
+        "mrr25": 1.0
+      },
+      "pubchem": {
+        "recall": 0.0,
+        "top1": 0.0,
+        "mrr25": 0.0
+      },
+      "dreams": {
+        "recall": 0.0,
+        "top1": 0.0,
+        "mrr25": 0.0
+      },
+      "final": {
+        "recall": 1.0,
+        "top1": 1.0,
+        "mrr25": 1.0
+      }
+    },
+    "missing_from_all_channels": 0,
+    "available_but_lost_from_final25": 0,
+    "available_but_not_rank1": 0,
+    "pubchem_only_truths": 0,
+    "pubchem_only_lost_from_final25": 0,
+    "oracle_union_mrr_ceiling": 1.0,
+    "oracle_ranking_headroom": 0.0,
+    "merge": {
+      "untouched": 1,
+      "gentle": 9,
+      "aggressive": 0,
+      "no_pc": 0,
+      "promoted": 0
+    },
+    "qualification": "Oracle diagnosis only, uses labels. No deployable gain measured."
+  },
+  "enveda-exp002-npx-nospec": {
+    "molecules": 10,
+    "smoke": true,
+    "channels": {
+      "base": {
+        "recall": 1.0,
+        "top1": 1.0,
+        "mrr25": 1.0
+      },
+      "engine2": {
+        "recall": 0.0,
+        "top1": 0.0,
+        "mrr25": 0.0
+      },
+      "pubchem": {
+        "recall": 0.0,
+        "top1": 0.0,
+        "mrr25": 0.0
+      },
+      "dreams": {
+        "recall": 0.0,
+        "top1": 0.0,
+        "mrr25": 0.0
+      },
+      "final": {
+        "recall": 1.0,
+        "top1": 0.4,
+        "mrr25": 0.6833333333333333
+      }
+    },
+    "missing_from_all_channels": 0,
+    "available_but_lost_from_final25": 0,
+    "available_but_not_rank1": 6,
+    "pubchem_only_truths": 0,
+    "pubchem_only_lost_from_final25": 0,
+    "oracle_union_mrr_ceiling": 1.0,
+    "oracle_ranking_headroom": 0.31666666666666665,
+    "merge": {
+      "untouched": 0,
+      "gentle": 10,
+      "aggressive": 0,
+      "no_pc": 0,
+      "promoted": 0
+    },
+    "qualification": "Oracle diagnosis only, uses labels. No deployable gain measured."
+  },
+  "old_lib": {
+    "molecules": 241,
+    "smoke": null,
+    "channels": {
+      "base": {
+        "recall": 0.9004149377593361,
+        "top1": 0.7427385892116183,
+        "mrr25": 0.7959899749373432
+      },
+      "engine2": {
+        "recall": 0.8962655601659751,
+        "top1": 0.7261410788381742,
+        "mrr25": 0.7775263164682252
+      },
+      "pubchem": {
+        "recall": 0.0,
+        "top1": 0.0,
+        "mrr25": 0.0
+      },
+      "dreams": {
+        "recall": 0.0,
+        "top1": 0.0,
+        "mrr25": 0.0
+      },
+      "final": {
+        "recall": 0.9004149377593361,
+        "top1": 0.7593360995850622,
+        "mrr25": 0.811943170327354
+      }
+    },
+    "missing_from_all_channels": 24,
+    "available_but_lost_from_final25": 0,
+    "available_but_not_rank1": 34,
+    "pubchem_only_truths": 0,
+    "pubchem_only_lost_from_final25": 0,
+    "oracle_union_mrr_ceiling": 0.9004149377593361,
+    "oracle_ranking_headroom": 0.08847176743198215,
+    "merge": {
+      "untouched": 145,
+      "gentle": 80,
+      "aggressive": 0,
+      "no_pc": 16,
+      "promoted": 0
+    },
+    "qualification": "Oracle diagnosis only, uses labels. No deployable gain measured.",
+    "limitation": "Old unpaired HOLD caches; upstream settings differ from production. Not NPX."
+  },
+  "old_nospec": {
+    "molecules": 244,
+    "smoke": null,
+    "channels": {
+      "base": {
+        "recall": 0.9139344262295082,
+        "top1": 0.75,
+        "mrr25": 0.813057093180044
+      },
+      "engine2": {
+        "recall": 0.02459016393442623,
+        "top1": 0.0,
+        "mrr25": 0.002965020132297958
+      },
+      "pubchem": {
+        "recall": 0.0,
+        "top1": 0.0,
+        "mrr25": 0.0
+      },
+      "dreams": {
+        "recall": 0.0,
+        "top1": 0.0,
+        "mrr25": 0.0
+      },
+      "final": {
+        "recall": 0.9016393442622951,
+        "top1": 0.38524590163934425,
+        "mrr25": 0.5727288226190679
+      }
+    },
+    "missing_from_all_channels": 21,
+    "available_but_lost_from_final25": 3,
+    "available_but_not_rank1": 129,
+    "pubchem_only_truths": 0,
+    "pubchem_only_lost_from_final25": 0,
+    "oracle_union_mrr_ceiling": 0.9139344262295082,
+    "oracle_ranking_headroom": 0.3412056036104403,
+    "merge": {
+      "untouched": 29,
+      "gentle": 200,
+      "aggressive": 0,
+      "no_pc": 15,
+      "promoted": 0
+    },
+    "qualification": "Oracle diagnosis only, uses labels. No deployable gain measured.",
+    "limitation": "Old unpaired HOLD caches; upstream settings differ from production. Not NPX."
+  },
+  "old_dbdrop": {
+    "molecules": 244,
+    "smoke": null,
+    "channels": {
+      "base": {
+        "recall": 0.0,
+        "top1": 0.0,
+        "mrr25": 0.0
+      },
+      "engine2": {
+        "recall": 0.0,
+        "top1": 0.0,
+        "mrr25": 0.0
+      },
+      "pubchem": {
+        "recall": 0.5204918032786885,
+        "top1": 0.25,
+        "mrr25": 0.3305782555655672
+      },
+      "dreams": {
+        "recall": 0.0,
+        "top1": 0.0,
+        "mrr25": 0.0
+      },
+      "final": {
+        "recall": 0.4098360655737705,
+        "top1": 0.01639344262295082,
+        "mrr25": 0.10638948135255384
+      }
+    },
+    "missing_from_all_channels": 117,
+    "available_but_lost_from_final25": 27,
+    "available_but_not_rank1": 123,
+    "pubchem_only_truths": 127,
+    "pubchem_only_lost_from_final25": 27,
+    "oracle_union_mrr_ceiling": 0.5204918032786885,
+    "oracle_ranking_headroom": 0.41410232192613466,
+    "merge": {
+      "untouched": 29,
+      "gentle": 199,
+      "aggressive": 1,
+      "no_pc": 15,
+      "promoted": 1
+    },
+    "qualification": "Oracle diagnosis only, uses labels. No deployable gain measured.",
+    "limitation": "Old unpaired HOLD caches; upstream settings differ from production. Not NPX."
+  }
+}

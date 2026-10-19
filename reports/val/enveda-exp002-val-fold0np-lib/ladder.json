@@ -1,0 +1,143 @@
+{
+ "mode": "stages",
+ "mix": {},
+ "variants": [
+  {
+   "name": "kernel with forward models",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  },
+  {
+   "name": "same alpha 0.4",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.4
+   }
+  },
+  {
+   "name": "same alpha 0.2",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.2
+   }
+  },
+  {
+   "name": "same with fusion off",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.0
+   }
+  },
+  {
+   "name": "same with ICE weight 0",
+   "cfg": {
+    "POP_MU": 0.25,
+    "FRAG_LAM": 0.5,
+    "FRAG_MODE": "gap",
+    "ICE_LAM": 0.0,
+    "POST_ICE_LAM": 0.0,
+    "ICE_LAM_LIB": 0.0,
+    "GL_LAM_LIB": 0.0,
+    "FUSE_ALPHA": 0.6
+   }
+  }
+ ],
+ "rows": [
+  {
+   "variant": "kernel with forward models",
+   "all": {
+    "mrr25": 0.8136,
+    "top1": 0.7676,
+    "delta": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "same alpha 0.4",
+   "all": {
+    "mrr25": 0.8046,
+    "top1": 0.751,
+    "delta": -0.009,
+    "ci": [
+     -0.018,
+     -0.0021
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "same alpha 0.2",
+   "all": {
+    "mrr25": 0.796,
+    "top1": 0.7386,
+    "delta": -0.0176,
+    "ci": [
+     -0.0328,
+     -0.0042
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "same with fusion off",
+   "all": {
+    "mrr25": 0.7812,
+    "top1": 0.7178,
+    "delta": -0.0323,
+    "ci": [
+     -0.0512,
+     -0.0152
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  },
+  {
+   "variant": "same with ICE weight 0",
+   "all": {
+    "mrr25": 0.8129,
+    "top1": 0.7593,
+    "delta": -0.0006,
+    "ci": [
+     -0.0102,
+     0.008
+    ],
+    "n": 241
+   },
+   "mix": 0.0
+  }
+ ],
+ "decision": {
+  "action": "hold",
+  "reason": "no variant beats the reference with a CI above 0",
+  "kernel": null,
+  "variant": "kernel with forward models",
+  "mask": "all",
+  "mrr25": 0.8136
+ }
+}
