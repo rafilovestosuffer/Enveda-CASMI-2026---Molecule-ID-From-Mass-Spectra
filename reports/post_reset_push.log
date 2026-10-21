@@ -420,3 +420,7 @@ rhrhrhrhrh/enveda-exp002-probe-lean-gensub-df12
 rhrhrhrhrh/enveda-exp002-c053-c028-pcl
 enveda-exp002-probe-pcdemote-c027-top1
 rhrhrhrhrh/enveda-exp002-probe-pcdis-c027-top1
+2026-10-21T20:08:13Z pcwin_r2b: r2b selected checkpoint dfp_v2_r2b_s18000.pt
+2026-10-21T20:08:14Z relaunched after_submit_1022 / c059b_after_reset / pcwin_after_r2b after the 21 Oct ~14:05 UTC laptop restart (Claude Code)
+built kernels/enveda-exp002-dfp-pcwin-r2b enveda_exp002_dfp_pcwin_r2b.py 57373 bytes; 1 phases
+2026-10-21T20:08:40Z pcwin_r2b: pcwin-r2b pushed

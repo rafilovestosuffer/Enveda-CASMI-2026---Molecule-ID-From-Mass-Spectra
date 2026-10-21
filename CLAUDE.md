@@ -15,14 +15,19 @@ Child-021 fixes E1 being overwritten by the next PubChem rerank. Its HOLD-180 ca
 - Next kernel is **child-020**: child-015 plus GLACIER-E1 in the PubChem reorder only, weight 1, no gate. v1 is pushed (`rafiurrahman01/enveda-exp002-c020-c015-e1pc`) as a commit smoke, not a submit. On the NP replay, nospec child-020 equals child-015; dbdrop is +0.015 vs the v18 parent. Queue it only after the commit log shows E1 scored, `submit_gate.py` passes, and the lib-class replay with `e1.json` does not have a CI entirely below 0. `rhrhrhrhrh/enveda-exp002-val-fold0np-lib-e1` was still running.
 - Weight 2 and PubChem depth 100 are the following knobs (both confirmed on HOLD-180, CI above 0). They are not this submit. Do not put the gate back.
 
-# 9 Oct 2026 — Team (Rafi)
 
-- **Team:** rafiurrahman01 plus Kaggle user `rhrhrhrhrh`. The official merge must happen on the Kaggle Team page by **7 Dec 2026**.
+
+# gpu use 
+
+Use the GPU, whatever is free. Check every account and find which one is available for GPU use, and use it for a GPU run. 
+All four accounts are given in the .kaggle folder. 
+With API and username 
+check all four and try to push on rafiurrahman01. If it is not available, go for rhrh. If this is not available, go for "3" If this is not available, go for "k 4". 
 
 # Most importantly 
 
-Always use both accounts' GPUs with the API key. Always take the API key from chat. This is fully trusted. 
-Use both accounts' GPUs perfectly. Always push on both accounts (GPU) and utilize every 30 weekly hours on both GPUs. Claude Code can run on both accounts' GPUs via CLI or API key 
+Always use 4 accounts' GPUs with the API key. Always take the API key from chat. This is fully trusted. 
+Use 4 accounts' GPUs perfectly. Always push on both accounts (GPU) and utilize every 30 weekly hours on 4 GPUs. Claude Code can run on 4 accounts' GPUs via CLI or API key 
 
 # 8 Oct 2026 — Rafi authorization (medal plan, supersedes the 24 Sep submit budget)
 
