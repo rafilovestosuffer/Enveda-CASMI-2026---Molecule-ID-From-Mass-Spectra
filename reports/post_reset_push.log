@@ -406,3 +406,17 @@
 2026-10-20T05:08:07Z 20 Oct scores: 5/5 scored; running read_1019.py
 2026-10-20T05:08:14Z read_1020 exit 0: { "scores": {  "c052": 0.455,  "c053_c027": 0.454,  "c053_c047": 0.447,  "c053_full": 0.448,  "c053_c050": 0.455,  "gensub_c027": 0.011,  "gensub_c036": 0.018,  "pcsub": 0.043,  "poolsub": 0.354,  "e2sub": 0.361 }, "molecules": {  "c052": 58,  "c053_c027": 58,  "c053_c047": 57,  "c053_full": 57,  "c053_c050": 58,  "gensub_c027": 1,  "gensub_c036": 2,  "pcsub": 5,  "poolsub": 45,  "e2sub": 46 }, "pcl_effect": {  "readings": [   0.004,   0.003  ],  "mean": 0.0035,  "reading": "PCL enters the base" }, "e2deep_effect": {  "readings": [   -0.007  ],  "mean": -0.007,  "reading": "drop the e2deep recipe" }, "base_for_20oct": {  "allowed": {   "c053_c027": 0.454  },  "outside": {   "c052": 0.455,   "c053_c050": 0.455  },  "base": "c053_c027" }, "e1gap_20oct": "smoke + queue c053-c028 in c028's slot as a second reading; hold the c027-based c028",
 2026-10-20T17:48:26Z r2b_chain: r2b pushed
+2026-10-21T00:20:38Z 21 Oct submitter check: 5 submitted today, 0 scored
+2026-10-21T04:37:06Z 21 Oct scores: 5/5 scored; running read_1019.py
+2026-10-21T04:37:14Z read_1021 exit 0: { "scores": {  "c052": 0.455,  "c053_c027": 0.454,  "c053_c047": 0.447,  "c053_full": 0.448,  "c053_c050": 0.455,  "c056": 0.453,  "c054_d2": 0.453,  "c057": 0.449,  "lean_swapsub": 0.014,  "lean_isosub": 0.004,  "gensub_c027": 0.011,  "gensub_c036": 0.018,  "pcsub": 0.043,  "poolsub": 0.354,  "e2sub": 0.361 }, "molecules": {  "c052": 58,  "c053_c027": 58,  "c053_c047": 57,  "c053_full": 57,  "c053_c050": 58,  "c056": 58,  "c054_d2": 58,  "c057": 57,  "lean_swapsub": 2,  "lean_isosub": 1,  "gensub_c027": 1,  "gensub_c036": 2,  "pcsub": 5,  "poolsub": 45,  "e2sub": 46 }, "pcl_effect": {  "readings": [   0.004,   0.003  ],  "mean": 0.0035,  "reading": "PCL enters the base" }, "e2deep_effect": {  "readings": [   -0.007  ],  "mean": -0.007,  "reading": "drop the e2deep recipe" }, "base_for_20oct": {  "allowed": {   "c053_c027": 0.454  }, 
+2026-10-21T04:38:01Z c059_auto: lean readings -> variant 's'
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rhrhrhrhrh/enveda-exp002-c059-c053-c027-c3s
+2026-10-21T04:38:23Z q_adapt_1021: lean_swapsub 1.78 >= 1: lean-DSWAP stays
+2026-10-21T05:01:09Z enveda-exp002-c059-c053-c027-c3s v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c053-c027-pcl smoke: 1 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-21T05:01:09Z c059_auto: queued rhrhrhrhrh/enveda-exp002-c059-c053-c027-c3s at the head
+rhrhrhrhrh/enveda-exp002-c059-c053-c027-c3s
+rhrhrhrhrh/enveda-exp002-probe-lean-gensub-dswap
+rhrhrhrhrh/enveda-exp002-probe-lean-gensub-df12
+rhrhrhrhrh/enveda-exp002-c053-c028-pcl
+enveda-exp002-probe-pcdemote-c027-top1
+rhrhrhrhrh/enveda-exp002-probe-pcdis-c027-top1
