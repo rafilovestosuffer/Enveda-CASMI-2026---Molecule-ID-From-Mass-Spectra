@@ -21,8 +21,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 BASE = sys.argv[1] if len(sys.argv) > 1 else "a"
 RANK = int(sys.argv[2]) if len(sys.argv) > 2 else 2
-assert BASE in ("a", "b") and RANK in (2, 3)
-SRC_DIR = ROOT / f"EXP/EXP002/kernels/c060{BASE}_gluzdov_v18"
+assert BASE in ("a", "b", "62a") and RANK in (2, 3)
+BLABEL = "62a" if BASE == "62a" else "60" + BASE
+SRC_DIR = ROOT / (f"EXP/EXP002/kernels/c062a_r2b" if BASE == "62a" else f"EXP/EXP002/kernels/c060{BASE}_gluzdov_v18")
 _t = ast.parse((ROOT / "EXP/EXP002/children/child-059/build.py").read_text(encoding="utf-8"))
 L59 = {t.id: ast.literal_eval(n.value) for n in _t.body if isinstance(n, ast.Assign) for t in n.targets
        if getattr(t, "id", None) in ("FINAL", "FREE", "BASE_MARK", "BASE_INIT", "POOLPOP")}
@@ -56,7 +57,7 @@ def build():
     nb["cells"].insert(base[0] + 1, mk(L59["FREE"]))
     nb["cells"].insert(eng[0] + 1, mk("SW_TIERED = True\nSW_N_PARENTS, SW_MIN_SIM, SW_BUDGET_S = 30, 0.15, 5400\n" + SWP.SWAP_CELL))
     md = [i for i, c in enumerate(nb["cells"]) if c["cell_type"] == "markdown"][0]
-    nb["cells"][md]["source"] = (f"> **child-063:** child-060{BASE} + child-059's class-3 insert (best SWAP product by DreamsFP D2 "
+    nb["cells"][md]["source"] = (f"> **child-063:** child-0{BLABEL} + child-059's class-3 insert (best SWAP product by DreamsFP D2 "
                                  f"at final rank {RANK} for molecules gated as class 3; D-2026-10-22-03).\n\n"
                                  + src(nb["cells"][md])).splitlines(keepends=True)
     assert len(nb["cells"]) == len(before["cells"]) + 3
