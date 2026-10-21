@@ -1,0 +1,75 @@
+"""Readings for the 23-25 Oct submissions, pre-registered in D-2026-10-22-01..05 (written 22 Oct before any score).
+
+    .venv/Scripts/python.exe EXP/EXP002/harness/read_1023.py [out_name]     -> reports/val/<out_name>.json
+
+Matches own submissions (official CLI) by description prefix and applies:
+  pcdeep (D-2026-10-22-04): m = score x 127 vs pcsub 5.5: (a) max(m_pop, m_fp) >= 9.5 -> deepen / promote PubChem;
+     (b) m_fp >= m_pop + 2 -> lower-POP_LAM child; (c) both <= 7 -> generation.
+  child-060 (D-2026-10-22-01): best of a / b >= 0.462 -> new base (ties a = b -> b); else port the proxy step (child-061).
+  child-062 / child-063 / child-064 (D-2026-10-22-02/03/05): vs their child-060a base: <= -0.008 drop; > -0.008 Pick B;
+     >= +0.008 Pick A too.
+"""
+import csv
+import io
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+OUT = sys.argv[1] if len(sys.argv) > 1 else "read_1023"
+KEYS = {"pcdeep_pop": "exp002 PROBE pcdeep-pop", "pcdeep_fp": "exp002 PROBE pcdeep-fp",
+        "c060a": "exp002 child-060a", "c060b": "exp002 child-060b", "c062a": "exp002 child-062a",
+        "c062b": "exp002 child-062b", "c063a_r3": "exp002 child-063a r3", "c064a_r3": "exp002 child-064a r3",
+        "c059b": "exp002 child-059b", "c059s": "exp002 child-059 (s)"}
+
+
+def scores():
+    r = subprocess.run(["kaggle", "competitions", "submissions", "-c", "enveda-CASMI26-molecule-id-mass-spectra", "--csv"],
+                       capture_output=True, text=True, timeout=180)
+    out = {}
+    for row in csv.DictReader(io.StringIO(r.stdout)):
+        d, s = row.get("description", ""), (row.get("publicScore") or "").strip()
+        for k, pre in KEYS.items():
+            if d.startswith(pre) and s not in ("", "None") and k not in out:
+                out[k] = float(s)
+    return out
+
+
+def rel(x, base):
+    if x is None or base is None:
+        return None
+    d = round(x - base, 3)
+    return dict(delta=d, reading="drop" if d <= -0.008 else ("Pick A + B" if d >= 0.008 else "Pick B"))
+
+
+def main():
+    s = scores()
+    res = dict(scores=s)
+    if "pcdeep_pop" in s or "pcdeep_fp" in s:
+        mp, mf = s.get("pcdeep_pop", 0) * 127, s.get("pcdeep_fp", 0) * 127
+        r = []
+        if max(mp, mf) >= 9.5: r.append("(a) reachable class-2 mass: deepen / promote the PubChem channel")
+        if "pcdeep_fp" in s and "pcdeep_pop" in s and mf >= mp + 2: r.append("(b) popularity buries obscure truths: lower-POP_LAM child")
+        if max(mp, mf) <= 7: r.append("(c) missing molecules mostly class 3: generation")
+        res["pcdeep"] = dict(m_pop=round(mp, 2), m_fp=round(mf, 2), pcsub=5.5, readings=r or ["between thresholds: no change"])
+    if "c060a" in s or "c060b" in s:
+        a, b = s.get("c060a"), s.get("c060b")
+        best = "b" if (b is not None and (a is None or b >= a)) else "a"
+        top = s.get("c060" + best)
+        res["c060"] = dict(a=a, b=b, best=best, v17_parents_effect=None if a is None or b is None else round(a - b, 3),
+                           reading="new base = child-060" + best if top is not None and top >= 0.462
+                           else "no switch: port the proxy step into c053-c027 (child-061)")
+    base = s.get("c060a")
+    for k in ("c062a", "c063a_r3", "c064a_r3"):
+        if k in s:
+            res[k] = rel(s[k], base)
+    if "c062b" in s:
+        res["c062b"] = rel(s["c062b"], s.get("c060b"))
+    p = ROOT / "reports/val" / f"{OUT}.json"
+    json.dump(res, open(p, "w"), indent=1)
+    print(json.dumps(res))
+
+
+if __name__ == "__main__":
+    main()
