@@ -4,7 +4,8 @@ D-2026-10-20-15. Team-account (rhrhrhrhrh) kernel only: SWAP / ISO read the subs
 output enveda-exp002-swaplib.
 
     .venv/Scripts/python.exe EXP/EXP002/children/child-059/build.py si|s|i
-        si = SWAP + ISO, s = SWAP only, i = ISO only
+        si = SWAP + ISO, s = SWAP only, i = ISO only; optional 2nd arg = insert rank (default 2; 3 -> child-059b, slug suffix r3,
+        D-2026-10-21-05)
 
 Changes vs c053-c027 (asserted; every other cell byte-identical):
   (1) after the engine cell (s, si): EXP/EXP002/patches/swap_patch.py SWAP_CELL in tiered mode (products stashed per
@@ -26,6 +27,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 VAR = sys.argv[1] if len(sys.argv) > 1 else "si"
 assert VAR in ("si", "s", "i"), VAR
+RANK = int(sys.argv[2]) if len(sys.argv) > 2 else 2
+assert RANK in (2, 3, 4), RANK
+SFX = VAR if RANK == 2 else f"{VAR}r{RANK}"
 USE_SWAP, USE_ISO = "s" in VAR, "i" in VAR
 SRC_DIR = ROOT / "EXP/EXP002/kernels/c053_c027_pcl"
 SRC = next(SRC_DIR.glob("*.ipynb"))
@@ -39,7 +43,7 @@ BASE_INIT = "BASE, n_err = {}, 0\n"
 POOLPOP = "    if POOLPOP_MU > 0 and len(scs) > 1:"
 FINAL = r'''# ---- child-059 (D-2026-10-20-15): class-3 insert. Final cell, after E2R2.
 USE_SWAP, USE_ISO = __USE_SWAP__, __USE_ISO__
-C3_RANK, C3_TOP_TH, C3_LIB_TH = 2, 1.5, 0.8
+C3_RANK, C3_TOP_TH, C3_LIB_TH = __C3_RANK__, 1.5, 0.8
 _c3_strict = not bool(globals().get('IS_RERUN', True))
 _c3b = None
 try:
@@ -114,7 +118,7 @@ if USE_SWAP:
     nb["cells"].insert(eng[0] + 1, mk("SW_TIERED = True\nSW_N_PARENTS, SW_MIN_SIM, SW_BUDGET_S = 30, 0.15, 5400\n" + SWP.SWAP_CELL))
 last = [i for i, c in enumerate(nb["cells"]) if c["cell_type"] == "code"][-1]
 assert "e2r2" in src(nb["cells"][last]).lower(), "the base's last code cell must be the E2R2 cell"
-nb["cells"].append(mk(FINAL.replace("__USE_SWAP__", str(USE_SWAP)).replace("__USE_ISO__", str(USE_ISO))))
+nb["cells"].append(mk(FINAL.replace("__C3_RANK__", str(RANK)).replace("__USE_SWAP__", str(USE_SWAP)).replace("__USE_ISO__", str(USE_ISO))))
 nb["cells"][0]["source"] = (f"child-059 ({VAR}): c053-c027 + class-3 insert (best {'SWAP+ISO' if VAR == 'si' else 'SWAP' if VAR == 's' else 'ISO'} "
                             "candidate by D2 at rank 2 for molecules gated as class 3; D-2026-10-20-15). Everything else is c053-c027."
                             "\n\n" + src(nb["cells"][0])).splitlines(keepends=True)
@@ -128,11 +132,11 @@ old_src = [src(c) for c in before["cells"]]
 kept = sum(1 for c in nb["cells"] if src(c) in old_src)
 assert kept == len(before["cells"]) - 2, (kept, len(before["cells"]))     # header and base-list cell changed
 meta0 = json.loads((SRC_DIR / "kernel-metadata.json").read_text())
-slug = f"enveda-exp002-c059-c053-c027-c3{VAR}"
+slug = f"enveda-exp002-c059-c053-c027-c3{SFX}"
 m = dict(meta0, id=f"rhrhrhrhrh/{slug}", title=slug.replace("-", " "), code_file=f"{slug}.ipynb",
          dataset_sources=list(dict.fromkeys(list(meta0["dataset_sources"]) + ["ahmedberatozer/casmi26-dreamsfp-d2"])),
          kernel_sources=list(dict.fromkeys(list(meta0.get("kernel_sources") or []) + ["rhrhrhrhrh/enveda-exp002-swaplib"])))
-out = ROOT / "tmp" / f"c059_c053_c027_c3{VAR}_rhrh"
+out = ROOT / "tmp" / f"c059_c053_c027_c3{SFX}_rhrh"
 out.mkdir(parents=True, exist_ok=True)
 (out / f"{slug}.ipynb").write_text(json.dumps(nb, indent=1, ensure_ascii=False), encoding="utf-8")
 (out / "kernel-metadata.json").write_text(json.dumps(m, indent=2), encoding="utf-8")

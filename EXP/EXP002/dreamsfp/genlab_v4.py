@@ -1,4 +1,4 @@
-"""expA136 class-3 ranker lab v4 (D-2026-10-21-02) = genlab_v3.py (expA135, D-2026-10-20-13) plus two rankers: our DreamsFP-v2 r1i
+"""expA141 class-3 ranker lab v4 (D-2026-10-21-02) = genlab_v3.py (expA135, D-2026-10-20-13) plus two rankers: our DreamsFP-v2 r1i
 alone and the D2 + r1i logit mean (r1i run as timsTOF, family 0, exactly as child-054 runs it; exact-phase Fourier on
 its own copy of the training-code dreams_model module, so D2 keeps the original features). Generation unchanged.
 expA135 docstring:
@@ -62,7 +62,7 @@ E = Engine(L, P, tfp, EngineCfg(generate=True), None)
 bank = fpnet.ModelBank([C['d2']], device='cpu')
 bank_ab = fpnet.ModelBank(sorted(glob.glob(os.path.join(C['v3mod'], 'fpnet_*.pt'))), device='cpu')
 log('engine ready; D2 bank', [type(m).__name__ for m in bank.models])
-# expA136: r1i from the training-code module (separate module object -> the exact-phase patch does not touch D2)
+# expA141: r1i from the training-code module (separate module object -> the exact-phase patch does not touch D2)
 import importlib.util, math as _m
 _sp = importlib.util.spec_from_file_location('dreams_model_tc', os.path.join(C['tc'], 'dreams_ft', 'dreams_model.py'))
 tdm = importlib.util.module_from_spec(_sp); sys.modules['dreams_model_tc'] = tdm; _sp.loader.exec_module(tdm)

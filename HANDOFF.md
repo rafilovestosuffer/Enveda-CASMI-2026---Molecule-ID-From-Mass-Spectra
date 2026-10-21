@@ -10,6 +10,13 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 21 Oct ~10:45 Dhaka (04:45 UTC) — 21 Oct readings; child-059-s smoking; r1i out
+
+- **21 Oct public (read_1021.json):** c056 0.453 (-0.001, neutral, NPL out), c054-d2 0.453 (-0.001, neutral), c057 0.449 (-0.005, neutral), **lean-SWAPSUB 0.014 = 1.78 molecule-equivalents (SWAP holds real class-3 answers)**, lean-ISOSUB 0.004 = 0.51 (panel only). Leaderboard 04:37 UTC: 3,707 teams, ours 0.455 = rank 420; gold 0.464. PubChem-channel ordering tweaks (D2, NPL) are now flat on public as well as fame-biased on panels: no more slots for that family.
+- **child-059 variant 's'** (c053-c027 + best SWAP product by D2 at rank 2 for gated class-3 molecules) chosen by c059_auto; smoke `rhrhrhrhrh/enveda-exp002-c059-c053-c027-c3s` RUNNING on the team GPU (last 0.71 h); c059_auto queues it at the HEAD on pass (first 22 Oct slot; reading D-2026-10-20-15 vs 0.454). lean-DSWAP stays (q_adapt).
+- **r1i out (D-2026-10-21-03):** pcwin fp-only 0.318 vs D2 0.522; A+B+r1i - A+B with popularity -0.011 [-0.020, -0.003]. Cause: instrument conditioning (timsTOF embedding = lib-0 chemistry). expA141 (D-2026-10-21-04) void by reproduction clause (hash-seeded set order), but within-run r1i rank-1 17% vs D2 36% (nplib): D2 stays the class-3 ranker.
+- **r2b (no instrument conditioning) is the DreamsFP-v2 hope;** `scripts/pcwin_after_r2b.sh` (background) pushes `rafiurrahman01/enveda-exp002-dfp-pcwin-r2b` for its selected snapshot when r2b's output lands. r2 (instrument-conditioned) must also pass (i)/(ii) at eval_instr = 0. Both still QUEUED on TPU at 02:50 UTC.
+
 ## Live 21 Oct ~06:15 Dhaka (00:15 UTC) — Claude Code: 21 Oct slots submitted; r1i passes (i) + (ii)
 
 - **Submits:** the 06:04 scheduled run exited 0xC000013A with no log line; `daily_submit.sh` run by hand at 00:06 UTC submitted all 5 (lean-SWAPSUB, lean-ISOSUB, c056, c054-d2, c057; 0 left today). `after_submit_1021.sh` -> `read_1021.json` -> `c059_auto.sh` + `q_adapt_1021.sh` are still waiting as designed. **Check `schtasks /query /tn EnvedaDailySubmit` tomorrow; if Last Result is again -1073741510, run `bash scripts/daily_submit.sh` by hand after 00:04 UTC.**
