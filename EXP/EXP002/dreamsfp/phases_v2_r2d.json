@@ -1,0 +1,39 @@
+[
+ {
+  "name": "dfp_v2_r2d",
+  "device": "xla",
+  "nprocs": 0,
+  "steps": 24000,
+  "bs": 64,
+  "seed": 15,
+  "cond_instr": false,
+  "lr_backbone": 6e-05,
+  "lr_head": 0.0006,
+  "warm": 600,
+  "lr_end": 0.05,
+  "log_every": 100,
+  "eval_every": 6000,
+  "eval_final": false,
+  "workers": 5,
+  "prefetch": 4,
+  "max_minutes": 300,
+  "continue_on_fail": true
+ },
+ {
+  "name": "dfp_v2_r2d_ev",
+  "device": "xla",
+  "nprocs": 1,
+  "workers": 1,
+  "eval_extra": true,
+  "fourier": "exact",
+  "eval_ckpts": [
+   "/kaggle/working/dfp_out/dfp_v2_r2d_s12000.pt",
+   "/kaggle/working/dfp_out/dfp_v2_r2d_s18000.pt",
+   "/kaggle/working/dfp_out/dfp_v2_r2d.pt"
+  ],
+  "baselines": {
+   "A": "__FIND__casmi26-v3-models/fpnet_0.pt",
+   "B": "__FIND__casmi26-v3-models/fpnet_1.pt"
+  }
+ }
+]

@@ -424,3 +424,5 @@ rhrhrhrhrh/enveda-exp002-probe-pcdis-c027-top1
 2026-10-21T20:08:14Z relaunched after_submit_1022 / c059b_after_reset / pcwin_after_r2b after the 21 Oct ~14:05 UTC laptop restart (Claude Code)
 built kernels/enveda-exp002-dfp-pcwin-r2b enveda_exp002_dfp_pcwin_r2b.py 57373 bytes; 1 phases
 2026-10-21T20:08:40Z pcwin_r2b: pcwin-r2b pushed
+2026-10-21T20:28:50Z r2c (Rafi TPU, seed 14, 24k) + r2d (team TPU, seed 15, 24k) pushed; waiters -> reports/val/dfp-v2-r2{c,d}/
+2026-10-21T20:31:54Z ev-r2b-cpu (CPU float32 re-check of r2b s18000, D-2026-10-20-20) pushed; waiter -> reports/val/dfp-ev-r2b-cpu/
