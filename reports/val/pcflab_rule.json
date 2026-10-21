@@ -1,0 +1,26 @@
+{
+ "summary": {
+  "np": {
+   "n": 250,
+   "recovered": 171,
+   "truth_in_tier_window": 0.98,
+   "gen_in_pubchem_share": 0.046,
+   "median_gen_before": 132.5,
+   "median_gen_after": 125.5,
+   "rank1_share_before": 0.4854,
+   "rank1_share_after": 0.5322
+  },
+  "nplib": {
+   "n": 400,
+   "recovered": 175,
+   "truth_in_tier_window": 0.74,
+   "gen_in_pubchem_share": 0.0274,
+   "median_gen_before": 107.0,
+   "median_gen_after": 104.0,
+   "rank1_share_before": 0.3943,
+   "rank1_share_after": 0.4114
+  }
+ },
+ "rule": "nplib rank-1 share +5 points AND median generated count -30% (D-2026-10-20-09)",
+ "passed": false
+}

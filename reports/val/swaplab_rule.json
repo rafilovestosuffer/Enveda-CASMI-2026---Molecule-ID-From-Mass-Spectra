@@ -1,0 +1,32 @@
+{
+ "summary": {
+  "np": {
+   "n": 250,
+   "D": 0.532,
+   "SWAP": 0.152,
+   "union": 0.684,
+   "gain_pp": 15.2,
+   "D_n": 79.4,
+   "SWAP_n": 93.5,
+   "U_fzrank1": 83,
+   "U_fzrank_le3": 109,
+   "U_fzrank_le10": 126,
+   "sec": 23.9
+  },
+  "nplib": {
+   "n": 400,
+   "D": 0.2425,
+   "SWAP": 0.195,
+   "union": 0.4375,
+   "gain_pp": 19.5,
+   "D_n": 46.5,
+   "SWAP_n": 80.5,
+   "U_fzrank1": 69,
+   "U_fzrank_le3": 91,
+   "U_fzrank_le10": 127,
+   "sec": 17.7
+  }
+ },
+ "rule": "D U SWAP recall >= D + 5 points on nplib AND np (D-2026-10-20-07)",
+ "passed": true
+}

@@ -1,0 +1,50 @@
+                       ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/site-packages/torch_xla/torch_xla.py", line 40, in device
+    return torch.device(torch_xla._XLAC._xla_get_default_device())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Bad StatusOr access: UNKNOWN: TPU initialization failed: open(/dev/vfio/0): Device or resource busy: Device or resource busy; Couldn't open iommu group /dev/vfio/0
+F1020 16:54:53.888519      73 runtime.cpp:21] Check failed: !g_computation_client_initialized InitializeComputationClient() can only be called once.
+*** Check failure stack trace: ***
+    @     0x7ce762bf641f  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()
+    @     0x7ce75bcbb991  torch_xla::runtime::GetComputationClient()
+    @     0x7ce75bcbba12  torch_xla::runtime::GetComputationClientOrDie()
+    @     0x7ce75b8dcd34  torch_xla::(anonymous namespace)::PrepareToExit()
+    @     0x7ce75b8d937b  torch_xla::(anonymous namespace)::PythonScope<>::PythonFunctionBinder<>::Bind<>()::{lambda()#1}::operator()()
+    @     0x7ce75b8db6a2  pybind11::cpp_function::initialize<>()::{lambda()#3}::_FUN()
+    @     0x7ce75b9282d7  pybind11::cpp_function::dispatcher()
+    @     0x7ce821bd8b06  cfunction_call
+    @     0x7ce821bb2e46  _PyObject_MakeTpCall
+    @     0x7ce821bbf03d  _PyEval_EvalFrameDefault
+    @     0x7ce821c81d07  atexit_callfuncs
+    @     0x7ce821c65af4  Py_FinalizeEx
+    @     0x7ce821b064ae  Py_RunMain.cold
+    @     0x7ce821c2dbbc  Py_BytesMain
+    @     0x7ce8217f5ca8  (unknown)
+https://symbolize.stripped_domain/r/?trace=7ce82186069c,7ce82180bd6f,7ce762bf60be,7ce762bf641e,7ce75bcbb990,7ce75bcbba11,7ce75b8dcd33,7ce75b8d937a,7ce75b8db6a1,7ce75b9282d6,7ce821bd8b05,7ce821bb2e45,7ce821bbf03c,7ce821c81d06,7ce821c65af3,7ce821b064ad,7ce821c2dbbb,7ce8217f5ca7&map= 
+*** SIGABRT received by PID 73 (TID 73) on cpu 95 from PID 73; stack trace: ***
+PC: @     0x7ce82186069c  (unknown)  (unknown)
+    @     0x7ce37adb47e5       1904  (unknown)
+    @     0x7ce82180bd70  (unknown)  (unknown)
+    @     0x7ce762bf60bf         32  absl::lts_20230802::log_internal::LogMessage::Die()
+    @     0x7ce762bf641f         16  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()
+    @     0x7ce75bcbb991        144  torch_xla::runtime::GetComputationClient()
+    @     0x7ce75bcbba12         48  torch_xla::runtime::GetComputationClientOrDie()
+    @     0x7ce75b8dcd34        128  torch_xla::(anonymous namespace)::PrepareToExit()
+    @     0x7ce75b8d937b         80  torch_xla::(anonymous namespace)::PythonScope<>::PythonFunctionBinder<>::Bind<>()::{lambda()#1}::operator()()
+    @     0x7ce75b8db6a2         48  pybind11::cpp_function::initialize<>()::{lambda()#3}::_FUN()
+    @     0x7ce75b9282d7        688  pybind11::cpp_function::dispatcher()
+    @     0x7ce821bd8b06         48  cfunction_call
+    @     0x7ce821bb2e46         80  _PyObject_MakeTpCall
+    @     0x7ce821bbf03d        464  _PyEval_EvalFrameDefault
+    @     0x7ce821c81d07         48  atexit_callfuncs
+    @     0x7ce821c65af4        144  Py_FinalizeEx
+    @     0x7ce821b064ae        352  Py_RunMain.cold
+    @     0x7ce821c2dbbc         64  Py_BytesMain
+    @     0x7ce8217f5ca8  (unknown)  (unknown)
+https://symbolize.stripped_domain/r/?trace=7ce82186069c,7ce37adb47e4,7ce82180bd6f,7ce762bf60be,7ce762bf641e,7ce75bcbb990,7ce75bcbba11,7ce75b8dcd33,7ce75b8d937a,7ce75b8db6a1,7ce75b9282d6,7ce821bd8b05,7ce821bb2e45,7ce821bbf03c,7ce821c81d06,7ce821c65af3,7ce821b064ad,7ce821c2dbbb,7ce8217f5ca7&map= 
+E1020 16:54:54.206351      73 coredump_hook.cc:301] RAW: Remote crash data gathering hook invoked.
+E1020 16:54:54.206370      73 client.cc:270] RAW: Coroner client retries enabled, will retry for up to 30 sec.
+E1020 16:54:54.206373      73 coredump_hook.cc:396] RAW: Sending fingerprint to remote end.
+E1020 16:54:54.206398      73 coredump_hook.cc:405] RAW: Cannot send fingerprint to Coroner: [NOT_FOUND] stat failed on crash reporting socket /var/google/services/logmanagerd/remote_coredump.socket (Is the listener running?): No such file or directory
+E1020 16:54:54.206403      73 coredump_hook.cc:457] RAW: Dumping core locally.
+E1020 16:55:00.955402      73 process_state.cc:808] RAW: Raising signal 6 with default behavior

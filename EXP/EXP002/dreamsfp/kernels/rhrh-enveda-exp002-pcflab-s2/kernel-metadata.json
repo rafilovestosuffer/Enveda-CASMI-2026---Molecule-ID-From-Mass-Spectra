@@ -1,0 +1,26 @@
+{
+  "id": "rhrhrhrhrh/enveda-exp002-pcflab-s2",
+  "title": "enveda exp002 pcflab s2",
+  "code_file": "enveda_exp002_pcflab_s2.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "ahmedberatozer/casmi26-training-code",
+    "ahmedberatozer/casmi26-spec-cache",
+    "ahmedberatozer/casmi26-v2-pool",
+    "ahmedberatozer/casmi26-v4b-models",
+    "ahmedberatozer/casmi26-dreamsfp-d2",
+    "ahmedberatozer/casmi26-sim1x-oof",
+    "ahmedberatozer/casmi26-pubchem-tier"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "rhrhrhrhrh/enveda-exp002-dreams-ssl-ckpt",
+    "rhrhrhrhrh/enveda-exp002-swaplib"
+  ],
+  "model_sources": []
+}

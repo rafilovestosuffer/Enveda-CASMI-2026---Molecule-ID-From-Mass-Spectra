@@ -1,0 +1,292 @@
+[{"stream_name":"stdout","time":12.284613064,"data":"[   11.0s] training code /kaggle/input/datasets/ahmedberatozer/casmi26-training-code | spec cache /kaggle/input/datasets/ahmedberatozer/casmi26-spec-cache/cache | pool /kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool\n"}
+,{"stream_name":"stdout","time":13.922889291,"data":"[   12.6s] using attached /kaggle/input/notebooks/rhrhrhrhrh/enveda-exp002-dreams-ssl-ckpt/ssl_model.ckpt\n"}
+,{"stream_name":"stdout","time":39.037425918,"data":"[   37.7s] ssl_model.ckpt md5 4deee91dd4486c2b6cbcde1f200b8f50\n"}
+,{"stream_name":"stderr","time":79.816846868,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/experimental/gru.py:113: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":79.816878938,"data":"  * **h_n**: tensor of shape :math:`(D * \\text{num\\_layers}, H_{out})` or\n"}
+,{"stream_name":"stderr","time":86.887519264,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stderr","time":86.887557754,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":91.708255557,"data":"2.8.0+cpu 2.8.0\n"}
+,{"stream_name":"stdout","time":95.51657044,"data":"[   94.2s] === phase 0: dfp_v2_r1i\n"}
+,{"stream_name":"stdout","time":95.562913478,"data":"16:06:50 [dfp] cfg {\"name\": \"dfp_v2_r1i\", \"device\": \"xla\", \"steps\": 12000, \"bs\": 64, \"n_peaks\": 100, \"lr_backbone\": 6e-05, \"lr_head\": 0.0006, \"wd_backbone\": 0.01, \"wd_head\": 0.05, \"warm\": 600, \"lr_end\": 0.05, \"K\": 63, \"lam\": 1.0, \"mu\": 0.1, \"merge_p\": 0.5, \"ema\": 0.999, \"seed\": 12, \"neg_arm\": \"control\", \"dropout\": 0.1, \"holdout\": \"np,nplib,syn,plusk,twin\", \"workers\": 5, \"prefetch\": 4, \"log_every\": 100, \"eval_every\": 2000, \"eval_final\": true, \"eval_bs\": 256, \"save_every\": 0, \"max_minutes\": 400, \"out_dir\": \"/kaggle/working/dfp_out\", \"work\": \"/tmp/dfpwork\", \"tc\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-training-code\", \"ssl_ckpt\": \"/tmp/dfpwork/ssl_model.ckpt\", \"init_ckpt\": \"\", \"nprocs\": 0, \"eval_ema\": true, \"resume\": false, \"eval_limit\": 0, \"cond_instr\": true, \"eval_instr\": -1, \"eval_extra\": true, \"baselines\": {\"A\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/fpnet_0.pt\", \"B\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/fpnet_1.pt\"}, \"fourier\": \"exact\", \"eval_ckpt\": \"\", \"sc\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-spec-cache/cache\", \"pool\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool\"}\n"}
+,{"stream_name":"stdout","time":97.967475585,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":97.967520705,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":98.837940881,"data":"16:06:53 [dfp] unset inherited TPU_PROCESS_ADDRESSES=local\n"}
+,{"stream_name":"stdout","time":101.521842407,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":101.521900627,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":101.528348177,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":101.528379627,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":101.589065044,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":101.589089484,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":101.611201044,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":101.611244524,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":101.611248974,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":101.611252784,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":101.715800853,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":101.715839843,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":101.734729754,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":101.734767343,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":101.788512455,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":101.788555835,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1327.635522111,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":1327.650902889,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":1327.697832104,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":1327.706145963,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":1327.707516333,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":1327.715886392,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":1327.730126571,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":1327.73158704,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":1328.011522489,"data":"16:27:22 [dfp] world 8; train spectra 2,409,534; positives 268,839; nbits 10226; holdout ('np', 'nplib', 'syn', 'plusk', 'twin')\n"}
+,{"stream_name":"stdout","time":1332.725855589,"data":"[dreams] loaded 64 tensors (95.55M params) from /tmp/dfpwork/ssl_model.ckpt; missing 0, unexpected 0; ssl heads skipped (3 keys); step 71500\n"}
+,{"stream_name":"stdout","time":1333.05390592,"data":"16:27:27 [dfp] instrument conditioning on; train spectra per family [1144030, 880563, 298988, 20368, 31797, 33788]\n"}
+,{"stream_name":"stdout","time":1342.574836163,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stdout","time":1342.574868583,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1342.575226863,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stdout","time":1342.575255743,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1342.580131193,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stdout","time":1342.580161813,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1342.580167883,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stdout","time":1342.580173853,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1342.594070741,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stdout","time":1342.594100201,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1342.594276881,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stdout","time":1342.594297532,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1342.60579738,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stdout","time":1342.605824651,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1342.60583186,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stdout","time":1342.605837831,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1524.732451051,"data":"16:30:39 step 100 bce 0.5481 ctr 4.0227 top1 0.060 el 0.819 gn 1.09 scale 0.167 185s 276 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1535.837640238,"data":"16:30:50 step 200 bce 0.3466 ctr 3.4328 top1 0.165 el 0.131 gn 3.38 scale 0.333 197s 4611 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1546.700716484,"data":"16:31:01 step 300 bce 0.3525 ctr 2.9431 top1 0.275 el 0.108 gn 4.72 scale 0.500 207s 4714 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1557.424955151,"data":"16:31:12 step 400 bce 0.3650 ctr 2.5926 top1 0.348 el 0.096 gn 5.10 scale 0.667 218s 4775 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1598.159578422,"data":"16:31:52 step 500 bce 0.3746 ctr 2.2721 top1 0.427 el 0.090 gn 4.83 scale 0.833 259s 1257 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1722.007381817,"data":"16:33:56 step 600 bce 0.3800 ctr 2.1363 top1 0.461 el 0.082 gn 4.88 scale 1.000 383s 413 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1732.965894803,"data":"16:34:07 step 700 bce 0.3821 ctr 1.9791 top1 0.508 el 0.076 gn 4.54 scale 1.000 394s 4672 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1743.699688754,"data":"16:34:18 step 800 bce 0.3821 ctr 1.8067 top1 0.542 el 0.073 gn 4.22 scale 0.999 404s 4770 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1754.4544886,"data":"16:34:29 step 900 bce 0.3811 ctr 1.7687 top1 0.559 el 0.070 gn 4.05 scale 0.998 415s 4761 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1764.59640886,"data":"16:34:39 step 1000 bce 0.3818 ctr 1.6334 top1 0.592 el 0.065 gn 3.95 scale 0.997 425s 5048 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1774.985491552,"data":"16:34:49 step 1100 bce 0.3800 ctr 1.5646 top1 0.612 el 0.063 gn 3.80 scale 0.996 436s 4928 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1785.908165614,"data":"16:35:00 step 1200 bce 0.3776 ctr 1.5141 top1 0.626 el 0.062 gn 3.69 scale 0.994 447s 4688 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1796.625395147,"data":"16:35:11 step 1300 bce 0.3770 ctr 1.4361 top1 0.642 el 0.062 gn 3.57 scale 0.991 457s 4778 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1807.356352827,"data":"16:35:22 step 1400 bce 0.3769 ctr 1.4394 top1 0.640 el 0.059 gn 3.47 scale 0.989 468s 4772 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1818.34034901,"data":"16:35:33 step 1500 bce 0.3768 ctr 1.3582 top1 0.659 el 0.059 gn 3.39 scale 0.985 479s 4661 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1829.461234731,"data":"16:35:44 step 1600 bce 0.3714 ctr 1.3826 top1 0.653 el 0.058 gn 3.33 scale 0.982 490s 4604 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1840.326221372,"data":"16:35:54 step 1700 bce 0.3748 ctr 1.2585 top1 0.684 el 0.057 gn 3.30 scale 0.978 501s 4712 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1851.150544348,"data":"16:36:05 step 1800 bce 0.3748 ctr 1.2582 top1 0.685 el 0.056 gn 3.25 scale 0.974 512s 4731 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1861.783928013,"data":"16:36:16 step 1900 bce 0.3722 ctr 1.2448 top1 0.693 el 0.054 gn 3.18 scale 0.970 522s 4815 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1872.375923255,"data":"16:36:27 step 2000 bce 0.3696 ctr 1.2166 top1 0.702 el 0.055 gn 3.20 scale 0.965 533s 4834 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1875.514804491,"data":"16:36:30 [dfp] saved /kaggle/working/dfp_out/dfp_v2_r1i_s2000.pt (step 2000)\n"}
+,{"stream_name":"stdout","time":1886.208692677,"data":"16:36:40 step 2100 bce 0.3690 ctr 1.2051 top1 0.705 el 0.054 gn 3.06 scale 0.960 547s 3701 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1896.999991019,"data":"16:36:51 step 2200 bce 0.3680 ctr 1.1361 top1 0.717 el 0.052 gn 3.07 scale 0.955 558s 4744 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1907.641322633,"data":"16:37:02 step 2300 bce 0.3689 ctr 1.1394 top1 0.717 el 0.052 gn 3.02 scale 0.949 568s 4812 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1918.325921121,"data":"16:37:12 step 2400 bce 0.3690 ctr 1.1162 top1 0.726 el 0.052 gn 2.96 scale 0.943 579s 4792 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1929.138388659,"data":"16:37:23 step 2500 bce 0.3624 ctr 1.1062 top1 0.729 el 0.052 gn 2.98 scale 0.936 590s 4735 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1939.978884213,"data":"16:37:34 step 2600 bce 0.3648 ctr 1.0835 top1 0.735 el 0.052 gn 2.91 scale 0.930 601s 4723 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1950.655573562,"data":"16:37:45 step 2700 bce 0.3618 ctr 1.0859 top1 0.724 el 0.048 gn 2.92 scale 0.923 611s 4795 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1961.455673472,"data":"16:37:56 step 2800 bce 0.3606 ctr 1.0722 top1 0.739 el 0.049 gn 2.87 scale 0.915 622s 4740 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1971.780334864,"data":"16:38:06 step 2900 bce 0.3636 ctr 1.0589 top1 0.739 el 0.050 gn 2.87 scale 0.908 632s 4959 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1982.215034433,"data":"16:38:16 step 3000 bce 0.3600 ctr 1.0286 top1 0.747 el 0.048 gn 2.78 scale 0.900 643s 4907 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1993.079230996,"data":"16:38:27 step 3100 bce 0.3614 ctr 1.0255 top1 0.749 el 0.047 gn 2.83 scale 0.892 654s 4713 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2004.112804991,"data":"16:38:38 step 3200 bce 0.3590 ctr 1.0324 top1 0.747 el 0.047 gn 2.71 scale 0.883 665s 4641 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2015.023983029,"data":"16:38:49 step 3300 bce 0.3589 ctr 0.9893 top1 0.755 el 0.047 gn 2.71 scale 0.875 676s 4692 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2025.52914665,"data":"16:39:00 step 3400 bce 0.3574 ctr 0.9809 top1 0.757 el 0.047 gn 2.72 scale 0.866 686s 4873 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2036.227516141,"data":"16:39:10 step 3500 bce 0.3565 ctr 0.9507 top1 0.767 el 0.047 gn 2.71 scale 0.856 697s 4786 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2047.131271829,"data":"16:39:21 step 3600 bce 0.3559 ctr 0.9460 top1 0.768 el 0.046 gn 2.68 scale 0.847 708s 4696 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2057.941280528,"data":"16:39:32 step 3700 bce 0.3584 ctr 0.9617 top1 0.765 el 0.046 gn 2.68 scale 0.837 719s 4737 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2068.738106258,"data":"16:39:43 step 3800 bce 0.3551 ctr 0.9014 top1 0.777 el 0.045 gn 2.65 scale 0.827 729s 4742 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2079.353040207,"data":"16:39:54 step 3900 bce 0.3528 ctr 0.9170 top1 0.778 el 0.045 gn 2.62 scale 0.817 740s 4823 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2090.153190307,"data":"16:40:04 step 4000 bce 0.3525 ctr 0.8707 top1 0.783 el 0.045 gn 2.57 scale 0.806 751s 4741 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2093.359096016,"data":"16:40:08 [dfp] saved /kaggle/working/dfp_out/dfp_v2_r1i_s4000.pt (step 4000)\n"}
+,{"stream_name":"stdout","time":2103.909223452,"data":"16:40:18 step 4100 bce 0.3523 ctr 0.8867 top1 0.784 el 0.044 gn 2.58 scale 0.796 765s 3722 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2115.125061088,"data":"16:40:29 step 4200 bce 0.3489 ctr 0.8810 top1 0.783 el 0.043 gn 2.53 scale 0.785 776s 4566 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2126.064323732,"data":"16:40:40 step 4300 bce 0.3501 ctr 0.8534 top1 0.788 el 0.045 gn 2.52 scale 0.774 787s 4680 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2137.027267935,"data":"16:40:51 step 4400 bce 0.3512 ctr 0.8421 top1 0.792 el 0.044 gn 2.54 scale 0.763 798s 4671 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2148.004503655,"data":"16:41:02 step 4500 bce 0.3502 ctr 0.8428 top1 0.800 el 0.044 gn 2.50 scale 0.751 809s 4664 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2159.04435333,"data":"16:41:13 step 4600 bce 0.3476 ctr 0.8320 top1 0.800 el 0.044 gn 2.50 scale 0.740 820s 4638 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2170.112078351,"data":"16:41:24 step 4700 bce 0.3456 ctr 0.8552 top1 0.792 el 0.043 gn 2.47 scale 0.728 831s 4627 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2181.116981769,"data":"16:41:35 step 4800 bce 0.3446 ctr 0.7884 top1 0.807 el 0.043 gn 2.49 scale 0.716 842s 4651 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2191.641769288,"data":"16:41:46 step 4900 bce 0.3473 ctr 0.8105 top1 0.800 el 0.043 gn 2.44 scale 0.704 852s 4865 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2202.571227454,"data":"16:41:57 step 5000 bce 0.3421 ctr 0.7989 top1 0.814 el 0.043 gn 2.45 scale 0.692 863s 4685 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2213.156787546,"data":"16:42:07 step 5100 bce 0.3427 ctr 0.7800 top1 0.809 el 0.042 gn 2.44 scale 0.679 874s 4837 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2223.54002371,"data":"16:42:18 step 5200 bce 0.3432 ctr 0.7951 top1 0.809 el 0.041 gn 2.44 scale 0.667 884s 4932 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2233.989408397,"data":"16:42:28 step 5300 bce 0.3421 ctr 0.7919 top1 0.810 el 0.043 gn 2.48 scale 0.654 895s 4898 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2244.669812148,"data":"16:42:39 step 5400 bce 0.3425 ctr 0.7721 top1 0.813 el 0.043 gn 2.42 scale 0.642 905s 4795 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2255.278115324,"data":"16:42:49 step 5500 bce 0.3437 ctr 0.7637 top1 0.818 el 0.042 gn 2.43 scale 0.629 916s 4826 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2266.150396151,"data":"16:43:00 step 5600 bce 0.3386 ctr 0.7445 top1 0.820 el 0.041 gn 2.39 scale 0.616 927s 4708 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2277.026979537,"data":"16:43:11 step 5700 bce 0.3394 ctr 0.7624 top1 0.816 el 0.042 gn 2.36 scale 0.603 938s 4708 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2287.893840165,"data":"16:43:22 step 5800 bce 0.3413 ctr 0.7657 top1 0.812 el 0.041 gn 2.39 scale 0.590 949s 4712 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2298.717702208,"data":"16:43:33 step 5900 bce 0.3374 ctr 0.7478 top1 0.819 el 0.041 gn 2.35 scale 0.577 959s 4729 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2309.669454146,"data":"16:43:44 step 6000 bce 0.3363 ctr 0.7529 top1 0.819 el 0.041 gn 2.34 scale 0.564 970s 4676 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2312.642769949,"data":"16:43:47 [dfp] saved /kaggle/working/dfp_out/dfp_v2_r1i_s6000.pt (step 6000)\n"}
+,{"stream_name":"stdout","time":2323.39604136,"data":"16:43:58 step 6100 bce 0.3361 ctr 0.7372 top1 0.825 el 0.040 gn 2.40 scale 0.551 984s 3730 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2334.668326823,"data":"16:44:09 step 6200 bce 0.3382 ctr 0.7172 top1 0.826 el 0.041 gn 2.38 scale 0.538 995s 4543 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2345.549396519,"data":"16:44:20 step 6300 bce 0.3349 ctr 0.7243 top1 0.829 el 0.040 gn 2.36 scale 0.525 1006s 4705 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2356.57062036,"data":"16:44:31 step 6400 bce 0.3347 ctr 0.6953 top1 0.835 el 0.039 gn 2.35 scale 0.512 1017s 4646 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2367.497542741,"data":"16:44:42 step 6500 bce 0.3347 ctr 0.7105 top1 0.823 el 0.039 gn 2.34 scale 0.499 1028s 4686 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2378.561973116,"data":"16:44:53 step 6600 bce 0.3322 ctr 0.6981 top1 0.830 el 0.038 gn 2.34 scale 0.486 1039s 4629 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2389.800428733,"data":"16:45:04 step 6700 bce 0.3317 ctr 0.6986 top1 0.831 el 0.040 gn 2.33 scale 0.473 1050s 4555 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2400.910412024,"data":"16:45:15 step 6800 bce 0.3304 ctr 0.6756 top1 0.843 el 0.039 gn 2.36 scale 0.460 1062s 4609 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2411.722617878,"data":"16:45:26 step 6900 bce 0.3306 ctr 0.6478 top1 0.843 el 0.038 gn 2.31 scale 0.447 1072s 4735 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2422.607334653,"data":"16:45:37 step 7000 bce 0.3314 ctr 0.6688 top1 0.837 el 0.040 gn 2.27 scale 0.434 1083s 4703 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2433.584896799,"data":"16:45:48 step 7100 bce 0.3290 ctr 0.6745 top1 0.842 el 0.038 gn 2.29 scale 0.421 1094s 4664 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2444.346425808,"data":"16:45:59 step 7200 bce 0.3281 ctr 0.6926 top1 0.835 el 0.039 gn 2.30 scale 0.409 1105s 4758 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2454.935498486,"data":"16:46:09 step 7300 bce 0.3281 ctr 0.6557 top1 0.845 el 0.037 gn 2.27 scale 0.396 1116s 4835 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2465.624832843,"data":"16:46:20 step 7400 bce 0.3271 ctr 0.6604 top1 0.841 el 0.036 gn 2.29 scale 0.383 1126s 4790 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2476.219124001,"data":"16:46:30 step 7500 bce 0.3268 ctr 0.6466 top1 0.842 el 0.038 gn 2.29 scale 0.371 1137s 4833 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2486.784140592,"data":"16:46:41 step 7600 bce 0.3277 ctr 0.6353 top1 0.850 el 0.037 gn 2.28 scale 0.359 1147s 4846 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2497.234799597,"data":"16:46:51 step 7700 bce 0.3257 ctr 0.6322 top1 0.848 el 0.037 gn 2.28 scale 0.346 1158s 4900 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2508.03438277,"data":"16:47:02 step 7800 bce 0.3237 ctr 0.6446 top1 0.846 el 0.037 gn 2.27 scale 0.334 1169s 4741 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2518.921917921,"data":"16:47:13 step 7900 bce 0.3271 ctr 0.6226 top1 0.852 el 0.038 gn 2.27 scale 0.322 1180s 4703 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2529.480673024,"data":"16:47:24 step 8000 bce 0.3247 ctr 0.6133 top1 0.857 el 0.037 gn 2.22 scale 0.311 1190s 4849 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2532.450139458,"data":"16:47:27 [dfp] saved /kaggle/working/dfp_out/dfp_v2_r1i_s8000.pt (step 8000)\n"}
+,{"stream_name":"stdout","time":2543.152305183,"data":"16:47:37 step 8100 bce 0.3256 ctr 0.6066 top1 0.852 el 0.036 gn 2.23 scale 0.299 1204s 3745 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2554.122302054,"data":"16:47:48 step 8200 bce 0.3247 ctr 0.5982 top1 0.854 el 0.037 gn 2.26 scale 0.288 1215s 4667 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2564.948849483,"data":"16:47:59 step 8300 bce 0.3229 ctr 0.6171 top1 0.850 el 0.036 gn 2.26 scale 0.276 1226s 4728 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2575.930193613,"data":"16:48:10 step 8400 bce 0.3225 ctr 0.5968 top1 0.857 el 0.036 gn 2.23 scale 0.265 1237s 4663 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2586.727044326,"data":"16:48:21 step 8500 bce 0.3200 ctr 0.6180 top1 0.850 el 0.036 gn 2.20 scale 0.254 1247s 4741 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2597.763408818,"data":"16:48:32 step 8600 bce 0.3235 ctr 0.6150 top1 0.852 el 0.037 gn 2.24 scale 0.244 1258s 4640 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2608.903401538,"data":"16:48:43 step 8700 bce 0.3207 ctr 0.5972 top1 0.854 el 0.036 gn 2.20 scale 0.233 1270s 4595 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2619.950570449,"data":"16:48:54 step 8800 bce 0.3198 ctr 0.5903 top1 0.858 el 0.036 gn 2.20 scale 0.223 1281s 4636 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2630.832043571,"data":"16:49:05 step 8900 bce 0.3196 ctr 0.5816 top1 0.864 el 0.035 gn 2.20 scale 0.213 1292s 4705 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2641.922714877,"data":"16:49:16 step 9000 bce 0.3183 ctr 0.5605 top1 0.869 el 0.035 gn 2.24 scale 0.203 1303s 4617 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2652.923294044,"data":"16:49:27 step 9100 bce 0.3223 ctr 0.5634 top1 0.862 el 0.036 gn 2.25 scale 0.194 1314s 4654 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2663.877948447,"data":"16:49:38 step 9200 bce 0.3200 ctr 0.5801 top1 0.858 el 0.036 gn 2.22 scale 0.185 1325s 4674 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2674.794731865,"data":"16:49:49 step 9300 bce 0.3170 ctr 0.5619 top1 0.863 el 0.035 gn 2.22 scale 0.176 1335s 4690 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2685.453578425,"data":"16:50:00 step 9400 bce 0.3177 ctr 0.5923 top1 0.852 el 0.035 gn 2.23 scale 0.167 1346s 4804 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2695.899403123,"data":"16:50:10 step 9500 bce 0.3176 ctr 0.5607 top1 0.868 el 0.035 gn 2.24 scale 0.158 1357s 4901 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2706.454543486,"data":"16:50:21 step 9600 bce 0.3184 ctr 0.5515 top1 0.867 el 0.035 gn 2.19 scale 0.150 1367s 4851 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2717.861181222,"data":"16:50:32 step 9700 bce 0.3174 ctr 0.5699 top1 0.861 el 0.034 gn 2.21 scale 0.142 1379s 4489 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2729.224144673,"data":"16:50:43 step 9800 bce 0.3170 ctr 0.5496 top1 0.869 el 0.036 gn 2.22 scale 0.135 1390s 4505 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2739.980057301,"data":"16:50:54 step 9900 bce 0.3156 ctr 0.5494 top1 0.871 el 0.035 gn 2.20 scale 0.127 1401s 4760 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2750.816080439,"data":"16:51:05 step 10000 bce 0.3143 ctr 0.5597 top1 0.868 el 0.034 gn 2.19 scale 0.120 1412s 4725 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2753.864381833,"data":"16:51:08 [dfp] saved /kaggle/working/dfp_out/dfp_v2_r1i_s10000.pt (step 10000)\n"}
+,{"stream_name":"stdout","time":2764.358681404,"data":"16:51:19 step 10100 bce 0.3176 ctr 0.5608 top1 0.867 el 0.035 gn 2.14 scale 0.114 1425s 3780 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2775.387068838,"data":"16:51:30 step 10200 bce 0.3149 ctr 0.5617 top1 0.863 el 0.034 gn 2.16 scale 0.107 1436s 4643 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2786.267884841,"data":"16:51:40 step 10300 bce 0.3153 ctr 0.5661 top1 0.861 el 0.034 gn 2.23 scale 0.101 1447s 4706 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2797.147194093,"data":"16:51:51 step 10400 bce 0.3134 ctr 0.5488 top1 0.870 el 0.034 gn 2.14 scale 0.095 1458s 4706 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2807.902589321,"data":"16:52:02 step 10500 bce 0.3150 ctr 0.5590 top1 0.869 el 0.034 gn 2.19 scale 0.090 1469s 4760 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2819.179790933,"data":"16:52:13 step 10600 bce 0.3146 ctr 0.5359 top1 0.870 el 0.034 gn 2.24 scale 0.085 1480s 4540 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2830.4984203,"data":"16:52:25 step 10700 bce 0.3153 ctr 0.5520 top1 0.870 el 0.033 gn 2.19 scale 0.080 1491s 4523 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2841.952847499,"data":"16:52:36 step 10800 bce 0.3148 ctr 0.5319 top1 0.877 el 0.033 gn 2.18 scale 0.076 1503s 4470 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2852.922303241,"data":"16:52:47 step 10900 bce 0.3147 ctr 0.5442 top1 0.871 el 0.033 gn 2.18 scale 0.072 1514s 4668 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2863.687994387,"data":"16:52:58 step 11000 bce 0.3154 ctr 0.5534 top1 0.870 el 0.034 gn 2.19 scale 0.068 1524s 4755 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2874.552417272,"data":"16:53:09 step 11100 bce 0.3122 ctr 0.5172 top1 0.877 el 0.034 gn 2.16 scale 0.065 1535s 4713 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2885.155989979,"data":"16:53:19 step 11200 bce 0.3107 ctr 0.5763 top1 0.863 el 0.034 gn 2.22 scale 0.062 1546s 4829 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2895.512505028,"data":"16:53:30 step 11300 bce 0.3127 ctr 0.5603 top1 0.866 el 0.033 gn 2.19 scale 0.059 1556s 4943 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2906.00191344,"data":"16:53:40 step 11400 bce 0.3134 ctr 0.5464 top1 0.871 el 0.033 gn 2.19 scale 0.056 1567s 4881 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2916.643755182,"data":"16:53:51 step 11500 bce 0.3136 ctr 0.5355 top1 0.870 el 0.033 gn 2.17 scale 0.055 1577s 4811 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2927.028303017,"data":"16:54:01 step 11600 bce 0.3104 ctr 0.5317 top1 0.874 el 0.033 gn 2.18 scale 0.053 1588s 4930 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2937.576873712,"data":"16:54:12 step 11700 bce 0.3138 ctr 0.5373 top1 0.875 el 0.033 gn 2.15 scale 0.052 1598s 4854 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2948.37635176,"data":"16:54:23 step 11800 bce 0.3116 ctr 0.5265 top1 0.880 el 0.034 gn 2.18 scale 0.051 1609s 4742 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2959.629259259,"data":"16:54:34 step 11900 bce 0.3117 ctr 0.5279 top1 0.876 el 0.033 gn 2.22 scale 0.050 1620s 4550 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2970.813223726,"data":"16:54:45 step 12000 bce 0.3133 ctr 0.5192 top1 0.879 el 0.034 gn 2.20 scale 0.050 1632s 4578 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2973.878979718,"data":"16:54:48 [dfp] saved /kaggle/working/dfp_out/dfp_v2_r1i.pt (step 12000)\n"}
+,{"stream_name":"stdout","time":2976.516745998,"data":"https://symbolize.stripped_domain/r/?trace=https://symbolize.stripped_domain/r/?trace=7be4b3c594f9,7be4b3b8ad6f,7bdfeed9de6c,7bdfeed9e4b1,7bdfeedb4798,7be4b3b8ad6f\u0026map= \n"}
+,{"stream_name":"stdout","time":2976.516783787,"data":"E1020 16:54:51.185081     138 process_state.cc:1175] RAW: Signal 15 raised at PC: 0x7be4b3c594f9 while already in FailureSignalHandler!\n"}
+,{"stream_name":"stdout","time":2976.516789478,"data":"E1020 16:54:51.185108     138 process_state.cc:1210] RAW: Raising 15 signal with default behavior\n"}
+,{"stream_name":"stdout","time":2979.002451484,"data":"16:54:53 [dfp] multiprocess TPU launch failed -\u003e single process, one chip: BrokenProcessPool('A process in the process pool was terminated abruptly while the future was running or pending.')\n"}
+,{"stream_name":"stdout","time":2979.21603061,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":2979.21605192,"data":"  File \"/tmp/dfpwork/dfp_train.py\", line 606, in main\n"}
+,{"stream_name":"stdout","time":2979.21619351,"data":"    torch_xla.launch(worker, args=(cfg,), debug_single_process=cfg['nprocs'] == 1)\n"}
+,{"stream_name":"stdout","time":2979.21623193,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/torch_xla.py\", line 266, in launch\n"}
+,{"stream_name":"stdout","time":2979.21634262,"data":"    xmp.spawn(fn, args=args, nprocs=nprocs, start_method=start_method)\n"}
+,{"stream_name":"stdout","time":2979.2163467,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/distributed/xla_multiprocessing.py\", line 43, in spawn\n"}
+,{"stream_name":"stdout","time":2979.2164165,"data":"    return pjrt.spawn(fn, nprocs, start_method, args)\n"}
+,{"stream_name":"stdout","time":2979.21649128,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":2979.21649426,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py\", line 213, in spawn\n"}
+,{"stream_name":"stdout","time":2979.21657373,"data":"    run_multiprocess(spawn_fn, start_method=start_method)\n"}
+,{"stream_name":"stdout","time":2979.2166175,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py\", line 169, in run_multiprocess\n"}
+,{"stream_name":"stdout","time":2979.21673921,"data":"    replica_results = list(\n"}
+,{"stream_name":"stdout","time":2979.21674407,"data":"                      ^^^^^\n"}
+,{"stream_name":"stdout","time":2979.21674638,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py\", line 171, in \u003cgenexpr\u003e\n"}
+,{"stream_name":"stdout","time":2979.21680771,"data":"    result.items() for result in process_results))\n"}
+,{"stream_name":"stdout","time":2979.21689063,"data":"                                 ^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":2979.21689461,"data":"  File \"/usr/local/lib/python3.12/concurrent/futures/process.py\", line 636, in _chain_from_iterable_of_lists\n"}
+,{"stream_name":"stdout","time":2979.21707278,"data":"    for element in iterable:\n"}
+,{"stream_name":"stdout","time":2979.21707663,"data":"                   ^^^^^^^^\n"}
+,{"stream_name":"stdout","time":2979.21707895,"data":"  File \"/usr/local/lib/python3.12/concurrent/futures/_base.py\", line 619, in result_iterator\n"}
+,{"stream_name":"stdout","time":2979.21724049,"data":"    yield _result_or_cancel(fs.pop())\n"}
+,{"stream_name":"stdout","time":2979.21728923,"data":"          ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":2979.21729248,"data":"  File \"/usr/local/lib/python3.12/concurrent/futures/_base.py\", line 317, in _result_or_cancel\n"}
+,{"stream_name":"stdout","time":2979.21738976,"data":"    return fut.result(timeout)\n"}
+,{"stream_name":"stdout","time":2979.21744138,"data":"           ^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":2979.21744437,"data":"  File \"/usr/local/lib/python3.12/concurrent/futures/_base.py\", line 456, in result\n"}
+,{"stream_name":"stdout","time":2979.21758013,"data":"    return self.__get_result()\n"}
+,{"stream_name":"stdout","time":2979.21762901,"data":"           ^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":2979.21764582,"data":"  File \"/usr/local/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n"}
+,{"stream_name":"stdout","time":2979.2177662,"data":"    raise self._exception\n"}
+,{"stream_name":"stdout","time":2979.21777365,"data":"concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.\n"}
+,{"stream_name":"stdout","time":2979.21778627,"data":"\n"}
+,{"stream_name":"stdout","time":2979.21778893,"data":"During handling of the above exception, another exception occurred:\n"}
+,{"stream_name":"stdout","time":2979.21779126,"data":"\n"}
+,{"stream_name":"stdout","time":2979.21779347,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":2979.21779636,"data":"  File \"/tmp/dfpwork/dfp_train.py\", line 625, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":2979.21793189,"data":"    main()\n"}
+,{"stream_name":"stdout","time":2979.21793616,"data":"  File \"/tmp/dfpwork/dfp_train.py\", line 611, in main\n"}
+,{"stream_name":"stdout","time":2979.21809578,"data":"    torch_xla.launch(worker, args=(dict(cfg, nprocs=1),), debug_single_process=True)\n"}
+,{"stream_name":"stdout","time":2979.21812496,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/torch_xla.py\", line 266, in launch\n"}
+,{"stream_name":"stdout","time":2979.21822672,"data":"    xmp.spawn(fn, args=args, nprocs=nprocs, start_method=start_method)\n"}
+,{"stream_name":"stdout","time":2979.21825169,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/distributed/xla_multiprocessing.py\", line 43, in spawn\n"}
+,{"stream_name":"stdout","time":2979.21830101,"data":"    return pjrt.spawn(fn, nprocs, start_method, args)\n"}
+,{"stream_name":"stdout","time":2979.21840748,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":2979.21841103,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py\", line 207, in spawn\n"}
+,{"stream_name":"stdout","time":2979.21848168,"data":"    return _run_singleprocess(spawn_fn)\n"}
+,{"stream_name":"stdout","time":2979.21855749,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":2979.21856114,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py\", line 96, in _run_singleprocess\n"}
+,{"stream_name":"stdout","time":2979.21863536,"data":"    initialize_singleprocess()\n"}
+,{"stream_name":"stdout","time":2979.21865272,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py\", line 107, in initialize_singleprocess\n"}
+,{"stream_name":"stdout","time":2979.21873105,"data":"    xm.set_replication(torch_xla.device(), [])\n"}
+,{"stream_name":"stdout","time":2979.21879521,"data":"                       ^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":2979.21879839,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/torch_xla.py\", line 40, in device\n"}
+,{"stream_name":"stdout","time":2979.2188592,"data":"    return torch.device(torch_xla._XLAC._xla_get_default_device())\n"}
+,{"stream_name":"stdout","time":2979.2189716,"data":"                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":2979.218974749,"data":"RuntimeError: Bad StatusOr access: UNKNOWN: TPU initialization failed: open(/dev/vfio/0): Device or resource busy: Device or resource busy; Couldn't open iommu group /dev/vfio/0\n"}
+,{"stream_name":"stdout","time":2979.21912918,"data":"F1020 16:54:53.888519      73 runtime.cpp:21] Check failed: !g_computation_client_initialized InitializeComputationClient() can only be called once.\n"}
+,{"stream_name":"stdout","time":2979.48402921,"data":"*** Check failure stack trace: ***\n"}
+,{"stream_name":"stdout","time":2979.48405746,"data":"    @     0x7ce762bf641f  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":2979.48406315,"data":"    @     0x7ce75bcbb991  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":2979.48408739,"data":"    @     0x7ce75bcbba12  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":2979.48409047,"data":"    @     0x7ce75b8dcd34  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":2979.48409331,"data":"    @     0x7ce75b8d937b  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":2979.48409731,"data":"    @     0x7ce75b8db6a2  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":2979.48410084,"data":"    @     0x7ce75b9282d7  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":2979.48410382,"data":"    @     0x7ce821bd8b06  cfunction_call\n"}
+,{"stream_name":"stdout","time":2979.48410696,"data":"    @     0x7ce821bb2e46  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":2979.48411007,"data":"    @     0x7ce821bbf03d  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":2979.48411278,"data":"    @     0x7ce821c81d07  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":2979.48411571,"data":"    @     0x7ce821c65af4  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":2979.48411843,"data":"    @     0x7ce821b064ae  Py_RunMain.cold\n"}
+,{"stream_name":"stdout","time":2979.4841211,"data":"    @     0x7ce821c2dbbc  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":2979.4841238,"data":"    @     0x7ce8217f5ca8  (unknown)\n"}
+,{"stream_name":"stdout","time":2979.48995572,"data":"https://symbolize.stripped_domain/r/?trace=7ce82186069c,7ce82180bd6f,7ce762bf60be,7ce762bf641e,7ce75bcbb990,7ce75bcbba11,7ce75b8dcd33,7ce75b8d937a,7ce75b8db6a1,7ce75b9282d6,7ce821bd8b05,7ce821bb2e45,7ce821bbf03c,7ce821c81d06,7ce821c65af3,7ce821b064ad,7ce821c2dbbb,7ce8217f5ca7\u0026map= \n"}
+,{"stream_name":"stdout","time":2979.48996852,"data":"*** SIGABRT received by PID 73 (TID 73) on cpu 95 from PID 73; stack trace: ***\n"}
+,{"stream_name":"stdout","time":2979.497430209,"data":"PC: @     0x7ce82186069c  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":2979.497442389,"data":"    @     0x7ce37adb47e5       1904  (unknown)\n"}
+,{"stream_name":"stdout","time":2979.497446729,"data":"    @     0x7ce82180bd70  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":2979.502243168,"data":"    @     0x7ce762bf60bf         32  absl::lts_20230802::log_internal::LogMessage::Die()\n"}
+,{"stream_name":"stdout","time":2979.506886708,"data":"    @     0x7ce762bf641f         16  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":2979.511507007,"data":"    @     0x7ce75bcbb991        144  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":2979.516319417,"data":"    @     0x7ce75bcbba12         48  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":2979.521038596,"data":"    @     0x7ce75b8dcd34        128  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":2979.525620706,"data":"    @     0x7ce75b8d937b         80  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":2979.530242845,"data":"    @     0x7ce75b8db6a2         48  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":2979.534833305,"data":"    @     0x7ce75b9282d7        688  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":2979.535174865,"data":"    @     0x7ce821bd8b06         48  cfunction_call\n"}
+,{"stream_name":"stdout","time":2979.535482015,"data":"    @     0x7ce821bb2e46         80  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":2979.535788135,"data":"    @     0x7ce821bbf03d        464  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":2979.536069665,"data":"    @     0x7ce821c81d07         48  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":2979.536375275,"data":"    @     0x7ce821c65af4        144  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":2979.536669575,"data":"    @     0x7ce821b064ae        352  Py_RunMain.cold\n"}
+,{"stream_name":"stdout","time":2979.536939694,"data":"    @     0x7ce821c2dbbc         64  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":2979.536943825,"data":"    @     0x7ce8217f5ca8  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":2979.536947594,"data":"https://symbolize.stripped_domain/r/?trace=7ce82186069c,7ce37adb47e4,7ce82180bd6f,7ce762bf60be,7ce762bf641e,7ce75bcbb990,7ce75bcbba11,7ce75b8dcd33,7ce75b8d937a,7ce75b8db6a1,7ce75b9282d6,7ce821bd8b05,7ce821bb2e45,7ce821bbf03c,7ce821c81d06,7ce821c65af3,7ce821b064ad,7ce821c2dbbb,7ce8217f5ca7\u0026map= \n"}
+,{"stream_name":"stdout","time":2979.536951134,"data":"E1020 16:54:54.206351      73 coredump_hook.cc:301] RAW: Remote crash data gathering hook invoked.\n"}
+,{"stream_name":"stdout","time":2979.536953405,"data":"E1020 16:54:54.206370      73 client.cc:270] RAW: Coroner client retries enabled, will retry for up to 30 sec.\n"}
+,{"stream_name":"stdout","time":2979.536955794,"data":"E1020 16:54:54.206373      73 coredump_hook.cc:396] RAW: Sending fingerprint to remote end.\n"}
+,{"stream_name":"stdout","time":2979.536986645,"data":"E1020 16:54:54.206398      73 coredump_hook.cc:405] RAW: Cannot send fingerprint to Coroner: [NOT_FOUND] stat failed on crash reporting socket /var/google/services/logmanagerd/remote_coredump.socket (Is the listener running?): No such file or directory\n"}
+,{"stream_name":"stdout","time":2979.536989814,"data":"E1020 16:54:54.206403      73 coredump_hook.cc:457] RAW: Dumping core locally.\n"}
+,{"stream_name":"stdout","time":2986.286319558,"data":"E1020 16:55:00.955402      73 process_state.cc:808] RAW: Raising signal 6 with default behavior\n"}
+,{"stream_name":"stdout","time":2986.604517689,"data":"[ 2985.3s] === phase 0 exit -6\n"}
+,{"stream_name":"stdout","time":2986.604769949,"data":"[ 2985.3s] launcher done\n"}
+,{"stream_name":"stderr","time":2994.579531236,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2995.530196601,"data":"[NbConvertApp] Writing 394058 bytes to __results__.html\n"}
+]

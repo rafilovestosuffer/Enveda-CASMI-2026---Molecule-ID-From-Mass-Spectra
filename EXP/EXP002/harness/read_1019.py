@@ -31,6 +31,9 @@ KEYS = {"c049": "exp002 child-049 = verbatim fork of mayankraaz SpectraForge",
         # 21 Oct (D-2026-10-19-04 / -06 / -07; D-2026-10-18-08 source sublists)
         "c056": "exp002 child-056 = c053-c027 + Ertl NP-likeness", "c054_fed": "exp002 child-054-fed20k = c053-c027",
         "c054_d2": "exp002 child-054-d2 = c053-c027", "c057": "exp002 child-057 = c053-c027 + DreamsFP D2 gap",
+        "lean_swapsub": "exp002 PROBE lean-gensub-swapsub:", "lean_dswap": "exp002 PROBE lean-gensub-dswap:", "lean_df12": "exp002 PROBE lean-gensub-df12:",
+        "lean_isosub": "exp002 PROBE lean-gensub-isosub:",
+        "c059": "exp002 child-059 (",   # 22 Oct: class-3 insert, variant si / s / i (D-2026-10-20-15)
         "gensub_c027": "exp002 PROBE gensub-c027:", "gensub_c036": "exp002 PROBE gensub-c036:",
         "pcsub": "exp002 PROBE pcsub-c027:", "poolsub": "exp002 PROBE poolsub-c027:", "e2sub": "exp002 PROBE e2sub-c027:"}
 C053_C027 = 0.454            # the base's public score (19 Oct)
@@ -161,6 +164,27 @@ def main():
         rep["c057_d2gap"] = dict(delta=round(d, 3), reading=(
             "D2-gap enters the base" if d >= 0.008 else "D2-gap off for good" if d <= -0.008 else
             "neutral: kept out of the robust pick; eligible for the bold pick's stack"))
+    if "lean_swapsub" in s:    # D-2026-10-20-10: SWAP products only
+        g = s["lean_swapsub"] * N
+        rep["lean_swapsub"] = dict(molecule_equivalents=round(g, 2), reading=(
+            "SWAP adds real-test answer mass" if g >= 1 else "SWAP adds no real-test answer mass: panel-only"))
+    if "lean_dswap" in s and "gensub_c036" in s:   # D-2026-10-20-08: SWAP inside engine 1's ranker vs D alone
+        d = s["lean_dswap"] - s["gensub_c036"]
+        rep["lean_dswap_vs_D"] = dict(delta=round(d, 3), reading=("ranker integration works" if d >= 0.008 else
+                                      "ranker integration harmful: SWAP only in its own tier" if d <= -0.008 else "neutral"))
+    if "lean_df12" in s and "gensub_c036" in s:    # D-2026-10-20-06: D + 12 D2 fingerprint parents vs D alone
+        d = s["lean_df12"] - s["gensub_c036"]
+        rep["lean_df12_vs_D"] = dict(delta=round(d, 3), reading=("D2 fingerprint parents add real-test recall over D" if d >= 0.008
+                                     else "no fingerprint-parent child"))
+    if "c059" in s:            # D-2026-10-20-15: best new-generator candidate (D2) at rank 2 for gated class-3 molecules
+        d = s["c059"] - C053_C027
+        rep["c059_c3insert"] = dict(delta=round(d, 3), reading=(
+            "class-3 insert enters the base (and the bold pick)" if d >= 0.008 else
+            "class-3 insert off" if d <= -0.008 else "neutral: bold-pick candidate"))
+    if "lean_isosub" in s:     # D-2026-10-20-12: isomer moves on engine 1's top pool candidates only
+        g = s["lean_isosub"] * N
+        rep["lean_isosub"] = dict(molecule_equivalents=round(g, 2), reading=(
+            "ISO adds real-test answer mass" if g >= 1 else "ISO adds no real-test answer mass: panel-only"))
     if "gensub_c027" in s:     # D-2026-10-18-08 (a) / (b)
         g = s["gensub_c027"] * N
         rep["gensub_c027"] = dict(molecule_equivalents=round(g, 2), reading=(

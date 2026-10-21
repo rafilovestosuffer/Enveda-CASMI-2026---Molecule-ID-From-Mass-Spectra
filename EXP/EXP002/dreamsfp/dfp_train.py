@@ -381,6 +381,42 @@ def worker(index, cfg):
         json.dump(out, open(os.path.join(cfg['out_dir'], f"{cfg['name']}_summary.json"), 'w'), indent=1)
         log('EVAL', json.dumps(out)); log('[dfp] ALL_DONE')
         return
+    if cfg.get('eval_ckpts'):                         # several checkpoints of one run, no training (D-2026-10-20-16): snapshot =
+        os.makedirs(cfg['out_dir'], exist_ok=True)    # argmax 0.5 np-dev single + 0.5 nplib single (ties -> later step); baselines at it
+        torch.set_num_threads(os.cpu_count() or 4)
+        results, best = {}, None
+        for p in cfg['eval_ckpts']:
+            if not os.path.exists(p):
+                log('[dfp] eval_ckpts: missing', p)
+                continue
+            ck = torch.load(p, map_location='cpu', weights_only=False)
+            assert ck.get('fourier', 'original') == ('exact_phase' if cfg['fourier'] == 'exact' else 'original'), (p, ck.get('fourier'))
+            bc = dict(ck['bcfg']); bc['ssl_heads'] = False; bc['fourier_chunk'] = 0; bc['fourier_ckpt'] = False
+            mdl = (dm.DreamsFPI if ck.get('arch') == 'dreams_fp_instr' else dm.DreamsFP)(dm.FPCfg(**ck['fcfg']), dm.BackboneCfg(**bc))
+            mdl.load_state_dict(ck['model']); mdl.to(dev).eval()
+            c2 = dict(cfg, n_peaks=mdl.n_peaks, cond_instr=ck.get('arch') == 'dreams_fp_instr')
+            if c2['cond_instr'] and getattr(D, 'instr', None) is None:
+                import pandas as pd
+                D.instr = pd.read_parquet('work/spec_meta.parquet', columns=['instr']).instr.values.astype(np.int64)
+            st = int(ck.get('step') or 0)
+            res, summ = run_eval(mdl, dm, v2, D, c2, dev, f"{cfg['name']}@{st}", mark_step)
+            o = summ['ours']
+            npd = res[(res.qset == 'np') & (res.npsplit == 'dev') & (res.level == 'single')].rr
+            score = 0.5 * float(npd.mean()) + 0.5 * o.get('nplib_single', 0)
+            results[st] = dict(score=round(score, 4), path=p, **o)
+            log('EVAL', st, json.dumps(results[st]))
+            res.to_parquet(os.path.join(cfg['out_dir'], f"{cfg['name']}_eval_s{st}.parquet"), index=False)
+            if best is None or (score, st) >= (results[best[0]]['score'], best[0]):
+                best = (st, p, mdl, c2, res)
+        assert best is not None, 'eval_ckpts: no checkpoint found'
+        st, p, mdl, c2, res = best
+        log(f'[dfp] best step {st} -> {p}')
+        res.to_parquet(os.path.join(cfg['out_dir'], f"{cfg['name']}_eval.parquet"), index=False)
+        _, out = run_eval(mdl, dm, v2, D, c2, dev, f"{cfg['name']}@best", mark_step, baselines=True)
+        json.dump(dict(evals=results, best_step=st, best_path=p, baselines_at_best=out),
+                  open(os.path.join(cfg['out_dir'], f"{cfg['name']}_summary.json"), 'w'), indent=1, default=str)
+        log('EVAL baselines', json.dumps(out)); log('[dfp] ALL_DONE')
+        return
     if cfg.get('baseline_only'):                     # evaluator check: public FPNet checkpoints only, no training
         os.makedirs(cfg['out_dir'], exist_ok=True)
         ev = make_evaluator(v2, D, extra=cfg['eval_extra'])
@@ -533,6 +569,8 @@ def worker(index, cfg):
     if cuda and rank == 0 and n_skip:
         log(f'[dfp] fp16 loss scaling skipped {n_skip} steps; final scale {loss_scale:.0f}')
     if rank != 0:
+        if xla:      # torch_xla.launch runs the ranks in a process pool: os._exit breaks the pool, which kills rank 0 mid-evaluation (r1i, 20 Oct)
+            return
         os._exit(0)
     results, best = {}, None
     if cfg['eval_final']:
@@ -543,7 +581,9 @@ def worker(index, cfg):
             else:
                 evm.load_state_dict(torch.load(final_path, map_location='cpu', weights_only=False)['model'])
             res, summ = run_eval(evm, dm, v2, D, cfg, dev, f"{cfg['name']}@{st}", mark_step)
-            o = summ['ours']; score = 0.5 * o.get('np_single', 0) + 0.5 * o.get('nplib_single', 0)
+            o = summ['ours']
+            npd = res[(res.qset == 'np') & (res.npsplit == 'dev') & (res.level == 'single')].rr   # D-2026-10-19-03: np-dev, not np(all)
+            score = 0.5 * (float(npd.mean()) if len(npd) else o.get('np_single', 0)) + 0.5 * o.get('nplib_single', 0)
             results[st] = dict(score=round(score, 4), **o)
             log('EVAL', st, json.dumps(results[st]))
             if best is None or score > results[best[0]]['score']:
@@ -567,6 +607,8 @@ def worker(index, cfg):
                    best_step=best[0] if best else None, hist=hist, load_report=rep),
               open(os.path.join(cfg['out_dir'], f"{cfg['name']}_summary.json"), 'w'), indent=1, default=str)
     log('[dfp] ALL_DONE')
+    if xla:
+        return
     os._exit(0)
 
 
@@ -595,7 +637,20 @@ def main():
     log('[dfp] cfg', json.dumps(cfg))
     if cfg['device'] == 'xla':
         import torch_xla
-        torch_xla.launch(worker, args=(cfg,), debug_single_process=cfg['nprocs'] == 1)
+        # Kaggle's TPU VM pre-sets single-process values (e.g. TPU_PROCESS_ADDRESSES=local); torch_xla only fills these
+        # per-process variables when unset, so 8 spawned processes inherited 1 address (r1, 20 Oct: "Expected 8 worker
+        # addresses, got 1"). Clear them; if the multiprocess launch still fails, train in one process on one chip.
+        for k in ('TPU_PROCESS_ADDRESSES', 'TPU_PROCESS_PORT', 'TPU_VISIBLE_CHIPS', 'TPU_CHIPS_PER_PROCESS_BOUNDS',
+                  'TPU_PROCESS_BOUNDS'):
+            if k in os.environ:
+                log(f'[dfp] unset inherited {k}={os.environ.pop(k)}')
+        try:
+            torch_xla.launch(worker, args=(cfg,), debug_single_process=cfg['nprocs'] == 1)
+        except Exception as e:
+            if cfg['nprocs'] == 1 or os.path.exists(os.path.join(cfg['out_dir'], f"{cfg['name']}.pt")):
+                raise       # training finished (final checkpoint saved): never retrain over its checkpoints
+            log('[dfp] multiprocess TPU launch failed -> single process, one chip:', repr(e)[:400])
+            torch_xla.launch(worker, args=(dict(cfg, nprocs=1),), debug_single_process=True)
     elif cfg['device'] == 'cuda':
         import torch
         n = cfg['nprocs'] or torch.cuda.device_count()

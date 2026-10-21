@@ -1,0 +1,31 @@
+21:57:59 rhrhrhrhrh/enveda-exp002-dfp-ev-r1i-a has status "KernelWorkerStatus.COMPLETE"
+Output file downloaded to reports/val/dfp-ev-r1i-a\dfp_out/dfp_v2_r1i_ev4000_eval_B.parquet
+Output file downloaded to reports/val/dfp-ev-r1i-a\dfp_out/dfp_v2_r1i_ev4000_summary.json
+Kernel log downloaded to reports/val/dfp-ev-r1i-a\enveda-exp002-dfp-ev-r1i-a.log 
+reports/val/dfp-ev-r1i-a:
+total 156
+drwxr-xr-x 1 Rafi 197121     0 Oct 21 03:58 .
+drwxr-xr-x 1 Rafi 197121     0 Oct 21 01:53 ..
+drwxr-xr-x 1 Rafi 197121     0 Oct 21 03:58 dfp_out
+-rw-r--r-- 1 Rafi 197121 17981 Oct 21 03:58 enveda-exp002-dfp-ev-r1i-a.log
+
+reports/val/dfp-ev-r1i-a/dfp_out:
+total 7372
+drwxr-xr-x 1 Rafi 197121      0 Oct 21 03:58 .
+drwxr-xr-x 1 Rafi 197121      0 Oct 21 03:58 ..
+-rw-r--r-- 1 Rafi 197121 544022 Oct 21 03:58 dfp_v2_r1i_ev2000_eval.parquet
+-rw-r--r-- 1 Rafi 197121 534172 Oct 21 03:58 dfp_v2_r1i_ev2000_eval_A+B+ours.parquet
+-rw-r--r-- 1 Rafi 197121 535520 Oct 21 03:58 dfp_v2_r1i_ev2000_eval_A+B.parquet
+-rw-r--r-- 1 Rafi 197121 535050 Oct 21 03:58 dfp_v2_r1i_ev2000_eval_A+ours.parquet
+-rw-r--r-- 1 Rafi 197121 537151 Oct 21 03:58 dfp_v2_r1i_ev2000_eval_A.parquet
+-rw-r--r-- 1 Rafi 197121 534954 Oct 21 03:58 dfp_v2_r1i_ev2000_eval_B+ours.parquet
+-rw-r--r-- 1 Rafi 197121 536343 Oct 21 03:58 dfp_v2_r1i_ev2000_eval_B.parquet
+-rw-r--r-- 1 Rafi 197121   2743 Oct 21 03:58 dfp_v2_r1i_ev2000_summary.json
+-rw-r--r-- 1 Rafi 197121 538628 Oct 21 03:58 dfp_v2_r1i_ev4000_eval.parquet
+-rw-r--r-- 1 Rafi 197121 532918 Oct 21 03:58 dfp_v2_r1i_ev4000_eval_A+B+ours.parquet
+-rw-r--r-- 1 Rafi 197121 535520 Oct 21 03:58 dfp_v2_r1i_ev4000_eval_A+B.parquet
+-rw-r--r-- 1 Rafi 197121 533163 Oct 21 03:58 dfp_v2_r1i_ev4000_eval_A+ours.parquet
+-rw-r--r-- 1 Rafi 197121 537151 Oct 21 03:58 dfp_v2_r1i_ev4000_eval_A.parquet
+-rw-r--r-- 1 Rafi 197121 533503 Oct 21 03:58 dfp_v2_r1i_ev4000_eval_B+ours.parquet
+-rw-r--r-- 1 Rafi 197121 536343 Oct 21 03:58 dfp_v2_r1i_ev4000_eval_B.parquet
+-rw-r--r-- 1 Rafi 197121   2739 Oct 21 03:58 dfp_v2_r1i_ev4000_summary.json

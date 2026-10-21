@@ -1,0 +1,26 @@
+[
+ {
+  "name": "dfp_v2_r1i_ev2000",
+  "device": "cpu",
+  "workers": 1,
+  "eval_extra": true,
+  "fourier": "exact",
+  "eval_ckpt": "__FIND__dfp_v2_r1i_s2000.pt",
+  "baselines": {
+   "A": "__FIND__casmi26-v3-models/fpnet_0.pt",
+   "B": "__FIND__casmi26-v3-models/fpnet_1.pt"
+  }
+ },
+ {
+  "name": "dfp_v2_r1i_ev4000",
+  "device": "cpu",
+  "workers": 1,
+  "eval_extra": true,
+  "fourier": "exact",
+  "eval_ckpt": "__FIND__dfp_v2_r1i_s4000.pt",
+  "baselines": {
+   "A": "__FIND__casmi26-v3-models/fpnet_0.pt",
+   "B": "__FIND__casmi26-v3-models/fpnet_1.pt"
+  }
+ }
+]

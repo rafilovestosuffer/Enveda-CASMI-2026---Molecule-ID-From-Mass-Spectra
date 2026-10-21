@@ -1,0 +1,44 @@
+{
+ "summary": {
+  "np": {
+   "n": 250,
+   "D": 0.532,
+   "SWAP_new": 0.152,
+   "ISO_new": 0.084,
+   "union": 0.768,
+   "recovered": 192,
+   "cand_mean": 262.3,
+   "rank1_share": {
+    "d2": 0.4531,
+    "ab": 0.3333,
+    "e": 0.4427
+   },
+   "top3_share": {
+    "d2": 0.6042,
+    "ab": 0.5104,
+    "e": 0.5729
+   }
+  },
+  "nplib": {
+   "n": 400,
+   "D": 0.2425,
+   "SWAP_new": 0.195,
+   "ISO_new": 0.045,
+   "union": 0.4825,
+   "recovered": 193,
+   "cand_mean": 214.3,
+   "rank1_share": {
+    "d2": 0.3627,
+    "ab": 0.3316,
+    "e": 0.3731
+   },
+   "top3_share": {
+    "d2": 0.4922,
+    "ab": 0.4611,
+    "e": 0.5233
+   }
+  }
+ },
+ "rule": "ranker = D2 unless another beats its nplib rank-1 share by >= 3 points with np not lower by > 3 points (D-2026-10-20-13)",
+ "choice": "d2"
+}

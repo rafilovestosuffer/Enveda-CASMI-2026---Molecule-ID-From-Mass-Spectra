@@ -1,0 +1,1 @@
+[{"name": "swaplib", "entry": "swaplib_build.py", "device": "cpu", "workers": 4, "maxh": 30, "out_dir": "/kaggle/working/dfp_out"}]

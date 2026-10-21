@@ -1,0 +1,121 @@
+{
+ "snapshots": {
+  "2000": {
+   "score": 0.5452,
+   "score_np_all": 0.5494,
+   "np_dev_single": 0.4372,
+   "np_all_single": 0.4457,
+   "nplib_single": 0.6531
+  },
+  "4000": {
+   "score": 0.596,
+   "score_np_all": 0.5953,
+   "np_dev_single": 0.5029,
+   "np_all_single": 0.5015,
+   "nplib_single": 0.689
+  },
+  "6000": {
+   "score": 0.6007,
+   "score_np_all": 0.6048,
+   "np_dev_single": 0.4952,
+   "np_all_single": 0.5033,
+   "nplib_single": 0.7062
+  },
+  "8000": {
+   "score": 0.6131,
+   "score_np_all": 0.615,
+   "np_dev_single": 0.5156,
+   "np_all_single": 0.5193,
+   "nplib_single": 0.7107
+  },
+  "10000": {
+   "score": 0.6154,
+   "score_np_all": 0.6196,
+   "np_dev_single": 0.5164,
+   "np_all_single": 0.5247,
+   "nplib_single": 0.7145
+  },
+  "12000": {
+   "score": 0.6167,
+   "score_np_all": 0.6208,
+   "np_dev_single": 0.5186,
+   "np_all_single": 0.5269,
+   "nplib_single": 0.7148
+  }
+ },
+ "selected_step": 12000,
+ "np_all_would_select": 12000,
+ "rule_i": {
+  "per_set": {
+   "np-lock": {
+    "n": 125,
+    "diff": 0.015286834510518724,
+    "base": 0.6418152224968015,
+    "cand": 0.6571020570073203
+   },
+   "npo": {
+    "n": 250,
+    "diff": 0.037461191733066154,
+    "base": 0.5335722009217506,
+    "cand": 0.5710333926548168
+   },
+   "syn": {
+    "n": 1500,
+    "diff": 0.015943869752538486,
+    "base": 0.8484934373360844,
+    "cand": 0.8644373070886229
+   },
+   "plusk": {
+    "n": 600,
+    "diff": 0.010589613057563823,
+    "base": 0.8481624533816156,
+    "cand": 0.8587520664391793
+   }
+  },
+  "mean_clean_diff": 0.0198,
+  "ci90": [
+   0.0141,
+   0.0258
+  ],
+  "worst_set": 0.0106,
+  "adopt": true
+ },
+ "rule_ii_vs_d2": {
+  "per_set": {
+   "np-lock": {
+    "n": 125,
+    "diff": -0.003370029970029967,
+    "base": 0.66047208697735,
+    "cand": 0.6571020570073203
+   },
+   "npo": {
+    "n": 250,
+    "diff": 0.0035244738289185733,
+    "base": 0.5675089188258982,
+    "cand": 0.5710333926548168
+   },
+   "syn": {
+    "n": 1500,
+    "diff": 0.011614137018662528,
+    "base": 0.8528231700699604,
+    "cand": 0.8644373070886229
+   },
+   "plusk": {
+    "n": 600,
+    "diff": -0.002362642268292424,
+    "base": 0.8611147087074718,
+    "cand": 0.8587520664391793
+   }
+  },
+  "mean_clean_diff": 0.0024,
+  "ci90": [
+   -0.0031,
+   0.008
+  ],
+  "worst_set": -0.0034,
+  "adopt": false,
+  "pass": true
+ },
+ "pass_i": true,
+ "pass_ii": true
+}

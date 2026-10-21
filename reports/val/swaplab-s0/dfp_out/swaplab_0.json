@@ -1,0 +1,25 @@
+{
+ "summary": {
+  "np": {
+   "n": 83,
+   "D": 43,
+   "SWAP": 12,
+   "union": 55,
+   "D_n": 82.7,
+   "SWAP_n": 95.3,
+   "U_fzrank1": 26,
+   "U_fzrank_le3": 33
+  },
+  "nplib": {
+   "n": 134,
+   "D": 35,
+   "SWAP": 28,
+   "union": 63,
+   "D_n": 42.9,
+   "SWAP_n": 82.0,
+   "U_fzrank1": 25,
+   "U_fzrank_le3": 35
+  }
+ },
+ "seconds": 5016
+}

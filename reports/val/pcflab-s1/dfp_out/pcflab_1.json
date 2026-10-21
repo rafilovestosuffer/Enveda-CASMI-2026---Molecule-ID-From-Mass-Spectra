@@ -1,0 +1,37 @@
+{
+ "summary": {
+  "np": {
+   "n": 84,
+   "D": 46,
+   "SWAP": 14,
+   "union": 60,
+   "D_n": 84.1,
+   "SWAP_n": 94.4,
+   "U_fzrank1": 32,
+   "U_fzrank_le3": 40,
+   "U_fzrank1_f": 35,
+   "U_fzrank_le3_f": 41,
+   "gen_pc_share": 0.049,
+   "U_n_median": 132.0,
+   "U_n_f_median": 125.0,
+   "truth_in_pubchem_window": 82
+  },
+  "nplib": {
+   "n": 133,
+   "D": 35,
+   "SWAP": 27,
+   "union": 62,
+   "D_n": 51.7,
+   "SWAP_n": 78.2,
+   "U_fzrank1": 22,
+   "U_fzrank_le3": 26,
+   "U_fzrank1_f": 23,
+   "U_fzrank_le3_f": 31,
+   "gen_pc_share": 0.0328,
+   "U_n_median": 110.0,
+   "U_n_f_median": 107.0,
+   "truth_in_pubchem_window": 107
+  }
+ },
+ "seconds": 4276
+}

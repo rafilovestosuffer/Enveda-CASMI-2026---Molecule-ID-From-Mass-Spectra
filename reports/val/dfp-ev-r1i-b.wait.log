@@ -1,0 +1,23 @@
+20:03:53 rhrhrhrhrh/enveda-exp002-dfp-ev-r1i-b has status "KernelWorkerStatus.COMPLETE"
+Output file downloaded to reports/val/dfp-ev-r1i-b\dfp_out/dfp_v2_r1i_ev6000_eval_B.parquet
+Output file downloaded to reports/val/dfp-ev-r1i-b\dfp_out/dfp_v2_r1i_ev6000_summary.json
+Kernel log downloaded to reports/val/dfp-ev-r1i-b\enveda-exp002-dfp-ev-r1i-b.log 
+reports/val/dfp-ev-r1i-b:
+total 144
+drwxr-xr-x 1 Rafi 197121     0 Oct 21 02:04 .
+drwxr-xr-x 1 Rafi 197121     0 Oct 21 01:53 ..
+drwxr-xr-x 1 Rafi 197121     0 Oct 21 02:04 dfp_out
+-rw-r--r-- 1 Rafi 197121 10012 Oct 21 02:04 enveda-exp002-dfp-ev-r1i-b.log
+
+reports/val/dfp-ev-r1i-b/dfp_out:
+total 3672
+drwxr-xr-x 1 Rafi 197121      0 Oct 21 02:04 .
+drwxr-xr-x 1 Rafi 197121      0 Oct 21 02:04 ..
+-rw-r--r-- 1 Rafi 197121 535388 Oct 21 02:03 dfp_v2_r1i_ev6000_eval.parquet
+-rw-r--r-- 1 Rafi 197121 532144 Oct 21 02:04 dfp_v2_r1i_ev6000_eval_A+B+ours.parquet
+-rw-r--r-- 1 Rafi 197121 535520 Oct 21 02:04 dfp_v2_r1i_ev6000_eval_A+B.parquet
+-rw-r--r-- 1 Rafi 197121 532609 Oct 21 02:04 dfp_v2_r1i_ev6000_eval_A+ours.parquet
+-rw-r--r-- 1 Rafi 197121 537151 Oct 21 02:04 dfp_v2_r1i_ev6000_eval_A.parquet
+-rw-r--r-- 1 Rafi 197121 531577 Oct 21 02:04 dfp_v2_r1i_ev6000_eval_B+ours.parquet
+-rw-r--r-- 1 Rafi 197121 536343 Oct 21 02:04 dfp_v2_r1i_ev6000_eval_B.parquet
+-rw-r--r-- 1 Rafi 197121   2743 Oct 21 02:04 dfp_v2_r1i_ev6000_summary.json

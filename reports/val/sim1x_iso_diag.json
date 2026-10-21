@@ -1,0 +1,12 @@
+{
+ "queries": 400,
+ "K": 5,
+ "engine1_generated": 68,
+ "iso_rules": 48,
+ "iso_swap": 45,
+ "iso_any": 82,
+ "new_vs_engine1": 54,
+ "products_rules_mean": 214.6,
+ "products_swap_mean": 398.2,
+ "seconds": 557
+}

@@ -1,0 +1,21 @@
+{
+  "id": "rhrhrhrhrh/enveda-exp002-swaplib",
+  "title": "enveda exp002 swaplib",
+  "code_file": "enveda_exp002_swaplib.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "ahmedberatozer/casmi26-training-code",
+    "ahmedberatozer/casmi26-spec-cache",
+    "ahmedberatozer/casmi26-v2-pool"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "rhrhrhrhrh/enveda-exp002-dreams-ssl-ckpt"
+  ],
+  "model_sources": []
+}

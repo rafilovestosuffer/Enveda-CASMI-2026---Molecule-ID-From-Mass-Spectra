@@ -1,0 +1,544 @@
+[{"stream_name":"stdout","time":3.927414558,"data":"[    2.3s] training code /kaggle/input/casmi26-training-code | spec cache /kaggle/input/casmi26-spec-cache/cache | pool /kaggle/input/casmi26-v2-pool\n"}
+,{"stream_name":"stdout","time":4.022761904,"data":"[    2.4s] using attached /kaggle/input/enveda-exp002-dreams-ssl-ckpt/ssl_model.ckpt\n"}
+,{"stream_name":"stdout","time":23.662006633,"data":"[   22.1s] ssl_model.ckpt md5 4deee91dd4486c2b6cbcde1f200b8f50\n"}
+,{"stream_name":"stderr","time":40.643018173,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/experimental/gru.py:113: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":40.643080953,"data":"  * **h_n**: tensor of shape :math:`(D * \\text{num\\_layers}, H_{out})` or\n"}
+,{"stream_name":"stderr","time":46.736277821,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stderr","time":46.736322281,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":52.210350652,"data":"2.8.0+cpu 2.8.0\n"}
+,{"stream_name":"stdout","time":53.224816657,"data":"[   51.6s] === phase 0: dfp_v2_r1\n"}
+,{"stream_name":"stdout","time":53.27089056,"data":"06:10:10 [dfp] cfg {\"name\": \"dfp_v2_r1\", \"device\": \"xla\", \"steps\": 12000, \"bs\": 64, \"n_peaks\": 100, \"lr_backbone\": 6e-05, \"lr_head\": 0.0006, \"wd_backbone\": 0.01, \"wd_head\": 0.05, \"warm\": 600, \"lr_end\": 0.05, \"K\": 63, \"lam\": 1.0, \"mu\": 0.1, \"merge_p\": 0.5, \"ema\": 0.999, \"seed\": 12, \"neg_arm\": \"control\", \"dropout\": 0.1, \"holdout\": \"np,nplib,syn,plusk,twin\", \"workers\": 5, \"prefetch\": 4, \"log_every\": 100, \"eval_every\": 2000, \"eval_final\": true, \"eval_bs\": 256, \"save_every\": 0, \"max_minutes\": 400, \"out_dir\": \"/kaggle/working/dfp_out\", \"work\": \"/tmp/dfpwork\", \"tc\": \"/kaggle/input/casmi26-training-code\", \"ssl_ckpt\": \"/tmp/dfpwork/ssl_model.ckpt\", \"init_ckpt\": \"\", \"nprocs\": 0, \"eval_ema\": true, \"resume\": false, \"eval_limit\": 0, \"cond_instr\": false, \"eval_instr\": -1, \"eval_extra\": true, \"baselines\": {\"A\": \"/kaggle/input/casmi26-v3-models/fpnet_0.pt\", \"B\": \"/kaggle/input/casmi26-v3-models/fpnet_1.pt\"}, \"fourier\": \"exact\", \"eval_ckpt\": \"\", \"sc\": \"/kaggle/input/casmi26-spec-cache/cache\", \"pool\": \"/kaggle/input/casmi26-v2-pool\"}\n"}
+,{"stream_name":"stdout","time":55.755379081,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":55.755411192,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":59.276119985,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":59.276154195,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":59.321257297,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":59.321310807,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":59.340085154,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":59.340117374,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":59.366239489,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":59.366270899,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":59.388513075,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":59.388540695,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":59.392569395,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":59.392604535,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":59.392612705,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":59.392616665,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":59.396318174,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":59.396335024,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":63.349533463,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stdout","time":63.349566483,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stdout","time":63.349572303,"data":"E0000 00:00:1792476620.193471     141 common_lib.cc:648] Could not set metric server port: INVALID_ARGUMENT: Could not find SliceBuilder port 8477 in any of the 0 ports provided in `tpu_process_addresses`=\"local\"\n"}
+,{"stream_name":"stdout","time":63.349577093,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stdout","time":63.349581323,"data":"learning/45eac/tfrc/runtime/common_lib.cc:238\n"}
+,{"stream_name":"stdout","time":63.349597533,"data":"E0000 00:00:1792476620.193475     143 common_lib.cc:648] Could not set metric server port: INVALID_ARGUMENT: Could not find SliceBuilder port 8478 in any of the 0 ports provided in `tpu_process_addresses`=\"local\"\n"}
+,{"stream_name":"stdout","time":63.349600953,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stdout","time":63.349603673,"data":"learning/45eac/tfrc/runtime/common_lib.cc:238\n"}
+,{"stream_name":"stdout","time":63.349606343,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stdout","time":63.349608993,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stdout","time":63.349611863,"data":"E0000 00:00:1792476620.193507     142 common_lib.cc:648] Could not set metric server port: INVALID_ARGUMENT: Could not find SliceBuilder port 8479 in any of the 0 ports provided in `tpu_process_addresses`=\"local\"\n"}
+,{"stream_name":"stdout","time":63.349614823,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stdout","time":63.349617513,"data":"learning/45eac/tfrc/runtime/common_lib.cc:238\n"}
+,{"stream_name":"stdout","time":63.349620473,"data":"E0000 00:00:1792476620.193507     138 common_lib.cc:648] Could not set metric server port: INVALID_ARGUMENT: Could not find SliceBuilder port 8476 in any of the 0 ports provided in `tpu_process_addresses`=\"local\"\n"}
+,{"stream_name":"stdout","time":63.349623593,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stdout","time":63.349626253,"data":"learning/45eac/tfrc/runtime/common_lib.cc:238\n"}
+,{"stream_name":"stdout","time":63.349629023,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stdout","time":63.349631713,"data":"E0000 00:00:1792476620.193515     146 common_lib.cc:648] Could not set metric server port: INVALID_ARGUMENT: Could not find SliceBuilder port 8480 in any of the 0 ports provided in `tpu_process_addresses`=\"local\"\n"}
+,{"stream_name":"stdout","time":63.349634723,"data":"=== Source Location Trace: ===\n"}
+,{"stream_name":"stdout","time":63.349637343,"data":"learning/45eac/tfrc/runtime/common_lib.cc:238\n"}
+,{"stream_name":"stdout","time":63.349639983,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stdout","time":63.349642843,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stdout","time":63.349646473,"data":"E0000 00:00:1792476620.193670     147 common_lib.cc:648] Could not set metric server port: INVALID_ARGUMENT: Could not find SliceBuilder port 8481 in any of the 0 ports provided in `tpu_process_addresses`=\"local\"\n"}
+,{"stream_name":"stdout","time":63.349649463,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stdout","time":63.349652133,"data":"learning/45eac/tfrc/runtime/common_lib.cc:238\n"}
+,{"stream_name":"stdout","time":63.349654843,"data":"E0000 00:00:1792476620.193670     145 common_lib.cc:648] Could not set metric server port: INVALID_ARGUMENT: Could not find SliceBuilder port 8482 in any of the 0 ports provided in `tpu_process_addresses`=\"local\"\n"}
+,{"stream_name":"stdout","time":63.349657813,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stdout","time":63.349660453,"data":"learning/45eac/tfrc/runtime/common_lib.cc:238\n"}
+,{"stream_name":"stdout","time":63.350108753,"data":"WARNING: Logging before InitGoogle() is written to STDERR\n"}
+,{"stream_name":"stdout","time":63.350136703,"data":"E0000 00:00:1792476620.194185     144 common_lib.cc:648] Could not set metric server port: INVALID_ARGUMENT: Could not find SliceBuilder port 8483 in any of the 0 ports provided in `tpu_process_addresses`=\"local\"\n"}
+,{"stream_name":"stdout","time":63.350153333,"data":"=== Source Location Trace: === \n"}
+,{"stream_name":"stdout","time":63.350157353,"data":"learning/45eac/tfrc/runtime/common_lib.cc:238\n"}
+,{"stream_name":"stdout","time":63.565746396,"data":"F1020 06:10:20.409913     145 runtime.cpp:21] Check failed: !g_computation_client_initialized InitializeComputationClient() can only be called once.\n"}
+,{"stream_name":"stdout","time":63.565785006,"data":"F1020 06:10:20.409904     138 runtime.cpp:21] Check failed: !g_computation_client_initialized InitializeComputationClient() can only be called once.\n"}
+,{"stream_name":"stdout","time":63.565790316,"data":"F1020 06:10:20.409920     142 runtime.cpp:21] Check failed: !g_computation_client_initialized InitializeComputationClient() can only be called once.\n"}
+,{"stream_name":"stdout","time":63.565794286,"data":"F1020 06:10:20.409964     147 runtime.cpp:21] Check failed: !g_computation_client_initialized InitializeComputationClient() can only be called once.\n"}
+,{"stream_name":"stdout","time":63.565798016,"data":"F1020 06:10:20.409999     146 runtime.cpp:21] Check failed: !g_computation_client_initialized InitializeComputationClient() can only be called once.\n"}
+,{"stream_name":"stdout","time":63.565801676,"data":"F1020 06:10:20.410015     144 runtime.cpp:21] Check failed: !g_computation_client_initialized InitializeComputationClient() can only be called once.\n"}
+,{"stream_name":"stdout","time":63.565889526,"data":"F1020 06:10:20.410083     141 runtime.cpp:21] Check failed: !g_computation_client_initialized InitializeComputationClient() can only be called once.\n"}
+,{"stream_name":"stdout","time":63.565914806,"data":"F1020 06:10:20.410107     143 runtime.cpp:21] Check failed: !g_computation_client_initialized InitializeComputationClient() can only be called once.\n"}
+,{"stream_name":"stdout","time":64.669842445,"data":"*** Check failure stack trace: ***\n"}
+,{"stream_name":"stdout","time":64.669859825,"data":"    @     0x7f69d89f641f  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":64.669864245,"data":"    @     0x7f69d1abb991  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":64.669867616,"data":"    @     0x7f69d1abba12  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":64.669870905,"data":"    @     0x7f69d16dcd34  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":64.669874445,"data":"    @     0x7f69d16d937b  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":64.669878436,"data":"    @     0x7f69d16db6a2  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":64.669881816,"data":"    @     0x7f69d17282d7  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":64.669885125,"data":"    @     0x7f6a979d2b06  cfunction_call\n"}
+,{"stream_name":"stdout","time":64.669888305,"data":"    @     0x7f6a979ace46  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":64.669891445,"data":"    @     0x7f6a979b903d  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":64.669894625,"data":"    @     0x7f6a97a7bd07  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":64.669897745,"data":"    @     0x7f6a97a5faf4  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":64.669900836,"data":"    @     0x7f6a97a7d061  Py_Exit\n"}
+,{"stream_name":"stdout","time":64.669903936,"data":"    @     0x7f6a97a7a71a  handle_system_exit\n"}
+,{"stream_name":"stdout","time":64.669907056,"data":"    @     0x7f6a97a7a530  _PyErr_PrintEx\n"}
+,{"stream_name":"stdout","time":64.669917516,"data":"    @     0x7f6a97a738b6  PyRun_SimpleStringFlags\n"}
+,{"stream_name":"stdout","time":64.669921245,"data":"    @     0x7f6a97a70485  Py_RunMain\n"}
+,{"stream_name":"stdout","time":64.669923625,"data":"    @     0x7f6a97a27bbc  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":64.669925776,"data":"    @     0x7f6a975efca8  (unknown)\n"}
+,{"stream_name":"stdout","time":64.669927965,"data":"*** Check failure stack trace: ***\n"}
+,{"stream_name":"stdout","time":64.669930116,"data":"    @     0x7c6a6d0f641f  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":64.669932345,"data":"    @     0x7c6a661bb991  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":64.669934525,"data":"    @     0x7c6a661bba12  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":64.669936716,"data":"    @     0x7c6a65ddcd34  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":64.669939096,"data":"    @     0x7c6a65dd937b  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":64.669943405,"data":"    @     0x7c6a65ddb6a2  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":64.669945685,"data":"    @     0x7c6a65e282d7  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":64.669947836,"data":"    @     0x7c6b2c0c4b06  cfunction_call\n"}
+,{"stream_name":"stdout","time":64.669949965,"data":"    @     0x7c6b2c09ee46  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":64.669952096,"data":"    @     0x7c6b2c0ab03d  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":64.669954236,"data":"    @     0x7c6b2c16dd07  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":64.669956356,"data":"    @     0x7c6b2c151af4  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":64.669958536,"data":"    @     0x7c6b2c16f061  Py_Exit\n"}
+,{"stream_name":"stdout","time":64.669960676,"data":"    @     0x7c6b2c16c71a  handle_system_exit\n"}
+,{"stream_name":"stdout","time":64.669962805,"data":"    @     0x7c6b2c16c530  _PyErr_PrintEx\n"}
+,{"stream_name":"stdout","time":64.669964916,"data":"    @     0x7c6b2c1658b6  PyRun_SimpleStringFlags\n"}
+,{"stream_name":"stdout","time":64.669967036,"data":"    @     0x7c6b2c162485  Py_RunMain\n"}
+,{"stream_name":"stdout","time":64.669969165,"data":"    @     0x7c6b2c119bbc  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":64.669971345,"data":"    @     0x7c6b2bce1ca8  (unknown)\n"}
+,{"stream_name":"stdout","time":64.669974716,"data":"https://symbolize.stripped_domain/r/?trace=7f6a9765a69c,7f6a97605d6f,7f69d89f60be,7f69d89f641e,7f69d1abb990,7f69d1abba11,7f69d16dcd33,7f69d16d937a,7f69d16db6a1,7f69d17282d6,7f6a979d2b05,7f6a979ace45,7f6a979b903c,7f6a97a7bd06,7f6a97a5faf3,7f6a97a7d060,7f6a97a7a719,7f6a97a7a52f,https://symbolize.stripped_domain/r/?trace=7f6a97a738b5,7f6a97a70484,7c6b2bd4c69c,7f6a97a27bbb,7c6b2bcf7d6f,7f6a975efca77c6a6d0f60be,\u0026map=7c6a6d0f641e, \n"}
+,{"stream_name":"stdout","time":64.669977936,"data":"7c6a661bb990,7c6a661bba11,7c6a65ddcd33,7c6a65dd937a,7c6a65ddb6a1,*** SIGABRT received by PID 145 (TID 145) on cpu 60 from PID 145; stack trace: ***\n"}
+,{"stream_name":"stdout","time":64.669980325,"data":"7c6a65e282d6,7c6b2c0c4b05,7c6b2c09ee45,7c6b2c0ab03c,7c6b2c16dd06,7c6b2c151af3,7c6b2c16f060,7c6b2c16c719,7c6b2c16c52f,7c6b2c1658b5,7c6b2c162484,7c6b2c119bbb,7c6b2bce1ca7\u0026map= \n"}
+,{"stream_name":"stdout","time":64.669982765,"data":"*** SIGABRT received by PID 146 (TID 146) on cpu 67 from PID 146; stack trace: ***\n"}
+,{"stream_name":"stdout","time":64.670891165,"data":"*** Check failure stack trace: ***\n"}
+,{"stream_name":"stdout","time":64.670909745,"data":"    @     0x78a80a1f641f  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":64.670914635,"data":"    @     0x78a8032bb991  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":64.670917955,"data":"    @     0x78a8032bba12  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":64.670921185,"data":"    @     0x78a802edcd34  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":64.670924215,"data":"    @     0x78a802ed937b  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":64.670927995,"data":"    @     0x78a802edb6a2  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":64.670931195,"data":"    @     0x78a802f282d7  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":64.670934255,"data":"    @     0x78a8c9218b06  cfunction_call\n"}
+,{"stream_name":"stdout","time":64.670937155,"data":"    @     0x78a8c91f2e46  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":64.670940165,"data":"    @     0x78a8c91ff03d  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":64.670943065,"data":"    @     0x78a8c92c1d07  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":64.670946715,"data":"    @     0x78a8c92a5af4  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":64.670949605,"data":"    @     0x78a8c92c3061  Py_Exit\n"}
+,{"stream_name":"stdout","time":64.670952465,"data":"    @     0x78a8c92c071a  handle_system_exit\n"}
+,{"stream_name":"stdout","time":64.670955325,"data":"    @     0x78a8c92c0530  _PyErr_PrintEx\n"}
+,{"stream_name":"stdout","time":64.670958655,"data":"    @     0x78a8c92b98b6  PyRun_SimpleStringFlags\n"}
+,{"stream_name":"stdout","time":64.670961525,"data":"    @     0x78a8c92b6485  Py_RunMain\n"}
+,{"stream_name":"stdout","time":64.670964365,"data":"    @     0x78a8c926dbbc  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":64.670967325,"data":"    @     0x78a8c8e35ca8  (unknown)\n"}
+,{"stream_name":"stdout","time":64.670970425,"data":"https://symbolize.stripped_domain/r/?trace=78a8c8ea069c,78a8c8e4bd6f,78a80a1f60be,78a80a1f641e,78a8032bb990,78a8032bba11,78a802edcd33,78a802ed937a,78a802edb6a1,78a802f282d6,78a8c9218b05,78a8c91f2e45,78a8c91ff03c,78a8c92c1d06,78a8c92a5af3,78a8c92c3060,78a8c92c0719,78a8c92c052f,78a8c92b98b5,78a8c92b6484,78a8c926dbbb,78a8c8e35ca7\u0026map= \n"}
+,{"stream_name":"stdout","time":64.670974105,"data":"*** SIGABRT received by PID 141 (TID 141) on cpu 80 from PID 141; stack trace: ***\n"}
+,{"stream_name":"stdout","time":64.678552024,"data":"*** Check failure stack trace: ***\n"}
+,{"stream_name":"stdout","time":64.678585204,"data":"    @     0x7876f43c041f  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":64.678589714,"data":"    @     0x7876ed485991  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":64.678592844,"data":"    @     0x7876ed485a12  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":64.678595604,"data":"    @     0x7876ed0a6d34  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":64.678598644,"data":"    @     0x7876ed0a337b  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":64.678614854,"data":"    @     0x7876ed0a56a2  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":64.678618344,"data":"    @     0x7876ed0f22d7  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":64.678621824,"data":"    @     0x7877b336db06  cfunction_call\n"}
+,{"stream_name":"stdout","time":64.678624824,"data":"    @     0x7877b3347e46  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":64.678627964,"data":"    @     0x7877b335403d  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":64.678631084,"data":"    @     0x7877b3416d07  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":64.678633984,"data":"    @     0x7877b33faaf4  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":64.678636954,"data":"    @     0x7877b3418061  Py_Exit\n"}
+,{"stream_name":"stdout","time":64.678639704,"data":"    @     0x7877b341571a  handle_system_exit\n"}
+,{"stream_name":"stdout","time":64.678642454,"data":"    @     0x7877b3415530  _PyErr_PrintEx\n"}
+,{"stream_name":"stdout","time":64.678645124,"data":"    @     0x7877b340e8b6  PyRun_SimpleStringFlags\n"}
+,{"stream_name":"stdout","time":64.678647874,"data":"    @     0x7877b340b485  Py_RunMain\n"}
+,{"stream_name":"stdout","time":64.678650524,"data":"    @     0x7877b33c2bbc  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":64.678653194,"data":"    @     0x7877b2f8aca8  (unknown)\n"}
+,{"stream_name":"stdout","time":64.678655964,"data":"https://symbolize.stripped_domain/r/?trace=7877b2ff569c,7877b2fa0d6f,7876f43c00be,7876f43c041e,7876ed485990,7876ed485a11,7876ed0a6d33,7876ed0a337a,7876ed0a56a1,7876ed0f22d6,7877b336db05,7877b3347e45,7877b335403c,7877b3416d06,7877b33faaf3,7877b3418060,7877b3415719,7877b341552f,7877b340e8b5,7877b340b484,7877b33c2bbb,7877b2f8aca7\u0026map= \n"}
+,{"stream_name":"stdout","time":64.678659364,"data":"*** SIGABRT received by PID 147 (TID 147) on cpu 89 from PID 147; stack trace: ***\n"}
+,{"stream_name":"stdout","time":64.693658772,"data":"PC: @     0x7f6a9765a69c  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.693675132,"data":"PC: @     0x78a8c8ea069c  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.693679561,"data":"    @     0x7f65badb47e5       1904  (unknown)\n"}
+,{"stream_name":"stdout","time":64.693683052,"data":"PC: @     0x7c6b2bd4c69c  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.693686032,"data":"    @     0x7f6a97605d70  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.693689001,"data":"    @     0x78a3f2db47e5       1904  (unknown)\n"}
+,{"stream_name":"stdout","time":64.693692041,"data":"    @     0x7c6656db47e5       1904  (unknown)\n"}
+,{"stream_name":"stdout","time":64.693695012,"data":"    @     0x78a8c8e4bd70  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.693697921,"data":"    @     0x7c6b2bcf7d70  1895404944  (unknown)\n"}
+,{"stream_name":"stdout","time":64.694729151,"data":"PC: @     0x7877b2ff569c  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.694743541,"data":"    @     0x7872dadb47e5       1904  (unknown)\n"}
+,{"stream_name":"stdout","time":64.694747451,"data":"    @     0x7877b2fa0d70  209841376  (unknown)\n"}
+,{"stream_name":"stdout","time":64.70089561,"data":"    @     0x78a80a1f60bf         32  absl::lts_20230802::log_internal::LogMessage::Die()\n"}
+,{"stream_name":"stdout","time":64.70154838,"data":"    @     0x7f69d89f60bf         32  absl::lts_20230802::log_internal::LogMessage::Die()\n"}
+,{"stream_name":"stdout","time":64.70155875,"data":"    @     0x7c6a6d0f60bf         32  absl::lts_20230802::log_internal::LogMessage::Die()\n"}
+,{"stream_name":"stdout","time":64.70177098,"data":"    @     0x7876f43c00bf         32  absl::lts_20230802::log_internal::LogMessage::Die()\n"}
+,{"stream_name":"stdout","time":64.70298973,"data":"*** Check failure stack trace: ***\n"}
+,{"stream_name":"stdout","time":64.70302601,"data":"    @     0x79a460bf641f  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":64.70303272,"data":"    @     0x79a459cbb991  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":64.70303678,"data":"    @     0x79a459cbba12  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":64.70303999,"data":"    @     0x79a4598dcd34  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":64.70304342,"data":"    @     0x79a4598d937b  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":64.70304803,"data":"    @     0x79a4598db6a2  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":64.70305133,"data":"    @     0x79a4599282d7  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":64.70305434,"data":"    @     0x79a51fc4fb06  cfunction_call\n"}
+,{"stream_name":"stdout","time":64.70305731,"data":"    @     0x79a51fc29e46  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":64.70306026,"data":"    @     0x79a51fc3603d  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":64.70306316,"data":"    @     0x79a51fcf8d07  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":64.70306603,"data":"    @     0x79a51fcdcaf4  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":64.70306889,"data":"    @     0x79a51fcfa061  Py_Exit\n"}
+,{"stream_name":"stdout","time":64.70307184,"data":"    @     0x79a51fcf771a  handle_system_exit\n"}
+,{"stream_name":"stdout","time":64.70307474,"data":"    @     0x79a51fcf7530  _PyErr_PrintEx\n"}
+,{"stream_name":"stdout","time":64.70307761,"data":"    @     0x79a51fcf08b6  PyRun_SimpleStringFlags\n"}
+,{"stream_name":"stdout","time":64.70308054,"data":"    @     0x79a51fced485  Py_RunMain\n"}
+,{"stream_name":"stdout","time":64.70308339,"data":"    @     0x79a51fca4bbc  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":64.70308625,"data":"    @     0x79a51f86cca8  (unknown)\n"}
+,{"stream_name":"stdout","time":64.7030897,"data":"https://symbolize.stripped_domain/r/?trace=79a51f8d769c,79a51f882d6f,79a460bf60be,79a460bf641e,79a459cbb990,79a459cbba11,79a4598dcd33,79a4598d937a,79a4598db6a1,79a4599282d6,79a51fc4fb05,79a51fc29e45,79a51fc3603c,79a51fcf8d06,79a51fcdcaf3,79a51fcfa060,79a51fcf7719,79a51fcf752f,79a51fcf08b5,79a51fced484,79a51fca4bbb,79a51f86cca7\u0026map= \n"}
+,{"stream_name":"stdout","time":64.70309514,"data":"*** SIGABRT received by PID 138 (TID 138) on cpu 32 from PID 138; stack trace: ***\n"}
+,{"stream_name":"stdout","time":64.706530239,"data":"*** Check failure stack trace: ***\n"}
+,{"stream_name":"stdout","time":64.706560499,"data":"    @     0x7cd1058f641f  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":64.706564579,"data":"    @     0x7cd0fe9bb991  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":64.706567399,"data":"    @     0x7cd0fe9bba12  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":64.706569949,"data":"    @     0x7cd0fe5dcd34  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":64.706585039,"data":"    @     0x7cd0fe5d937b  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":64.706588479,"data":"    @     0x7cd0fe5db6a2  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":64.706590879,"data":"    @     0x7cd0fe6282d7  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":64.706593419,"data":"    @     0x7cd1c48ecb06  cfunction_call\n"}
+,{"stream_name":"stdout","time":64.706595729,"data":"    @     0x7cd1c48c6e46  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":64.706598209,"data":"    @     0x7cd1c48d303d  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":64.706600359,"data":"    @     0x7cd1c4995d07  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":64.706602869,"data":"    @     0x7cd1c4979af4  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":64.706605009,"data":"    @     0x7cd1c4997061  Py_Exit\n"}
+,{"stream_name":"stdout","time":64.706607169,"data":"    @     0x7cd1c499471a  handle_system_exit\n"}
+,{"stream_name":"stdout","time":64.706609589,"data":"    @     0x7cd1c4994530  _PyErr_PrintEx\n"}
+,{"stream_name":"stdout","time":64.706611779,"data":"    @     0x7cd1c498d8b6  PyRun_SimpleStringFlags\n"}
+,{"stream_name":"stdout","time":64.706613929,"data":"    @     0x7cd1c498a485  Py_RunMain\n"}
+,{"stream_name":"stdout","time":64.706616089,"data":"    @     0x7cd1c4941bbc  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":64.706618249,"data":"    @     0x7cd1c4509ca8  (unknown)\n"}
+,{"stream_name":"stdout","time":64.706622509,"data":"https://symbolize.stripped_domain/r/?trace=7cd1c457469c,7cd1c451fd6f,7cd1058f60be,7cd1058f641e,7cd0fe9bb990,7cd0fe9bba11,7cd0fe5dcd33,7cd0fe5d937a,7cd0fe5db6a1,7cd0fe6282d6,7cd1c48ecb05,7cd1c48c6e45,7cd1c48d303c,7cd1c4995d06,7cd1c4979af3,7cd1c4997060,7cd1c4994719,7cd1c499452f,7cd1c498d8b5,7cd1c498a484,7cd1c4941bbb,7cd1c4509ca7\u0026map= \n"}
+,{"stream_name":"stdout","time":64.706625679,"data":"*** SIGABRT received by PID 142 (TID 142) on cpu 12 from PID 142; stack trace: ***\n"}
+,{"stream_name":"stdout","time":64.707409559,"data":"    @     0x78a80a1f641f         16  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":64.708237519,"data":"    @     0x7876f43c041f         16  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":64.708422339,"data":"    @     0x7f69d89f641f         16  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":64.708433569,"data":"    @     0x7c6a6d0f641f         16  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":64.709683669,"data":"*** Check failure stack trace: ***\n"}
+,{"stream_name":"stdout","time":64.709727339,"data":"    @     0x7e99055c041f  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":64.709734259,"data":"    @     0x7e98fe685991  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":64.709737459,"data":"    @     0x7e98fe685a12  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":64.709740779,"data":"    @     0x7e98fe2a6d34  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":64.709743849,"data":"    @     0x7e98fe2a337b  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":64.709748189,"data":"    @     0x7e98fe2a56a2  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":64.709763689,"data":"    @     0x7e98fe2f22d7  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":64.709767019,"data":"    @     0x7e99c4598b06  cfunction_call\n"}
+,{"stream_name":"stdout","time":64.709769749,"data":"    @     0x7e99c4572e46  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":64.709772429,"data":"    @     0x7e99c457f03d  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":64.709775129,"data":"    @     0x7e99c4641d07  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":64.709778159,"data":"    @     0x7e99c4625af4  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":64.709780889,"data":"    @     0x7e99c4643061  Py_Exit\n"}
+,{"stream_name":"stdout","time":64.709783909,"data":"    @     0x7e99c464071a  handle_system_exit\n"}
+,{"stream_name":"stdout","time":64.709787069,"data":"    @     0x7e99c4640530  _PyErr_PrintEx\n"}
+,{"stream_name":"stdout","time":64.709790029,"data":"    @     0x7e99c46398b6  PyRun_SimpleStringFlags\n"}
+,{"stream_name":"stdout","time":64.709792719,"data":"    @     0x7e99c4636485  Py_RunMain\n"}
+,{"stream_name":"stdout","time":64.709795349,"data":"    @     0x7e99c45edbbc  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":64.709798279,"data":"    @     0x7e99c41b5ca8  (unknown)\n"}
+,{"stream_name":"stdout","time":64.709805209,"data":"https://symbolize.stripped_domain/r/?trace=7e99c422069c,7e99c41cbd6f,7e99055c00be,7e99055c041e,7e98fe685990,7e98fe685a11,7e98fe2a6d33,7e98fe2a337a,7e98fe2a56a1,7e98fe2f22d6,7e99c4598b05,7e99c4572e45,7e99c457f03c,7e99c4641d06,7e99c4625af3,7e99c4643060,7e99c4640719,7e99c464052f,7e99c46398b5,7e99c4636484,7e99c45edbbb,7e99c41b5ca7\u0026map= \n"}
+,{"stream_name":"stdout","time":64.709808979,"data":"*** SIGABRT received by PID 144 (TID 144) on cpu 1 from PID 144; stack trace: ***\n"}
+,{"stream_name":"stdout","time":64.711945458,"data":"*** Check failure stack trace: ***\n"}
+,{"stream_name":"stdout","time":64.711978408,"data":"    @     0x7bd3b18f641f  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":64.711982938,"data":"    @     0x7bd3aa9bb991  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":64.711986098,"data":"    @     0x7bd3aa9bba12  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":64.711989068,"data":"    @     0x7bd3aa5dcd34  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":64.711992178,"data":"    @     0x7bd3aa5d937b  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":64.711996568,"data":"    @     0x7bd3aa5db6a2  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":64.712000188,"data":"    @     0x7bd3aa6282d7  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":64.712002978,"data":"    @     0x7bd4708f8b06  cfunction_call\n"}
+,{"stream_name":"stdout","time":64.712005628,"data":"    @     0x7bd4708d2e46  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":64.712008288,"data":"    @     0x7bd4708df03d  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":64.712011418,"data":"    @     0x7bd4709a1d07  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":64.712014068,"data":"    @     0x7bd470985af4  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":64.712016868,"data":"    @     0x7bd4709a3061  Py_Exit\n"}
+,{"stream_name":"stdout","time":64.712032298,"data":"    @     0x7bd4709a071a  handle_system_exit\n"}
+,{"stream_name":"stdout","time":64.712035108,"data":"    @     0x7bd4709a0530  _PyErr_PrintEx\n"}
+,{"stream_name":"stdout","time":64.712037788,"data":"    @     0x7bd4709998b6  PyRun_SimpleStringFlags\n"}
+,{"stream_name":"stdout","time":64.712040458,"data":"    @     0x7bd470996485  Py_RunMain\n"}
+,{"stream_name":"stdout","time":64.712043108,"data":"    @     0x7bd47094dbbc  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":64.712045748,"data":"    @     0x7bd470515ca8  (unknown)\n"}
+,{"stream_name":"stdout","time":64.712048718,"data":"https://symbolize.stripped_domain/r/?trace=7bd47058069c,7bd47052bd6f,7bd3b18f60be,7bd3b18f641e,7bd3aa9bb990,7bd3aa9bba11,7bd3aa5dcd33,7bd3aa5d937a,7bd3aa5db6a1,7bd3aa6282d6,7bd4708f8b05,7bd4708d2e45,7bd4708df03c,7bd4709a1d06,7bd470985af3,7bd4709a3060,7bd4709a0719,7bd4709a052f,7bd4709998b5,7bd470996484,7bd47094dbbb,7bd470515ca7\u0026map= \n"}
+,{"stream_name":"stdout","time":64.712052408,"data":"*** SIGABRT received by PID 143 (TID 143) on cpu 25 from PID 143; stack trace: ***\n"}
+,{"stream_name":"stdout","time":64.713302598,"data":"    @     0x78a8032bb991        144  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":64.714080878,"data":"    @     0x7876ed485991        144  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":64.714561168,"data":"    @     0x7f69d1abb991        144  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":64.714573108,"data":"PC: @     0x79a51f8d769c  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.714636388,"data":"    @     0x79a062db47e5       1904  (unknown)\n"}
+,{"stream_name":"stdout","time":64.714651598,"data":"    @     0x79a51f882d70  967258288  (unknown)\n"}
+,{"stream_name":"stdout","time":64.715128858,"data":"    @     0x7c6a661bb991        144  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":64.718534757,"data":"PC: @     0x7cd1c457469c  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.718547797,"data":"    @     0x7ccceedb47e5       1904  (unknown)\n"}
+,{"stream_name":"stdout","time":64.718551327,"data":"    @     0x7cd1c451fd70  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.719166797,"data":"    @     0x78a8032bba12         48  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":64.719916977,"data":"    @     0x7876ed485a12         48  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":64.720373007,"data":"    @     0x7f69d1abba12         48  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":64.720388877,"data":"    @     0x79a460bf60bf         32  absl::lts_20230802::log_internal::LogMessage::Die()\n"}
+,{"stream_name":"stdout","time":64.721117307,"data":"    @     0x7c6a661bba12         48  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":64.723762667,"data":"PC: @     0x7e99c422069c  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.723779247,"data":"PC: @     0x7bd47058069c  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.723783827,"data":"    @     0x7e94eedb47e5       1904  (unknown)\n"}
+,{"stream_name":"stdout","time":64.723786847,"data":"    @     0x7bcfb6db47e5       1904  (unknown)\n"}
+,{"stream_name":"stdout","time":64.723789767,"data":"    @     0x7e99c41cbd70  1502594656  (unknown)\n"}
+,{"stream_name":"stdout","time":64.723792776,"data":"    @     0x7bd47052bd70  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.724929616,"data":"    @     0x7cd1058f60bf         32  absl::lts_20230802::log_internal::LogMessage::Die()\n"}
+,{"stream_name":"stdout","time":64.725163916,"data":"    @     0x78a802edcd34        128  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":64.725943206,"data":"    @     0x7876ed0a6d34        128  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":64.726419486,"data":"    @     0x7f69d16dcd34        128  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":64.726429196,"data":"    @     0x79a460bf641f         16  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":64.727244846,"data":"    @     0x7c6a65ddcd34        128  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":64.730787445,"data":"    @     0x7bd3b18f60bf         32  absl::lts_20230802::log_internal::LogMessage::Die()\n"}
+,{"stream_name":"stdout","time":64.730803955,"data":"    @     0x7e99055c00bf         32  absl::lts_20230802::log_internal::LogMessage::Die()\n"}
+,{"stream_name":"stdout","time":64.731050445,"data":"    @     0x7cd1058f641f         16  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":64.731147595,"data":"    @     0x78a802ed937b         80  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":64.731971885,"data":"    @     0x7876ed0a337b         80  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":64.732445555,"data":"    @     0x7f69d16d937b         80  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":64.732453105,"data":"    @     0x79a459cbb991        144  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":64.733293335,"data":"    @     0x7c6a65dd937b         80  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":64.737303004,"data":"    @     0x7bd3b18f641f         16  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":64.737317844,"data":"    @     0x7cd0fe9bb991        144  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":64.737322314,"data":"    @     0x78a802edb6a2         48  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":64.737325844,"data":"    @     0x7e99055c041f         16  absl::lts_20230802::log_internal::LogMessageFatal::~LogMessageFatal()\n"}
+,{"stream_name":"stdout","time":64.738033494,"data":"    @     0x7876ed0a56a2         48  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":64.738506544,"data":"    @     0x7f69d16db6a2         48  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":64.738523494,"data":"    @     0x79a459cbba12         48  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":64.739328793,"data":"    @     0x7c6a65ddb6a2         48  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":64.743845053,"data":"    @     0x7bd3aa9bb991        144  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":64.743862473,"data":"    @     0x7cd0fe9bba12         48  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":64.743889823,"data":"    @     0x78a802f282d7        688  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":64.743894223,"data":"    @     0x7e98fe685991        144  torch_xla::runtime::GetComputationClient()\n"}
+,{"stream_name":"stdout","time":64.744265283,"data":"    @     0x7876ed0f22d7        688  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":64.744330653,"data":"    @     0x78a8c9218b06         48  cfunction_call\n"}
+,{"stream_name":"stdout","time":64.744697913,"data":"    @     0x7877b336db06         48  cfunction_call\n"}
+,{"stream_name":"stdout","time":64.744703373,"data":"    @     0x78a8c91f2e46         80  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":64.745165113,"data":"    @     0x7877b3347e46         80  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":64.745175223,"data":"    @     0x79a4598dcd34        128  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":64.745179503,"data":"    @     0x7f69d17282d7        688  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":64.745183843,"data":"    @     0x78a8c91ff03d        464  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":64.745547132,"data":"    @     0x7877b335403d        464  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":64.745552403,"data":"    @     0x7c6a65e282d7        688  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":64.745688603,"data":"    @     0x78a8c92c1d07         48  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":64.745700043,"data":"    @     0x7f6a979d2b06         48  cfunction_call\n"}
+,{"stream_name":"stdout","time":64.746008583,"data":"    @     0x7877b3416d07         48  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":64.746151143,"data":"    @     0x78a8c92a5af4        144  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":64.746161612,"data":"    @     0x7f6a979ace46         80  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":64.746166432,"data":"    @     0x7c6b2c0c4b06         48  cfunction_call\n"}
+,{"stream_name":"stdout","time":64.746463923,"data":"    @     0x7877b33faaf4        144  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":64.746623412,"data":"    @     0x78a8c92c3061         32  Py_Exit\n"}
+,{"stream_name":"stdout","time":64.746634282,"data":"    @     0x7f6a979b903d        464  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":64.746639182,"data":"    @     0x7c6b2c09ee46         80  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":64.746870832,"data":"    @     0x7877b3418061         32  Py_Exit\n"}
+,{"stream_name":"stdout","time":64.747014432,"data":"    @     0x78a8c92c071a         32  handle_system_exit\n"}
+,{"stream_name":"stdout","time":64.747024062,"data":"    @     0x7f6a97a7bd07         48  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":64.747027822,"data":"    @     0x7c6b2c0ab03d        464  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":64.747282572,"data":"    @     0x7877b341571a         32  handle_system_exit\n"}
+,{"stream_name":"stdout","time":64.747403162,"data":"    @     0x78a8c92c0530        128  _PyErr_PrintEx\n"}
+,{"stream_name":"stdout","time":64.747545352,"data":"    @     0x7c6b2c16dd07         48  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":64.747553972,"data":"    @     0x7f6a97a5faf4        144  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":64.747719562,"data":"    @     0x7877b3415530        128  _PyErr_PrintEx\n"}
+,{"stream_name":"stdout","time":64.747801012,"data":"    @     0x78a8c92b98b6         32  PyRun_SimpleStringFlags\n"}
+,{"stream_name":"stdout","time":64.748045712,"data":"    @     0x7f6a97a7d061         32  Py_Exit\n"}
+,{"stream_name":"stdout","time":64.748052942,"data":"    @     0x7c6b2c151af4        144  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":64.748056242,"data":"    @     0x7877b340e8b6         32  PyRun_SimpleStringFlags\n"}
+,{"stream_name":"stdout","time":64.748225892,"data":"    @     0x78a8c92b6485        352  Py_RunMain\n"}
+,{"stream_name":"stdout","time":64.748430822,"data":"    @     0x7c6b2c16f061         32  Py_Exit\n"}
+,{"stream_name":"stdout","time":64.748438652,"data":"    @     0x7f6a97a7a71a         32  handle_system_exit\n"}
+,{"stream_name":"stdout","time":64.748459572,"data":"    @     0x7877b340b485        352  Py_RunMain\n"}
+,{"stream_name":"stdout","time":64.748637822,"data":"    @     0x78a8c926dbbc         64  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":64.748644482,"data":"    @     0x78a8c8e35ca8  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.748647282,"data":"https://symbolize.stripped_domain/r/?trace=78a8c8ea069c,78a3f2db47e4,78a8c8e4bd6f,78a80a1f60be,78a80a1f641e,78a8032bb990,78a8032bba11,78a802edcd33,78a802ed937a,78a802edb6a1,78a802f282d6,78a8c9218b05,78a8c91f2e45,78a8c91ff03c,78a8c92c1d06,78a8c92a5af3,78a8c92c3060,78a8c92c0719,78a8c92c052f,78a8c92b98b5,78a8c92b6484,78a8c926dbbb,78a8c8e35ca7\u0026map= \n"}
+,{"stream_name":"stdout","time":64.748650742,"data":"E1020 06:10:21.593014     141 coredump_hook.cc:301] RAW: Remote crash data gathering hook invoked.\n"}
+,{"stream_name":"stdout","time":64.748653222,"data":"E1020 06:10:21.593031     141 client.cc:270] RAW: Coroner client retries enabled, will retry for up to 30 sec.\n"}
+,{"stream_name":"stdout","time":64.748655912,"data":"E1020 06:10:21.593035     141 coredump_hook.cc:396] RAW: Sending fingerprint to remote end.\n"}
+,{"stream_name":"stdout","time":64.748720012,"data":"E1020 06:10:21.593059     141 coredump_hook.cc:405] RAW: Cannot send fingerprint to Coroner: [NOT_FOUND] stat failed on crash reporting socket /var/google/services/logmanagerd/remote_coredump.socket (Is the listener running?): No such file or directory\n"}
+,{"stream_name":"stdout","time":64.748731752,"data":"E1020 06:10:21.593065     141 coredump_hook.cc:457] RAW: Dumping core locally.\n"}
+,{"stream_name":"stdout","time":64.748847072,"data":"    @     0x7c6b2c16c71a         32  handle_system_exit\n"}
+,{"stream_name":"stdout","time":64.748854102,"data":"    @     0x7f6a97a7a530        128  _PyErr_PrintEx\n"}
+,{"stream_name":"stdout","time":64.748856732,"data":"    @     0x7877b33c2bbc         64  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":64.748911132,"data":"    @     0x7877b2f8aca8  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.748915522,"data":"https://symbolize.stripped_domain/r/?trace=7877b2ff569c,7872dadb47e4,7877b2fa0d6f,7876f43c00be,7876f43c041e,7876ed485990,7876ed485a11,7876ed0a6d33,7876ed0a337a,7876ed0a56a1,7876ed0f22d6,7877b336db05,7877b3347e45,7877b335403c,7877b3416d06,7877b33faaf3,7877b3418060,7877b3415719,7877b341552f,7877b340e8b5,7877b340b484,7877b33c2bbb,7877b2f8aca7\u0026map= \n"}
+,{"stream_name":"stdout","time":64.748918652,"data":"E1020 06:10:21.593274     147 coredump_hook.cc:301] RAW: Remote crash data gathering hook invoked.\n"}
+,{"stream_name":"stdout","time":64.748921152,"data":"E1020 06:10:21.593291     147 client.cc:270] RAW: Coroner client retries enabled, will retry for up to 30 sec.\n"}
+,{"stream_name":"stdout","time":64.748923692,"data":"E1020 06:10:21.593294     147 coredump_hook.cc:396] RAW: Sending fingerprint to remote end.\n"}
+,{"stream_name":"stdout","time":64.748941472,"data":"E1020 06:10:21.593319     147 coredump_hook.cc:405] RAW: Cannot send fingerprint to Coroner: [NOT_FOUND] stat failed on crash reporting socket /var/google/services/logmanagerd/remote_coredump.socket (Is the listener running?): No such file or directory\n"}
+,{"stream_name":"stdout","time":64.748967342,"data":"E1020 06:10:21.593323     147 coredump_hook.cc:457] RAW: Dumping core locally.\n"}
+,{"stream_name":"stdout","time":64.749281722,"data":"    @     0x7c6b2c16c530        128  _PyErr_PrintEx\n"}
+,{"stream_name":"stdout","time":64.749285932,"data":"    @     0x7f6a97a738b6         32  PyRun_SimpleStringFlags\n"}
+,{"stream_name":"stdout","time":64.749745942,"data":"    @     0x7f6a97a70485        352  Py_RunMain\n"}
+,{"stream_name":"stdout","time":64.749759432,"data":"    @     0x7c6b2c1658b6         32  PyRun_SimpleStringFlags\n"}
+,{"stream_name":"stdout","time":64.750094172,"data":"    @     0x7c6b2c162485        352  Py_RunMain\n"}
+,{"stream_name":"stdout","time":64.750099332,"data":"    @     0x7f6a97a27bbc         64  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":64.750101742,"data":"    @     0x7f6a975efca8  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.750104212,"data":"https://symbolize.stripped_domain/r/?trace=7f6a9765a69c,7f65badb47e4,7f6a97605d6f,7f69d89f60be,7f69d89f641e,7f69d1abb990,7f69d1abba11,7f69d16dcd33,7f69d16d937a,7f69d16db6a1,7f69d17282d6,7f6a979d2b05,7f6a979ace45,7f6a979b903c,7f6a97a7bd06,7f6a97a5faf3,7f6a97a7d060,7f6a97a7a719,7f6a97a7a52f,7f6a97a738b5,7f6a97a70484,7f6a97a27bbb,7f6a975efca7\u0026map= \n"}
+,{"stream_name":"stdout","time":64.750127392,"data":"E1020 06:10:21.594448     145 coredump_hook.cc:301] RAW: Remote crash data gathering hook invoked.\n"}
+,{"stream_name":"stdout","time":64.750141202,"data":"E1020 06:10:21.594465     145 client.cc:270] RAW: Coroner client retries enabled, will retry for up to 30 sec.\n"}
+,{"stream_name":"stdout","time":64.750145872,"data":"E1020 06:10:21.594468     145 coredump_hook.cc:396] RAW: Sending fingerprint to remote end.\n"}
+,{"stream_name":"stdout","time":64.750149422,"data":"E1020 06:10:21.594497     145 coredump_hook.cc:405] RAW: Cannot send fingerprint to Coroner: [NOT_FOUND] stat failed on crash reporting socket /var/google/services/logmanagerd/remote_coredump.socket (Is the listener running?): No such file or directory\n"}
+,{"stream_name":"stdout","time":64.750153182,"data":"E1020 06:10:21.594501     145 coredump_hook.cc:457] RAW: Dumping core locally.\n"}
+,{"stream_name":"stdout","time":64.750156192,"data":"    @     0x7bd3aa9bba12         48  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":64.750425712,"data":"    @     0x7e98fe685a12         48  torch_xla::runtime::GetComputationClientOrDie()\n"}
+,{"stream_name":"stdout","time":64.750438352,"data":"    @     0x7cd0fe5dcd34        128  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":64.750464402,"data":"    @     0x7c6b2c119bbc         64  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":64.750471182,"data":"    @     0x7c6b2bce1ca8  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.750474492,"data":"https://symbolize.stripped_domain/r/?trace=7c6b2bd4c69c,7c6656db47e4,7c6b2bcf7d6f,7c6a6d0f60be,7c6a6d0f641e,7c6a661bb990,7c6a661bba11,7c6a65ddcd33,7c6a65dd937a,7c6a65ddb6a1,7c6a65e282d6,7c6b2c0c4b05,7c6b2c09ee45,7c6b2c0ab03c,7c6b2c16dd06,7c6b2c151af3,7c6b2c16f060,7c6b2c16c719,7c6b2c16c52f,7c6b2c1658b5,7c6b2c162484,7c6b2c119bbb,7c6b2bce1ca7\u0026map= \n"}
+,{"stream_name":"stdout","time":64.750478302,"data":"E1020 06:10:21.594818     146 coredump_hook.cc:301] RAW: Remote crash data gathering hook invoked.\n"}
+,{"stream_name":"stdout","time":64.750481652,"data":"E1020 06:10:21.594836     146 client.cc:270] RAW: Coroner client retries enabled, will retry for up to 30 sec.\n"}
+,{"stream_name":"stdout","time":64.750495962,"data":"E1020 06:10:21.594839     146 coredump_hook.cc:396] RAW: Sending fingerprint to remote end.\n"}
+,{"stream_name":"stdout","time":64.750503292,"data":"E1020 06:10:21.594865     146 coredump_hook.cc:405] RAW: Cannot send fingerprint to Coroner: [NOT_FOUND] stat failed on crash reporting socket /var/google/services/logmanagerd/remote_coredump.socket (Is the listener running?): No such file or directory\n"}
+,{"stream_name":"stdout","time":64.750506772,"data":"E1020 06:10:21.594868     146 coredump_hook.cc:457] RAW: Dumping core locally.\n"}
+,{"stream_name":"stdout","time":64.751096011,"data":"    @     0x79a4598d937b         80  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":64.755684361,"data":"    @     0x7bd3aa5dcd34        128  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":64.756301301,"data":"    @     0x7cd0fe5d937b         80  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":64.756316601,"data":"    @     0x7e98fe2a6d34        128  torch_xla::(anonymous namespace)::PrepareToExit()\n"}
+,{"stream_name":"stdout","time":64.756390551,"data":"    @     0x79a4598db6a2         48  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":64.76114759,"data":"    @     0x7bd3aa5d937b         80  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":64.76224647,"data":"    @     0x7e98fe2a337b         80  torch_xla::(anonymous namespace)::PythonScope\u003c\u003e::PythonFunctionBinder\u003c\u003e::Bind\u003c\u003e()::{lambda()#1}::operator()()\n"}
+,{"stream_name":"stdout","time":64.76231301,"data":"    @     0x79a4599282d7        688  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":64.76232215,"data":"    @     0x7cd0fe5db6a2         48  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":64.7626937,"data":"    @     0x79a51fc4fb06         48  cfunction_call\n"}
+,{"stream_name":"stdout","time":64.763030789,"data":"    @     0x79a51fc29e46         80  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":64.76337046,"data":"    @     0x79a51fc3603d        464  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":64.763730089,"data":"    @     0x79a51fcf8d07         48  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":64.764068089,"data":"    @     0x79a51fcdcaf4        144  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":64.764395659,"data":"    @     0x79a51fcfa061         32  Py_Exit\n"}
+,{"stream_name":"stdout","time":64.764697239,"data":"    @     0x79a51fcf771a         32  handle_system_exit\n"}
+,{"stream_name":"stdout","time":64.765044749,"data":"    @     0x79a51fcf7530        128  _PyErr_PrintEx\n"}
+,{"stream_name":"stdout","time":64.765369639,"data":"    @     0x79a51fcf08b6         32  PyRun_SimpleStringFlags\n"}
+,{"stream_name":"stdout","time":64.765700889,"data":"    @     0x79a51fced485        352  Py_RunMain\n"}
+,{"stream_name":"stdout","time":64.766067229,"data":"    @     0x79a51fca4bbc         64  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":64.766074779,"data":"    @     0x79a51f86cca8  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.766077709,"data":"https://symbolize.stripped_domain/r/?trace=79a51f8d769c,79a062db47e4,79a51f882d6f,79a460bf60be,79a460bf641e,79a459cbb990,79a459cbba11,79a4598dcd33,79a4598d937a,79a4598db6a1,79a4599282d6,79a51fc4fb05,79a51fc29e45,79a51fc3603c,79a51fcf8d06,79a51fcdcaf3,79a51fcfa060,79a51fcf7719,79a51fcf752f,79a51fcf08b5,79a51fced484,79a51fca4bbb,79a51f86cca7\u0026map= \n"}
+,{"stream_name":"stdout","time":64.766092029,"data":"E1020 06:10:21.610453     138 coredump_hook.cc:301] RAW: Remote crash data gathering hook invoked.\n"}
+,{"stream_name":"stdout","time":64.766098009,"data":"E1020 06:10:21.610472     138 client.cc:270] RAW: Coroner client retries enabled, will retry for up to 30 sec.\n"}
+,{"stream_name":"stdout","time":64.766100589,"data":"E1020 06:10:21.610475     138 coredump_hook.cc:396] RAW: Sending fingerprint to remote end.\n"}
+,{"stream_name":"stdout","time":64.766147969,"data":"E1020 06:10:21.610499     138 coredump_hook.cc:405] RAW: Cannot send fingerprint to Coroner: [NOT_FOUND] stat failed on crash reporting socket /var/google/services/logmanagerd/remote_coredump.socket (Is the listener running?): No such file or directory\n"}
+,{"stream_name":"stdout","time":64.766152639,"data":"E1020 06:10:21.610505     138 coredump_hook.cc:457] RAW: Dumping core locally.\n"}
+,{"stream_name":"stdout","time":64.766504439,"data":"    @     0x7bd3aa5db6a2         48  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":64.767996799,"data":"    @     0x7cd0fe6282d7        688  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":64.768009019,"data":"    @     0x7e98fe2a56a2         48  pybind11::cpp_function::initialize\u003c\u003e()::{lambda()#3}::_FUN()\n"}
+,{"stream_name":"stdout","time":64.768335629,"data":"    @     0x7cd1c48ecb06         48  cfunction_call\n"}
+,{"stream_name":"stdout","time":64.768657629,"data":"    @     0x7cd1c48c6e46         80  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":64.768999188,"data":"    @     0x7cd1c48d303d        464  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":64.769362688,"data":"    @     0x7cd1c4995d07         48  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":64.769667479,"data":"    @     0x7cd1c4979af4        144  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":64.770004168,"data":"    @     0x7cd1c4997061         32  Py_Exit\n"}
+,{"stream_name":"stdout","time":64.770327698,"data":"    @     0x7cd1c499471a         32  handle_system_exit\n"}
+,{"stream_name":"stdout","time":64.770656838,"data":"    @     0x7cd1c4994530        128  _PyErr_PrintEx\n"}
+,{"stream_name":"stdout","time":64.770999068,"data":"    @     0x7cd1c498d8b6         32  PyRun_SimpleStringFlags\n"}
+,{"stream_name":"stdout","time":64.771322598,"data":"    @     0x7cd1c498a485        352  Py_RunMain\n"}
+,{"stream_name":"stdout","time":64.771670978,"data":"    @     0x7cd1c4941bbc         64  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":64.771675508,"data":"    @     0x7cd1c4509ca8  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.771678288,"data":"https://symbolize.stripped_domain/r/?trace=7cd1c457469c,7ccceedb47e4,7cd1c451fd6f,7cd1058f60be,7cd1058f641e,7cd0fe9bb990,7cd0fe9bba11,7cd0fe5dcd33,7cd0fe5d937a,7cd0fe5db6a1,7cd0fe6282d6,7cd1c48ecb05,7cd1c48c6e45,7cd1c48d303c,7cd1c4995d06,7cd1c4979af3,7cd1c4997060,7cd1c4994719,7cd1c499452f,7cd1c498d8b5,7cd1c498a484,7cd1c4941bbb,7cd1c4509ca7\u0026map= \n"}
+,{"stream_name":"stdout","time":64.771715438,"data":"E1020 06:10:21.616066     142 coredump_hook.cc:301] RAW: Remote crash data gathering hook invoked.\n"}
+,{"stream_name":"stdout","time":64.771728228,"data":"    @     0x7bd3aa6282d7        688  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":64.771731508,"data":"E1020 06:10:21.616085     142 client.cc:270] RAW: Coroner client retries enabled, will retry for up to 30 sec.\n"}
+,{"stream_name":"stdout","time":64.771741818,"data":"E1020 06:10:21.616089     142 coredump_hook.cc:396] RAW: Sending fingerprint to remote end.\n"}
+,{"stream_name":"stdout","time":64.771774878,"data":"E1020 06:10:21.616114     142 coredump_hook.cc:405] RAW: Cannot send fingerprint to Coroner: [NOT_FOUND] stat failed on crash reporting socket /var/google/services/logmanagerd/remote_coredump.socket (Is the listener running?): No such file or directory\n"}
+,{"stream_name":"stdout","time":64.771782218,"data":"E1020 06:10:21.616120     142 coredump_hook.cc:457] RAW: Dumping core locally.\n"}
+,{"stream_name":"stdout","time":64.772193428,"data":"    @     0x7bd4708f8b06         48  cfunction_call\n"}
+,{"stream_name":"stdout","time":64.772494818,"data":"    @     0x7bd4708d2e46         80  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":64.772836858,"data":"    @     0x7bd4708df03d        464  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":64.773161468,"data":"    @     0x7bd4709a1d07         48  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":64.773351918,"data":"    @     0x7e98fe2f22d7        688  pybind11::cpp_function::dispatcher()\n"}
+,{"stream_name":"stdout","time":64.773503608,"data":"    @     0x7bd470985af4        144  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":64.773702678,"data":"    @     0x7e99c4598b06         48  cfunction_call\n"}
+,{"stream_name":"stdout","time":64.773847198,"data":"    @     0x7bd4709a3061         32  Py_Exit\n"}
+,{"stream_name":"stdout","time":64.774055288,"data":"    @     0x7e99c4572e46         80  _PyObject_MakeTpCall\n"}
+,{"stream_name":"stdout","time":64.774179598,"data":"    @     0x7bd4709a071a         32  handle_system_exit\n"}
+,{"stream_name":"stdout","time":64.774383947,"data":"    @     0x7e99c457f03d        464  _PyEval_EvalFrameDefault\n"}
+,{"stream_name":"stdout","time":64.774514358,"data":"    @     0x7bd4709a0530        128  _PyErr_PrintEx\n"}
+,{"stream_name":"stdout","time":64.774720067,"data":"    @     0x7e99c4641d07         48  atexit_callfuncs\n"}
+,{"stream_name":"stdout","time":64.774863538,"data":"    @     0x7bd4709998b6         32  PyRun_SimpleStringFlags\n"}
+,{"stream_name":"stdout","time":64.775072767,"data":"    @     0x7e99c4625af4        144  Py_FinalizeEx\n"}
+,{"stream_name":"stdout","time":64.775198718,"data":"    @     0x7bd470996485        352  Py_RunMain\n"}
+,{"stream_name":"stdout","time":64.775389807,"data":"    @     0x7e99c4643061         32  Py_Exit\n"}
+,{"stream_name":"stdout","time":64.775536447,"data":"    @     0x7bd47094dbbc         64  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":64.775541717,"data":"    @     0x7bd470515ca8  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.775544637,"data":"https://symbolize.stripped_domain/r/?trace=7bd47058069c,7bcfb6db47e4,7bd47052bd6f,7bd3b18f60be,7bd3b18f641e,7bd3aa9bb990,7bd3aa9bba11,7bd3aa5dcd33,7bd3aa5d937a,7bd3aa5db6a1,7bd3aa6282d6,7bd4708f8b05,7bd4708d2e45,7bd4708df03c,7bd4709a1d06,7bd470985af3,7bd4709a3060,7bd4709a0719,7bd4709a052f,7bd4709998b5,7bd470996484,7bd47094dbbb,7bd470515ca7\u0026map= \n"}
+,{"stream_name":"stdout","time":64.775548277,"data":"E1020 06:10:21.619919     143 coredump_hook.cc:301] RAW: Remote crash data gathering hook invoked.\n"}
+,{"stream_name":"stdout","time":64.775550877,"data":"E1020 06:10:21.619937     143 client.cc:270] RAW: Coroner client retries enabled, will retry for up to 30 sec.\n"}
+,{"stream_name":"stdout","time":64.775575767,"data":"E1020 06:10:21.619941     143 coredump_hook.cc:396] RAW: Sending fingerprint to remote end.\n"}
+,{"stream_name":"stdout","time":64.775639517,"data":"E1020 06:10:21.619971     143 coredump_hook.cc:405] RAW: Cannot send fingerprint to Coroner: [NOT_FOUND] stat failed on crash reporting socket /var/google/services/logmanagerd/remote_coredump.socket (Is the listener running?): No such file or directory\n"}
+,{"stream_name":"stdout","time":64.775654707,"data":"E1020 06:10:21.619978     143 coredump_hook.cc:457] RAW: Dumping core locally.\n"}
+,{"stream_name":"stdout","time":64.775728987,"data":"    @     0x7e99c464071a         32  handle_system_exit\n"}
+,{"stream_name":"stdout","time":64.776063197,"data":"    @     0x7e99c4640530        128  _PyErr_PrintEx\n"}
+,{"stream_name":"stdout","time":64.776351017,"data":"    @     0x7e99c46398b6         32  PyRun_SimpleStringFlags\n"}
+,{"stream_name":"stdout","time":64.776659277,"data":"    @     0x7e99c4636485        352  Py_RunMain\n"}
+,{"stream_name":"stdout","time":64.776991967,"data":"    @     0x7e99c45edbbc         64  Py_BytesMain\n"}
+,{"stream_name":"stdout","time":64.776999647,"data":"    @     0x7e99c41b5ca8  (unknown)  (unknown)\n"}
+,{"stream_name":"stdout","time":64.777002437,"data":"https://symbolize.stripped_domain/r/?trace=7e99c422069c,7e94eedb47e4,7e99c41cbd6f,7e99055c00be,7e99055c041e,7e98fe685990,7e98fe685a11,7e98fe2a6d33,7e98fe2a337a,7e98fe2a56a1,7e98fe2f22d6,7e99c4598b05,7e99c4572e45,7e99c457f03c,7e99c4641d06,7e99c4625af3,7e99c4643060,7e99c4640719,7e99c464052f,7e99c46398b5,7e99c4636484,7e99c45edbbb,7e99c41b5ca7\u0026map= \n"}
+,{"stream_name":"stdout","time":64.777024957,"data":"E1020 06:10:21.621383     144 coredump_hook.cc:301] RAW: Remote crash data gathering hook invoked.\n"}
+,{"stream_name":"stdout","time":64.777030407,"data":"E1020 06:10:21.621403     144 client.cc:270] RAW: Coroner client retries enabled, will retry for up to 30 sec.\n"}
+,{"stream_name":"stdout","time":64.777033267,"data":"E1020 06:10:21.621406     144 coredump_hook.cc:396] RAW: Sending fingerprint to remote end.\n"}
+,{"stream_name":"stdout","time":64.777104957,"data":"E1020 06:10:21.621434     144 coredump_hook.cc:405] RAW: Cannot send fingerprint to Coroner: [NOT_FOUND] stat failed on crash reporting socket /var/google/services/logmanagerd/remote_coredump.socket (Is the listener running?): No such file or directory\n"}
+,{"stream_name":"stdout","time":64.777109307,"data":"E1020 06:10:21.621440     144 coredump_hook.cc:457] RAW: Dumping core locally.\n"}
+,{"stream_name":"stdout","time":67.078873801,"data":"E1020 06:10:23.923033     146 process_state.cc:808] RAW: Raising signal 6 with default behavior\n"}
+,{"stream_name":"stdout","time":67.0818217,"data":"E1020 06:10:23.925903     145 process_state.cc:808] RAW: Raising signal 6 with default behavior\n"}
+,{"stream_name":"stdout","time":67.101364467,"data":"E1020 06:10:23.945506     147 process_state.cc:808] RAW: Raising signal 6 with default behavior\n"}
+,{"stream_name":"stdout","time":67.124859173,"data":"E1020 06:10:23.968594     143 process_state.cc:808] RAW: Raising signal 6 with default behavior\n"}
+,{"stream_name":"stdout","time":67.229172245,"data":"E1020 06:10:24.073282     142 process_state.cc:808] RAW: Raising signal 6 with default behavior\n"}
+,{"stream_name":"stdout","time":67.249374131,"data":"E1020 06:10:24.093568     144 process_state.cc:808] RAW: Raising signal 6 with default behavior\n"}
+,{"stream_name":"stdout","time":67.275622487,"data":"E1020 06:10:24.119787     138 process_state.cc:808] RAW: Raising signal 6 with default behavior\n"}
+,{"stream_name":"stdout","time":67.787820278,"data":"E1020 06:10:24.631821     141 process_state.cc:808] RAW: Raising signal 6 with default behavior\n"}
+,{"stream_name":"stdout","time":67.83529274,"data":"concurrent.futures.process._RemoteTraceback: \n"}
+,{"stream_name":"stdout","time":67.83531575,"data":"\"\"\"\n"}
+,{"stream_name":"stdout","time":67.83532121,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":67.8353352,"data":"  File \"/usr/local/lib/python3.12/concurrent/futures/process.py\", line 264, in _process_worker\n"}
+,{"stream_name":"stdout","time":67.83533826,"data":"    r = call_item.fn(*call_item.args, **call_item.kwargs)\n"}
+,{"stream_name":"stdout","time":67.83534069,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":67.83534308,"data":"  File \"/usr/local/lib/python3.12/concurrent/futures/process.py\", line 213, in _process_chunk\n"}
+,{"stream_name":"stdout","time":67.83534553,"data":"    return [fn(*args) for args in chunk]\n"}
+,{"stream_name":"stdout","time":67.83534784,"data":"            ^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":67.83535017,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py\", line 58, in _run_thread_per_device\n"}
+,{"stream_name":"stdout","time":67.83535276,"data":"    initializer_fn(local_rank, local_world_size)\n"}
+,{"stream_name":"stdout","time":67.83535517,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py\", line 121, in initialize_multiprocess\n"}
+,{"stream_name":"stdout","time":67.83535765,"data":"    devices = xm.get_xla_supported_devices()\n"}
+,{"stream_name":"stdout","time":67.83535996,"data":"              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":67.83536228,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/core/xla_model.py\", line 79, in get_xla_supported_devices\n"}
+,{"stream_name":"stdout","time":67.8353647,"data":"    devices = torch_xla._XLAC._xla_get_devices()\n"}
+,{"stream_name":"stdout","time":67.83536703,"data":"              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":67.83536954,"data":"RuntimeError: Bad StatusOr access: UNKNOWN: TPU initialization failed: Invalid --2a886c8_slice_builder_worker_addresses specified. Expected 8 worker addresses, got 1.\n"}
+,{"stream_name":"stdout","time":67.83537222,"data":"\"\"\"\n"}
+,{"stream_name":"stdout","time":67.83537453,"data":"\n"}
+,{"stream_name":"stdout","time":67.83537681,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stdout","time":67.83537919,"data":"\n"}
+,{"stream_name":"stdout","time":67.83538145,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stdout","time":67.83538376999999,"data":"  File \"/tmp/dfpwork/dfp_train.py\", line 611, in \u003cmodule\u003e\n"}
+,{"stream_name":"stdout","time":67.83544149,"data":"    main()\n"}
+,{"stream_name":"stdout","time":67.83544583,"data":"  File \"/tmp/dfpwork/dfp_train.py\", line 597, in main\n"}
+,{"stream_name":"stdout","time":67.8356293,"data":"    torch_xla.launch(worker, args=(cfg,), debug_single_process=cfg['nprocs'] == 1)\n"}
+,{"stream_name":"stdout","time":67.83564119,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/torch_xla.py\", line 266, in launch\n"}
+,{"stream_name":"stdout","time":67.83582527,"data":"    xmp.spawn(fn, args=args, nprocs=nprocs, start_method=start_method)\n"}
+,{"stream_name":"stdout","time":67.8358332,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/distributed/xla_multiprocessing.py\", line 43, in spawn\n"}
+,{"stream_name":"stdout","time":67.83590925,"data":"    return pjrt.spawn(fn, nprocs, start_method, args)\n"}
+,{"stream_name":"stdout","time":67.8359947,"data":"           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":67.8359977,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py\", line 213, in spawn\n"}
+,{"stream_name":"stdout","time":67.83608343,"data":"    run_multiprocess(spawn_fn, start_method=start_method)\n"}
+,{"stream_name":"stdout","time":67.83610523,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py\", line 169, in run_multiprocess\n"}
+,{"stream_name":"stdout","time":67.83618459,"data":"    replica_results = list(\n"}
+,{"stream_name":"stdout","time":67.83622456,"data":"                      ^^^^^\n"}
+,{"stream_name":"stdout","time":67.83622756,"data":"  File \"/usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py\", line 171, in \u003cgenexpr\u003e\n"}
+,{"stream_name":"stdout","time":67.83631017,"data":"    result.items() for result in process_results))\n"}
+,{"stream_name":"stdout","time":67.83638563,"data":"                                 ^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":67.8363886,"data":"  File \"/usr/local/lib/python3.12/concurrent/futures/process.py\", line 636, in _chain_from_iterable_of_lists\n"}
+,{"stream_name":"stdout","time":67.83660027,"data":"    for element in iterable:\n"}
+,{"stream_name":"stdout","time":67.83660401,"data":"                   ^^^^^^^^\n"}
+,{"stream_name":"stdout","time":67.83660644,"data":"  File \"/usr/local/lib/python3.12/concurrent/futures/_base.py\", line 619, in result_iterator\n"}
+,{"stream_name":"stdout","time":67.83678386,"data":"    yield _result_or_cancel(fs.pop())\n"}
+,{"stream_name":"stdout","time":67.83685144,"data":"          ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":67.83685502,"data":"  File \"/usr/local/lib/python3.12/concurrent/futures/_base.py\", line 317, in _result_or_cancel\n"}
+,{"stream_name":"stdout","time":67.83696014,"data":"    return fut.result(timeout)\n"}
+,{"stream_name":"stdout","time":67.83700553,"data":"           ^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":67.83700868,"data":"  File \"/usr/local/lib/python3.12/concurrent/futures/_base.py\", line 456, in result\n"}
+,{"stream_name":"stdout","time":67.83713452,"data":"    return self.__get_result()\n"}
+,{"stream_name":"stdout","time":67.83718005,"data":"           ^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":67.83718429,"data":"  File \"/usr/local/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n"}
+,{"stream_name":"stdout","time":67.83729831,"data":"    raise self._exception\n"}
+,{"stream_name":"stdout","time":67.83730207,"data":"RuntimeError: Bad StatusOr access: UNKNOWN: TPU initialization failed: Invalid --2a886c8_slice_builder_worker_addresses specified. Expected 8 worker addresses, got 1.\n"}
+,{"stream_name":"stdout","time":68.411511181,"data":"[   66.8s] === phase 0 exit 1\n"}
+,{"stream_name":"stdout","time":68.411642571,"data":"[   66.8s] launcher done\n"}
+,{"stream_name":"stderr","time":77.367262678,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":78.268893682,"data":"[NbConvertApp] Writing 391219 bytes to __results__.html\n"}
+]

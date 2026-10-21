@@ -19,11 +19,15 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 CFG = sys.argv[1] if len(sys.argv) > 1 else "D"
 OWNER = sys.argv[2] if len(sys.argv) > 2 else "rhrhrhrhrh"
-assert CFG in ("A", "D", "DF12"), CFG
+assert CFG in ("A", "D", "DF12", "DSWAP", "DSWAPT", "SWAPSUB", "ISOSUB"), CFG
 SRC_DIR = ROOT / "EXP/EXP002/kernels/c053_c027_pcl"
 SRC = next(SRC_DIR.glob("*.ipynb"))
 _s = importlib.util.spec_from_file_location("gen_patch_lean", ROOT / "EXP/EXP002/patches/gen_patch.py")
 GP = importlib.util.module_from_spec(_s); _s.loader.exec_module(GP)
+_s2 = importlib.util.spec_from_file_location("swap_patch_lean", ROOT / "EXP/EXP002/patches/swap_patch.py")
+SWP = importlib.util.module_from_spec(_s2); _s2.loader.exec_module(SWP)
+_s3 = importlib.util.spec_from_file_location("iso_patch_lean", ROOT / "EXP/EXP002/patches/iso_patch.py")
+ISP = importlib.util.module_from_spec(_s3); _s3.loader.exec_module(ISP)
 KEEP = ("'''CASMI26 v4n = v4i", "'''SMOKE switch:", "'''v1 engine code (the 0.358 model's engine)",
         "'''v1 engine exactly as in v3.6", "'''all molecules -> base lists")
 D2_HEAD = '''# ---- lean probe DF12: the fingerprint-parent search uses DreamsFP D2's molecule logits (not the engine bank)
@@ -41,6 +45,16 @@ _lrows, _ln = [], 0
 for _lm in _lss.molecule_id:
     _v = BASE.get(_lm) or BASE.get(str(_lm))
     _lst = [s for s, t in zip(_v[0], _v[4]) if str(t).endswith('|gen')] if (_v and len(_v) > 4) else []
+    if globals().get('ISO_SUBONLY'):           # ISOSUB: isomer-move products only (D2 order)
+        _lst = list(ISO_BY_MID.get(str(_lm)) or [])
+    if globals().get('SW_TIERED'):             # DSWAPT: SWAP products after D's generated candidates, in D2 order
+        _ls = te[te.molecule_id.astype(str) == str(_lm)].nm.values
+        _ls = _ls[np.isfinite(_ls)]
+        if len(_ls):
+            _sw = list(SW_BY_TARGET.get(round(float(np.median(_ls)), 5), []))
+            _lst = _sw if globals().get('SW_SUBONLY') else _lst + _sw   # SWAPSUB: SWAP products only (D2 order)
+        elif globals().get('SW_SUBONLY'):
+            _lst = []
     _seen, _out = set(), []
     for _x in _lst:
         _k = chem.score_key(_x)
@@ -65,8 +79,12 @@ lean = dict(nb, cells=[dict(cell_type="markdown", metadata={}, source=[
     f"**LEAN PROBE gensub, generator config {CFG}** (engine 1 only, CPU). The submission lists engine 1's generated base "
     "candidates only. Not a submission candidate. Built from c053-c027 by EXP/EXP002/children/probes/build_lean.py."])]
             + [dict(c, outputs=[], execution_count=None) for c in kept])
-if CFG in ("D", "DF12"):
+if CFG in ("D", "DF12", "DSWAP", "DSWAPT", "SWAPSUB"):
     assert GP.apply(lean, "D") == 0
+if CFG in ("DSWAP", "DSWAPT", "SWAPSUB"):
+    eng = [i for i, c in enumerate(lean["cells"]) if "# generator config D (expA84/86/89)" in src(c)]
+    assert len(eng) == 1
+    lean["cells"].insert(eng[0] + 1, dict(cell_type="code", metadata={}, outputs=[], execution_count=None, source=[("SW_TIERED = True" + chr(10) if CFG in ("DSWAPT", "SWAPSUB") else "") + ("SW_SUBONLY = True" + chr(10) if CFG == "SWAPSUB" else "") + SWP.SWAP_CELL]))
 if CFG == "DF12":
     eng = [i for i, c in enumerate(lean["cells"]) if "# generator config D (expA84/86/89)" in src(c)]
     assert len(eng) == 1
@@ -77,6 +95,11 @@ if CFG == "DF12":
         patch = patch.replace(old, new)
     cell = D2_HEAD + patch + "FP_K, FP_MAX = 12, 300\nprint('generator config DF12: fingerprint parents', FP_K, 'max extra', FP_MAX, flush=True)\n"
     lean["cells"].insert(eng[0] + 1, dict(cell_type="code", metadata={}, outputs=[], execution_count=None, source=[cell]))
+if CFG == "ISOSUB":
+    bl = [i for i, c in enumerate(lean["cells"]) if src(c).startswith("'''all molecules -> base lists")]
+    assert len(bl) == 1
+    lean["cells"].insert(bl[0] + 1, dict(cell_type="code", metadata={}, outputs=[], execution_count=None,
+                                         source=["ISO_SUBONLY = True" + chr(10) + ISP.ISO_CELL]))
 lean["cells"].append(dict(cell_type="code", metadata={}, outputs=[], execution_count=None,
                           source=PROBE.replace("__CFG__", CFG).splitlines(keepends=True)))
 for c in lean["cells"]:
@@ -87,8 +110,11 @@ meta = json.loads((SRC_DIR / "kernel-metadata.json").read_text())
 slug = f"enveda-exp002-probe-lean-gensub-{CFG.lower()}"
 meta.update(id=f"{OWNER}/{slug}", title=slug.replace("-", " "), code_file=f"{slug}.ipynb", enable_gpu=False)
 meta.pop("machine_shape", None)
-if CFG == "DF12" and "ahmedberatozer/casmi26-dreamsfp-d2" not in meta["dataset_sources"]:
+if CFG in ("DF12", "DSWAP", "DSWAPT", "SWAPSUB", "ISOSUB") and "ahmedberatozer/casmi26-dreamsfp-d2" not in meta["dataset_sources"]:
     meta["dataset_sources"] = list(meta["dataset_sources"]) + ["ahmedberatozer/casmi26-dreamsfp-d2"]
+if CFG in ("DSWAP", "DSWAPT", "SWAPSUB", "ISOSUB"):
+    assert OWNER == "rhrhrhrhrh", "swaplib is a rhrh kernel output"
+    meta["kernel_sources"] = list(meta.get("kernel_sources") or []) + ["rhrhrhrhrh/enveda-exp002-swaplib"]
 out = (ROOT / "tmp" if OWNER == "rhrhrhrhrh" else ROOT / "EXP/EXP002/kernels") / f"probe_lean_gensub_{CFG.lower()}{'_rhrh' if OWNER == 'rhrhrhrhrh' else ''}"
 out.mkdir(parents=True, exist_ok=True)
 (out / f"{slug}.ipynb").write_text(json.dumps(lean, indent=1, ensure_ascii=False), encoding="utf-8")

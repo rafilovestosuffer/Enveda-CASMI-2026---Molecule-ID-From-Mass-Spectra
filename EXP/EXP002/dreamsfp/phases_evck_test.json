@@ -1,0 +1,3 @@
+[{"name": "evck_test", "device": "cpu", "workers": 1, "eval_extra": true, "fourier": "exact", "eval_limit": 40,
+  "eval_ckpts": ["__FIND__dfp_v2_r1i_s10000.pt", "__FIND__dfp_v2_r1i.pt"],
+  "baselines": {"A": "__FIND__casmi26-v3-models/fpnet_0.pt", "B": "__FIND__casmi26-v3-models/fpnet_1.pt"}}]

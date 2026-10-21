@@ -142,3 +142,37 @@ Mon 10/19/2026 22:04:11.87 run-ok rc=0
 Mon 10/19/2026 23:04:04.39 run-ok rc=0 
 Tue 10/20/2026  0:04:05.79 run-ok rc=0 
 Tue 10/20/2026  3:04:09.39 run-ok rc=0 
+      1 [main] bash 35727 C:\Users\Rafi\Desktop\Git\bin\..\usr\bin\bash.exe: *** fatal error in forked process - WFSO timed out after longjmp
+2026-10-20T00:04:27Z SUBMITTED rhrhrhrhrh/enveda-exp002-probe-gensub-c027-top1 v1 | 4 submissions remaining today.
+2026-10-20T00:04:51Z SUBMITTED rhrhrhrhrh/enveda-exp002-probe-gensub-c036-top1 v1 | 3 submissions remaining today.
+2026-10-20T00:05:07Z SUBMITTED rhrhrhrhrh/enveda-exp002-probe-pcsub-c027-top1 v1 | 2 submissions remaining today.
+2026-10-20T00:05:24Z SUBMITTED rhrhrhrhrh/enveda-exp002-probe-poolsub-c027-top1 v1 | 1 submissions remaining today.
+2026-10-20T00:05:40Z SUBMITTED rhrhrhrhrh/enveda-exp002-probe-e2sub-c027-top1 v1 | 0 submissions remaining today.
+Tue 10/20/2026  6:05:40.39 run-ok rc=0 
+Tue 10/20/2026  7:04:17.51 run-ok rc=0 
+Tue 10/20/2026  8:04:33.90 run-ok rc=0 
+Tue 10/20/2026  9:04:04.78 run-ok rc=0 
+Tue 10/20/2026 10:04:06.87 run-ok rc=0 
+Tue 10/20/2026 11:04:07.71 run-ok rc=0 
+Tue 10/20/2026 12:05:19.39 run-ok rc=0 
+Tue 10/20/2026 13:04:09.02 run-ok rc=0 
+Tue 10/20/2026 14:04:04.99 run-ok rc=0 
+Tue 10/20/2026 15:04:06.26 run-ok rc=0 
+Tue 10/20/2026 16:04:04.83 run-ok rc=0 
+Tue 10/20/2026 17:04:07.83 run-ok rc=0 
+Tue 10/20/2026 18:04:38.20 run-ok rc=0 
+Tue 10/20/2026 19:06:17.71 run-ok rc=0 
+Tue 10/20/2026 22:04:14.70 run-ok rc=0 
+Tue 10/20/2026 23:04:08.48 run-ok rc=0 
+Wed 10/21/2026  0:04:05.59 run-ok rc=0 
+Wed 10/21/2026  1:04:06.14 run-ok rc=0 
+Wed 10/21/2026  2:04:05.32 run-ok rc=0 
+Wed 10/21/2026  3:04:05.76 run-ok rc=0 
+Wed 10/21/2026  4:04:05.79 run-ok rc=0 
+Wed 10/21/2026  5:04:07.12 run-ok rc=0 
+2026-10-21T00:06:01Z SUBMITTED rhrhrhrhrh/enveda-exp002-probe-lean-gensub-swapsub v1 | 4 submissions remaining today.
+2026-10-21T00:06:22Z SUBMITTED rhrhrhrhrh/enveda-exp002-probe-lean-gensub-isosub v1 | 3 submissions remaining today.
+2026-10-21T00:06:48Z SUBMITTED rhrhrhrhrh/enveda-exp002-c056-c053-c027-pcl v1 | 2 submissions remaining today.
+2026-10-21T00:07:07Z SUBMITTED rhrhrhrhrh/enveda-exp002-c054-c053-c027-d2 v1 | 1 submissions remaining today.
+2026-10-21T00:07:33Z SUBMITTED rhrhrhrhrh/enveda-exp002-c057-c053-c027-d2gap v1 | 0 submissions remaining today.
+Wed Oct 21 06:07:33 BST 2026 manual-run

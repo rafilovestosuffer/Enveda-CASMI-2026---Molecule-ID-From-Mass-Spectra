@@ -1,0 +1,14 @@
+[
+ {
+  "name": "dfp_v2_r1i_ev8000",
+  "device": "cpu",
+  "workers": 1,
+  "eval_extra": true,
+  "fourier": "exact",
+  "eval_ckpt": "__FIND__dfp_v2_r1i_s8000.pt",
+  "baselines": {
+   "A": "__FIND__casmi26-v3-models/fpnet_0.pt",
+   "B": "__FIND__casmi26-v3-models/fpnet_1.pt"
+  }
+ }
+]

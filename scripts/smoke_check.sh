@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Generic commit-smoke check (18 Oct 2026). Waits for <owner>/<slug> to COMPLETE (60 min max), downloads only
+# Generic commit-smoke check (18 Oct 2026). Waits for <owner>/<slug> to COMPLETE (150 min max; SMOKE_WAIT_MIN overrides), downloads only
 # submission.csv + logs, requires every marker (|-separated), rejects "PubChemLite CC0 skipped" / Traceback, checks the
 # csv shape (400 rows, 1..25 candidates, unique ids), compares with <base_slug>'s smoke csv, and writes queue_line.txt.
 # Never queues, never submits.
@@ -11,12 +11,13 @@ export PATH="/c/Users/Rafi/AppData/Local/hermes/hermes-agent/venv/Scripts:$PATH"
 say() { echo "$(date -u +%FT%TZ) $*" | tee -a "$LOG" >&2; }
 O=$1; S=$2; B=$3; MARKS=$4; MSG=$5
 cli() { if [ "$O" = rhrhrhrhrh ]; then bash scripts/kg_rhrh.sh "$@"; else kaggle "$@"; fi; }
-for i in $(seq 1 60); do
+W=${SMOKE_WAIT_MIN:-150}
+for i in $(seq 1 "$W"); do
   s=$(cli kernels status "$O/$S" 2>&1 | tail -1)
   case "$s" in *COMPLETE*) break ;; *ERROR*|*CANCEL*) say "$S FAILED: $s"; exit 3 ;; esac
   sleep 60
 done
-case "$s" in *COMPLETE*) ;; *) say "$S not complete after 60 min: $s"; exit 3 ;; esac
+case "$s" in *COMPLETE*) ;; *) say "$S not complete after $W min: $s"; exit 3 ;; esac
 D=reports/val/$S; mkdir -p "$D"
 PYTHONUTF8=1 PYTHONIOENCODING=utf-8 cli kernels output "$O/$S" -p "$D" --file-pattern '(^submission[.]csv$|[.]log$)' -o >/dev/null 2>&1
 L=$(ls "$D"/*.log 2>/dev/null | head -1)

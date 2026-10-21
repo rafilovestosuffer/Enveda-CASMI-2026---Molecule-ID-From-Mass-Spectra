@@ -1,0 +1,4 @@
+[{"name": "swaplab2", "entry": "genlab_swap.py", "device": "cpu",
+  "v4code": "__DIR__casmi26-v4b-models/**/casmi/engine.py", "sim1x": "__FIND__sim1x_oof_np_nplib.parquet",
+  "d2": "__FIND__casmi26-dreamsfp-d2/dreamsfp_d2.pt", "swaplib": "__FIND__swaplib.parquet",
+  "shard": 2, "n_shards": 3, "out_dir": "/kaggle/working/dfp_out"}]

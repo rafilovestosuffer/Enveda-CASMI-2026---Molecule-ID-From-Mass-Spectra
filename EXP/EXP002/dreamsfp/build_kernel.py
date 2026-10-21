@@ -66,11 +66,32 @@ def resolve(v):
         return os.path.dirname(find_file(v[len('__DIR__'):]))
     if isinstance(v, dict):
         return {k: resolve(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [resolve(x) for x in v]
     return v
+def wait_tpu_free(max_s=600):
+    """A crashed phase's processes can hold the TPU for a while (r1i, 20 Oct: '/dev/vfio/0 busy'); wait until every
+    vfio group opens, up to max_s. True = free (or no vfio devices)."""
+    devs = sorted(glob.glob('/dev/vfio/[0-9]*')); t0 = time.time()
+    while devs:
+        busy = []
+        for d in devs:
+            try:
+                os.close(os.open(d, os.O_RDWR))
+            except OSError:
+                busy.append(d)
+        if not busy:
+            return True
+        if time.time() - t0 > max_s:
+            log('TPU still busy:', busy); return False
+        time.sleep(15)
+    return True
 for i, ph in enumerate(PHASES):
     ph = dict(ph, tc=TC, ssl_ckpt=ph.get('ssl_ckpt', CKPT), work=WORK, sc=SC, pool=PL)
     ph = {k: resolve(v) for k, v in ph.items()}
     cp = f'{WORK}/cfg_{i}.json'; json.dump(ph, open(cp, 'w'))
+    if i > 0 and ph.get('device') == 'xla':
+        log('TPU free before phase', i, wait_tpu_free())
     log(f'=== phase {i}: {ph["name"]}')
     entry = os.path.join(WORK, ph.get('entry', 'dfp_train.py'))
     p = subprocess.Popen([sys.executable, '-u', entry, '--cfg', cp], stdout=subprocess.PIPE,
@@ -83,7 +104,8 @@ for i, ph in enumerate(PHASES):
     log(f'=== phase {i} exit {rc}')
     if rc != 0:
         open('/kaggle/working/dfp_out/FAILED_phase%d.txt' % i, 'w').write(''.join(tail))
-        break
+        if not ph.get('continue_on_fail'):     # e.g. a training phase whose checkpoints a following eval phase reads
+            break
 log('launcher done')
 '''
 

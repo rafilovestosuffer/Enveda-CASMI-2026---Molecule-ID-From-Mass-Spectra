@@ -1,0 +1,1 @@
+rhrhrhrhrh/enveda-exp002-probe-lean-gensub-dswapt|1|reports/val/enveda-exp002-probe-lean-gensub-dswapt/submission.csv|exp002 PROBE lean-gensub-dswapt: engine 1 generated candidates only, config D then SWAP products in D2 order (D-2026-10-20-08). Not a final pick.

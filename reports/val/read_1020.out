@@ -1,0 +1,83 @@
+{
+ "scores": {
+  "c052": 0.455,
+  "c053_c027": 0.454,
+  "c053_c047": 0.447,
+  "c053_full": 0.448,
+  "c053_c050": 0.455,
+  "gensub_c027": 0.011,
+  "gensub_c036": 0.018,
+  "pcsub": 0.043,
+  "poolsub": 0.354,
+  "e2sub": 0.361
+ },
+ "molecules": {
+  "c052": 58,
+  "c053_c027": 58,
+  "c053_c047": 57,
+  "c053_full": 57,
+  "c053_c050": 58,
+  "gensub_c027": 1,
+  "gensub_c036": 2,
+  "pcsub": 5,
+  "poolsub": 45,
+  "e2sub": 46
+ },
+ "pcl_effect": {
+  "readings": [
+   0.004,
+   0.003
+  ],
+  "mean": 0.0035,
+  "reading": "PCL enters the base"
+ },
+ "e2deep_effect": {
+  "readings": [
+   -0.007
+  ],
+  "mean": -0.007,
+  "reading": "drop the e2deep recipe"
+ },
+ "base_for_20oct": {
+  "allowed": {
+   "c053_c027": 0.454
+  },
+  "outside": {
+   "c052": 0.455,
+   "c053_c050": 0.455
+  },
+  "base": "c053_c027"
+ },
+ "e1gap_20oct": "smoke + queue c053-c028 in c028's slot as a second reading; hold the c027-based c028",
+ "c052_v14": {
+  "score": 0.455,
+  "reproduced": true
+ },
+ "e1gap_on_c053_c047": {
+  "delta": 0.001,
+  "reading": "no change"
+ },
+ "gensub_c027": {
+  "molecule_equivalents": 1.4,
+  "reading": "the generator holds answer mass on the real test"
+ },
+ "gensub_D_vs_A": {
+  "delta": 0.007,
+  "reading": "D stays out"
+ },
+ "pcsub_molecule_equivalents": 5.46,
+ "poolsub_molecule_equivalents": 44.96,
+ "e2sub_molecule_equivalents": 45.85,
+ "leaderboard": {
+  "teams": 3633,
+  "rank16_score": "0.464",
+  "gold_rank": 17,
+  "gold_score": "0.463",
+  "ours": [
+   {
+    "Rank": "286",
+    "Score": "0.455"
+   }
+  ]
+ }
+}
