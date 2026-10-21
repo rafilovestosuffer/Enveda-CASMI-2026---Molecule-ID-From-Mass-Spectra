@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.." || exit 1
 LOG=reports/post_reset_push.log
 say() { echo "$(date -u +%FT%TZ) v5lab: $*" | tee -a "$LOG"; }
 export PATH="/c/Users/Rafi/AppData/Local/hermes/hermes-agent/venv/Scripts:$PATH"
-for k in 0 1 2; do
+for k in ${V5_PUSH:-0 1 2}; do
   for i in $(seq 1 288); do
     r=$(kaggle kernels push -p EXP/EXP002/dreamsfp/kernels/enveda-exp002-v5lab-s$k 2>&1 | tail -1)
     case "$r" in *successfully*) say "pushed s$k"; break ;; esac
