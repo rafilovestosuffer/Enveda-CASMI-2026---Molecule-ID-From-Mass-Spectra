@@ -3,7 +3,7 @@
 # usage: bash scripts/dfp_wait.sh <owner/slug> <out_dir> [rhrh]   (third arg: use the team account CLI wrapper)
 set -u
 K="$1"; OUT="$2"; ACC="${3:-}"
-KG="kaggle"; [ "$ACC" = "rhrh" ] && KG="bash scripts/kg_rhrh.sh"
+KG="kaggle"; [ "$ACC" = "rhrh" ] && KG="bash scripts/kg_rhrh.sh"; [ "$ACC" = "k4" ] && KG="bash scripts/kg_k4.sh"
 mkdir -p "$OUT"
 while true; do
   S=$($KG kernels status "$K" 2>&1 | tail -1)

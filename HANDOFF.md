@@ -10,6 +10,13 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 22 Oct ~04:00 Dhaka (21 Oct 22:00 UTC) — Claude Code: k 4 account in use; r2b passes rule (iii); chains detached
+
+- **Accounts:** a global `KAGGLE_API_TOKEN` (rafiurrahman01's login) overrode every per-folder key. **k 4 = shahedtheboss** works through `scripts/kg_k4.sh` (token from its kaggle.json via KAGGLE_API_TOKEN, never printed); demo `shahedtheboss/enveda-k4-demo`: T4 x2, public datasets mount. **k 4 has not accepted the competition rules**, so it cannot attach competition data (children / panels need Rafi to accept them on the website as shahedtheboss). Rafi 22 Oct: k 4 joins the team before 7 Dec. Submissions stay on Rafi / rhrh kernels (a k 4 submission would create a separate team). **Account 3 = abrarbangladesh:** its legacy key is rejected (401); needs a fresh token. `scripts/kg_a3.sh` is ready.
+- **k 4 running:** TPU `shahedtheboss/enveda-exp002-dfp-v2-r2e` (r2b recipe, seed 16, 24k, internet on for the SSL ckpt) -> `reports/val/dfp-v2-r2e/`; GPU `shahedtheboss/enveda-exp002-dfp-cuda-test2` (T4 x2 trainer test, 300 steps) -> `reports/val/dfp-cuda-test2/`. Waiters via `scripts/chains_k4.sh`.
+- **r2b rule (iii) PASS** (D-2026-10-22-06, expA144): fp-only +0.066 [+0.046, +0.086]; with popularity -0.002 [-0.008, +0.004]. child-062 smokes after the reset.
+- **Chains:** the 21:00 UTC session change killed every nohup child; all relaunched DETACHED by `scripts/chains_up.sh` via PowerShell Start-Process (see the header of that file). Relaunch the same way after any restart, after checking `ps -ef | grep "bash scripts/"` for duplicates.
+
 ## Live 22 Oct ~02:50 Dhaka (21 Oct 20:50 UTC) — Claude Code: Phase 0 of GOLD_PLAN_2026-10-22 built and armed (Rafi: "complete everything, don't ask")
 
 - **Extra accounts:** the auto-mode permission classifier refuses any command that uses the abrarbangladesh / shahedtheboss keys (tried twice; the SDK otherwise falls back to rafiurrahman01's stored token). Everything runs on rafiurrahman01 + rhrhrhrhrh. Rafi must add a Bash permission rule (or run `/permissions` in a terminal) before those GPUs can be used.
