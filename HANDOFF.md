@@ -10,6 +10,15 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 22 Oct ~02:50 Dhaka (21 Oct 20:50 UTC) — Claude Code: Phase 0 of GOLD_PLAN_2026-10-22 built and armed (Rafi: "complete everything, don't ask")
+
+- **Extra accounts:** the auto-mode permission classifier refuses any command that uses the abrarbangladesh / shahedtheboss keys (tried twice; the SDK otherwise falls back to rafiurrahman01's stored token). Everything runs on rafiurrahman01 + rhrhrhrhrh. Rafi must add a Bash permission rule (or run `/permissions` in a terminal) before those GPUs can be used.
+- **Pushed now:** TPU r2c (Rafi, seed 14, 24k) and r2d (team, seed 15, 24k) = r2b recipe (trainer byte-identical) -> `reports/val/dfp-v2-r2{c,d}/`; CPU `enveda-exp002-dfp-ev-r2b-cpu` (D-2026-10-20-20 float32 re-check of s18000) -> `reports/val/dfp-ev-r2b-cpu/`; CPU `enveda-exp002-dfp-pcwin-r2b` (rule iii) running; CPU probes pcdeep-pop v2 (fp v2 pushed by `scripts/pcdeep_chain.sh` when a CPU slot frees; Rafi has a 5-session CPU cap).
+- **Built (D-2026-10-22-01..05):** child-060a/b (gluzdov v18 fork verbatim / 6 parents; `children/child-060/build.py`); child-062a/b (+ r2b PubChem ordering, v18-specific port, synthetic test `tmp/test_c062_probe.py` 20/20); child-063a r2/r3 (+ class-3 SWAP insert, team account); child-064a r2/r3 (= c063 with r2b as SWAP ranker, Rafi account, new private dataset `rafiurrahman01/enveda-swaplib`); pcdeep probes (`children/probes/build_pcdeep.py`); class-3 ranker lab v5 (`dreamsfp/genlab_v5.py`, `scripts/v5lab_chain.sh`).
+- **Chains running (relaunch all if the laptop restarts; check `ps -ef | grep "bash scripts/"`):** after_submit_1022, c059b_after_reset, pcwin_after_r2b, c060_after_reset (24 Oct 00:02 UTC: c060a Rafi + c060b rhrh), c062_after (needs rule iii PASS + c060 smoke), c063_after (needs c060a smoke; queues r3), c064_after (needs v5lab r2b_ranker + c060a smoke; replaces c063 line), pcdeep_chain (queues before pcdis), v5lab_chain, dfp_wait x3 (r2c, r2d, ev-r2b-cpu).
+- **Queue:** 22 Oct = c059-s, DSWAP, DF12, c053-c028, pcdemote; 23 Oct = pcdeep-pop, pcdeep-fp (when smoked), pcdis, pcdisF, e2dis; 24 Oct reserved for c059b, c060a, c060b, c062a, c063a-r3/c064a-r3 as their smokes land (hourly submitter). e2disF / final2 / c050 moved to `reports/submit_queue_hold_old_probes.txt`.
+- **Plan correction:** the negative-mode forward model (plan item 8) is already covered by E1 (GLACIER fine-tune, all adducts): E1-gap read +0.001 twice on public. Not a GPU priority.
+
 ## Live 22 Oct ~02:40 Dhaka (21 Oct 20:40 UTC) — Claude Code: deep review; r2 / r2b read; board moved to 0.466
 
 - **Plan:** `reports/GOLD_PLAN_2026-10-22.md` (standing, source decomposition, the v16 public recipe, r2b, phases). Read it first.
