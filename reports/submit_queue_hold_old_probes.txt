@@ -1,0 +1,3 @@
+rhrhrhrhrh/enveda-exp002-probe-e2disf-c027-top1|1|reports/val/enveda-exp002-probe-e2disf-c027-top1/submission.csv|exp002 PROBE e2disF-c027: child-027 top-1 only where engine 2's top-1 differs from it, CCO elsewhere (D-2026-10-18-07)
+rhrhrhrhrh/enveda-exp002-probe-final2-c027-top1|1|reports/val/enveda-exp002-probe-final2-c027-top1/submission.csv|exp002 PROBE final2-c027: child-027 rank-2 candidate only, CCO when absent; count = truth at rank 2 (D-2026-10-18-07)
+enveda-exp002-c050-seyit-n1a|1|reports/val/enveda-exp002-c050-seyit-n1a/submission.csv|exp002 child-050 = verbatim fork of seyitkaangunes E006 + N1A + CC BY ChEBI (claims 0.452); public calibration, D-2026-10-18-09
