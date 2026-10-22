@@ -15,6 +15,7 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 - Rafi and rhrh GPU are out until 24 Oct 00:00 UTC; k4 has 24.5 h that expire at that reset.
 - k4 cannot add the competition as a data source until Rafi accepts the rules while signed in as shahedtheboss. `scripts/k4_dryrun_after_rules.sh` (detached, not in chains_up.sh) retries every 15 min, then dry-runs child-060b and child-063b r3/r2 on k4. k4 results go to `reports/val/*-k4/dryrun_ok.txt`, never the queue.
 - k4 TPU still has r2e queued. Account 3 needs a fresh token in `C:/Users/Rafi/.kaggle/3/`.
+- 09:37 UTC: Rafi accepted the k4 rules (push error changed). k4's 2 GPU slots are held by queued bk-r011 / bk-r009 (another project): left alone; the waiter (pid 2217) pushes when a slot frees.
 - After a reboot also relaunch `scripts/k4_dryrun_after_rules.sh` if no `k4dry: pushed` lines are in the log yet.
 
 ## Live 22 Oct ~04:00 Dhaka (21 Oct 22:00 UTC) — Claude Code: k 4 account in use; r2b passes rule (iii); chains detached
