@@ -1,0 +1,27 @@
+{
+  "id": "rafiurrahman01/enveda-exp002-v6lab-s1",
+  "title": "enveda exp002 v6lab s1",
+  "code_file": "enveda_exp002_v6lab_s1.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "ahmedberatozer/casmi26-training-code",
+    "ahmedberatozer/casmi26-spec-cache",
+    "ahmedberatozer/casmi26-v2-pool",
+    "ahmedberatozer/casmi26-v3-models",
+    "ahmedberatozer/casmi26-v4b-models",
+    "ahmedberatozer/casmi26-dreamsfp-d2",
+    "ahmedberatozer/casmi26-sim1x-oof",
+    "rafiurrahman01/enveda-swaplib"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "rafiurrahman01/enveda-exp002-dreams-ssl-ckpt",
+    "rafiurrahman01/enveda-exp002-dfp-v2-r2b"
+  ],
+  "model_sources": []
+}
