@@ -7,19 +7,19 @@ LOG=reports/post_reset_push.log
 say() { echo "$(date -u +%FT%TZ) c066: $*" | tee -a "$LOG"; }
 export PATH="/c/Users/Rafi/AppData/Local/hermes/hermes-agent/venv/Scripts:/usr/bin:$PATH"
 for i in $(seq 1 1440); do
-  [ -s reports/val/enveda-exp002-c060a-gluzdov-v18/queue_line.txt ] && break
-  grep -q "c060a smoke failed\|no c060 variant passed" "$LOG" && { say "c060a failed: no child-066"; exit 4; }
+  [ -s reports/val/enveda-exp002-c060b-gluzdov-v18/queue_line.txt ] && break
+  grep -q "c060b smoke failed\|no c060 variant passed" "$LOG" && { say "c060a failed: no child-066"; exit 4; }
   sleep 300
 done
-S=enveda-exp002-c066-c060a-dswap-r2b
+S=enveda-exp002-c066-c060b-swap-r2b
 for i in $(seq 1 60); do
-  r=$(kaggle kernels push -p EXP/EXP002/kernels/c066_c060a_dswap_r2b 2>&1 | tail -1)
+  r=$(kaggle kernels push -p EXP/EXP002/kernels/c066_c060b_swap_r2b 2>&1 | tail -1)
   case "$r" in *successfully*) say "pushed $S"; break ;; esac
   say "push refused: $r"; sleep 600
 done
-SMOKE_WAIT_MIN=220 bash scripts/smoke_check.sh rafiurrahman01 "$S" enveda-exp002-c060a-gluzdov-v18 \
-  "RERUN False|child-066 SWAP ranker r2b:|SWAP generator: library|ANALOGUE_PARENTS active=30|N1_CHALLENGER_FINAL" \
-  "exp002 child-066 = child-060a (gluzdov v18 fork) + engine-1 generator config D + SWAP products ranked by engine 1 (r2b pre-selection); lean-DSWAP 5.3 vs D 2.3 public molecules; D-2026-10-22-09" \
+SMOKE_WAIT_MIN=220 bash scripts/smoke_check.sh rafiurrahman01 "$S" enveda-exp002-c060b-gluzdov-v18 \
+  "RERUN False|child-066 SWAP ranker r2b:|SWAP generator: library|ANALOGUE_PARENTS active=6|N1_CHALLENGER_FINAL" \
+  "exp002 child-066 = child-060b (gluzdov v19 recipe) + SWAP products (30 parents) ranked by engine 1 (r2b pre-selection); lean-DSWAP 5.3 vs D 2.3 public molecules; D-2026-10-22-09" \
   || { say "c066 smoke failed"; exit 6; }
 Q=reports/submit_queue.txt; QL=reports/val/$S/queue_line.txt
 cp "$Q" "$Q.bak_$(date -u +%Y%m%dT%H%M)_c066"

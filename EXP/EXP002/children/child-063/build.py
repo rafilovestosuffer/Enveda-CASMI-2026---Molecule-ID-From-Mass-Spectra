@@ -21,9 +21,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 BASE = sys.argv[1] if len(sys.argv) > 1 else "a"
 RANK = int(sys.argv[2]) if len(sys.argv) > 2 else 2
-assert BASE in ("a", "b", "62a") and RANK in (2, 3)
-BLABEL = "62a" if BASE == "62a" else "60" + BASE
-SRC_DIR = ROOT / (f"EXP/EXP002/kernels/c062a_r2b" if BASE == "62a" else f"EXP/EXP002/kernels/c060{BASE}_gluzdov_v18")
+assert BASE in ("a", "b", "62a", "62b") and RANK in (2, 3)
+BLABEL = BASE if BASE.startswith("62") else "60" + BASE
+SRC_DIR = ROOT / (f"EXP/EXP002/kernels/c0{BASE}_r2b" if BASE.startswith("62") else f"EXP/EXP002/kernels/c060{BASE}_gluzdov_v18")
 _t = ast.parse((ROOT / "EXP/EXP002/children/child-059/build.py").read_text(encoding="utf-8"))
 L59 = {t.id: ast.literal_eval(n.value) for n in _t.body if isinstance(n, ast.Assign) for t in n.targets
        if getattr(t, "id", None) in ("FINAL", "FREE", "BASE_MARK", "BASE_INIT", "POOLPOP")}

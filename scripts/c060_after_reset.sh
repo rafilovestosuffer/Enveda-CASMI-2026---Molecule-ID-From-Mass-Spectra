@@ -18,17 +18,17 @@ push() {  # owner dir
   done
   return 1
 }
-push rafiurrahman01 EXP/EXP002/kernels/c060a_gluzdov_v18
+# c060a dropped 22 Oct (D-2026-10-22-10): it is gluzdov v18 = 0.456 public
 push rhrhrhrhrh tmp/c060b_gluzdov_v18_rhrh
 MK="RERUN False|PubChem ensemble rule|N1_CHALLENGER_FINAL|E004_PREFLIGHT"
 ok=""
-SMOKE_WAIT_MIN=180 bash scripts/smoke_check.sh rafiurrahman01 enveda-exp002-c060a-gluzdov-v18 enveda-exp002-c053-c027-pcl \
+false && SMOKE_WAIT_MIN=180 bash scripts/smoke_check.sh rafiurrahman01 enveda-exp002-c060a-gluzdov-v18 enveda-exp002-c053-c027-pcl \
   "$MK|ANALOGUE_PARENTS active=20" \
   "exp002 child-060a = fork of dmitriigluzdov casmi-26-the-data-behind-spectra-to-structures latest (v18: v16 0.464 + 20 generator parents + five fold-safe FPNets); public calibration / new base, D-2026-10-22-01" \
   && ok="$ok a" || say "c060a smoke failed"
 SMOKE_WAIT_MIN=180 bash scripts/smoke_check.sh rhrhrhrhrh enveda-exp002-c060b-gluzdov-v18 enveda-exp002-c053-c027-pcl \
   "$MK|ANALOGUE_PARENTS active=6" \
-  "exp002 child-060b = gluzdov v18 fork with 6 generator parents (engine default, as v16) instead of 20; isolates the v17 change, D-2026-10-22-01" \
+  "exp002 child-060b = gluzdov v18 fork with 6 generator parents = his v19 recipe (public 0.464); new base, D-2026-10-22-01/10" \
   && ok="$ok b" || say "c060b smoke failed"
 Q=reports/submit_queue.txt
 [ -n "$ok" ] || { say "no c060 variant passed"; exit 6; }

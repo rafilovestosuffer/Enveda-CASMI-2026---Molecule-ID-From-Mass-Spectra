@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 RANK = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 BASE = sys.argv[2] if len(sys.argv) > 2 else "a"          # "62a": child-065 = child-062a + this insert (bold stack)
-assert RANK in (2, 3) and BASE in ("a", "62a")
+assert RANK in (2, 3) and BASE in ("a", "b", "62a", "62b")
 SRC_DIR = ROOT / f"tmp/c063{BASE}_r{RANK}_rhrh"
 CKPT, KSRC = "dfp_v2_r2b_s18000.pt", "rafiurrahman01/enveda-exp002-dfp-v2-r2b"
 D2_LINES = ("_swd2 = sorted(glob.glob('/kaggle/input/**/dreamsfp_d2.pt', recursive=True))\n"
@@ -59,13 +59,13 @@ def build():
         if c["cell_type"] == "code":
             compile("\n".join(l for l in src(c).splitlines() if not l.lstrip().startswith(("!", "%"))), "c", "exec")
     meta = json.loads((SRC_DIR / "kernel-metadata.json").read_text(encoding="utf-8"))
-    slug = f"enveda-exp002-c064a-c3sr{RANK}-r2b" if BASE == "a" else f"enveda-exp002-c065-c062a-c3sr{RANK}-r2b"
+    slug = f"enveda-exp002-c064{BASE}-c3sr{RANK}-r2b" if BASE in ("a", "b") else f"enveda-exp002-c065-c0{BASE}-c3sr{RANK}-r2b"
     ds = [d for d in meta["dataset_sources"] if d != "ahmedberatozer/casmi26-dreamsfp-d2"]
     ds = list(dict.fromkeys(ds + ["ahmedberatozer/casmi26-training-code", "rafiurrahman01/enveda-swaplib"]))
     ks = list(dict.fromkeys([k for k in (meta.get("kernel_sources") or []) if not k.startswith("rhrhrhrhrh/")] + [KSRC]))
     m = dict(meta, id=f"rafiurrahman01/{slug}", title=slug.replace("-", " "), code_file=f"{slug}.ipynb",
              dataset_sources=ds, kernel_sources=ks)
-    out = ROOT / (f"EXP/EXP002/kernels/c064a_r{RANK}" if BASE == "a" else f"EXP/EXP002/kernels/c065_c062a_r{RANK}")
+    out = ROOT / (f"EXP/EXP002/kernels/c064{BASE}_r{RANK}" if BASE in ("a", "b") else f"EXP/EXP002/kernels/c065_c0{BASE}_r{RANK}")
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{slug}.ipynb").write_text(json.dumps(nb, indent=1), encoding="utf-8")
     (out / "kernel-metadata.json").write_text(json.dumps(m, indent=2), encoding="utf-8")

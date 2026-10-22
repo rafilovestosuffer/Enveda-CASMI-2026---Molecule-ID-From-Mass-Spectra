@@ -20,8 +20,8 @@ echo "$R" > reports/val/dfp_v2_r2b_rule_iii.txt
 case "$R" in PASS*) ;; *) say "rule (iii) failed: no child-062"; exit 0 ;; esac
 B=""
 for i in $(seq 1 720); do                       # up to 60 h: until a child-060 smoke result exists
-  [ -s reports/val/enveda-exp002-c060a-gluzdov-v18/queue_line.txt ] && { B=a; break; }
-  grep -q "c060a smoke failed" "$LOG" && [ -s reports/val/enveda-exp002-c060b-gluzdov-v18/queue_line.txt ] && { B=b; break; }
+  [ -s reports/val/enveda-exp002-c060b-gluzdov-v18/queue_line.txt ] && { B=b; break; }   # 22 Oct: base = c060b
+  grep -q "c060b smoke failed" "$LOG" && break
   grep -q "no c060 variant passed" "$LOG" && break
   sleep 300
 done

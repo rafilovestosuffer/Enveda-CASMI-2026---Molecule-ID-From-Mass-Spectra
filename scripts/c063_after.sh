@@ -8,24 +8,24 @@ LOG=reports/post_reset_push.log
 say() { echo "$(date -u +%FT%TZ) c063: $*" | tee -a "$LOG"; }
 export PATH="/c/Users/Rafi/AppData/Local/hermes/hermes-agent/venv/Scripts:$PATH"
 for i in $(seq 1 1440); do
-  [ -s reports/val/enveda-exp002-c060a-gluzdov-v18/queue_line.txt ] && break
-  grep -q "c060a smoke failed\|no c060 variant passed" "$LOG" && { say "c060a failed: no child-063"; exit 4; }
+  [ -s reports/val/enveda-exp002-c060b-gluzdov-v18/queue_line.txt ] && break
+  grep -q "c060b smoke failed\|no c060 variant passed" "$LOG" && { say "c060a failed: no child-063"; exit 4; }
   sleep 300
 done
-[ -s reports/val/enveda-exp002-c060a-gluzdov-v18/queue_line.txt ] || { say "c060a never smoked"; exit 4; }
+[ -s reports/val/enveda-exp002-c060b-gluzdov-v18/queue_line.txt ] || { say "c060a never smoked"; exit 4; }
 for r in 3 2; do
   for i in $(seq 1 30); do
-    o=$(bash scripts/kg_rhrh.sh kernels push -p tmp/c063a_r${r}_rhrh 2>&1 | tail -1)
+    o=$(bash scripts/kg_rhrh.sh kernels push -p tmp/c063b_r${r}_rhrh 2>&1 | tail -1)
     case "$o" in *successfully*) say "pushed c063a r$r"; break ;; esac
     say "push refused (r$r): $o"; sleep 600
   done
 done
 Q=reports/submit_queue.txt
 for r in 3 2; do
-  S=enveda-exp002-c063a-c3sr$r
-  SMOKE_WAIT_MIN=200 bash scripts/smoke_check.sh rhrhrhrhrh "$S" enveda-exp002-c060a-gluzdov-v18 \
+  S=enveda-exp002-c063b-c3sr$r
+  SMOKE_WAIT_MIN=200 bash scripts/smoke_check.sh rhrhrhrhrh "$S" enveda-exp002-c060b-gluzdov-v18 \
     "RERUN False|SWAP generator: library|C3_INSERT_APPLIED|N1_CHALLENGER_FINAL" \
-    "exp002 child-063a r$r = child-060a (gluzdov v18 fork) + class-3 insert at rank $r (best SWAP product by D2 for gated molecules); D-2026-10-22-03" \
+    "exp002 child-063b r$r = child-060b (gluzdov v19 recipe) + class-3 insert at rank $r (best SWAP product by D2 for gated molecules); D-2026-10-22-03" \
     || { say "c063a r$r smoke failed"; continue; }
   [ "$r" = 3 ] || continue
   QL=reports/val/$S/queue_line.txt; ID=$(cut -d'|' -f1 "$QL")

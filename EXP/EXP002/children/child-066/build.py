@@ -22,7 +22,7 @@ import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-SRC_DIR = ROOT / "EXP/EXP002/kernels/c060a_gluzdov_v18"
+SRC_DIR = ROOT / "EXP/EXP002/kernels/c060b_gluzdov_v18"   # 22 Oct: base = c060b (= gluzdov v19, 0.464)
 CKPT, KSRC = "dfp_v2_r2b_s18000.pt", "rafiurrahman01/enveda-exp002-dfp-v2-r2b"
 _a = importlib.util.spec_from_file_location("swp66", ROOT / "EXP/EXP002/patches/swap_patch.py")
 SWP = importlib.util.module_from_spec(_a); _a.loader.exec_module(SWP)
@@ -46,7 +46,9 @@ LOADER = (LOADER.replace("bank_O = fpnet.ModelBank([_dfp[0]], device=dev)", "_SW
           .replace("n_zE = 0\n", ""))
 assert "_SWB = fpnet.ModelBank([_dfp[0]]" in LOADER and "bank_O" not in LOADER
 assert SWP.SWAP_CELL.count(D2_LINES) == 1
-SWAP = "SW_BUDGET_S = 5400\n" + SWP.SWAP_CELL.replace(D2_LINES, LOADER)
+# 22 Oct (D-2026-10-22-10): the rule generator keeps its 6-parent default (v17: 20 parents -0.008 public; child-042 D
+# -0.007); SWAP uses its own 30 spectral parents (sim >= 0.15, as child-059) and engine 1 ranks its products.
+SWAP = "SW_N_PARENTS, SW_MIN_SIM, SW_BUDGET_S = 30, 0.15, 5400\n" + SWP.SWAP_CELL.replace(D2_LINES, LOADER)
 src = lambda c: "".join(c["source"])
 mk = lambda s: dict(cell_type="code", metadata={}, outputs=[], execution_count=None, source=s.splitlines(keepends=True))
 
@@ -55,26 +57,25 @@ def build():
     nb_path = next(SRC_DIR.glob("*.ipynb"))
     before = json.loads(nb_path.read_text(encoding="utf-8"))
     nb = json.loads(nb_path.read_text(encoding="utf-8"))
-    eng = [i for i, c in enumerate(nb["cells"]) if c["cell_type"] == "code" and GEN_OLD in src(c) and "V1FE(" in src(c)]
+    eng = [i for i, c in enumerate(nb["cells"]) if c["cell_type"] == "code" and "GEN_N_ANALOG = 6\n" in src(c) and "V1FE(" in src(c)]
     assert len(eng) == 1, eng
-    nb["cells"][eng[0]]["source"] = src(nb["cells"][eng[0]]).replace(GEN_OLD, GEN_NEW).splitlines(keepends=True)
     nb["cells"].insert(eng[0] + 1, mk(SWAP))
     md = [i for i, c in enumerate(nb["cells"]) if c["cell_type"] == "markdown"][0]
-    nb["cells"][md]["source"] = ("> **child-066:** child-060a + engine-1 generator config D + SWAP products ranked by engine 1 "
-                                 "(SWAP pre-selection by our DreamsFP-v2 r2b; D-2026-10-22-09).\n\n" + src(nb["cells"][md])).splitlines(keepends=True)
+    nb["cells"][md]["source"] = ("> **child-066:** child-060b + SWAP products (30 spectral parents) ranked by engine 1 "
+                                 "(SWAP pre-selection by our DreamsFP-v2 r2b; D-2026-10-22-09/10).\n\n" + src(nb["cells"][md])).splitlines(keepends=True)
     assert len(nb["cells"]) == len(before["cells"]) + 1
     for c in nb["cells"]:
         if c["cell_type"] == "code":
             compile("\n".join(l for l in src(c).splitlines() if not l.lstrip().startswith(("!", "%"))), "c", "exec")
     old = [src(c) for c in before["cells"]]
-    assert sum(1 for c in nb["cells"] if src(c) in old) == len(before["cells"]) - 2   # first markdown + engine cell changed
+    assert sum(1 for c in nb["cells"] if src(c) in old) == len(before["cells"]) - 1   # first markdown changed
     meta = json.loads((SRC_DIR / "kernel-metadata.json").read_text(encoding="utf-8"))
-    slug = "enveda-exp002-c066-c060a-dswap-r2b"
+    slug = "enveda-exp002-c066-c060b-swap-r2b"
     m = dict(meta, id=f"rafiurrahman01/{slug}", title=slug.replace("-", " "), code_file=f"{slug}.ipynb",
              dataset_sources=list(dict.fromkeys(list(meta["dataset_sources"]) + ["ahmedberatozer/casmi26-training-code",
                                                                                 "rafiurrahman01/enveda-swaplib"])),
              kernel_sources=list(dict.fromkeys(list(meta.get("kernel_sources") or []) + [KSRC])))
-    out = ROOT / "EXP/EXP002/kernels/c066_c060a_dswap_r2b"
+    out = ROOT / "EXP/EXP002/kernels/c066_c060b_swap_r2b"
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{slug}.ipynb").write_text(json.dumps(nb, indent=1), encoding="utf-8")
     (out / "kernel-metadata.json").write_text(json.dumps(m, indent=2), encoding="utf-8")
