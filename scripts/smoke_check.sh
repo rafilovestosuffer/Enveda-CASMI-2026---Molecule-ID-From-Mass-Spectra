@@ -10,7 +10,7 @@ LOG=reports/post_reset_push.log
 export PATH="/c/Users/Rafi/AppData/Local/hermes/hermes-agent/venv/Scripts:$PATH"
 say() { echo "$(date -u +%FT%TZ) $*" | tee -a "$LOG" >&2; }
 O=$1; S=$2; B=$3; MARKS=$4; MSG=$5
-cli() { if [ "$O" = rhrhrhrhrh ]; then bash scripts/kg_rhrh.sh "$@"; else kaggle "$@"; fi; }
+cli() { if [ "$O" = rhrhrhrhrh ]; then bash scripts/kg_rhrh.sh "$@"; elif [ "$O" = shahedtheboss ]; then bash scripts/kg_k4.sh "$@"; else kaggle "$@"; fi; }
 W=${SMOKE_WAIT_MIN:-150}
 for i in $(seq 1 "$W"); do
   s=$(cli kernels status "$O/$S" 2>&1 | tail -1)
@@ -39,6 +39,8 @@ read -r rows over empty uniq dl d1 <<< "$chk"
 [ "$rows" = 400 ] && [ "$over" = 0 ] && [ "$empty" = 0 ] && [ "$uniq" = 1 ] || { say "$S bad csv: $chk"; exit 7; }
 info=$(grep -o -E "\+ PubChemLite CC0 [0-9,]+ new structures|pool [0-9,]+ structures" "$L" | tr '\n' ';')
 id=$S; [ "$O" = rhrhrhrhrh ] && id="$O/$S"
+# k4 (shahedtheboss) runs are dry runs: never a queue line (D-2026-10-22-11)
+if [ "$O" = shahedtheboss ]; then echo "$O/$S dry run OK|$MSG" > "$D/dryrun_ok.txt"; say "$S k4 dry run OK ($info) vs ${B#enveda-exp002-}: $dl lists / $d1 top-1 differ (not submittable)"; exit 0; fi
 echo "$id|1|$D/submission.csv|$MSG" > "$D/queue_line.txt"
 say "$S v1 smoke OK ($info) vs ${B#enveda-exp002-} smoke: $dl lists / $d1 top-1 differ (queue line written, NOT queued)"
 exit 0
