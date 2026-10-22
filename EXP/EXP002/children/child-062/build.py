@@ -28,6 +28,11 @@ assert BASE in ("a", "b")
 SRC_DIR = ROOT / f"EXP/EXP002/kernels/c060{BASE}_gluzdov_v18"
 CKPT = "dfp_v2_r2b_s18000.pt"
 KSRC = "rafiurrahman01/enveda-exp002-dfp-v2-r2b"
+# optional seed ensemble (22 Oct): argv[2] = extra checkpoint names, argv[3] = their kernel sources (comma lists),
+# argv[4] = slug / folder tag. ModelBank averages the logits of all listed checkpoints.
+XCK = [c for c in (sys.argv[2] if len(sys.argv) > 2 else "").split(",") if c]
+XKS = [k for k in (sys.argv[3] if len(sys.argv) > 3 else "").split(",") if k]
+TAG = sys.argv[4] if len(sys.argv) > 4 else "r2b"
 TC_DATASET = "ahmedberatozer/casmi26-training-code"
 _c54 = (ROOT / "EXP/EXP002/children/child-054/build.py").read_text(encoding="utf-8")
 # Re-use child-054's DreamsFP loader text verbatim (lines after its first four bank lines).
@@ -36,6 +41,14 @@ NEW_BANK54 = [ast.literal_eval(n.value) for n in _tree.body if isinstance(n, ast
               and any(getattr(t, "id", None) == "NEW_BANK" for t in n.targets)][0]
 LOADER = NEW_BANK54.split("    bank = fpnet.ModelBank(models, device=dev)\n", 1)[1].replace("{ckpt}", CKPT)
 assert LOADER.startswith("    # child-054: DreamsFP-v2") and LOADER.rstrip().endswith("n_zE = 0")
+if XCK:
+    _g = f"    _dfp = sorted(glob.glob('/kaggle/input/**/{CKPT}', recursive=True), key=len)\n"
+    assert LOADER.count(_g) == 1
+    LOADER = LOADER.replace(_g, "    _dfp = [sorted(glob.glob('/kaggle/input/**/' + _n, recursive=True), key=len)[0] for _n in "
+                            + repr([CKPT] + XCK) + "]\n")
+    _b = "    bank_O = fpnet.ModelBank([_dfp[0]], device=dev)\n"
+    assert LOADER.count(_b) == 1
+    LOADER = LOADER.replace(_b, "    bank_O = fpnet.ModelBank(_dfp, device=dev)\n")
 LOADER = LOADER.replace("# child-054: DreamsFP-v2", "# child-062: DreamsFP-v2 r2b").replace("child-054 DreamsFP-v2:", "child-062 DreamsFP-v2:")
 
 R_BANK = "    bank = ResidualBank()\n"
@@ -165,11 +178,11 @@ def build():
         if c["cell_type"] == "code":
             compile("\n".join(l for l in "".join(c["source"]).splitlines() if not l.lstrip().startswith(("!", "%"))), "c", "exec")
     meta = json.loads((SRC_DIR / "kernel-metadata.json").read_text(encoding="utf-8"))
-    slug = f"enveda-exp002-c062{BASE}-r2b"
+    slug = f"enveda-exp002-c062{BASE}-{TAG}"
     m = dict(meta, id=f"rafiurrahman01/{slug}", title=slug.replace("-", " "), code_file=f"{slug}.ipynb")
     m["dataset_sources"] = list(dict.fromkeys(list(m["dataset_sources"]) + [TC_DATASET]))
-    m["kernel_sources"] = sorted(set(list(m.get("kernel_sources") or []) + [KSRC]))
-    out = ROOT / f"EXP/EXP002/kernels/c062{BASE}_r2b"
+    m["kernel_sources"] = sorted(set(list(m.get("kernel_sources") or []) + [KSRC] + XKS))
+    out = ROOT / f"EXP/EXP002/kernels/c062{BASE}_{TAG}"
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{slug}.ipynb").write_text(json.dumps(nb, indent=1), encoding="utf-8")
     (out / "kernel-metadata.json").write_text(json.dumps(m, indent=2), encoding="utf-8")

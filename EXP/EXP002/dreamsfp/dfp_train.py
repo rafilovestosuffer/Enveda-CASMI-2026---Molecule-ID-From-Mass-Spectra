@@ -360,6 +360,33 @@ def worker(index, cfg):
     neg = v2.NegSampler(D.pmass, cat, cfg['neg_arm'], cfg['K'], seed=10_000 + cfg['seed'] + rank)
     tr_pids = np.unique(D.sid2pid[D.sid[D.tr]])
     assert (cat[tr_pids] != 1).all(), 'a positive is a holdout structure'
+    if cfg.get('eval_ens'):                           # 22 Oct: seed ensemble = logit mean of several checkpoints (= ModelBank)
+        os.makedirs(cfg['out_dir'], exist_ok=True)
+        ms = []
+        for p in cfg['eval_ens']:
+            ck = torch.load(p, map_location='cpu', weights_only=False)
+            assert ck.get('arch') == 'dreams_fp' and ck.get('fourier', 'original') == 'exact_phase', (p, ck.get('arch'))
+            bc = dict(ck['bcfg']); bc['ssl_heads'] = False
+            bc['fourier_chunk'] = 0; bc['fourier_ckpt'] = False
+            m = dm.DreamsFP(dm.FPCfg(**ck['fcfg']), dm.BackboneCfg(**bc)); m.load_state_dict(ck['model']); ms.append(m.to(dev).eval())
+            log(f"[dfp] eval_ens member {p} step {ck.get('step')}"); del ck
+
+        class _Ens(torch.nn.Module):
+            def __init__(self, ms):
+                super().__init__(); self.ms = torch.nn.ModuleList(ms); self.n_peaks = ms[0].n_peaks
+                assert all(x.n_peaks == self.n_peaks for x in ms)
+
+            def forward_spec(self, *a, **k):
+                o = [x.forward_spec(*a, **k) for x in self.ms]
+                return torch.stack([z for z, _ in o]).mean(0), torch.stack([e for _, e in o]).mean(0)
+        mdl = _Ens(ms)
+        cfg = dict(cfg, n_peaks=mdl.n_peaks, cond_instr=False)
+        torch.set_num_threads(os.cpu_count() or 4)
+        res, out = run_eval(mdl, dm, v2, D, cfg, dev, cfg['name'], mark_step, baselines=True)
+        res.to_parquet(os.path.join(cfg['out_dir'], f"{cfg['name']}_eval.parquet"), index=False)
+        json.dump(out, open(os.path.join(cfg['out_dir'], f"{cfg['name']}_summary.json"), 'w'), indent=1)
+        log('EVAL', json.dumps(out)); log('[dfp] ALL_DONE')
+        return
     if cfg.get('eval_ckpt'):                          # evaluate an existing DreamsFP checkpoint (+ baselines), no training
         os.makedirs(cfg['out_dir'], exist_ok=True)
         ck = torch.load(cfg['eval_ckpt'], map_location='cpu', weights_only=False)
