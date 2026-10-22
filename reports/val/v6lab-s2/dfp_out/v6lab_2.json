@@ -1,0 +1,25 @@
+{
+ "summary": {
+  "nplib": {
+   "n": 133,
+   "D": 38,
+   "SWAP": 34,
+   "union": 79,
+   "D_n": 63.3,
+   "SWAP_n": 79.6,
+   "U_fzrank1": 26,
+   "U_fzrank_le3": 34,
+   "ISO": 7,
+   "ISO_n": 89.6,
+   "rank1_d2": 26,
+   "rank1_ab": 21,
+   "rank1_e": 25,
+   "rank1_r1i": 30,
+   "rank1_dr": 29,
+   "top3_d2": 34,
+   "top3_r1i": 41,
+   "top3_dr": 38
+  }
+ },
+ "seconds": 3642
+}
