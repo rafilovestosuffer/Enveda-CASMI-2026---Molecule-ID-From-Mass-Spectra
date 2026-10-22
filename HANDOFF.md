@@ -10,6 +10,13 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 22 Oct ~15:35 Dhaka (09:35 UTC) — Claude Code: k4 and account 3 GPU status (D-2026-10-22-11)
+
+- Rafi and rhrh GPU are out until 24 Oct 00:00 UTC; k4 has 24.5 h that expire at that reset.
+- k4 cannot add the competition as a data source until Rafi accepts the rules while signed in as shahedtheboss. `scripts/k4_dryrun_after_rules.sh` (detached, not in chains_up.sh) retries every 15 min, then dry-runs child-060b and child-063b r3/r2 on k4. k4 results go to `reports/val/*-k4/dryrun_ok.txt`, never the queue.
+- k4 TPU still has r2e queued. Account 3 needs a fresh token in `C:/Users/Rafi/.kaggle/3/`.
+- After a reboot also relaunch `scripts/k4_dryrun_after_rules.sh` if no `k4dry: pushed` lines are in the log yet.
+
 ## Live 22 Oct ~04:00 Dhaka (21 Oct 22:00 UTC) — Claude Code: k 4 account in use; r2b passes rule (iii); chains detached
 
 - **Accounts:** a global `KAGGLE_API_TOKEN` (rafiurrahman01's login) overrode every per-folder key. **k 4 = shahedtheboss** works through `scripts/kg_k4.sh` (token from its kaggle.json via KAGGLE_API_TOKEN, never printed); demo `shahedtheboss/enveda-k4-demo`: T4 x2, public datasets mount. **k 4 has not accepted the competition rules**, so it cannot attach competition data (children / panels need Rafi to accept them on the website as shahedtheboss). Rafi 22 Oct: k 4 joins the team before 7 Dec. Submissions stay on Rafi / rhrh kernels (a k 4 submission would create a separate team). **Account 3 = abrarbangladesh:** its legacy key is rejected (401); needs a fresh token. `scripts/kg_a3.sh` is ready.
