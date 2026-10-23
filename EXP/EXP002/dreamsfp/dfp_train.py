@@ -28,7 +28,8 @@ DEFAULTS = dict(
     holdout='np,nplib,syn,plusk,twin', workers=4, prefetch=4, log_every=20, eval_every=0, eval_final=True,
     eval_bs=256, save_every=0, max_minutes=0.0, out_dir='/kaggle/working/dfp_out', work='/tmp/dfpwork',
     tc='', ssl_ckpt='', init_ckpt='', nprocs=0, eval_ema=True, resume=False, eval_limit=0,
-    cond_instr=False, eval_instr=-1, eval_extra=True, baselines={}, fourier='exact', eval_ckpt='')
+    cond_instr=False, eval_instr=-1, eval_extra=True, baselines={}, fourier='exact', eval_ckpt='',
+    hard_k=0, hard_m=32)
 
 
 def log(*a):
@@ -105,6 +106,62 @@ def dreams_batch_np(dm, items, n_peaks):
     f32 = lambda k, s=1.0: np.asarray([x[k] / s for x in items], np.float32)
     return dict(spec=spec, ad=np.asarray([x['adduct_ix'] for x in items], np.int64), ce=f32('ce'),
                 ce_known=f32('ce_known'), merged=f32('n_merged', 4.0), mode=f32('mode'))
+
+
+class HardNeg:
+    """23 Oct (D-2026-10-23-07): hard negatives. The last hard_k of the K window negatives drawn by the base NegSampler
+    are replaced by draws (with replacement) from the hard_m most Tanimoto-similar structures of the positive's own
+    +-ppm window (the arm's eligible sub-pool, the positive excluded; windows above 2,000 structures are subsampled);
+    a window with fewer than 2 eligible structures keeps its random negatives. rng is the base sampler's (each data
+    worker reseeds it), so hard_k = 0 is never constructed and existing recipes are unchanged."""
+
+    def __init__(self, base, pfp, pmass, cat, hard_k, hard_m, arm, ppm=10.0):
+        import numpy as np
+        self.base, self.hard_k, self.hard_m, self.ppm = base, int(hard_k), int(hard_m), ppm
+        self.elig = np.where(cat == 0)[0] if arm == 'trainneg' else np.where(cat != 1)[0]
+        self.em = pmass[self.elig]; self.pmass = pmass; self.pfp = pfp
+        self.pc8 = np.array([bin(i).count('1') for i in range(256)], np.int32)
+        assert np.all(np.diff(self.em) >= 0), 'pool ids are not mass-sorted'
+
+    @property
+    def rng(self):
+        return self.base.rng
+
+    @rng.setter
+    def rng(self, r):
+        self.base.rng = r
+
+    def hard_block(self, pos):
+        """(len(pos), hard_k) hard negatives, or -1 rows where the window is too small; also the top-m mean Tanimoto."""
+        import numpy as np
+        rng = self.base.rng
+        m = self.pmass[pos]; tol = m * self.ppm * 1e-6
+        lo = np.searchsorted(self.em, m - tol, 'left'); hi = np.searchsorted(self.em, m + tol, 'right')
+        out = np.full((len(pos), self.hard_k), -1, np.int64); tans = []
+        for r in range(len(pos)):
+            w = self.elig[lo[r]:hi[r]]
+            w = w[w != pos[r]]
+            if len(w) < 2:
+                continue
+            if len(w) > 2000:
+                w = w[rng.choice(len(w), 2000, replace=False)]
+            fa = self.pfp[w]; fq = self.pfp[pos[r]]
+            inter = self.pc8[fa & fq].sum(1)
+            uni = self.pc8[fa].sum(1) + self.pc8[fq].sum() - inter
+            tan = inter / np.maximum(uni, 1)
+            k = min(self.hard_m, len(w))
+            top = np.argpartition(-tan, k - 1)[:k] if len(w) > k else np.arange(len(w))
+            out[r] = w[top][rng.integers(0, len(top), self.hard_k)]
+            tans.append(float(tan[top].mean()))
+        return out, (float(np.mean(tans)) if tans else float('nan'))
+
+    def __call__(self, pos):
+        import numpy as np
+        out = self.base(pos)
+        hb, _ = self.hard_block(np.asarray(pos, np.int64))
+        ok = hb[:, 0] >= 0
+        out[ok, -self.hard_k:] = hb[ok]
+        return out
 
 
 def make_stream(cfg, D, neg, dm, rank):
@@ -358,6 +415,18 @@ def worker(index, cfg):
         import pandas as pd
         cat = np.where(pd.read_parquet('work/pool_meta.parquet', columns=['src']).src.values == 2, 2, 0).astype(np.int8)
     neg = v2.NegSampler(D.pmass, cat, cfg['neg_arm'], cfg['K'], seed=10_000 + cfg['seed'] + rank)
+    if cfg.get('hard_k', 0) > 0:                      # 23 Oct (D-2026-10-23-07): hard negatives from the positive's window
+        assert 0 < cfg['hard_k'] < cfg['K'], (cfg['hard_k'], cfg['K'])
+        neg = HardNeg(neg, D.PFP.numpy(), D.pmass, cat, cfg['hard_k'], cfg['hard_m'], cfg['neg_arm'])
+        if rank == 0:                                 # mechanism check: Tanimoto of the hard block vs the random block
+            _chk = np.unique(D.sid2pid[D.sid[D.tr[np.random.default_rng(1).choice(len(D.tr), 512, replace=False)]]])
+            _hb, _ht = neg.hard_block(_chk)
+            _rb = neg.base(_chk)[:, :8]
+            _pc8 = neg.pc8; _f = neg.pfp
+            _rt = [float((_pc8[_f[b] & _f[p]].sum()) / max(1, _pc8[_f[b]].sum() + _pc8[_f[p]].sum() - _pc8[_f[b] & _f[p]].sum()))
+                   for p, row in zip(_chk, _rb) for b in row]
+            log(f"[dfp] hard negatives k={cfg['hard_k']} m={cfg['hard_m']}: windows with hard block "
+                f"{int((_hb[:, 0] >= 0).sum())}/{len(_chk)}, top-m Tanimoto {_ht:.3f} vs random-window {np.mean(_rt):.3f}")
     tr_pids = np.unique(D.sid2pid[D.sid[D.tr]])
     assert (cat[tr_pids] != 1).all(), 'a positive is a holdout structure'
     if cfg.get('eval_ens'):                           # 22 Oct: seed ensemble = logit mean of several checkpoints (= ModelBank)
