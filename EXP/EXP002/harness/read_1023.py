@@ -24,7 +24,10 @@ KEYS = {"pcdeep_pop": "exp002 PROBE pcdeep-pop", "pcdeep_fp": "exp002 PROBE pcde
         "c059b": "exp002 child-059b", "c059s": "exp002 child-059 (s)",
         # 23 Oct: the b-lineage children of D-2026-10-22-10 (messages as in scripts/c063/c064/c065/c066 chains)
         "c063b_r3": "exp002 child-063b r3", "c064b_r3": "exp002 child-064b r3", "c066": "exp002 child-066 =",
-        "c065": "exp002 child-065 =", "c067": "exp002 child-067 ="}
+        "c065": "exp002 child-065 =", "c067": "exp002 child-067 =",
+        # 24 Oct: D-2026-10-23-06 / -08 / -09 / -12
+        "c068": "exp002 child-068 =", "c069": "exp002 child-069 =", "lean_dswapr": "exp002 PROBE lean-DSWAPR:",
+        "lean_net": "exp002 PROBE lean-NET:"}
 
 
 def scores():
@@ -85,6 +88,26 @@ def main():
         if par and res.get("c067") is not None:
             d = round(s["c067"] - max(par), 3)
             res["c067"]["vs_better_parent"] = dict(delta=d, reading="keep as Pick B" if d >= -0.008 else "not Pick B")
+    # D-2026-10-23-08: child-068 vs child-060b, and vs child-066 (gating helps / loses class-3 answers)
+    if "c068" in s:
+        res["c068"] = rel(s["c068"], s.get("c060b"))
+        if res["c068"] is not None and "c066" in s:
+            d = round(s["c068"] - s["c066"], 3)
+            res["c068"]["vs_c066"] = dict(delta=d, reading="gating stays (ungated SWAP costs classes 1/2)" if d >= 0.008
+                                          else ("gating loses class-3 answers" if d <= -0.008 else "neutral"))
+    # D-2026-10-23-09: child-069 read against child-066
+    if "c069" in s:
+        res["c069"] = rel(s["c069"], s.get("c066"))
+    # D-2026-10-23-06: lean-DSWAPR vs lean-DSWAP (0.042, 22 Oct)
+    if "lean_dswapr" in s:
+        d = round(s["lean_dswapr"] - 0.042, 3)
+        res["lean_dswapr"] = dict(delta_vs_dswap=d, reading="r2b ranks generated candidates better: r2b re-order child" if d >= 0.008
+                                  else ("engine 1 ranks better: no r2b re-order" if d <= -0.008 else "no change"))
+    # D-2026-10-23-12: lean-NET answer mass in public molecule-equivalents
+    if "lean_net" in s:
+        m = round(s["lean_net"] * 127, 2)
+        res["lean_net"] = dict(m=m, reading="build child-070 (networking in engine 1)" if m >= 1.5
+                               else ("relative-hidden lab decides" if m >= 0.5 else "Track A stops"))
     p = ROOT / "reports/val" / f"{OUT}.json"
     json.dump(res, open(p, "w"), indent=1)
     print(json.dumps(res))
