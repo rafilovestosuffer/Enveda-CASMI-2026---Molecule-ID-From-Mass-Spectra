@@ -1,0 +1,22 @@
+{
+  "id": "rafiurrahman01/enveda-exp002-dfp-v2-r2fg",
+  "title": "enveda exp002 dfp v2 r2fg",
+  "code_file": "enveda_exp002_dfp_v2_r2fg.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": true,
+  "enable_internet": false,
+  "dataset_sources": [
+    "ahmedberatozer/casmi26-training-code",
+    "ahmedberatozer/casmi26-spec-cache",
+    "ahmedberatozer/casmi26-v2-pool",
+    "ahmedberatozer/casmi26-v3-models"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "rafiurrahman01/enveda-exp002-dreams-ssl-ckpt"
+  ],
+  "model_sources": []
+}
