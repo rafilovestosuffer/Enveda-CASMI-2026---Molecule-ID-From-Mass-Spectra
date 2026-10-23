@@ -10,6 +10,12 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 24 Oct ~01:40 Dhaka (23 Oct 19:40 UTC) — Claude Code: strategy reset to Track A (test-set networking); lab and probe built
+
+- **Plan:** `reports/GOLD_PLAN_2026-10-23.md` (read it first). Main bet = test-set molecular networking (D-2026-10-23-12); sub-molecule lever families closed.
+- **Running for Track A (relaunch after a reboot if unfinished):** `scripts/netlab_wait.sh` (relative-hidden NPX lab `rhrhrhrhrh/enveda-exp002-netlab`, team CPU, D-2026-10-24-01: continue iff realistic class-3 recall gain >= +3 points; output `reports/val/netlab/dfp_out/netlab.json`); `scripts/leannet_after.sh` (lean-NET probe `rafiurrahman01/enveda-exp002-probe-lean-net`, Rafi CPU; smoke-checked, then appended to the queue after 24 Oct 12:00 UTC; reading x127 >= 1.5 -> child-070, 0.5-1.5 -> lab decides, < 0.5 -> Track A stops). `read_1023.py` reads lean-NET, lean-DSWAPR, child-068 and child-069 (dry-run checked).
+- **Timing done:** t-c066 3.59 h, t-c063b 3.10 h, t-c069 diagnostic 3.32 h (dummy test ~1,213 spectra; hidden ~1,500): every SWAP child is under its gate. child-068 forced dry run OK (12 / 12 re-run, 0 failures). t-c069 on the dummy: 2 eligible generated top-1s, both displaced by the fusion (ranks 2, 3).
+
 ## Live 23 Oct ~13:00 Dhaka (07:00 UTC) — Claude Code: reboot recovery, seeds read, 24 Oct race fixed, k4 timing runs (D-2026-10-23-01..04)
 
 - **Laptop rebooted 06:04 UTC 23 Oct** (off ~22:47 UTC 22 Oct -> 06:04). The hourly submitter ran at 06:12 UTC and sent all five 23 Oct slots 06:20-06:21 UTC (pcdeep-pop v2, pcdeep-fp v2, pcdis, pcdisF, e2dis; PENDING at 06:40). `chains_up.sh` relaunched 06:15 UTC (c060 / c062 / c064 / c065 / c066 / day1023-1025 / r2c-r2e waiters).
