@@ -541,3 +541,10 @@ v6lab reading: {"nplib": {"n": 400, "union": 210, "d2": 0.3095, "r2b": 0.3667, "
 2026-10-23T19:51:42Z chains: leannet_after.sh (pid >
 >
 33671) stopped; lean-NET v2 pushed (rule-mass fix, D-2026-10-24-02); leannet_after_v2.sh takes over
+2026-10-23T19:58:06Z enveda-exp002-probe-lean-net v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
+2026-10-23T20:36:44Z netlab reading (D-2026-10-24-01): {"n": 250, "pass1_ab_top1": 0.496, "queries_with_neighbours": 217, "recall_A": 0.36, "recall_A_ORC": 0.456, "recall_A_REAL": 0.44, "gain_ORC": 0.096, "gain_REAL": 0.08, "rank1_A": 72, "rank1_ORC": 82, "rank1_REAL": 82, "n_mean_A": 25.0, "n_mean_REAL": 40.1, "track_A_continues": true}
+2026-10-23T20:38:24Z dayreaders_up: day1023 pid 37024
+2026-10-23T20:38:24Z dayreaders_up: day1024 pid 37026
+2026-10-23T20:38:24Z dayreaders_up: day1025 pid 37029
+2026-10-23T20:38:30Z 2026-10-23 scores: 5/5 scored; running read_1023.py -> read_1023
+2026-10-23T20:38:41Z read_1023: {"scores": {"pcdeep_fp": 0.042, "pcdeep_pop": 0.039, "c059s": 0.448}, "pcdeep": {"m_pop": 4.95, "m_fp": 5.33, "pcsub": 5.5, "readings": ["(c) missing molecules mostly class 3: generation"]}}

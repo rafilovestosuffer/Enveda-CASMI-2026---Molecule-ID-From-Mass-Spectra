@@ -1,0 +1,15 @@
+{
+ "scores": {
+  "pcdeep_fp": 0.042,
+  "pcdeep_pop": 0.039,
+  "c059s": 0.448
+ },
+ "pcdeep": {
+  "m_pop": 4.95,
+  "m_fp": 5.33,
+  "pcsub": 5.5,
+  "readings": [
+   "(c) missing molecules mostly class 3: generation"
+  ]
+ }
+}

@@ -42,7 +42,9 @@ C053_C027 = 0.454            # the base's public score (19 Oct)
 def scores():
     out = subprocess.run(["kaggle", "competitions", "submissions", "-c", "enveda-CASMI26-molecule-id-mass-spectra", "--csv"],
                          capture_output=True, text=True, timeout=180).stdout
-    rows = list(csv.DictReader(io.StringIO(out)))
+    lines = out.splitlines()   # 24 Oct: the CLI prints an "outdated kaggle version" warning on stdout before the header
+    head = next((i for i, l in enumerate(lines) if l.startswith("ref,")), 0)
+    rows = list(csv.DictReader(io.StringIO("\n".join(lines[head:]))))
     got = {}
     for k, prefix in KEYS.items():
         hit = [r for r in rows if (r.get("description") or "").startswith(prefix) and (r.get("publicScore") or "").strip()]

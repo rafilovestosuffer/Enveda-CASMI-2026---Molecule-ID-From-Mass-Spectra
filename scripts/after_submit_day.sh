@@ -9,7 +9,7 @@ say() { echo "$(date -u +%FT%TZ) $*" | tee -a "$LOG"; }
 target=$(date -u -d "${DAY}T00:20:00Z" +%s)
 while [ "$(date -u +%s)" -lt "$target" ]; do sleep 120; done
 count() {
-  timeout 120 kaggle competitions submissions -c enveda-CASMI26-molecule-id-mass-spectra --csv 2>/dev/null | .venv/Scripts/python.exe -c "
+  timeout 120 kaggle competitions submissions -c enveda-CASMI26-molecule-id-mass-spectra --csv 2>/dev/null | sed -n '/^ref,/,$p' | .venv/Scripts/python.exe -c "
 import sys, csv
 rows = [r for r in csv.DictReader(sys.stdin) if r.get('date', '').startswith('$DAY')]
 print(len(rows), sum(1 for r in rows if (r.get('publicScore') or '').strip() not in ('', 'None')))"

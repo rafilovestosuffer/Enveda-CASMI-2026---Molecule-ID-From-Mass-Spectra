@@ -33,8 +33,10 @@ KEYS = {"pcdeep_pop": "exp002 PROBE pcdeep-pop", "pcdeep_fp": "exp002 PROBE pcde
 def scores():
     r = subprocess.run(["kaggle", "competitions", "submissions", "-c", "enveda-CASMI26-molecule-id-mass-spectra", "--csv"],
                        capture_output=True, text=True, timeout=180)
+    lines = r.stdout.splitlines()   # 24 Oct: the CLI prints an "outdated kaggle version" warning on stdout before the header
+    head = next((i for i, l in enumerate(lines) if l.startswith("ref,")), 0)
     out = {}
-    for row in csv.DictReader(io.StringIO(r.stdout)):
+    for row in csv.DictReader(io.StringIO("\n".join(lines[head:]))):
         d, s = row.get("description", ""), (row.get("publicScore") or "").strip()
         for k, pre in KEYS.items():
             if d.startswith(pre) and s not in ("", "None") and k not in out:

@@ -1,0 +1,16 @@
+{
+ "scores": {},
+ "molecules": {},
+ "leaderboard": {
+  "teams": 3899,
+  "rank16_score": "0.471",
+  "gold_rank": 17,
+  "gold_score": "0.471",
+  "ours": [
+   {
+    "Rank": "730",
+    "Score": "0.455"
+   }
+  ]
+ }
+}

@@ -15,7 +15,7 @@ touch "$LOCK"; trap 'rm -f "$LOCK"' EXIT
 today=$(date -u +%Y-%m-%d)
 n=""
 for try in 1 2 3; do   # mobile internet drops: retry before giving up for this hour
-  n=$(timeout 120 kaggle competitions submissions -c $C --csv 2>reports/.cli_err.txt | $PY -c "
+  n=$(timeout 120 kaggle competitions submissions -c $C --csv 2>reports/.cli_err.txt | sed -n '/^ref,/,$p' | $PY -c "
 import sys, csv
 rows = list(csv.DictReader(sys.stdin))
 print(sum(1 for r in rows if r.get('date', '').startswith('$today')) if rows else '')" 2>/dev/null)
