@@ -18,11 +18,17 @@ from __future__ import annotations
 import ast
 import importlib.util
 import json
+import sys
 import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 SRC_DIR = ROOT / "EXP/EXP002/kernels/c060b_gluzdov_v18"   # 22 Oct: base = c060b (= gluzdov v19, 0.464)
+# 23 Oct (D-2026-10-23-05): argv[1] = "c062b" builds child-067 = the same SWAP cell on child-062b (r2b PubChem ordering)
+BASE = sys.argv[1] if len(sys.argv) > 1 else "c060b"
+assert BASE in ("c060b", "c062b")
+if BASE == "c062b":
+    SRC_DIR = ROOT / "EXP/EXP002/kernels/c062b_r2b"
 CKPT, KSRC = "dfp_v2_r2b_s18000.pt", "rafiurrahman01/enveda-exp002-dfp-v2-r2b"
 _a = importlib.util.spec_from_file_location("swp66", ROOT / "EXP/EXP002/patches/swap_patch.py")
 SWP = importlib.util.module_from_spec(_a); _a.loader.exec_module(SWP)
@@ -61,8 +67,12 @@ def build():
     assert len(eng) == 1, eng
     nb["cells"].insert(eng[0] + 1, mk(SWAP))
     md = [i for i, c in enumerate(nb["cells"]) if c["cell_type"] == "markdown"][0]
-    nb["cells"][md]["source"] = ("> **child-066:** child-060b + SWAP products (30 spectral parents) ranked by engine 1 "
-                                 "(SWAP pre-selection by our DreamsFP-v2 r2b; D-2026-10-22-09/10).\n\n" + src(nb["cells"][md])).splitlines(keepends=True)
+    head = ("> **child-066:** child-060b + SWAP products (30 spectral parents) ranked by engine 1 "
+            "(SWAP pre-selection by our DreamsFP-v2 r2b; D-2026-10-22-09/10).\n\n")
+    if BASE == "c062b":
+        head = ("> **child-067:** child-062b (child-060b + r2b PubChem ordering) + child-066's SWAP products (30 spectral "
+                "parents) ranked by engine 1 (SWAP pre-selection by r2b); D-2026-10-23-05.\n\n")
+    nb["cells"][md]["source"] = (head + src(nb["cells"][md])).splitlines(keepends=True)
     assert len(nb["cells"]) == len(before["cells"]) + 1
     for c in nb["cells"]:
         if c["cell_type"] == "code":
@@ -70,12 +80,12 @@ def build():
     old = [src(c) for c in before["cells"]]
     assert sum(1 for c in nb["cells"] if src(c) in old) == len(before["cells"]) - 1   # first markdown changed
     meta = json.loads((SRC_DIR / "kernel-metadata.json").read_text(encoding="utf-8"))
-    slug = "enveda-exp002-c066-c060b-swap-r2b"
+    slug = "enveda-exp002-c066-c060b-swap-r2b" if BASE == "c060b" else "enveda-exp002-c067-c062b-swap-r2b"
     m = dict(meta, id=f"rafiurrahman01/{slug}", title=slug.replace("-", " "), code_file=f"{slug}.ipynb",
              dataset_sources=list(dict.fromkeys(list(meta["dataset_sources"]) + ["ahmedberatozer/casmi26-training-code",
                                                                                 "rafiurrahman01/enveda-swaplib"])),
              kernel_sources=list(dict.fromkeys(list(meta.get("kernel_sources") or []) + [KSRC])))
-    out = ROOT / "EXP/EXP002/kernels/c066_c060b_swap_r2b"
+    out = ROOT / ("EXP/EXP002/kernels/c066_c060b_swap_r2b" if BASE == "c060b" else "EXP/EXP002/kernels/c067_c062b_swap_r2b")
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{slug}.ipynb").write_text(json.dumps(nb, indent=1), encoding="utf-8")
     (out / "kernel-metadata.json").write_text(json.dumps(m, indent=2), encoding="utf-8")

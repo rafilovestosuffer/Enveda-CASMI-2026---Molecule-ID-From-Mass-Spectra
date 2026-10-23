@@ -24,7 +24,7 @@ KEYS = {"pcdeep_pop": "exp002 PROBE pcdeep-pop", "pcdeep_fp": "exp002 PROBE pcde
         "c059b": "exp002 child-059b", "c059s": "exp002 child-059 (s)",
         # 23 Oct: the b-lineage children of D-2026-10-22-10 (messages as in scripts/c063/c064/c065/c066 chains)
         "c063b_r3": "exp002 child-063b r3", "c064b_r3": "exp002 child-064b r3", "c066": "exp002 child-066 =",
-        "c065": "exp002 child-065 ="}
+        "c065": "exp002 child-065 =", "c067": "exp002 child-067 ="}
 
 
 def scores():
@@ -78,6 +78,13 @@ def main():
     if "c065" in s and par and res.get("c065") is not None:
         d = round(s["c065"] - max(par), 3)
         res["c065"]["vs_better_parent"] = dict(delta=d, reading="keep as Pick B" if d >= -0.008 else "not Pick B")
+    # D-2026-10-23-05: child-067 = child-062b + child-066's SWAP cell, same two readings as child-065
+    if "c067" in s:
+        res["c067"] = rel(s["c067"], s.get("c060b"))
+        par = [s[k] for k in ("c062b", "c066") if k in s]
+        if par and res.get("c067") is not None:
+            d = round(s["c067"] - max(par), 3)
+            res["c067"]["vs_better_parent"] = dict(delta=d, reading="keep as Pick B" if d >= -0.008 else "not Pick B")
     p = ROOT / "reports/val" / f"{OUT}.json"
     json.dump(res, open(p, "w"), indent=1)
     print(json.dumps(res))
