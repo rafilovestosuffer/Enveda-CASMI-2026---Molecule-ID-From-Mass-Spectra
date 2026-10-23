@@ -519,3 +519,4 @@ v6lab reading: {"nplib": {"n": 400, "union": 210, "d2": 0.3095, "r2b": 0.3667, "
 2026-10-23T06:20:02Z k4dry: pushed tmp/k4_c063b_r3 (by hand, session 23 Oct)
 2026-10-23T06:20:11Z k4dry: pushed tmp/k4_c063b_r2 (by hand, session 23 Oct)
 2026-10-23T06:30:55Z chains: c063_after (pid 1331) stopped; replaced by c063b_fallback.sh (D-2026-10-23-02)
+2026-10-23T06:34:40Z k4time: push refused (tmp/k4_t_c066_d2_full): Kernel push error: Maximum batch GPU session count of 2 reached.
