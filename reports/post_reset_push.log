@@ -537,3 +537,7 @@ v6lab reading: {"nplib": {"n": 400, "union": 210, "d2": 0.3095, "r2b": 0.3667, "
 2026-10-23T11:11:11Z enveda-exp002-c068-forced-k4 k4 dry run OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-k4: 12 lists / 1 top-1 differ (not submittable)
 2026-10-23T11:11:11Z c068: forced dry run: OK {"molecules": 12, "gated": 12, "rerun_failed": 0, "swap": {"queries": 12, "products": 1200}, "swap_seconds": 67} -> ok
 2026-10-23T13:41:15Z c069: k4 diagnostic: OK wall 3.32 h traceback False {"gen_top1": 4, "eligible": 2, "already_top": 0, "moved": 2, "inserted": 0} moved_from [2, 3]
+2026-10-23T19:47:17Z enveda-exp002-probe-lean-net v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
+2026-10-23T19:51:42Z chains: leannet_after.sh (pid >
+>
+33671) stopped; lean-NET v2 pushed (rule-mass fix, D-2026-10-24-02); leannet_after_v2.sh takes over

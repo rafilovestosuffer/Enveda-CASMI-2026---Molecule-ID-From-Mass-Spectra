@@ -9,8 +9,10 @@ cell. NET_CORE, per test molecule i:
   * merged spectrum per ionisation mode (casmi.spectra.merge_spectra + prep_query, engine 1's SearchCfg defaults);
   * parents = confident test molecules j != i (engine 1's raw top-1 ranker score >= 1.5 or library match >= 0.8),
     structure = j's base-list top-1;
-  * edge i <- j when |m_i - m_j| <= 200 Da, m_i - m_j matches a <= 2-step casmi.derive rule combination (tol 0.003)
-    and engine 1's hybrid_sim (mass-shifted entropy similarity) between their spectra >= 0.3 (best mode);
+  * edge i <- j when |m_i - mass(parent)| <= 200 Da, m_i - mass(parent structure) matches a <= 2-step casmi.derive rule
+    combination within engine 1's generation tolerance max(gen_tol_da, 10 ppm) (24 Oct fix: the first build compared two
+    measured masses at 0.003 Da, which drops true sibling pairs), and engine 1's hybrid_sim (mass-shifted entropy
+    similarity) between their spectra >= 0.3 (best mode);
   * candidates = casmi.derive(parent, m_i - mass(parent)) standardised / keyed like Engine.generate, mass within
     max(gen_tol_da, 10 ppm), keys of engine 1's base list for i excluded (new answer mass only);
   * order = r2b f.z on i's own spectra (molecule logits as the SWAP cell builds them), top 25.
@@ -45,9 +47,9 @@ from casmi import derive as _ND, spectra as _NSP
 NET_MIN_SIM, NET_MAX_DM, NET_TOP1_TH, NET_LIB_TH, NET_RULE_TOL = 0.3, 200.0, 1.5, 0.8, 0.003
 _ND.matching_transforms(0.0, NET_RULE_TOL, 2)                 # builds _ND._COMBOS
 _NCM = np.sort(np.array([m for _c, m in _ND._COMBOS], np.float64))
-def _net_rule(dm):                                            # vectorised: does |dm| match a <= 2-step rule mass?
+def _net_rule(dm, tol):                                       # vectorised: does dm match a <= 2-step rule mass within tol?
     dm = np.asarray(dm, np.float64); p = np.clip(np.searchsorted(_NCM, dm), 1, len(_NCM) - 1)
-    return np.minimum(np.abs(_NCM[p] - dm), np.abs(_NCM[p - 1] - dm)) <= NET_RULE_TOL
+    return np.minimum(np.abs(_NCM[p] - dm), np.abs(_NCM[p - 1] - dm)) <= tol
 def _net_items(spectra):                                      # = the SWAP cell's _sw_items (fpnet-style items)
     its = []
     for s in spectra:
@@ -101,7 +103,7 @@ for _mid in _NM:
         _pp = chem.mol_props(_v[0][0])
         if _pp is not None:
             _NP[_mid] = (_v[0][0], float(_pp[1]))
-_PM = list(_NP); _PT = np.array([_NM[m]['target'] for m in _PM], np.float64)
+_PM = list(_NP); _PT = np.array([_NP[m][1] for m in _PM], np.float64)   # parents' exact structure masses (24 Oct fix)
 NET_STATS = dict(molecules=len(_NM), parents=len(_NP), edges=0, targets_with_edges=0, derived=0, kept=0, with_cands=0,
                  ranked_r2b=0)
 GEN_NET, NET_EDGES = {}, {}
@@ -110,8 +112,8 @@ for _i, _di in _NM.items():
     _ti, _qi = _di['target'], _di['q']
     _bv = BASE.get(_i) or BASE.get(str(_i))
     _excl = set(_bv[1]) if (_bv and len(_bv) > 1) else set()
-    _tol = max(E.cfg.gen_tol_da, _ti * E.cfg.ppm_win * 1e-6)
-    _ok = np.flatnonzero((np.abs(_ti - _PT) <= NET_MAX_DM) & _net_rule(_ti - _PT))
+    _tol = max(E.cfg.gen_tol_da, _ti * E.cfg.ppm_win * 1e-6)   # engine 1's generation tolerance
+    _ok = np.flatnonzero((np.abs(_ti - _PT) <= NET_MAX_DM) & _net_rule(_ti - _PT, _tol))
     _cands, _edges = {}, []
     for _o in _ok:
         _j = _PM[_o]

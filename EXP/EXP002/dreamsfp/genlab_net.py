@@ -63,9 +63,10 @@ NCM = np.sort(np.array([m for _c, m in derive._COMBOS], np.float64))
 MIN_SIM, MAX_DM = 0.3, 200.0
 
 
-def rule_ok(dm_):
+def rule_ok(dm_, tol):
+    """dm_ = target - exact mass of the parent structure; tol = engine 1's generation tolerance (24 Oct fix)."""
     p = int(np.clip(np.searchsorted(NCM, dm_), 1, len(NCM) - 1))
-    return min(abs(NCM[p] - dm_), abs(NCM[p - 1] - dm_)) <= 0.003
+    return min(abs(NCM[p] - dm_), abs(NCM[p - 1] - dm_)) <= tol
 
 
 def items(spectra):
@@ -165,15 +166,12 @@ for sid, d in D.items():
     top = int(win[int(np.argmax(fz))])
     d['pred'] = P.smiles[top]; d['pred_ok'] = bool(P.key[top] == d['key']); n_ok += int(d['pred_ok'])
 log(f'pass 1: A+B top-1 correct {n_ok} / {len(D)}')
-# ---- network over the query set
+# ---- spectral network over the query set (similarity only; the rule-mass check is applied per parent structure below)
 sids = list(D); T = np.array([D[s]['target'] for s in sids])
 NB = {s: [] for s in sids}
 for a, sa in enumerate(sids):
     for b, sb in enumerate(sids):
-        if a == b:
-            continue
-        dm_ = T[a] - T[b]
-        if abs(dm_) > MAX_DM or not rule_ok(dm_):
+        if a == b or abs(T[a] - T[b]) > MAX_DM + 1.0:
             continue
         qa, qb = D[sa]['q'], D[sb]['q']; s = 0.0
         for md in (1, -1):
@@ -181,7 +179,22 @@ for a, sa in enumerate(sids):
                 s = max(s, float(spmod.hybrid_sim(qa[md][0], qa[md][1], qb[md][0], qb[md][1], 0.01, 20.0, qa[md][2] - qb[md][2])))
         if s >= MIN_SIM:
             NB[sa].append((sb, round(s, 3)))
-log('network edges', sum(len(v) for v in NB.values()), '| queries with neighbours', sum(1 for v in NB.values() if v))
+log('spectral edges', sum(len(v) for v in NB.values()), '| queries with spectral neighbours', sum(1 for v in NB.values() if v))
+
+
+def net_parents(sid, var, target):
+    """Neighbours' structures (true for ORC, pass-1 prediction for REAL) whose exact mass is a <= 2-step rule step away."""
+    tol = max(E.cfg.gen_tol_da, target * E.cfg.ppm_win * 1e-6)
+    out = []
+    for s, _sim in NB[sid]:
+        psmi = D[s]['smiles'] if var == 'ORC' else D[s].get('pred')
+        pp = chem.mol_props(psmi) if psmi else None
+        if pp is None:
+            continue
+        dm_ = target - float(pp[1])
+        if abs(dm_) <= MAX_DM and rule_ok(dm_, tol):
+            out.append(psmi)
+    return out
 # ---- pass 2: each X as class 3
 rows = []
 for qi, sid in enumerate(sids):
@@ -200,8 +213,8 @@ for qi, sid in enumerate(sids):
         return int(1 + (fz > fz[keys.index(tk)]).sum())
     out = dict(sid=sid, n_analogs=len(analogs), n_nb=len(NB[sid]), A_gen=int(tk in kA), A_n=len(kA), A_rank=rank(kA, fA))
     for var in ('ORC', 'REAL'):
-        par = [D[s]['smiles'] if var == 'ORC' else D[s].get('pred') for s, _ in NB[sid]]
-        par = [p for p in par if p]
+        par = net_parents(sid, var, target)
+        out[f'{var}_npar'] = len(par)
         ex = gen_from_smiles(par, target, set(excl) | set(kA))
         kU = kA + [x['key'] for x in ex]; fU = fA + [x['fp'] for x in ex]
         out[f'{var}_gen'] = int(tk in kU); out[f'{var}_new'] = int(tk in [x['key'] for x in ex])
