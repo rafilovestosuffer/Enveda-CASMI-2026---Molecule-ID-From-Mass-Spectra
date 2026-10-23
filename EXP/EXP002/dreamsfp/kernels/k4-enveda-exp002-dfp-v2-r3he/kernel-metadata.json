@@ -1,0 +1,20 @@
+{
+  "id": "shahedtheboss/enveda-exp002-dfp-v2-r3he",
+  "title": "enveda exp002 dfp v2 r3he",
+  "code_file": "enveda_exp002_dfp_v2_r3he.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "ahmedberatozer/casmi26-training-code",
+    "ahmedberatozer/casmi26-spec-cache",
+    "ahmedberatozer/casmi26-v2-pool",
+    "ahmedberatozer/casmi26-v3-models"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
