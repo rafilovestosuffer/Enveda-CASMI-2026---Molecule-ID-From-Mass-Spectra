@@ -1,0 +1,1 @@
+enveda-exp002-probe-lean-pcdeep-fp|2|reports/val/enveda-exp002-probe-lean-pcdeep-fp/submission.csv|exp002 PROBE pcdeep-fp: PubChem-only list alone ordered by FPNet A+B+DreamsFP-v2 r2b, popularity prior off; read vs pcsub-c027 0.043 (D-2026-10-22-04). Not a final pick.

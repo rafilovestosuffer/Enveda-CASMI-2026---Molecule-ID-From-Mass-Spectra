@@ -1,0 +1,349 @@
+[{"stream_name":"stdout","time":15.107547828,"data":"[   11.2s] training code /kaggle/input/datasets/ahmedberatozer/casmi26-training-code | spec cache /kaggle/input/datasets/ahmedberatozer/casmi26-spec-cache/cache | pool /kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool\n"}
+,{"stream_name":"stdout","time":16.897189901,"data":"[   13.0s] using attached /kaggle/input/notebooks/rafiurrahman01/enveda-exp002-dreams-ssl-ckpt/ssl_model.ckpt\n"}
+,{"stream_name":"stdout","time":28.496131008,"data":"[   24.6s] ssl_model.ckpt md5 4deee91dd4486c2b6cbcde1f200b8f50\n"}
+,{"stream_name":"stderr","time":55.897511258,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/experimental/gru.py:113: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":55.897549378,"data":"  * **h_n**: tensor of shape :math:`(D * \\text{num\\_layers}, H_{out})` or\n"}
+,{"stream_name":"stderr","time":69.033270789,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stderr","time":69.033324729,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":82.926703771,"data":"2.8.0+cpu 2.8.0\n"}
+,{"stream_name":"stdout","time":83.633936544,"data":"[   79.8s] === phase 0: dfp_v2_r2c\n"}
+,{"stream_name":"stdout","time":83.677174592,"data":"01:55:02 [dfp] cfg {\"name\": \"dfp_v2_r2c\", \"device\": \"xla\", \"steps\": 24000, \"bs\": 64, \"n_peaks\": 100, \"lr_backbone\": 6e-05, \"lr_head\": 0.0006, \"wd_backbone\": 0.01, \"wd_head\": 0.05, \"warm\": 600, \"lr_end\": 0.05, \"K\": 63, \"lam\": 1.0, \"mu\": 0.1, \"merge_p\": 0.5, \"ema\": 0.999, \"seed\": 14, \"neg_arm\": \"control\", \"dropout\": 0.1, \"holdout\": \"np,nplib,syn,plusk,twin\", \"workers\": 5, \"prefetch\": 4, \"log_every\": 100, \"eval_every\": 6000, \"eval_final\": false, \"eval_bs\": 256, \"save_every\": 0, \"max_minutes\": 300, \"out_dir\": \"/kaggle/working/dfp_out\", \"work\": \"/tmp/dfpwork\", \"tc\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-training-code\", \"ssl_ckpt\": \"/tmp/dfpwork/ssl_model.ckpt\", \"init_ckpt\": \"\", \"nprocs\": 0, \"eval_ema\": true, \"resume\": false, \"eval_limit\": 0, \"cond_instr\": false, \"eval_instr\": -1, \"eval_extra\": true, \"baselines\": {}, \"fourier\": \"exact\", \"eval_ckpt\": \"\", \"continue_on_fail\": true, \"sc\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-spec-cache/cache\", \"pool\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool\"}\n"}
+,{"stream_name":"stdout","time":86.153062436,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":86.153104586,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":87.013480723,"data":"01:55:06 [dfp] unset inherited TPU_PROCESS_ADDRESSES=local\n"}
+,{"stream_name":"stdout","time":89.695496729,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":89.695551449,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":89.718809448,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":89.718852068,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":89.722811898,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":89.722845758,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":89.751175037,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":89.751208857,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":89.755890466,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":89.755920837,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":89.792080245,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":89.792115195,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":89.792645845,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":89.792658715,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":89.843678283,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":89.843709383,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1207.440012417,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":1207.454746376,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":1207.470653725,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":1207.478556704,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":1207.482098624,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":1207.484161194,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":1207.494538233,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":1207.502509203,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":1207.708429096,"data":"02:13:46 [dfp] world 8; train spectra 2,409,534; positives 268,839; nbits 10226; holdout ('np', 'nplib', 'syn', 'plusk', 'twin')\n"}
+,{"stream_name":"stdout","time":1211.957511888,"data":"[dreams] loaded 64 tensors (95.55M params) from /tmp/dfpwork/ssl_model.ckpt; missing 0, unexpected 0; ssl heads skipped (3 keys); step 71500\n"}
+,{"stream_name":"stdout","time":1223.024105033,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stdout","time":1223.024164143,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1223.024170443,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stdout","time":1223.024175903,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1223.024180453,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stdout","time":1223.024185613,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1223.024890813,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stdout","time":1223.024935503,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1223.029565783,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stdout","time":1223.029582633,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1223.032460793,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stdout","time":1223.032492383,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1223.041196692,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stdout","time":1223.041228872,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1223.06224519,"data":"/usr/local/lib/python3.12/site-packages/jax/_src/cloud_tpu_init.py:88: UserWarning: Transparent hugepages are not enabled. TPU runtime startup and shutdown time should be significantly improved on TPU v5e and newer. If not already set, you may need to enable transparent hugepages in your VM image (sudo sh -c \"echo always \u003e /sys/kernel/mm/transparent_hugepage/enabled\")\n"}
+,{"stream_name":"stdout","time":1223.06229143,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1403.260861159,"data":"02:17:02 step 100 bce 0.5536 ctr 4.0315 top1 0.055 el 0.820 gn 1.08 scale 0.167 184s 279 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1414.255000948,"data":"02:17:13 step 200 bce 0.3515 ctr 3.4851 top1 0.153 el 0.129 gn 3.39 scale 0.333 195s 4658 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1425.199939343,"data":"02:17:24 step 300 bce 0.3515 ctr 2.9965 top1 0.259 el 0.106 gn 4.70 scale 0.500 206s 4678 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1436.040830019,"data":"02:17:35 step 400 bce 0.3650 ctr 2.6379 top1 0.342 el 0.096 gn 5.19 scale 0.667 217s 4723 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1475.452057929,"data":"02:18:14 step 500 bce 0.3731 ctr 2.3567 top1 0.408 el 0.090 gn 5.17 scale 0.833 256s 1299 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1596.544176338,"data":"02:20:15 step 600 bce 0.3766 ctr 2.1991 top1 0.448 el 0.084 gn 4.97 scale 1.000 377s 423 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1607.534766274,"data":"02:20:26 step 700 bce 0.3795 ctr 2.0281 top1 0.496 el 0.078 gn 4.73 scale 1.000 388s 4659 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1618.475268919,"data":"02:20:37 step 800 bce 0.3784 ctr 1.9090 top1 0.520 el 0.072 gn 4.41 scale 1.000 399s 4680 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1629.177739649,"data":"02:20:48 step 900 bce 0.3782 ctr 1.7381 top1 0.573 el 0.069 gn 4.20 scale 1.000 410s 4784 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1639.896324733,"data":"02:20:59 step 1000 bce 0.3794 ctr 1.6942 top1 0.575 el 0.067 gn 4.06 scale 0.999 420s 4777 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1650.439994862,"data":"02:21:09 step 1100 bce 0.3787 ctr 1.6084 top1 0.598 el 0.065 gn 3.88 scale 0.999 431s 4856 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1661.374203016,"data":"02:21:20 step 1200 bce 0.3762 ctr 1.5356 top1 0.617 el 0.062 gn 3.79 scale 0.998 442s 4682 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1672.388183036,"data":"02:21:31 step 1300 bce 0.3774 ctr 1.4737 top1 0.639 el 0.061 gn 3.68 scale 0.998 453s 4648 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1683.449896427,"data":"02:21:42 step 1400 bce 0.3742 ctr 1.4480 top1 0.645 el 0.060 gn 3.61 scale 0.997 464s 4629 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1694.340761664,"data":"02:21:53 step 1500 bce 0.3760 ctr 1.3858 top1 0.659 el 0.057 gn 3.54 scale 0.997 475s 4702 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1705.187874875,"data":"02:22:04 step 1600 bce 0.3745 ctr 1.3708 top1 0.665 el 0.056 gn 3.48 scale 0.996 486s 4719 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1715.952356065,"data":"02:22:15 step 1700 bce 0.3724 ctr 1.3108 top1 0.675 el 0.056 gn 3.43 scale 0.995 496s 4756 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1726.717148685,"data":"02:22:25 step 1800 bce 0.3727 ctr 1.2721 top1 0.694 el 0.057 gn 3.30 scale 0.994 507s 4757 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1737.466823803,"data":"02:22:36 step 1900 bce 0.3762 ctr 1.2432 top1 0.694 el 0.056 gn 3.33 scale 0.993 518s 4763 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1748.239005312,"data":"02:22:47 step 2000 bce 0.3689 ctr 1.2823 top1 0.691 el 0.057 gn 3.24 scale 0.992 529s 4753 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1758.895192561,"data":"02:22:58 step 2100 bce 0.3658 ctr 1.2246 top1 0.693 el 0.055 gn 3.25 scale 0.990 539s 4805 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1769.519076316,"data":"02:23:08 step 2200 bce 0.3691 ctr 1.1971 top1 0.707 el 0.053 gn 3.14 scale 0.989 550s 4819 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1780.275046753,"data":"02:23:19 step 2300 bce 0.3712 ctr 1.1603 top1 0.715 el 0.055 gn 3.14 scale 0.988 561s 4760 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1791.045853362,"data":"02:23:30 step 2400 bce 0.3664 ctr 1.1753 top1 0.709 el 0.054 gn 3.12 scale 0.986 572s 4754 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1802.159700351,"data":"02:23:41 step 2500 bce 0.3658 ctr 1.1310 top1 0.721 el 0.053 gn 3.07 scale 0.985 583s 4606 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1813.309041242,"data":"02:23:52 step 2600 bce 0.3660 ctr 1.1254 top1 0.720 el 0.052 gn 3.00 scale 0.983 594s 4592 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1824.437367025,"data":"02:24:03 step 2700 bce 0.3655 ctr 1.1139 top1 0.723 el 0.050 gn 2.95 scale 0.981 605s 4600 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1835.210020693,"data":"02:24:14 step 2800 bce 0.3644 ctr 1.0857 top1 0.735 el 0.050 gn 2.99 scale 0.979 616s 4753 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1846.12299951,"data":"02:24:25 step 2900 bce 0.3619 ctr 1.0700 top1 0.739 el 0.051 gn 2.94 scale 0.978 627s 4692 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1857.005682169,"data":"02:24:36 step 3000 bce 0.3610 ctr 1.0593 top1 0.742 el 0.050 gn 2.92 scale 0.976 638s 4706 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1867.715041082,"data":"02:24:46 step 3100 bce 0.3619 ctr 1.0389 top1 0.739 el 0.047 gn 2.87 scale 0.974 648s 4779 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1878.531250446,"data":"02:24:57 step 3200 bce 0.3629 ctr 1.0012 top1 0.753 el 0.048 gn 2.88 scale 0.971 659s 4734 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1889.384471458,"data":"02:25:08 step 3300 bce 0.3602 ctr 1.0112 top1 0.752 el 0.049 gn 2.84 scale 0.969 670s 4717 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1900.012076867,"data":"02:25:19 step 3400 bce 0.3625 ctr 1.0120 top1 0.756 el 0.047 gn 2.81 scale 0.967 681s 4818 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1910.443755872,"data":"02:25:29 step 3500 bce 0.3593 ctr 1.0034 top1 0.755 el 0.048 gn 2.77 scale 0.964 691s 4908 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1921.058343461,"data":"02:25:40 step 3600 bce 0.3588 ctr 0.9755 top1 0.765 el 0.048 gn 2.73 scale 0.962 702s 4823 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1931.765854725,"data":"02:25:51 step 3700 bce 0.3569 ctr 0.9649 top1 0.767 el 0.047 gn 2.74 scale 0.959 712s 4782 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1942.598572708,"data":"02:26:01 step 3800 bce 0.3549 ctr 0.9992 top1 0.758 el 0.047 gn 2.76 scale 0.957 723s 4726 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1953.358770237,"data":"02:26:12 step 3900 bce 0.3561 ctr 0.9549 top1 0.770 el 0.046 gn 2.69 scale 0.954 734s 4758 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1964.116404706,"data":"02:26:23 step 4000 bce 0.3543 ctr 0.9335 top1 0.770 el 0.047 gn 2.64 scale 0.951 745s 4760 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1974.612926755,"data":"02:26:33 step 4100 bce 0.3529 ctr 0.9576 top1 0.773 el 0.045 gn 2.69 scale 0.949 755s 4878 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1985.28972227,"data":"02:26:44 step 4200 bce 0.3522 ctr 0.8881 top1 0.787 el 0.046 gn 2.66 scale 0.946 766s 4796 spec/s (global)\n"}
+,{"stream_name":"stdout","time":1995.762099483,"data":"02:26:55 step 4300 bce 0.3534 ctr 0.9211 top1 0.775 el 0.045 gn 2.63 scale 0.943 776s 4889 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2006.664274755,"data":"02:27:05 step 4400 bce 0.3526 ctr 0.9133 top1 0.776 el 0.045 gn 2.61 scale 0.940 787s 4697 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2017.528019579,"data":"02:27:16 step 4500 bce 0.3503 ctr 0.9071 top1 0.785 el 0.045 gn 2.63 scale 0.936 798s 4712 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2028.013531736,"data":"02:27:27 step 4600 bce 0.3509 ctr 0.9175 top1 0.780 el 0.044 gn 2.56 scale 0.933 809s 4883 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2038.150574022,"data":"02:27:37 step 4700 bce 0.3511 ctr 0.8871 top1 0.784 el 0.044 gn 2.57 scale 0.930 819s 5050 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2048.37442704,"data":"02:27:47 step 4800 bce 0.3506 ctr 0.8586 top1 0.792 el 0.044 gn 2.55 scale 0.926 829s 5008 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2058.808532821,"data":"02:27:58 step 4900 bce 0.3504 ctr 0.8644 top1 0.792 el 0.043 gn 2.53 scale 0.923 839s 4907 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2069.048758827,"data":"02:28:08 step 5000 bce 0.3504 ctr 0.8768 top1 0.785 el 0.044 gn 2.53 scale 0.920 850s 4999 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2079.723535868,"data":"02:28:18 step 5100 bce 0.3496 ctr 0.8746 top1 0.787 el 0.044 gn 2.55 scale 0.916 860s 4797 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2090.464747093,"data":"02:28:29 step 5200 bce 0.3481 ctr 0.8434 top1 0.792 el 0.043 gn 2.53 scale 0.912 871s 4767 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2101.146785743,"data":"02:28:40 step 5300 bce 0.3473 ctr 0.8577 top1 0.788 el 0.043 gn 2.49 scale 0.909 882s 4793 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2111.87060879,"data":"02:28:51 step 5400 bce 0.3466 ctr 0.8158 top1 0.800 el 0.043 gn 2.47 scale 0.905 892s 4775 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2122.116528826,"data":"02:29:01 step 5500 bce 0.3459 ctr 0.8049 top1 0.807 el 0.043 gn 2.45 scale 0.901 903s 4997 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2132.489018272,"data":"02:29:11 step 5600 bce 0.3475 ctr 0.8233 top1 0.804 el 0.043 gn 2.45 scale 0.897 913s 4936 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2142.618831529,"data":"02:29:21 step 5700 bce 0.3460 ctr 0.8081 top1 0.810 el 0.042 gn 2.43 scale 0.893 923s 5054 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2153.204024077,"data":"02:29:32 step 5800 bce 0.3444 ctr 0.7920 top1 0.811 el 0.042 gn 2.44 scale 0.889 934s 4837 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2163.779639976,"data":"02:29:43 step 5900 bce 0.3458 ctr 0.7955 top1 0.807 el 0.042 gn 2.40 scale 0.885 944s 4842 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2174.268896492,"data":"02:29:53 step 6000 bce 0.3424 ctr 0.8206 top1 0.798 el 0.042 gn 2.43 scale 0.881 955s 4881 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2177.394578978,"data":"02:29:56 [dfp] saved /kaggle/working/dfp_out/dfp_v2_r2c_s6000.pt (step 6000)\n"}
+,{"stream_name":"stdout","time":2188.05201898,"data":"02:30:07 step 6100 bce 0.3422 ctr 0.7946 top1 0.806 el 0.042 gn 2.41 scale 0.876 969s 3714 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2198.961508661,"data":"02:30:18 step 6200 bce 0.3424 ctr 0.7806 top1 0.811 el 0.042 gn 2.41 scale 0.872 980s 4693 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2209.77439486,"data":"02:30:29 step 6300 bce 0.3441 ctr 0.7511 top1 0.824 el 0.042 gn 2.41 scale 0.868 990s 4734 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2220.516581865,"data":"02:30:39 step 6400 bce 0.3408 ctr 0.7666 top1 0.816 el 0.041 gn 2.36 scale 0.863 1001s 4767 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2231.391979268,"data":"02:30:50 step 6500 bce 0.3419 ctr 0.7824 top1 0.814 el 0.042 gn 2.41 scale 0.859 1012s 4708 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2242.319318648,"data":"02:31:01 step 6600 bce 0.3403 ctr 0.7762 top1 0.812 el 0.041 gn 2.35 scale 0.854 1023s 4685 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2253.047033569,"data":"02:31:12 step 6700 bce 0.3408 ctr 0.7895 top1 0.810 el 0.040 gn 2.38 scale 0.849 1034s 4772 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2263.771244406,"data":"02:31:23 step 6800 bce 0.3390 ctr 0.7304 top1 0.819 el 0.041 gn 2.34 scale 0.845 1044s 4775 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2274.565794507,"data":"02:31:33 step 6900 bce 0.3386 ctr 0.7334 top1 0.820 el 0.040 gn 2.33 scale 0.840 1055s 4743 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2285.282528665,"data":"02:31:44 step 7000 bce 0.3408 ctr 0.7261 top1 0.825 el 0.041 gn 2.40 scale 0.835 1066s 4778 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2295.941579467,"data":"02:31:55 step 7100 bce 0.3386 ctr 0.7411 top1 0.823 el 0.039 gn 2.36 scale 0.830 1076s 4803 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2306.944317411,"data":"02:32:06 step 7200 bce 0.3367 ctr 0.7258 top1 0.824 el 0.040 gn 2.34 scale 0.825 1087s 4653 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2317.722098364,"data":"02:32:16 step 7300 bce 0.3374 ctr 0.7020 top1 0.835 el 0.040 gn 2.31 scale 0.820 1098s 4751 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2328.423053272,"data":"02:32:27 step 7400 bce 0.3360 ctr 0.7323 top1 0.823 el 0.039 gn 2.36 scale 0.815 1109s 4785 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2339.168069448,"data":"02:32:38 step 7500 bce 0.3345 ctr 0.7145 top1 0.828 el 0.040 gn 2.30 scale 0.810 1120s 4765 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2350.214233288,"data":"02:32:49 step 7600 bce 0.3344 ctr 0.7347 top1 0.823 el 0.040 gn 2.28 scale 0.805 1131s 4636 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2361.081381753,"data":"02:33:00 step 7700 bce 0.3344 ctr 0.7075 top1 0.832 el 0.039 gn 2.28 scale 0.800 1142s 4710 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2371.798652161,"data":"02:33:11 step 7800 bce 0.3356 ctr 0.7108 top1 0.828 el 0.039 gn 2.24 scale 0.795 1152s 4778 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2382.386075339,"data":"02:33:21 step 7900 bce 0.3314 ctr 0.6916 top1 0.832 el 0.038 gn 2.36 scale 0.790 1163s 4836 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2393.212848497,"data":"02:33:32 step 8000 bce 0.3333 ctr 0.6782 top1 0.837 el 0.039 gn 2.26 scale 0.784 1174s 4729 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2404.102633191,"data":"02:33:43 step 8100 bce 0.3327 ctr 0.6981 top1 0.830 el 0.040 gn 2.24 scale 0.779 1185s 4702 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2415.098608715,"data":"02:33:54 step 8200 bce 0.3340 ctr 0.6755 top1 0.841 el 0.040 gn 2.28 scale 0.774 1196s 4656 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2425.926111493,"data":"02:34:05 step 8300 bce 0.3331 ctr 0.6973 top1 0.833 el 0.039 gn 2.25 scale 0.768 1206s 4729 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2436.844499394,"data":"02:34:16 step 8400 bce 0.3297 ctr 0.6817 top1 0.834 el 0.039 gn 2.25 scale 0.763 1217s 4689 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2447.653705964,"data":"02:34:26 step 8500 bce 0.3312 ctr 0.6796 top1 0.838 el 0.039 gn 2.24 scale 0.757 1228s 4737 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2459.095054491,"data":"02:34:38 step 8600 bce 0.3268 ctr 0.6713 top1 0.837 el 0.037 gn 2.21 scale 0.751 1240s 4475 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2469.598643857,"data":"02:34:48 step 8700 bce 0.3300 ctr 0.6664 top1 0.841 el 0.037 gn 2.24 scale 0.746 1250s 4874 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2480.068095704,"data":"02:34:59 step 8800 bce 0.3273 ctr 0.6469 top1 0.847 el 0.038 gn 2.20 scale 0.740 1261s 4891 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2490.758611485,"data":"02:35:10 step 8900 bce 0.3288 ctr 0.6414 top1 0.845 el 0.037 gn 2.31 scale 0.734 1271s 4789 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2501.26079506,"data":"02:35:20 step 9000 bce 0.3330 ctr 0.6704 top1 0.838 el 0.038 gn 2.21 scale 0.729 1282s 4875 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2512.126567259,"data":"02:35:31 step 9100 bce 0.3281 ctr 0.6153 top1 0.851 el 0.038 gn 2.24 scale 0.723 1293s 4712 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2522.737042001,"data":"02:35:41 step 9200 bce 0.3275 ctr 0.6747 top1 0.834 el 0.036 gn 2.22 scale 0.717 1303s 4826 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2533.620839181,"data":"02:35:52 step 9300 bce 0.3268 ctr 0.6561 top1 0.840 el 0.038 gn 2.20 scale 0.711 1314s 4704 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2544.382450792,"data":"02:36:03 step 9400 bce 0.3263 ctr 0.6490 top1 0.845 el 0.037 gn 2.21 scale 0.705 1325s 4758 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2554.682939568,"data":"02:36:13 step 9500 bce 0.3303 ctr 0.6337 top1 0.847 el 0.038 gn 2.20 scale 0.699 1335s 4970 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2565.144048601,"data":"02:36:24 step 9600 bce 0.3250 ctr 0.6558 top1 0.843 el 0.036 gn 2.30 scale 0.693 1346s 4894 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2575.246762472,"data":"02:36:34 step 9700 bce 0.3264 ctr 0.6240 top1 0.852 el 0.037 gn 2.23 scale 0.688 1356s 5068 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2585.975224075,"data":"02:36:45 step 9800 bce 0.3265 ctr 0.6515 top1 0.845 el 0.037 gn 2.20 scale 0.682 1367s 4773 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2596.220464885,"data":"02:36:55 step 9900 bce 0.3272 ctr 0.6233 top1 0.851 el 0.037 gn 2.16 scale 0.675 1377s 4997 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2606.896475712,"data":"02:37:06 step 10000 bce 0.3227 ctr 0.6288 top1 0.850 el 0.037 gn 2.19 scale 0.669 1387s 4796 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2617.451418808,"data":"02:37:16 step 10100 bce 0.3228 ctr 0.6038 top1 0.860 el 0.037 gn 2.18 scale 0.663 1398s 4851 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2628.310592341,"data":"02:37:27 step 10200 bce 0.3224 ctr 0.6160 top1 0.855 el 0.036 gn 2.21 scale 0.657 1409s 4714 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2639.223729699,"data":"02:37:38 step 10300 bce 0.3215 ctr 0.6417 top1 0.844 el 0.036 gn 2.15 scale 0.651 1420s 4691 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2649.862832708,"data":"02:37:49 step 10400 bce 0.3216 ctr 0.6069 top1 0.855 el 0.036 gn 2.18 scale 0.645 1430s 4813 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2660.429984984,"data":"02:37:59 step 10500 bce 0.3227 ctr 0.6269 top1 0.851 el 0.036 gn 2.17 scale 0.639 1441s 4845 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2671.327740363,"data":"02:38:10 step 10600 bce 0.3194 ctr 0.6075 top1 0.854 el 0.035 gn 2.17 scale 0.633 1452s 4698 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2682.087815323,"data":"02:38:21 step 10700 bce 0.3214 ctr 0.5927 top1 0.859 el 0.036 gn 2.20 scale 0.626 1463s 4758 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2692.960749275,"data":"02:38:32 step 10800 bce 0.3197 ctr 0.6035 top1 0.853 el 0.036 gn 2.14 scale 0.620 1474s 4709 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2703.879876222,"data":"02:38:43 step 10900 bce 0.3222 ctr 0.5965 top1 0.859 el 0.036 gn 2.19 scale 0.614 1484s 4689 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2714.861144055,"data":"02:38:54 step 11000 bce 0.3194 ctr 0.5846 top1 0.862 el 0.036 gn 2.19 scale 0.608 1495s 4662 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2725.855833287,"data":"02:39:05 step 11100 bce 0.3205 ctr 0.5981 top1 0.858 el 0.035 gn 2.16 scale 0.601 1506s 4657 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2736.651188305,"data":"02:39:15 step 11200 bce 0.3198 ctr 0.5774 top1 0.862 el 0.036 gn 2.14 scale 0.595 1517s 4743 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2747.297118803,"data":"02:39:26 step 11300 bce 0.3179 ctr 0.6088 top1 0.855 el 0.035 gn 2.18 scale 0.589 1528s 4809 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2758.388919888,"data":"02:39:37 step 11400 bce 0.3171 ctr 0.5993 top1 0.858 el 0.036 gn 2.14 scale 0.582 1539s 4616 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2769.393203422,"data":"02:39:48 step 11500 bce 0.3188 ctr 0.5786 top1 0.864 el 0.036 gn 2.19 scale 0.576 1550s 4652 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2780.575558164,"data":"02:39:59 step 11600 bce 0.3187 ctr 0.5730 top1 0.866 el 0.035 gn 2.21 scale 0.570 1561s 4579 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2791.530508693,"data":"02:40:10 step 11700 bce 0.3176 ctr 0.5629 top1 0.870 el 0.035 gn 2.15 scale 0.563 1572s 4673 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2802.143008499,"data":"02:40:21 step 11800 bce 0.3159 ctr 0.5645 top1 0.863 el 0.035 gn 2.13 scale 0.557 1583s 4825 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2812.658510702,"data":"02:40:31 step 11900 bce 0.3166 ctr 0.5820 top1 0.865 el 0.035 gn 2.14 scale 0.551 1593s 4869 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2823.439771415,"data":"02:40:42 step 12000 bce 0.3153 ctr 0.5679 top1 0.870 el 0.034 gn 2.11 scale 0.544 1604s 4749 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2826.778801645,"data":"02:40:46 [dfp] saved /kaggle/working/dfp_out/dfp_v2_r2c_s12000.pt (step 12000)\n"}
+,{"stream_name":"stdout","time":2837.113081302,"data":"02:40:56 step 12100 bce 0.3160 ctr 0.5828 top1 0.864 el 0.035 gn 2.17 scale 0.538 1618s 3745 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2847.869857247,"data":"02:41:07 step 12200 bce 0.3137 ctr 0.5596 top1 0.869 el 0.034 gn 2.18 scale 0.531 1628s 4760 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2858.77319403,"data":"02:41:18 step 12300 bce 0.3139 ctr 0.5548 top1 0.868 el 0.034 gn 2.11 scale 0.525 1639s 4695 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2869.741448418,"data":"02:41:28 step 12400 bce 0.3131 ctr 0.5671 top1 0.864 el 0.034 gn 2.15 scale 0.519 1650s 4668 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2880.178360548,"data":"02:41:39 step 12500 bce 0.3136 ctr 0.5363 top1 0.872 el 0.034 gn 2.15 scale 0.512 1661s 4905 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2891.169063694,"data":"02:41:50 step 12600 bce 0.3136 ctr 0.5509 top1 0.868 el 0.034 gn 2.16 scale 0.506 1672s 4659 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2902.066872288,"data":"02:42:01 step 12700 bce 0.3128 ctr 0.5542 top1 0.865 el 0.035 gn 2.09 scale 0.500 1683s 4698 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2913.155577316,"data":"02:42:12 step 12800 bce 0.3132 ctr 0.5487 top1 0.868 el 0.033 gn 2.13 scale 0.493 1694s 4617 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2923.949418788,"data":"02:42:23 step 12900 bce 0.3099 ctr 0.5569 top1 0.868 el 0.033 gn 2.10 scale 0.487 1704s 4743 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2934.395667497,"data":"02:42:33 step 13000 bce 0.3116 ctr 0.5525 top1 0.865 el 0.034 gn 2.12 scale 0.480 1715s 4901 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2945.502671834,"data":"02:42:44 step 13100 bce 0.3099 ctr 0.5345 top1 0.871 el 0.033 gn 2.09 scale 0.474 1726s 4609 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2956.275969817,"data":"02:42:55 step 13200 bce 0.3131 ctr 0.5208 top1 0.880 el 0.034 gn 2.11 scale 0.468 1737s 4753 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2967.140087383,"data":"02:43:06 step 13300 bce 0.3086 ctr 0.5357 top1 0.876 el 0.034 gn 2.11 scale 0.461 1748s 4713 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2978.040021627,"data":"02:43:17 step 13400 bce 0.3127 ctr 0.5499 top1 0.868 el 0.034 gn 2.12 scale 0.455 1759s 4697 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2988.747925825,"data":"02:43:27 step 13500 bce 0.3100 ctr 0.5539 top1 0.869 el 0.033 gn 2.17 scale 0.449 1769s 4782 spec/s (global)\n"}
+,{"stream_name":"stdout","time":2999.191382744,"data":"02:43:38 step 13600 bce 0.3110 ctr 0.5381 top1 0.870 el 0.034 gn 2.07 scale 0.443 1780s 4902 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3009.66104069,"data":"02:43:48 step 13700 bce 0.3094 ctr 0.5246 top1 0.872 el 0.034 gn 2.10 scale 0.436 1790s 4890 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3020.240652839,"data":"02:43:59 step 13800 bce 0.3073 ctr 0.5313 top1 0.874 el 0.033 gn 2.16 scale 0.430 1801s 4840 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3031.128098494,"data":"02:44:10 step 13900 bce 0.3083 ctr 0.4969 top1 0.880 el 0.032 gn 2.09 scale 0.424 1812s 4703 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3042.12668881,"data":"02:44:21 step 14000 bce 0.3070 ctr 0.5223 top1 0.877 el 0.032 gn 2.11 scale 0.418 1823s 4655 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3053.145150525,"data":"02:44:32 step 14100 bce 0.3069 ctr 0.5286 top1 0.877 el 0.032 gn 2.10 scale 0.411 1834s 4647 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3064.010888081,"data":"02:44:43 step 14200 bce 0.3069 ctr 0.4967 top1 0.887 el 0.033 gn 2.07 scale 0.405 1845s 4712 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3074.794712863,"data":"02:44:54 step 14300 bce 0.3069 ctr 0.5030 top1 0.885 el 0.033 gn 2.10 scale 0.399 1855s 4748 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3085.364130423,"data":"02:45:04 step 14400 bce 0.3059 ctr 0.4737 top1 0.884 el 0.033 gn 2.13 scale 0.393 1866s 4844 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3095.872656447,"data":"02:45:15 step 14500 bce 0.3067 ctr 0.5051 top1 0.878 el 0.033 gn 2.13 scale 0.387 1876s 4872 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3106.431541328,"data":"02:45:25 step 14600 bce 0.3089 ctr 0.4993 top1 0.879 el 0.032 gn 2.05 scale 0.381 1887s 4849 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3116.767945625,"data":"02:45:36 step 14700 bce 0.3048 ctr 0.4859 top1 0.887 el 0.033 gn 2.11 scale 0.375 1897s 4953 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3127.122870042,"data":"02:45:46 step 14800 bce 0.3060 ctr 0.4949 top1 0.882 el 0.033 gn 2.08 scale 0.369 1908s 4945 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3137.428797652,"data":"02:45:56 step 14900 bce 0.3043 ctr 0.4956 top1 0.881 el 0.033 gn 2.11 scale 0.363 1918s 4968 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3147.757127651,"data":"02:46:07 step 15000 bce 0.3078 ctr 0.5117 top1 0.877 el 0.033 gn 2.12 scale 0.357 1928s 4956 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3158.277692984,"data":"02:46:17 step 15100 bce 0.3058 ctr 0.5033 top1 0.881 el 0.033 gn 2.06 scale 0.351 1939s 4867 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3168.553883516,"data":"02:46:27 step 15200 bce 0.3026 ctr 0.4972 top1 0.880 el 0.031 gn 2.06 scale 0.345 1949s 4982 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3179.034266923,"data":"02:46:38 step 15300 bce 0.3008 ctr 0.4949 top1 0.883 el 0.032 gn 2.07 scale 0.339 1960s 4886 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3189.434054206,"data":"02:46:48 step 15400 bce 0.3042 ctr 0.4717 top1 0.888 el 0.031 gn 2.05 scale 0.333 1970s 4923 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3199.801575591,"data":"02:46:59 step 15500 bce 0.3056 ctr 0.4842 top1 0.885 el 0.031 gn 2.05 scale 0.327 1980s 4939 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3210.295843407,"data":"02:47:09 step 15600 bce 0.3045 ctr 0.4947 top1 0.887 el 0.032 gn 2.07 scale 0.321 1991s 4879 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3220.713190248,"data":"02:47:19 step 15700 bce 0.3024 ctr 0.4780 top1 0.888 el 0.031 gn 2.13 scale 0.316 2001s 4915 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3231.439187465,"data":"02:47:30 step 15800 bce 0.3003 ctr 0.4878 top1 0.885 el 0.032 gn 2.12 scale 0.310 2012s 4774 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3242.029210544,"data":"02:47:41 step 15900 bce 0.3045 ctr 0.4928 top1 0.885 el 0.032 gn 2.10 scale 0.304 2023s 4835 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3252.756074141,"data":"02:47:51 step 16000 bce 0.3033 ctr 0.4835 top1 0.889 el 0.034 gn 2.07 scale 0.299 2033s 4773 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3263.437311071,"data":"02:48:02 step 16100 bce 0.2991 ctr 0.4667 top1 0.888 el 0.030 gn 2.08 scale 0.293 2044s 4793 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3274.041559098,"data":"02:48:13 step 16200 bce 0.3050 ctr 0.4868 top1 0.884 el 0.031 gn 2.05 scale 0.288 2055s 4828 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3284.835123824,"data":"02:48:24 step 16300 bce 0.2988 ctr 0.4558 top1 0.890 el 0.030 gn 2.08 scale 0.282 2065s 4744 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3295.528099882,"data":"02:48:34 step 16400 bce 0.3016 ctr 0.4802 top1 0.883 el 0.031 gn 2.06 scale 0.277 2076s 4788 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3306.354876505,"data":"02:48:45 step 16500 bce 0.2983 ctr 0.4755 top1 0.885 el 0.031 gn 2.26 scale 0.271 2087s 4729 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3316.907441841,"data":"02:48:56 step 16600 bce 0.2984 ctr 0.4594 top1 0.894 el 0.032 gn 2.06 scale 0.266 2097s 4852 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3327.441472818,"data":"02:49:06 step 16700 bce 0.2998 ctr 0.4702 top1 0.887 el 0.032 gn 2.11 scale 0.260 2108s 4861 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3337.918242383,"data":"02:49:17 step 16800 bce 0.2981 ctr 0.4622 top1 0.890 el 0.031 gn 2.06 scale 0.255 2118s 4887 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3348.604526512,"data":"02:49:27 step 16900 bce 0.2990 ctr 0.4632 top1 0.894 el 0.031 gn 2.02 scale 0.250 2129s 4791 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3359.13272805,"data":"02:49:38 step 17000 bce 0.2988 ctr 0.4632 top1 0.891 el 0.030 gn 1.99 scale 0.245 2140s 4863 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3370.342170937,"data":"02:49:49 step 17100 bce 0.2978 ctr 0.4669 top1 0.891 el 0.032 gn 2.05 scale 0.240 2151s 4567 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3381.368590876,"data":"02:50:00 step 17200 bce 0.2998 ctr 0.4723 top1 0.888 el 0.031 gn 2.05 scale 0.235 2162s 4644 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3392.18217456,"data":"02:50:11 step 17300 bce 0.2978 ctr 0.4553 top1 0.892 el 0.032 gn 2.05 scale 0.230 2173s 4735 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3403.167849634,"data":"02:50:22 step 17400 bce 0.2982 ctr 0.4426 top1 0.896 el 0.030 gn 2.03 scale 0.225 2184s 4661 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3413.902399427,"data":"02:50:33 step 17500 bce 0.2978 ctr 0.4593 top1 0.891 el 0.032 gn 2.00 scale 0.220 2194s 4770 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3424.700979333,"data":"02:50:43 step 17600 bce 0.2965 ctr 0.4370 top1 0.897 el 0.031 gn 2.07 scale 0.215 2205s 4741 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3435.375608144,"data":"02:50:54 step 17700 bce 0.2976 ctr 0.4692 top1 0.892 el 0.031 gn 2.00 scale 0.210 2216s 4798 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3446.373929066,"data":"02:51:05 step 17800 bce 0.2977 ctr 0.4452 top1 0.896 el 0.031 gn 2.08 scale 0.205 2227s 4654 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3457.141193716,"data":"02:51:16 step 17900 bce 0.2973 ctr 0.4425 top1 0.895 el 0.032 gn 2.04 scale 0.201 2238s 4755 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3467.863407861,"data":"02:51:27 step 18000 bce 0.2955 ctr 0.4435 top1 0.899 el 0.031 gn 2.09 scale 0.196 2248s 4775 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3470.882012479,"data":"02:51:30 [dfp] saved /kaggle/working/dfp_out/dfp_v2_r2c_s18000.pt (step 18000)\n"}
+,{"stream_name":"stdout","time":3481.662917598,"data":"02:51:40 step 18100 bce 0.2960 ctr 0.4615 top1 0.891 el 0.030 gn 2.11 scale 0.191 2262s 3710 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3492.48946735,"data":"02:51:51 step 18200 bce 0.2958 ctr 0.4476 top1 0.894 el 0.030 gn 2.09 scale 0.187 2273s 4729 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3502.879187186,"data":"02:52:02 step 18300 bce 0.2969 ctr 0.4670 top1 0.888 el 0.031 gn 2.06 scale 0.182 2283s 4928 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3513.345116571,"data":"02:52:12 step 18400 bce 0.2955 ctr 0.4641 top1 0.890 el 0.031 gn 2.04 scale 0.178 2294s 4892 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3523.776899031,"data":"02:52:23 step 18500 bce 0.2946 ctr 0.4438 top1 0.899 el 0.030 gn 2.03 scale 0.174 2304s 4908 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3534.472663531,"data":"02:52:33 step 18600 bce 0.2932 ctr 0.4389 top1 0.896 el 0.030 gn 2.05 scale 0.169 2315s 4788 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3545.055220678,"data":"02:52:44 step 18700 bce 0.2941 ctr 0.4473 top1 0.898 el 0.030 gn 2.12 scale 0.165 2326s 4838 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3555.681387103,"data":"02:52:54 step 18800 bce 0.2922 ctr 0.4469 top1 0.891 el 0.030 gn 2.06 scale 0.161 2336s 4817 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3566.535056388,"data":"02:53:05 step 18900 bce 0.2918 ctr 0.4560 top1 0.892 el 0.031 gn 2.00 scale 0.157 2347s 4717 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3577.136776295,"data":"02:53:16 step 19000 bce 0.2960 ctr 0.4426 top1 0.899 el 0.031 gn 2.10 scale 0.153 2358s 4829 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3587.738676951,"data":"02:53:26 step 19100 bce 0.2947 ctr 0.4434 top1 0.895 el 0.030 gn 2.04 scale 0.149 2368s 4830 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3598.43428952,"data":"02:53:37 step 19200 bce 0.2933 ctr 0.4344 top1 0.900 el 0.030 gn 2.05 scale 0.145 2379s 4786 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3608.913760606,"data":"02:53:48 step 19300 bce 0.2946 ctr 0.4534 top1 0.890 el 0.030 gn 2.06 scale 0.142 2389s 4885 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3619.640759802,"data":"02:53:58 step 19400 bce 0.2943 ctr 0.4107 top1 0.901 el 0.030 gn 2.07 scale 0.138 2400s 4773 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3630.659241204,"data":"02:54:09 step 19500 bce 0.2954 ctr 0.4096 top1 0.903 el 0.031 gn 2.01 scale 0.134 2411s 4646 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3641.666993127,"data":"02:54:20 step 19600 bce 0.2931 ctr 0.4433 top1 0.893 el 0.030 gn 2.03 scale 0.131 2422s 4651 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3652.445111769,"data":"02:54:31 step 19700 bce 0.2924 ctr 0.4368 top1 0.897 el 0.031 gn 2.08 scale 0.127 2433s 4750 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3663.043316036,"data":"02:54:42 step 19800 bce 0.2939 ctr 0.4335 top1 0.904 el 0.030 gn 2.02 scale 0.124 2444s 4831 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3673.91347552,"data":"02:54:53 step 19900 bce 0.2931 ctr 0.4386 top1 0.897 el 0.029 gn 2.08 scale 0.120 2454s 4710 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3684.904266605,"data":"02:55:04 step 20000 bce 0.2921 ctr 0.4288 top1 0.902 el 0.029 gn 2.01 scale 0.117 2465s 4658 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3695.960450134,"data":"02:55:15 step 20100 bce 0.2898 ctr 0.4330 top1 0.901 el 0.030 gn 2.09 scale 0.114 2477s 4631 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3706.762924074,"data":"02:55:26 step 20200 bce 0.2938 ctr 0.4254 top1 0.899 el 0.030 gn 2.00 scale 0.111 2487s 4740 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3717.720558001,"data":"02:55:36 step 20300 bce 0.2912 ctr 0.4326 top1 0.898 el 0.029 gn 1.98 scale 0.107 2498s 4673 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3728.591314186,"data":"02:55:47 step 20400 bce 0.2904 ctr 0.4383 top1 0.892 el 0.030 gn 2.06 scale 0.104 2509s 4710 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3739.517321935,"data":"02:55:58 step 20500 bce 0.2913 ctr 0.4423 top1 0.899 el 0.030 gn 2.01 scale 0.102 2520s 4686 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3750.467742514,"data":"02:56:09 step 20600 bce 0.2894 ctr 0.4206 top1 0.902 el 0.029 gn 2.01 scale 0.099 2531s 4676 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3760.775126694,"data":"02:56:20 step 20700 bce 0.2919 ctr 0.4216 top1 0.901 el 0.030 gn 2.04 scale 0.096 2541s 4967 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3771.448510384,"data":"02:56:30 step 20800 bce 0.2894 ctr 0.4126 top1 0.905 el 0.029 gn 2.02 scale 0.093 2552s 4797 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3781.611315796,"data":"02:56:40 step 20900 bce 0.2887 ctr 0.4330 top1 0.900 el 0.029 gn 2.05 scale 0.091 2562s 5038 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3792.279897887,"data":"02:56:51 step 21000 bce 0.2917 ctr 0.4258 top1 0.902 el 0.030 gn 2.05 scale 0.088 2573s 4800 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3802.715584208,"data":"02:57:01 step 21100 bce 0.2912 ctr 0.4245 top1 0.899 el 0.029 gn 2.00 scale 0.086 2583s 4905 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3812.947163417,"data":"02:57:12 step 21200 bce 0.2903 ctr 0.4483 top1 0.896 el 0.030 gn 2.07 scale 0.083 2593s 5004 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3823.208668133,"data":"02:57:22 step 21300 bce 0.2905 ctr 0.4220 top1 0.902 el 0.029 gn 2.03 scale 0.081 2604s 4989 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3833.637457315,"data":"02:57:32 step 21400 bce 0.2904 ctr 0.4167 top1 0.900 el 0.029 gn 2.01 scale 0.079 2614s 4910 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3844.079185907,"data":"02:57:43 step 21500 bce 0.2887 ctr 0.4328 top1 0.900 el 0.028 gn 2.01 scale 0.077 2625s 4903 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3854.578515773,"data":"02:57:53 step 21600 bce 0.2899 ctr 0.4262 top1 0.902 el 0.031 gn 2.02 scale 0.074 2635s 4876 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3865.594468309,"data":"02:58:04 step 21700 bce 0.2892 ctr 0.4174 top1 0.901 el 0.029 gn 2.08 scale 0.072 2646s 4648 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3876.563541907,"data":"02:58:15 step 21800 bce 0.2914 ctr 0.4412 top1 0.898 el 0.030 gn 2.04 scale 0.071 2657s 4668 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3887.549830504,"data":"02:58:26 step 21900 bce 0.2910 ctr 0.4170 top1 0.907 el 0.029 gn 2.06 scale 0.069 2668s 4661 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3898.529858201,"data":"02:58:37 step 22000 bce 0.2883 ctr 0.4210 top1 0.902 el 0.029 gn 2.03 scale 0.067 2679s 4663 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3909.543232797,"data":"02:58:48 step 22100 bce 0.2902 ctr 0.4235 top1 0.904 el 0.028 gn 2.04 scale 0.065 2690s 4649 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3920.57208349,"data":"02:58:59 step 22200 bce 0.2892 ctr 0.4240 top1 0.902 el 0.028 gn 2.04 scale 0.064 2701s 4642 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3931.52365079,"data":"02:59:10 step 22300 bce 0.2878 ctr 0.4180 top1 0.899 el 0.029 gn 2.05 scale 0.062 2712s 4675 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3942.401013566,"data":"02:59:21 step 22400 bce 0.2898 ctr 0.4444 top1 0.894 el 0.030 gn 2.01 scale 0.061 2723s 4707 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3953.328589718,"data":"02:59:32 step 22500 bce 0.2892 ctr 0.4241 top1 0.901 el 0.029 gn 2.00 scale 0.060 2734s 4685 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3964.50136886,"data":"02:59:43 step 22600 bce 0.2897 ctr 0.4343 top1 0.898 el 0.029 gn 1.99 scale 0.058 2745s 4583 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3975.267206505,"data":"02:59:54 step 22700 bce 0.2886 ctr 0.4085 top1 0.904 el 0.028 gn 2.03 scale 0.057 2756s 4756 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3986.061933798,"data":"03:00:05 step 22800 bce 0.2890 ctr 0.4194 top1 0.902 el 0.028 gn 2.04 scale 0.056 2767s 4743 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3996.919750145,"data":"03:00:16 step 22900 bce 0.2877 ctr 0.4448 top1 0.891 el 0.028 gn 2.02 scale 0.055 2777s 4715 spec/s (global)\n"}
+,{"stream_name":"stdout","time":4007.648859023,"data":"03:00:26 step 23000 bce 0.2900 ctr 0.4124 top1 0.903 el 0.029 gn 2.04 scale 0.054 2788s 4772 spec/s (global)\n"}
+,{"stream_name":"stdout","time":4018.171130138,"data":"03:00:37 step 23100 bce 0.2891 ctr 0.4076 top1 0.907 el 0.029 gn 1.99 scale 0.053 2799s 4866 spec/s (global)\n"}
+,{"stream_name":"stdout","time":4028.97680108,"data":"03:00:48 step 23200 bce 0.2901 ctr 0.4273 top1 0.900 el 0.028 gn 2.02 scale 0.053 2810s 4738 spec/s (global)\n"}
+,{"stream_name":"stdout","time":4039.545856351,"data":"03:00:58 step 23300 bce 0.2895 ctr 0.4300 top1 0.900 el 0.029 gn 2.09 scale 0.052 2820s 4844 spec/s (global)\n"}
+,{"stream_name":"stdout","time":4050.175116467,"data":"03:01:09 step 23400 bce 0.2884 ctr 0.4129 top1 0.901 el 0.029 gn 2.06 scale 0.052 2831s 4817 spec/s (global)\n"}
+,{"stream_name":"stdout","time":4060.861591259,"data":"03:01:20 step 23500 bce 0.2894 ctr 0.3800 top1 0.910 el 0.029 gn 2.03 scale 0.051 2841s 4791 spec/s (global)\n"}
+,{"stream_name":"stdout","time":4071.835573867,"data":"03:01:31 step 23600 bce 0.2887 ctr 0.4157 top1 0.904 el 0.028 gn 2.04 scale 0.051 2852s 4666 spec/s (global)\n"}
+,{"stream_name":"stdout","time":4082.775784767,"data":"03:01:42 step 23700 bce 0.2882 ctr 0.4147 top1 0.902 el 0.029 gn 2.02 scale 0.050 2863s 4680 spec/s (global)\n"}
+,{"stream_name":"stdout","time":4093.793484762,"data":"03:01:53 step 23800 bce 0.2893 ctr 0.4269 top1 0.899 el 0.029 gn 2.02 scale 0.050 2874s 4647 spec/s (global)\n"}
+,{"stream_name":"stdout","time":4104.624904262,"data":"03:02:03 step 23900 bce 0.2896 ctr 0.4344 top1 0.900 el 0.030 gn 2.02 scale 0.050 2885s 4727 spec/s (global)\n"}
+,{"stream_name":"stdout","time":4115.586780921,"data":"03:02:14 step 24000 bce 0.2896 ctr 0.4035 top1 0.908 el 0.029 gn 2.02 scale 0.050 2896s 4671 spec/s (global)\n"}
+,{"stream_name":"stdout","time":4118.629529714,"data":"03:02:17 [dfp] saved /kaggle/working/dfp_out/dfp_v2_r2c.pt (step 24000)\n"}
+,{"stream_name":"stdout","time":4118.637503393,"data":"03:02:17 [dfp] ALL_DONE\n"}
+,{"stream_name":"stdout","time":4136.724485583,"data":"[ 4132.8s] === phase 0 exit 0\n"}
+,{"stream_name":"stdout","time":4140.0842014,"data":"[ 4136.2s] TPU free before phase 1 True\n"}
+,{"stream_name":"stdout","time":4140.08422686,"data":"[ 4136.2s] === phase 1: dfp_v2_r2c_ev\n"}
+,{"stream_name":"stdout","time":4140.122468317,"data":"03:02:39 [dfp] cfg {\"name\": \"dfp_v2_r2c_ev\", \"device\": \"xla\", \"steps\": 200, \"bs\": 64, \"n_peaks\": 100, \"lr_backbone\": 3e-05, \"lr_head\": 0.0003, \"wd_backbone\": 0.01, \"wd_head\": 0.05, \"warm\": 100, \"lr_end\": 0.05, \"K\": 63, \"lam\": 1.0, \"mu\": 0.1, \"merge_p\": 0.5, \"ema\": 0.999, \"seed\": 12, \"neg_arm\": \"control\", \"dropout\": 0.1, \"holdout\": \"np,nplib,syn,plusk,twin\", \"workers\": 1, \"prefetch\": 4, \"log_every\": 20, \"eval_every\": 0, \"eval_final\": true, \"eval_bs\": 256, \"save_every\": 0, \"max_minutes\": 0.0, \"out_dir\": \"/kaggle/working/dfp_out\", \"work\": \"/tmp/dfpwork\", \"tc\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-training-code\", \"ssl_ckpt\": \"/tmp/dfpwork/ssl_model.ckpt\", \"init_ckpt\": \"\", \"nprocs\": 1, \"eval_ema\": true, \"resume\": false, \"eval_limit\": 0, \"cond_instr\": false, \"eval_instr\": -1, \"eval_extra\": true, \"baselines\": {\"A\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/fpnet_0.pt\", \"B\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/fpnet_1.pt\"}, \"fourier\": \"exact\", \"eval_ckpt\": \"\", \"eval_ckpts\": [\"/kaggle/working/dfp_out/dfp_v2_r2c_s12000.pt\", \"/kaggle/working/dfp_out/dfp_v2_r2c_s18000.pt\", \"/kaggle/working/dfp_out/dfp_v2_r2c.pt\"], \"sc\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-spec-cache/cache\", \"pool\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool\"}\n"}
+,{"stream_name":"stdout","time":4142.552734079,"data":"/usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow \u0026\u0026 pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.\n"}
+,{"stream_name":"stdout","time":4142.552787719,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":4143.427471658,"data":"03:02:42 [dfp] unset inherited TPU_PROCESS_ADDRESSES=local\n"}
+,{"stream_name":"stdout","time":4146.950026162,"data":"/tmp/dfpwork/dfp_train.py:339: DeprecationWarning: Use torch_xla.device instead\n"}
+,{"stream_name":"stdout","time":4146.950059622,"data":"  dev = xm.xla_device(); rank = xr.global_ordinal(); world = xr.world_size()\n"}
+,{"stream_name":"stdout","time":4153.664764466,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":4159.486333193,"data":"03:02:58 [eval] 26476 queries ({'np': 1564, 'nplib': 12491, 'npo': 1462, 'plusk': 3281, 'syn': 7678}), 5347 windows\n"}
+,{"stream_name":"stdout","time":4159.516464711,"data":"/tmp/dfpwork/dfp_train.py:219: DeprecationWarning: Use torch_xla.sync instead\n"}
+,{"stream_name":"stdout","time":4159.516484891,"data":"  mark_step()\n"}
+,{"stream_name":"stdout","time":4174.774875251,"data":"03:03:14 [eval] logits (26476, 10226) 15s\n"}
+,{"stream_name":"stdout","time":4274.07493714,"data":"[Evaluator] dfp_v2_r2c_ev@12000 done 99s  np_merged=0.6842 np_molecule=0.7031 np_single=0.6462 nplib_merged=0.7524 nplib_molecule=0.7763 nplib_single=0.7175 npo_merged=0.5984 npo_molecule=0.6506 npo_single=0.5897 plusk_merged=0.8400 plusk_molecule=0.8847 plusk_single=0.7953 syn_merged=0.8602 syn_molecule=0.8867 syn_single=0.7652\n"}
+,{"stream_name":"stdout","time":4274.188904721,"data":"03:04:53 EVAL 12000 {\"score\": 0.6914, \"path\": \"/kaggle/working/dfp_out/dfp_v2_r2c_s12000.pt\", \"np_merged\": 0.6842, \"np_molecule\": 0.7031, \"np_single\": 0.6462, \"nplib_merged\": 0.7524, \"nplib_molecule\": 0.7763, \"nplib_single\": 0.7175, \"npo_merged\": 0.5984, \"npo_molecule\": 0.6506, \"npo_single\": 0.5897, \"plusk_merged\": 0.84, \"plusk_molecule\": 0.8847, \"plusk_single\": 0.7953, \"syn_merged\": 0.8602, \"syn_molecule\": 0.8867, \"syn_single\": 0.7652}\n"}
+,{"stream_name":"stdout","time":4279.424815836,"data":"03:04:58 [eval] 26476 queries ({'np': 1564, 'nplib': 12491, 'npo': 1462, 'plusk': 3281, 'syn': 7678}), 5347 windows\n"}
+,{"stream_name":"stdout","time":4279.442417804,"data":"/tmp/dfpwork/dfp_train.py:219: DeprecationWarning: Use torch_xla.sync instead\n"}
+,{"stream_name":"stdout","time":4279.442441184,"data":"  mark_step()\n"}
+,{"stream_name":"stdout","time":4287.98707821,"data":"03:05:07 [eval] logits (26476, 10226) 9s\n"}
+,{"stream_name":"stdout","time":4387.176149167,"data":"[Evaluator] dfp_v2_r2c_ev@18000 done 99s  np_merged=0.6914 np_molecule=0.7027 np_single=0.6466 nplib_merged=0.7532 nplib_molecule=0.7792 nplib_single=0.7230 npo_merged=0.5989 npo_molecule=0.6659 npo_single=0.5937 plusk_merged=0.8472 plusk_molecule=0.8866 plusk_single=0.8024 syn_merged=0.8658 syn_molecule=0.8899 syn_single=0.7714\n"}
+,{"stream_name":"stdout","time":4387.29259733,"data":"03:06:46 EVAL 18000 {\"score\": 0.6936, \"path\": \"/kaggle/working/dfp_out/dfp_v2_r2c_s18000.pt\", \"np_merged\": 0.6914, \"np_molecule\": 0.7027, \"np_single\": 0.6466, \"nplib_merged\": 0.7532, \"nplib_molecule\": 0.7792, \"nplib_single\": 0.723, \"npo_merged\": 0.5989, \"npo_molecule\": 0.6659, \"npo_single\": 0.5937, \"plusk_merged\": 0.8472, \"plusk_molecule\": 0.8866, \"plusk_single\": 0.8024, \"syn_merged\": 0.8658, \"syn_molecule\": 0.8899, \"syn_single\": 0.7714}\n"}
+,{"stream_name":"stdout","time":4392.290360122,"data":"03:06:51 [eval] 26476 queries ({'np': 1564, 'nplib': 12491, 'npo': 1462, 'plusk': 3281, 'syn': 7678}), 5347 windows\n"}
+,{"stream_name":"stdout","time":4392.30803967,"data":"/tmp/dfpwork/dfp_train.py:219: DeprecationWarning: Use torch_xla.sync instead\n"}
+,{"stream_name":"stdout","time":4392.30805742,"data":"  mark_step()\n"}
+,{"stream_name":"stdout","time":4400.832965513,"data":"03:07:00 [eval] logits (26476, 10226) 9s\n"}
+,{"stream_name":"stdout","time":4500.477699908,"data":"[Evaluator] dfp_v2_r2c_ev@24000 done 100s  np_merged=0.6882 np_molecule=0.7048 np_single=0.6454 nplib_merged=0.7527 nplib_molecule=0.7787 nplib_single=0.7248 npo_merged=0.5984 npo_molecule=0.6607 npo_single=0.5919 plusk_merged=0.8430 plusk_molecule=0.8812 plusk_single=0.8073 syn_merged=0.8647 syn_molecule=0.8885 syn_single=0.7724\n"}
+,{"stream_name":"stdout","time":4500.583771583,"data":"03:08:39 EVAL 24000 {\"score\": 0.6921, \"path\": \"/kaggle/working/dfp_out/dfp_v2_r2c.pt\", \"np_merged\": 0.6882, \"np_molecule\": 0.7048, \"np_single\": 0.6454, \"nplib_merged\": 0.7527, \"nplib_molecule\": 0.7787, \"nplib_single\": 0.7248, \"npo_merged\": 0.5984, \"npo_molecule\": 0.6607, \"npo_single\": 0.5919, \"plusk_merged\": 0.843, \"plusk_molecule\": 0.8812, \"plusk_single\": 0.8073, \"syn_merged\": 0.8647, \"syn_molecule\": 0.8885, \"syn_single\": 0.7724}\n"}
+,{"stream_name":"stdout","time":4500.608164389,"data":"03:08:39 [dfp] best step 18000 -\u003e /kaggle/working/dfp_out/dfp_v2_r2c_s18000.pt\n"}
+,{"stream_name":"stdout","time":4504.753343208,"data":"03:08:43 [eval] 26476 queries ({'np': 1564, 'nplib': 12491, 'npo': 1462, 'plusk': 3281, 'syn': 7678}), 5347 windows\n"}
+,{"stream_name":"stdout","time":4504.770974855,"data":"/tmp/dfpwork/dfp_train.py:219: DeprecationWarning: Use torch_xla.sync instead\n"}
+,{"stream_name":"stdout","time":4504.770991106,"data":"  mark_step()\n"}
+,{"stream_name":"stdout","time":4513.321011145,"data":"03:08:52 [eval] logits (26476, 10226) 9s\n"}
+,{"stream_name":"stdout","time":4613.894389314,"data":"[Evaluator] dfp_v2_r2c_ev@best done 101s  np_merged=0.6914 np_molecule=0.7027 np_single=0.6466 nplib_merged=0.7532 nplib_molecule=0.7792 nplib_single=0.7230 npo_merged=0.5989 npo_molecule=0.6659 npo_single=0.5937 plusk_merged=0.8472 plusk_molecule=0.8866 plusk_single=0.8024 syn_merged=0.8658 syn_molecule=0.8899 syn_single=0.7714\n"}
+,{"stream_name":"stdout","time":5002.56277866,"data":"03:17:01 [eval] A logits 389s\n"}
+,{"stream_name":"stdout","time":5392.07523968,"data":"03:23:31 [eval] B logits 390s\n"}
+,{"stream_name":"stdout","time":5488.700257243,"data":"[Evaluator] A done 97s  np_merged=0.6142 np_molecule=0.6479 np_single=0.5785 nplib_merged=0.7152 nplib_molecule=0.7382 nplib_single=0.6905 npo_merged=0.5399 npo_molecule=0.5859 npo_single=0.5253 plusk_merged=0.8264 plusk_molecule=0.8685 plusk_single=0.7742 syn_merged=0.8410 syn_molecule=0.8675 syn_single=0.7399\n"}
+,{"stream_name":"stdout","time":5586.233834983,"data":"[Evaluator] B done 97s  np_merged=0.6233 np_molecule=0.6576 np_single=0.5749 nplib_merged=0.7109 nplib_molecule=0.7360 nplib_single=0.6919 npo_merged=0.5347 npo_molecule=0.5864 npo_single=0.5160 plusk_merged=0.8265 plusk_molecule=0.8717 plusk_single=0.7801 syn_merged=0.8375 syn_molecule=0.8677 syn_single=0.7395\n"}
+,{"stream_name":"stdout","time":5684.377937199,"data":"[Evaluator] A+B done 98s  np_merged=0.6296 np_molecule=0.6712 np_single=0.5842 nplib_merged=0.7203 nplib_molecule=0.7428 nplib_single=0.6978 npo_merged=0.5313 npo_molecule=0.5900 npo_single=0.5276 plusk_merged=0.8377 plusk_molecule=0.8740 plusk_single=0.7869 syn_merged=0.8455 syn_molecule=0.8715 syn_single=0.7461\n"}
+,{"stream_name":"stdout","time":5783.555317291,"data":"[Evaluator] A+B+ours done 99s  np_merged=0.6704 np_molecule=0.6923 np_single=0.6263 nplib_merged=0.7457 nplib_molecule=0.7704 nplib_single=0.7233 npo_merged=0.5770 npo_molecule=0.6247 npo_single=0.5690 plusk_merged=0.8500 plusk_molecule=0.8884 plusk_single=0.8092 syn_merged=0.8606 syn_molecule=0.8826 syn_single=0.7677\n"}
+,{"stream_name":"stdout","time":5879.875460891,"data":"[Evaluator] A+ours done 96s  np_merged=0.6720 np_molecule=0.6914 np_single=0.6346 nplib_merged=0.7511 nplib_molecule=0.7747 nplib_single=0.7244 npo_merged=0.5897 npo_molecule=0.6388 npo_single=0.5834 plusk_merged=0.8490 plusk_molecule=0.8837 plusk_single=0.8155 syn_merged=0.8649 syn_molecule=0.8858 syn_single=0.7709\n"}
+,{"stream_name":"stdout","time":5977.113159908,"data":"[Evaluator] B+ours done 97s  np_merged=0.6859 np_molecule=0.7041 np_single=0.6357 nplib_merged=0.7502 nplib_molecule=0.7756 nplib_single=0.7277 npo_merged=0.5963 npo_molecule=0.6377 npo_single=0.5869 plusk_merged=0.8514 plusk_molecule=0.8857 plusk_single=0.8124 syn_merged=0.8613 syn_molecule=0.8831 syn_single=0.7723\n"}
+,{"stream_name":"stdout","time":5977.495234744,"data":"03:33:16 EVAL baselines {\"ours\": {\"np_merged\": 0.6914, \"np_molecule\": 0.7027, \"np_single\": 0.6466, \"nplib_merged\": 0.7532, \"nplib_molecule\": 0.7792, \"nplib_single\": 0.723, \"npo_merged\": 0.5989, \"npo_molecule\": 0.6659, \"npo_single\": 0.5937, \"plusk_merged\": 0.8472, \"plusk_molecule\": 0.8866, \"plusk_single\": 0.8024, \"syn_merged\": 0.8658, \"syn_molecule\": 0.8899, \"syn_single\": 0.7714}, \"A\": {\"np_merged\": 0.6142, \"np_molecule\": 0.6479, \"np_single\": 0.5785, \"nplib_merged\": 0.7152, \"nplib_molecule\": 0.7382, \"nplib_single\": 0.6905, \"npo_merged\": 0.5399, \"npo_molecule\": 0.5859, \"npo_single\": 0.5253, \"plusk_merged\": 0.8264, \"plusk_molecule\": 0.8685, \"plusk_single\": 0.7742, \"syn_merged\": 0.841, \"syn_molecule\": 0.8675, \"syn_single\": 0.7399}, \"B\": {\"np_merged\": 0.6233, \"np_molecule\": 0.6576, \"np_single\": 0.5749, \"nplib_merged\": 0.7109, \"nplib_molecule\": 0.736, \"nplib_single\": 0.6919, \"npo_merged\": 0.5347, \"npo_molecule\": 0.5864, \"npo_single\": 0.516, \"plusk_merged\": 0.8265, \"plusk_molecule\": 0.8717, \"plusk_single\": 0.7801, \"syn_merged\": 0.8375, \"syn_molecule\": 0.8677, \"syn_single\": 0.7395}, \"A+B\": {\"np_merged\": 0.6296, \"np_molecule\": 0.6712, \"np_single\": 0.5842, \"nplib_merged\": 0.7203, \"nplib_molecule\": 0.7428, \"nplib_single\": 0.6978, \"npo_merged\": 0.5313, \"npo_molecule\": 0.59, \"npo_single\": 0.5276, \"plusk_merged\": 0.8377, \"plusk_molecule\": 0.874, \"plusk_single\": 0.7869, \"syn_merged\": 0.8455, \"syn_molecule\": 0.8715, \"syn_single\": 0.7461}, \"A+B+ours\": {\"np_merged\": 0.6704, \"np_molecule\": 0.6923, \"np_single\": 0.6263, \"nplib_merged\": 0.7457, \"nplib_molecule\": 0.7704, \"nplib_single\": 0.7233, \"npo_merged\": 0.577, \"npo_molecule\": 0.6247, \"npo_single\": 0.569, \"plusk_merged\": 0.85, \"plusk_molecule\": 0.8884, \"plusk_single\": 0.8092, \"syn_merged\": 0.8606, \"syn_molecule\": 0.8826, \"syn_single\": 0.7677}, \"A+ours\": {\"np_merged\": 0.672, \"np_molecule\": 0.6914, \"np_single\": 0.6346, \"nplib_merged\": 0.7511, \"nplib_molecule\": 0.7747, \"nplib_single\": 0.7244, \"npo_merged\": 0.5897, \"npo_molecule\": 0.6388, \"npo_single\": 0.5834, \"plusk_merged\": 0.849, \"plusk_molecule\": 0.8837, \"plusk_single\": 0.8155, \"syn_merged\": 0.8649, \"syn_molecule\": 0.8858, \"syn_single\": 0.7709}, \"B+ours\": {\"np_merged\": 0.6859, \"np_molecule\": 0.7041, \"np_single\": 0.6357, \"nplib_merged\": 0.7502, \"nplib_molecule\": 0.7756, \"nplib_single\": 0.7277, \"npo_merged\": 0.5963, \"npo_molecule\": 0.6377, \"npo_single\": 0.5869, \"plusk_merged\": 0.8514, \"plusk_molecule\": 0.8857, \"plusk_single\": 0.8124, \"syn_merged\": 0.8613, \"syn_molecule\": 0.8831, \"syn_single\": 0.7723}}\n"}
+,{"stream_name":"stdout","time":5977.495309734,"data":"03:33:16 [dfp] ALL_DONE\n"}
+,{"stream_name":"stdout","time":5980.731005602,"data":"[ 5976.8s] === phase 1 exit 0\n"}
+,{"stream_name":"stdout","time":5980.731037862,"data":"[ 5976.8s] launcher done\n"}
+,{"stream_name":"stderr","time":5984.75780821,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5985.75952972,"data":"[NbConvertApp] Writing 410257 bytes to __results__.html\n"}
+]

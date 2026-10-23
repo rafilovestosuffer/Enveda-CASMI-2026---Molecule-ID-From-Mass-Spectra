@@ -1,0 +1,41 @@
+[{"stream_name":"stderr","time":12.36663929,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.366824724,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.36683781,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.366843345,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.390894545,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.390947022,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.390952275,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.390955826999999,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":44.656950101,"data":"v17 popularity prior 0.25 200 /kaggle/input/datasets/dmitriigluzdov/casmi26-pubchem-popularity-prior\n"}
+,{"stream_name":"stdout","time":44.65698502,"data":"rdkit wheel: ['/kaggle/input/datasets/metric/rdkit-2026-3-3-wheel/rdkit-2026.3.3-cp313-cp313-manylinux_2_28_x86_64.whl']\n"}
+,{"stream_name":"stdout","time":51.479929273,"data":" \n"}
+,{"stream_name":"stdout","time":51.47997427,"data":"rdkit 2026.03.3\n"}
+,{"stream_name":"stdout","time":179.342770565,"data":"V4CODE /kaggle/input/datasets/ahmedberatozer/casmi26-v4b-models/code \n"}
+,{"stream_name":"stdout","time":179.342819633,"data":"V4MOD /kaggle/input/datasets/ahmedberatozer/casmi26-v4b-models \n"}
+,{"stream_name":"stdout","time":179.342827572,"data":"V3CODE /kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/code \n"}
+,{"stream_name":"stdout","time":179.342831885,"data":"POOL /kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool \n"}
+,{"stream_name":"stdout","time":179.34283578,"data":"PC /kaggle/input/datasets/ahmedberatozer/casmi26-pubchem-tier \n"}
+,{"stream_name":"stdout","time":179.342839825,"data":"COMP /kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra\n"}
+,{"stream_name":"stdout","time":179.342843709,"data":"64 files match MANIFEST.json; families ['derivation', 'frag2', 'analog_struct', 'model_views', 'fragnet'] 164s\n"}
+,{"stream_name":"stdout","time":192.674292868,"data":"Simulator RDKit wheel: /kaggle/input/datasets/eveliaveldrine/rdkit-wheels/rdkit-2025.3.6-cp313-cp313-manylinux_2_28_x86_64.whl\n"}
+,{"stream_name":"stdout","time":194.899318462,"data":"RERUN False | sig 654e030e4173780e945252b4a5adf70b | COMP /kaggle/working/smoke_comp | ICE_BUDGET 300\n"}
+,{"stream_name":"stdout","time":195.101691162,"data":"v17 patch appended to probe_core2: True\n"}
+,{"stream_name":"stdout","time":450.296890286,"data":"child-054 DreamsFP-v2: /kaggle/input/notebooks/rafiurrahman01/enveda-exp002-dfp-v2-r2b/dfp_out/dfp_v2_r2b_s18000.pt DreamsFP\n"}
+,{"stream_name":"stdout","time":450.297026959,"data":"child-054: zE for 12 of 12 molecules\n"}
+,{"stream_name":"stdout","time":450.297036441,"data":"logits for 12 molecules 99s\n"}
+,{"stream_name":"stdout","time":450.297042627,"data":"  pubchem 12/12 247s\n"}
+,{"stream_name":"stdout","time":450.297048525,"data":"child-054: PubChem head changed for 3 of 12 molecules\n"}
+,{"stream_name":"stdout","time":450.297054392,"data":"pc_runner done 12 247s\n"}
+,{"stream_name":"stdout","time":450.297059905,"data":"\n"}
+,{"stream_name":"stdout","time":450.297065338,"data":"\n"}
+,{"stream_name":"stdout","time":450.297070648,"data":"pubchem lists 12 435s\n"}
+,{"stream_name":"stdout","time":450.348699653,"data":"LEAN_PROBE_APPLIED {\"cfg\": \"pcdeep-pop\", \"molecules\": 400, \"with_pubchem\": 12}\n"}
+,{"stream_name":"stderr","time":454.665056459,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":454.665110464,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":454.935015232,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":454.935048992,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":456.063952416,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":456.172643303,"data":"[NbConvertApp] Writing 39198 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":460.061059293,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":460.859601222,"data":"[NbConvertApp] Writing 375286 bytes to __results__.html\n"}
+]

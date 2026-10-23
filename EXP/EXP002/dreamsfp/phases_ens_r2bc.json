@@ -1,0 +1,17 @@
+[
+ {
+  "name": "dfp_v2_ens_r2bc",
+  "device": "cpu",
+  "workers": 1,
+  "eval_extra": true,
+  "fourier": "exact",
+  "eval_ens": [
+   "__FIND__dfp_v2_r2b_s18000.pt",
+   "__FIND__dfp_v2_r2c_s18000.pt"
+  ],
+  "baselines": {
+   "A": "__FIND__casmi26-v3-models/fpnet_0.pt",
+   "B": "__FIND__casmi26-v3-models/fpnet_1.pt"
+  }
+ }
+]

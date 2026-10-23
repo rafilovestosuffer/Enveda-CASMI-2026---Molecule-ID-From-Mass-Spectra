@@ -426,3 +426,96 @@ built kernels/enveda-exp002-dfp-pcwin-r2b enveda_exp002_dfp_pcwin_r2b.py 57373 b
 2026-10-21T20:08:40Z pcwin_r2b: pcwin-r2b pushed
 2026-10-21T20:28:50Z r2c (Rafi TPU, seed 14, 24k) + r2d (team TPU, seed 15, 24k) pushed; waiters -> reports/val/dfp-v2-r2{c,d}/
 2026-10-21T20:31:54Z ev-r2b-cpu (CPU float32 re-check of r2b s18000, D-2026-10-20-20) pushed; waiter -> reports/val/dfp-ev-r2b-cpu/
+2026-10-21T20:51:59Z pcdeep: pcdeep-fp pushed: Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-probe-lean-pcdeep-fp
+2026-10-21T20:54:14Z enveda-exp002-probe-lean-pcdeep-pop v1 smoke OK () vs c053-c027-pcl smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
+2026-10-21T20:54:14Z pcdeep: queued enveda-exp002-probe-lean-pcdeep-pop
+rhrhrhrhrh/enveda-exp002-c059-c053-c027-c3s
+rhrhrhrhrh/enveda-exp002-probe-lean-gensub-dswap
+rhrhrhrhrh/enveda-exp002-probe-lean-gensub-df12
+rhrhrhrhrh/enveda-exp002-c053-c028-pcl
+enveda-exp002-probe-pcdemote-c027-top1
+enveda-exp002-probe-lean-pcdeep-pop
+rhrhrhrhrh/enveda-exp002-probe-pcdis-c027-top1
+rhrhrhrhrh/enveda-exp002-probe-pcdisf-c027-top1
+2026-10-21T20:55:45Z v5lab: pushed s0
+2026-10-21T20:55:53Z v5lab: pushed s1
+2026-10-21T21:03:00Z chains_up: after_submit_1022 pid 1144
+2026-10-21T21:03:00Z chains_up: c059b pid 1146
+2026-10-21T21:03:00Z chains_up: wait_pcwin_r2b pid 1149
+2026-10-21T21:03:01Z chains_up: c060 pid 1153
+2026-10-21T21:03:01Z chains_up: c062 pid 1159
+2026-10-21T21:03:02Z chains_up: c063 pid 1168
+2026-10-21T21:03:02Z chains_up: c064 pid 1172
+2026-10-21T21:03:03Z chains_up: pcdeep_fp pid 1177
+2026-10-21T21:03:03Z chains_up: v5lab pid 1181
+2026-10-21T21:03:03Z chains_up: day1023 pid 1188
+2026-10-21T21:03:04Z chains_up: day1024 pid 1193
+2026-10-21T21:03:04Z chains_up: day1025 pid 1198
+2026-10-21T21:03:04Z chains_up: wait_r2c pid 1204
+2026-10-21T21:03:05Z chains_up: wait_r2d pid 1213
+2026-10-21T21:03:06Z chains_up: wait_ev pid 1223
+2026-10-21T21:03:21Z v5lab: pushed s2
+2026-10-21T21:03:36Z enveda-exp002-probe-lean-pcdeep-fp v1 smoke OK () vs c053-c027-pcl smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
+2026-10-21T21:03:37Z pcdeep: queued enveda-exp002-probe-lean-pcdeep-fp (v2)
+rhrhrhrhrh/enveda-exp002-c059-c053-c027-c3s|1
+rhrhrhrhrh/enveda-exp002-probe-lean-gensub-dswap|1
+rhrhrhrhrh/enveda-exp002-probe-lean-gensub-df12|1
+rhrhrhrhrh/enveda-exp002-c053-c028-pcl|1
+enveda-exp002-probe-pcdemote-c027-top1|1
+enveda-exp002-probe-lean-pcdeep-pop|2
+enveda-exp002-probe-lean-pcdeep-fp|2
+rhrhrhrhrh/enveda-exp002-probe-pcdis-c027-top1|1
+rhrhrhrhrh/enveda-exp002-probe-pcdisf-c027-top1|1
+2026-10-21T21:20:06Z c062: r2b rule (iii): PASS -0.0022 [-0.008199999999999999, 0.0038] 1 3 | fp-only 0.0658 [0.0456, 0.0859]
+2026-10-21T21:54:30Z chains_k4: wait_r2e pid 3378
+2026-10-21T21:54:30Z chains_k4: wait_cudatest2 pid 3380
+2026-10-22T00:20:05Z 22 Oct submitter check: 5 submitted today, 0 scored
+v5lab reading: {"np": {"n": 250, "union": 192, "d2": 0.4479, "r2b": 0.4583, "mean": 0.5, "top3_d2": 0.6042, "top3_r2b": 0.5938, "diff": 0.0104}, "nplib": {"n": 400, "union": 193, "d2": 0.3627, "r2b": 0.3938, "mean": 0.4041, "top3_d2": 0.4922, "top3_r2b": 0.5492, "diff": 0.0311}} | r2b ranker: True | shards ok True
+2026-10-22T01:49:36Z chains: v6lab pid 10588
+2026-10-22T01:49:43Z v6lab: pushed s0
+2026-10-22T01:49:50Z v6lab: pushed s1
+2026-10-22T01:49:57Z v6lab: pushed s2
+v6lab reading: {"nplib": {"n": 400, "union": 210, "d2": 0.3095, "r2b": 0.3667, "mean": 0.3429, "top3_d2": 0.4619, "top3_r2b": 0.519, "diff": 0.0571}} | mean ranker: False | shards ok True
+2026-10-22T05:06:48Z 22 Oct scores: 5/5 scored; running read_1019.py
+2026-10-22T05:06:57Z read_1022 exit 0: { "scores": {  "pcdemote": 0.377,  "c052": 0.455,  "c053_c027": 0.454,  "c053_c047": 0.447,  "c053_full": 0.448,  "c053_c050": 0.455,  "c053_c028": 0.454,  "c056": 0.453,  "c054_d2": 0.453,  "c057": 0.449,  "lean_swapsub": 0.014,  "lean_dswap": 0.042,  "lean_df12": 0.013,  "lean_isosub": 0.004,  "c059": 0.448,  "gensub_c027": 0.011,  "gensub_c036": 0.018,  "pcsub": 0.043,  "poolsub": 0.354,  "e2sub": 0.361 }, "molecules": {  "pcdemote": 48,  "c052": 58,  "c053_c027": 58,  "c053_c047": 57,  "c053_full": 57,  "c053_c050": 58,  "c053_c028": 58,  "c056": 58,  "c054_d2": 58,  "c057": 57,  "lean_swapsub": 2,  "lean_dswap": 5,  "lean_df12": 2,  "lean_isosub": 1,  "c059": 57,  "gensub_c027": 1,  "gensub_c036": 2,  "pcsub": 5,  "poolsub": 45,  "e2sub": 46 }, "pcdemote": {  "delta": -0.04,  "reading": "PubChem-only top-1s are right: keep them" }, "p
+2026-10-22T05:11:07Z chains: c066_after pid 14692
+2026-10-22T09:10:37Z chains_up: c060 pid 1006
+2026-10-22T09:10:37Z chains_up: c062 pid 1008
+2026-10-22T09:10:37Z chains_up: c063 pid 1011
+2026-10-22T09:10:37Z chains_up: c064 pid 1014
+2026-10-22T09:10:38Z chains_up: c066 pid 1021
+2026-10-22T09:10:38Z chains_up: day1023 pid 1028
+2026-10-22T09:10:39Z chains_up: day1024 pid 1033
+2026-10-22T09:10:39Z chains_up: day1025 pid 1042
+2026-10-22T09:10:39Z c062: r2b rule (iii): PASS -0.0022 [-0.008199999999999999, 0.0038] 1 3 | fp-only 0.0658 [0.0456, 0.0859]
+2026-10-22T09:10:39Z chains_up: wait_r2c pid 1046
+2026-10-22T09:10:39Z chains_up: wait_r2d pid 1054
+2026-10-22T09:10:40Z chains_up: wait_r2e pid 1060
+2026-10-22T09:16:56Z chains_b: c060 pid 1324
+2026-10-22T09:16:56Z chains_b: c062 pid 1326
+2026-10-22T09:16:56Z chains_b: c063 pid 1329
+2026-10-22T09:16:58Z chains_b: c064 pid 1332
+2026-10-22T09:16:58Z chains_b: c066 pid 1339
+2026-10-22T09:16:59Z c062: r2b rule (iii): PASS -0.0022 [-0.008199999999999999, 0.0038] 1 3 | fp-only 0.0658 [0.0456, 0.0859]
+2026-10-22T09:17:45Z chains: c065_after pid 1409
+2026-10-22T09:31:19Z k4dry: push refused (tmp/k4_c060b): Kernel push error: You must accept this competition's rules before you'll be able to add it as a datasource: enveda-CASMI26-molecule-id-mass-spectra
+2026-10-22T09:37:24Z k4dry: push refused (tmp/k4_c060b): Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-22T11:08:14Z k4dry: pushed tmp/k4_c060b
+2026-10-22T11:08:20Z k4dry: push refused (tmp/k4_c063b_r3): Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-23T06:15:20Z chains_up: c060 pid 1326
+2026-10-23T06:15:20Z chains_up: c062 pid 1328
+2026-10-23T06:15:20Z chains_up: c063 pid 1331
+2026-10-23T06:15:21Z chains_up: c064 pid 1334
+2026-10-23T06:15:21Z chains_up: c066 pid 1339
+2026-10-23T06:15:22Z chains_up: c065 pid 1344
+2026-10-23T06:15:23Z chains_up: day1023 pid 1349
+2026-10-23T06:15:24Z chains_up: day1024 pid 1360
+2026-10-23T06:15:24Z c062: r2b rule (iii): PASS -0.0022 [-0.008199999999999999, 0.0038] 1 3 | fp-only 0.0658 [0.0456, 0.0859]
+2026-10-23T06:15:24Z chains_up: day1025 pid 1371
+2026-10-23T06:15:24Z chains_up: wait_r2c pid 1375
+2026-10-23T06:15:25Z chains_up: wait_r2d pid 1382
+2026-10-23T06:15:25Z chains_up: wait_r2e pid 1393
+2026-10-23T06:18:16Z enveda-exp002-c060b-k4 k4 dry run OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c053-c027-pcl: 10 lists / 0 top-1 differ (not submittable)
+2026-10-23T06:20:02Z k4dry: pushed tmp/k4_c063b_r3 (by hand, session 23 Oct)
+2026-10-23T06:20:11Z k4dry: pushed tmp/k4_c063b_r2 (by hand, session 23 Oct)
+2026-10-23T06:30:55Z chains: c063_after (pid 1331) stopped; replaced by c063b_fallback.sh (D-2026-10-23-02)

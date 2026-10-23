@@ -21,7 +21,10 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "read_1023"
 KEYS = {"pcdeep_pop": "exp002 PROBE pcdeep-pop", "pcdeep_fp": "exp002 PROBE pcdeep-fp",
         "c060a": "exp002 child-060a", "c060b": "exp002 child-060b", "c062a": "exp002 child-062a",
         "c062b": "exp002 child-062b", "c063a_r3": "exp002 child-063a r3", "c064a_r3": "exp002 child-064a r3",
-        "c059b": "exp002 child-059b", "c059s": "exp002 child-059 (s)"}
+        "c059b": "exp002 child-059b", "c059s": "exp002 child-059 (s)",
+        # 23 Oct: the b-lineage children of D-2026-10-22-10 (messages as in scripts/c063/c064/c065/c066 chains)
+        "c063b_r3": "exp002 child-063b r3", "c064b_r3": "exp002 child-064b r3", "c066": "exp002 child-066 =",
+        "c065": "exp002 child-065 ="}
 
 
 def scores():
@@ -66,6 +69,15 @@ def main():
             res[k] = rel(s[k], base)
     if "c062b" in s:
         res["c062b"] = rel(s["c062b"], s.get("c060b"))
+    # D-2026-10-22-10: readings as D-2026-10-22-02/03/09 against child-060b; child-065 additionally vs the better of
+    # c062b / c064b r3 (>= -0.008 keeps it as Pick B)
+    for k in ("c063b_r3", "c064b_r3", "c066", "c065"):
+        if k in s:
+            res[k] = rel(s[k], s.get("c060b"))
+    par = [s[k] for k in ("c062b", "c064b_r3") if k in s]
+    if "c065" in s and par and res.get("c065") is not None:
+        d = round(s["c065"] - max(par), 3)
+        res["c065"]["vs_better_parent"] = dict(delta=d, reading="keep as Pick B" if d >= -0.008 else "not Pick B")
     p = ROOT / "reports/val" / f"{OUT}.json"
     json.dump(res, open(p, "w"), indent=1)
     print(json.dumps(res))
