@@ -520,3 +520,14 @@ v6lab reading: {"nplib": {"n": 400, "union": 210, "d2": 0.3095, "r2b": 0.3667, "
 2026-10-23T06:20:11Z k4dry: pushed tmp/k4_c063b_r2 (by hand, session 23 Oct)
 2026-10-23T06:30:55Z chains: c063_after (pid 1331) stopped; replaced by c063b_fallback.sh (D-2026-10-23-02)
 2026-10-23T06:34:40Z k4time: push refused (tmp/k4_t_c066_d2_full): Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-23T06:54:46Z enveda-exp002-c063b-c3sr3-k4 k4 dry run OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-k4: 0 lists / 0 top-1 differ (not submittable)
+2026-10-23T06:54:55Z k4time: pushed tmp/k4_t_c066_d2_full
+2026-10-23T06:55:03Z k4time: pushed tmp/k4_t_c063b_r3_full
+2026-10-23T06:56:21Z enveda-exp002-c063b-c3sr2-k4 k4 dry run OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-k4: 0 lists / 0 top-1 differ (not submittable)
+2026-10-23T09:28:58Z enveda-exp002-probe-lean-gensub-dswapr v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 9 top-1 differ (queue line written, NOT queued)
+2026-10-23T09:29:58Z c068: k4 push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-23T09:36:17Z c069: k4 push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-23T10:16:46Z c069: pushed k4 diagnostic
+2026-10-23T10:30:42Z c068: k4 push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-23T10:34:10Z k4time: enveda-exp002-t-c066-d2-full-k4: shahedtheboss/enveda-exp002-t-c066-d2-full-k4 has status "KernelWorkerStatus.COMPLETE" | wall 3.59 h (12939 s); receipt {"output_rows": 400, "processed_molecules": 400, "placeholder_rows": 0, "main_errors": 0, "elapsed_seconds": 12857.57}; traceback False
+2026-10-23T10:34:38Z chains: c069_after.sh stopped (pid 6671); replaced by c069_after_v2.sh (D-2026-10-23-11; diagnostic already pushed 10:16:46Z)
