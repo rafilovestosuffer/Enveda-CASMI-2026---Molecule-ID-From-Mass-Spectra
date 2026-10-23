@@ -36,13 +36,13 @@ C69_STATS = dict(gen_top1=0, eligible=0, already_top=0, moved=0, inserted=0, mov
 _r69 = []
 for _mid, _sm in zip(_s69.molecule_id, _s69.smiles):
     _lst = [x for x in str(_sm).split(';') if x and x != 'CCO']
-    _b = BASE.get(_mid) or BASE.get(str(_mid))
-    if _b and len(_b) > 4 and _b[0] and str(_b[4][0]).endswith('|gen'):
+    _g = GEN_TOP1.get(str(_mid))                 # engine 1's raw top-1 when generated (recorded in the base-list cell)
+    if _g:
         C69_STATS['gen_top1'] += 1
         _raw = RAW_TOP1.get(str(_mid))
         if _raw is not None and _raw >= C69_TH:
             C69_STATS['eligible'] += 1
-            _g = _b[0][0]; _gk = chem.score_key(_g)
+            _gk = chem.score_key(_g)
             _ks = [chem.score_key(x) for x in _lst]
             if _ks and _gk is not None and _ks[0] == _gk:
                 C69_STATS['already_top'] += 1
@@ -71,8 +71,12 @@ def build_nb():
     assert len(base) == 1 and len(rec) == 1 and base[0] < rec[0], (base, rec)
     bs = src(nb["cells"][base[0]])
     assert bs.count(L59["BASE_INIT"]) == 1 and bs.count(L59["POOLPOP"]) == 1
-    bs = bs.replace(L59["BASE_INIT"], L59["BASE_INIT"] + "RAW_TOP1 = {}   # child-059: engine 1's raw top-1 ranker score (class-3 gate)\n")
-    bs = bs.replace(L59["POOLPOP"], "    RAW_TOP1[str(mid)] = float(scs[0]) if scs else None   # child-059\n" + L59["POOLPOP"])
+    bs = bs.replace(L59["BASE_INIT"], L59["BASE_INIT"] + "RAW_TOP1 = {}   # child-059: engine 1's raw top-1 ranker score (class-3 gate)\n"
+                    "GEN_TOP1 = {}   # child-069: engine 1's raw top-1 SMILES when it is a generated candidate (pid < 0)\n")
+    bs = bs.replace(L59["POOLPOP"], "    RAW_TOP1[str(mid)] = float(scs[0]) if scs else None   # child-059\n"
+                    "    GEN_TOP1[str(mid)] = smis[0] if (pids_ and pids_[0] < 0) else None   # child-069 (BASE is rewritten later)\n"
+                    + L59["POOLPOP"])
+    assert "pids_.append(int(C.pid[i]))" in bs
     nb["cells"][base[0]]["source"] = bs.splitlines(keepends=True)
     nb["cells"].insert(rec[0] + 1, mk(LOCK))
     md = [i for i, c in enumerate(nb["cells"]) if c["cell_type"] == "markdown"][0]
