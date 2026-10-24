@@ -1113,3 +1113,13 @@ enveda-exp002-probe-lean-allrm
 2026-10-24T16:50:56Z parentlab3: no lab v11 (reading 1 not passed)
 2026-10-24T16:50:57Z chain parentlab3 finished rc=0
 2026-10-24T16:54:08Z ms2ds-ftr: pushed (k4 GPU; listwise retrieval fine-tune, D-2026-10-24-28)
+2026-10-24T16:56:04Z supervisor: started parentlab4 (pid 65895)
+2026-10-24T16:56:04Z chain parentlab4 started: scripts/parentlab4_after.sh
+2026-10-24T16:58:53Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T17:08:59Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T17:18:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T17:28:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T17:38:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T17:48:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T17:52:14Z ranklab: reading (D-2026-10-24-26): {"queries": {"nplib": 500, "np": 250}, "truth_generated": {"nplib": 244, "np": 152}, "cands_per_query": 119.1, "nplib": {"R0": {"rank1": 85, "top3": 137, "mrr": 0.23238730260476403}, "R1": {"rank1": 109, "mrr": 0.2792, "w1": 2}, "R2": {"rank1": 111, "mrr": 0.2852, "w1": 2, "w2": 2}, "R3_oof": {"rank1": 108, "top3": 165, "mrr": 0.28200788658938836}, "selected": "R2"}, "np_test": {"R0": {"rank1": 84, "top3": 107, "mrr": 0.39396475466016184}, "selected": "R2", "sel": {"rank1": 98, "top3": 115, "mrr": 0.4343805502395158}, "mrr_diff": 0.0404, "ci90": [0.0184, 0.0638], "adopted": true}}
+2026-10-24T17:52:14Z chain ranklab finished rc=0

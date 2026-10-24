@@ -1,0 +1,53 @@
+[{"stream_name":"stdout","time":18.184974212,"data":"[   17.2s] training code /kaggle/input/datasets/ahmedberatozer/casmi26-training-code | spec cache /kaggle/input/datasets/ahmedberatozer/casmi26-spec-cache/cache | pool /kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool\n"}
+,{"stream_name":"stdout","time":21.804064539,"data":"[   20.8s] downloading https://zenodo.org/records/10997887/files/ssl_model.ckpt?download=1\n"}
+,{"stream_name":"stdout","time":314.144419159,"data":"[  313.1s] ssl_model.ckpt md5 4deee91dd4486c2b6cbcde1f200b8f50\n"}
+,{"stream_name":"stderr","time":319.11027089,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":319.110306023,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":319.11031357,"data":"    import torch, torch_xla, numba; print(torch.__version__, torch_xla.__version__)\n"}
+,{"stream_name":"stderr","time":319.110319177,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":319.110324095,"data":"ModuleNotFoundError: No module named 'torch_xla'\n"}
+,{"stream_name":"stdout","time":344.63643887,"data":"[  343.6s] === phase 0: ranklab_1\n"}
+,{"stream_name":"stdout","time":352.538894345,"data":"[    6.3s] rdkit 2026.03.3\n"}
+,{"stream_name":"stdout","time":375.935313139,"data":"[Library] 2,539,608 spectra, 275,810 structures, 133,228,108 peaks (18.9s)\n"}
+,{"stream_name":"stdout","time":394.836744639,"data":"[Pool] 710,701 structures, nbits 10226, frag yes (18.9s)\n"}
+,{"stream_name":"stdout","time":399.568427315,"data":"[Engine] reps 445,686 (0.7s)\n"}
+,{"stream_name":"stdout","time":421.775222724,"data":"[   75.6s] engine ready; D2 ['DreamsFP'] | A+B 2\n"}
+,{"stream_name":"stdout","time":423.206260719,"data":"[   77.0s] swaplib 152063\n"}
+,{"stream_name":"stdout","time":424.370398643,"data":"[   78.2s] queries 250 | hidden structures 250 | hidden library spectra 56783\n"}
+,{"stream_name":"stdout","time":429.49461301,"data":"[   83.3s] query data 250\n"}
+,{"stream_name":"stdout","time":429.571696346,"data":"[   83.4s] library parent structures 275560 | fingerprint bits 10226\n"}
+,{"stream_name":"stdout","time":433.174976176,"data":"[   87.0s] library fingerprints unpacked (275560, 10226) 2.82 GB\n"}
+,{"stream_name":"stdout","time":433.53549598,"data":"[   87.3s] ms2ds embeddings (446099, 500) float16\n"}
+,{"stream_name":"stdout","time":433.63652042,"data":"[   87.4s] library representatives 442873 | with an MS2DeepScore embedding 442873\n"}
+,{"stream_name":"stdout","time":731.840217305,"data":"[  385.6s] representative embeddings in memory (442873, 500) 0.44 GB\n"}
+,{"stream_name":"stdout","time":732.023730384,"data":"[  385.8s] queries: np 250 | nplib 500\n"}
+,{"stream_name":"stdout","time":732.024886503,"data":"[  385.8s] shard 1 of 4 | queries 188\n"}
+,{"stream_name":"stdout","time":909.646598618,"data":"[  563.4s] 10/188 truth generated 5 | cands / q 113 17.8s/q\n"}
+,{"stream_name":"stdout","time":1969.661926427,"data":"[ 1623.5s] 20/188 truth generated 11 | cands / q 141 61.9s/q\n"}
+,{"stream_name":"stdout","time":2250.436170352,"data":"[ 1904.2s] 30/188 truth generated 15 | cands / q 130 50.6s/q\n"}
+,{"stream_name":"stdout","time":2544.515739795,"data":"[ 2198.3s] 40/188 truth generated 23 | cands / q 124 45.3s/q\n"}
+,{"stream_name":"stdout","time":2678.848447638,"data":"[ 2332.6s] 50/188 truth generated 29 | cands / q 118 38.9s/q\n"}
+,{"stream_name":"stdout","time":2896.874222383,"data":"[ 2550.7s] 60/188 truth generated 33 | cands / q 119 36.1s/q\n"}
+,{"stream_name":"stdout","time":3089.357748285,"data":"[ 2743.2s] 70/188 truth generated 37 | cands / q 119 33.7s/q\n"}
+,{"stream_name":"stdout","time":3239.709536668,"data":"[ 2893.5s] 80/188 truth generated 45 | cands / q 121 31.3s/q\n"}
+,{"stream_name":"stdout","time":3406.047890589,"data":"[ 3059.8s] 90/188 truth generated 52 | cands / q 124 29.7s/q\n"}
+,{"stream_name":"stdout","time":3538.999977321,"data":"[ 3192.8s] 100/188 truth generated 58 | cands / q 124 28.1s/q\n"}
+,{"stream_name":"stdout","time":3652.040327501,"data":"[ 3305.8s] 110/188 truth generated 65 | cands / q 121 26.5s/q\n"}
+,{"stream_name":"stdout","time":3796.064064957,"data":"[ 3449.9s] 120/188 truth generated 68 | cands / q 120 25.5s/q\n"}
+,{"stream_name":"stdout","time":3948.935947071,"data":"[ 3602.7s] 130/188 truth generated 73 | cands / q 120 24.7s/q\n"}
+,{"stream_name":"stdout","time":4836.536978364,"data":"[ 4490.3s] 140/188 truth generated 79 | cands / q 121 29.3s/q\n"}
+,{"stream_name":"stdout","time":4911.204119567,"data":"[ 4565.0s] 150/188 truth generated 82 | cands / q 118 27.9s/q\n"}
+,{"stream_name":"stdout","time":5496.070780277,"data":"[ 5149.9s] 160/188 truth generated 84 | cands / q 121 29.8s/q\n"}
+,{"stream_name":"stdout","time":5852.681538765,"data":"[ 5506.5s] 170/188 truth generated 88 | cands / q 120 30.1s/q\n"}
+,{"stream_name":"stdout","time":6377.717813753,"data":"[ 6031.5s] 180/188 truth generated 89 | cands / q 120 31.4s/q\n"}
+,{"stream_name":"stdout","time":6464.8464729,"data":"[ 6118.6s] 188/188 truth generated 92 | cands / q 119 30.5s/q\n"}
+,{"stream_name":"stdout","time":6464.846536734,"data":"[ 6118.6s] done\n"}
+,{"stream_name":"stdout","time":6468.657207009,"data":"[ 6467.6s] === phase 0 exit 0\n"}
+,{"stream_name":"stdout","time":6468.657253709,"data":"[ 6467.6s] launcher done\n"}
+,{"stream_name":"stderr","time":6471.99927913,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6471.999340483,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6472.396885707,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6472.39692225,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6473.790250824,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6475.105256722,"data":"[NbConvertApp] Writing 490075 bytes to __results__.html\n"}
+]

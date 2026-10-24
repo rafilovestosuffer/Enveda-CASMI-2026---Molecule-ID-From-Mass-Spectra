@@ -1,0 +1,53 @@
+[{"stream_name":"stdout","time":18.03224185,"data":"[   17.0s] training code /kaggle/input/datasets/ahmedberatozer/casmi26-training-code | spec cache /kaggle/input/datasets/ahmedberatozer/casmi26-spec-cache/cache | pool /kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool\n"}
+,{"stream_name":"stdout","time":21.333692396,"data":"[   20.3s] downloading https://zenodo.org/records/10997887/files/ssl_model.ckpt?download=1\n"}
+,{"stream_name":"stdout","time":402.188961269,"data":"[  401.1s] ssl_model.ckpt md5 4deee91dd4486c2b6cbcde1f200b8f50\n"}
+,{"stream_name":"stderr","time":406.929181578,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":406.929616745,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":406.929665542,"data":"    import torch, torch_xla, numba; print(torch.__version__, torch_xla.__version__)\n"}
+,{"stream_name":"stderr","time":406.92967215,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":406.929679686,"data":"ModuleNotFoundError: No module named 'torch_xla'\n"}
+,{"stream_name":"stdout","time":432.031506029,"data":"[  431.0s] === phase 0: ranklab_2\n"}
+,{"stream_name":"stdout","time":441.320658381,"data":"[    7.8s] rdkit 2026.03.3\n"}
+,{"stream_name":"stdout","time":464.720856143,"data":"[Library] 2,539,608 spectra, 275,810 structures, 133,228,108 peaks (18.9s)\n"}
+,{"stream_name":"stdout","time":482.370241474,"data":"[Pool] 710,701 structures, nbits 10226, frag yes (17.6s)\n"}
+,{"stream_name":"stdout","time":487.035517568,"data":"[Engine] reps 445,686 (0.6s)\n"}
+,{"stream_name":"stdout","time":509.243641274,"data":"[   75.7s] engine ready; D2 ['DreamsFP'] | A+B 2\n"}
+,{"stream_name":"stdout","time":510.580045428,"data":"[   77.0s] swaplib 152063\n"}
+,{"stream_name":"stdout","time":511.790764925,"data":"[   78.2s] queries 250 | hidden structures 250 | hidden library spectra 56783\n"}
+,{"stream_name":"stdout","time":517.031549587,"data":"[   83.5s] query data 250\n"}
+,{"stream_name":"stdout","time":517.108985185,"data":"[   83.5s] library parent structures 275560 | fingerprint bits 10226\n"}
+,{"stream_name":"stdout","time":520.002360852,"data":"[   86.4s] library fingerprints unpacked (275560, 10226) 2.82 GB\n"}
+,{"stream_name":"stdout","time":520.136326437,"data":"[   86.6s] ms2ds embeddings (446099, 500) float16\n"}
+,{"stream_name":"stdout","time":520.237847313,"data":"[   86.7s] library representatives 442873 | with an MS2DeepScore embedding 442873\n"}
+,{"stream_name":"stdout","time":768.428772541,"data":"[  334.9s] representative embeddings in memory (442873, 500) 0.44 GB\n"}
+,{"stream_name":"stdout","time":768.619398013,"data":"[  335.0s] queries: np 250 | nplib 500\n"}
+,{"stream_name":"stdout","time":768.61959355,"data":"[  335.0s] shard 2 of 4 | queries 187\n"}
+,{"stream_name":"stdout","time":997.500958286,"data":"[  563.9s] 10/187 truth generated 5 | cands / q 130 22.9s/q\n"}
+,{"stream_name":"stdout","time":1442.198987159,"data":"[ 1008.6s] 20/187 truth generated 12 | cands / q 140 33.7s/q\n"}
+,{"stream_name":"stdout","time":1762.399189582,"data":"[ 1328.8s] 30/187 truth generated 21 | cands / q 135 33.1s/q\n"}
+,{"stream_name":"stdout","time":2086.448867592,"data":"[ 1652.9s] 40/187 truth generated 30 | cands / q 132 32.9s/q\n"}
+,{"stream_name":"stdout","time":2883.423632204,"data":"[ 2449.9s] 50/187 truth generated 34 | cands / q 132 42.3s/q\n"}
+,{"stream_name":"stdout","time":3247.612941224,"data":"[ 2814.0s] 60/187 truth generated 39 | cands / q 139 41.3s/q\n"}
+,{"stream_name":"stdout","time":3351.812172061,"data":"[ 2918.2s] 70/187 truth generated 42 | cands / q 134 36.9s/q\n"}
+,{"stream_name":"stdout","time":3850.48940069,"data":"[ 3416.9s] 80/187 truth generated 47 | cands / q 137 38.5s/q\n"}
+,{"stream_name":"stdout","time":4526.055236484,"data":"[ 4092.5s] 90/187 truth generated 54 | cands / q 140 41.7s/q\n"}
+,{"stream_name":"stdout","time":4837.931675556,"data":"[ 4404.4s] 100/187 truth generated 60 | cands / q 139 40.7s/q\n"}
+,{"stream_name":"stdout","time":5115.082646153,"data":"[ 4681.5s] 110/187 truth generated 65 | cands / q 139 39.5s/q\n"}
+,{"stream_name":"stdout","time":5331.437723358,"data":"[ 4897.9s] 120/187 truth generated 69 | cands / q 139 38.0s/q\n"}
+,{"stream_name":"stdout","time":5506.010327797,"data":"[ 5072.4s] 130/187 truth generated 74 | cands / q 137 36.4s/q\n"}
+,{"stream_name":"stdout","time":5732.326013435,"data":"[ 5298.8s] 140/187 truth generated 81 | cands / q 133 35.5s/q\n"}
+,{"stream_name":"stdout","time":6098.239176795,"data":"[ 5664.7s] 150/187 truth generated 82 | cands / q 130 35.5s/q\n"}
+,{"stream_name":"stdout","time":6226.635296081,"data":"[ 5793.1s] 160/187 truth generated 86 | cands / q 128 34.1s/q\n"}
+,{"stream_name":"stdout","time":6301.311848284,"data":"[ 5867.7s] 170/187 truth generated 88 | cands / q 126 32.5s/q\n"}
+,{"stream_name":"stdout","time":6434.845624702,"data":"[ 6001.3s] 180/187 truth generated 94 | cands / q 124 31.5s/q\n"}
+,{"stream_name":"stdout","time":6584.28338327,"data":"[ 6150.7s] 187/187 truth generated 98 | cands / q 123 31.1s/q\n"}
+,{"stream_name":"stdout","time":6584.283461271,"data":"[ 6150.7s] done\n"}
+,{"stream_name":"stdout","time":6587.554579101,"data":"[ 6586.5s] === phase 0 exit 0\n"}
+,{"stream_name":"stdout","time":6587.554728532,"data":"[ 6586.5s] launcher done\n"}
+,{"stream_name":"stderr","time":6590.950142323,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6590.950200779,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6591.744296602,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6591.744354104,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6594.093091391,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6595.516273063,"data":"[NbConvertApp] Writing 490075 bytes to __results__.html\n"}
+]
