@@ -19,6 +19,8 @@ TESTS = {   # slug: (owner, diag file, kind)
     "enveda-exp002-t-c070-d2-full-k4": ("shahedtheboss", "net_c070.json", "c070"),
     "enveda-exp002-t-c071-d2-full-k4": ("shahedtheboss", "net_c070.json", "c071"),
     "enveda-exp002-t-leannetsw-full": ("rafiurrahman01", "net_diag.json", "leannetsw"),   # D-2026-10-24-10
+    "enveda-exp002-t-c073-d2-full-k4": ("shahedtheboss", "net_c070.json", "c070"),   # D-2026-10-24-14
+    "enveda-exp002-t-c074-d2-full-k4": ("shahedtheboss", "net_c070.json", "c071"),
 }
 GITBASH = r"C:\Users\Rafi\Desktop\Git\usr\bin\bash.exe"
 BASE_DUMMY = "reports/val/k4-timing/enveda-exp002-t-c063b-r3-full-k4/submission.csv"   # c060b-equivalent, expA159

@@ -13,3 +13,5 @@ v7lab|scripts/v7lab_after_r3h.sh
 r3he|scripts/r3he_chain.sh
 r3hp|scripts/r3hp_after.sh
 codepath|scripts/codepath_wait.sh
+c073|scripts/c073_after.sh
+c074|scripts/c074_after.sh
