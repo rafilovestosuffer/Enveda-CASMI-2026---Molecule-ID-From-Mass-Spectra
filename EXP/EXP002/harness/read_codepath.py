@@ -89,9 +89,17 @@ def dummy_scores(csv):
 def read(slug, owner, diag, kind):
     st = run(cli(owner) + ["kernels", "status", f"{owner}/{slug}"], 300).strip().splitlines()
     st = st[-1] if st else ""
-    if "COMPLETE" not in st:
-        return dict(status=st, done=("ERROR" in st or "CANCEL" in st), passed=False if ("ERROR" in st or "CANCEL" in st) else None)
     d = os.path.join(ROOT, "reports/val", slug); os.makedirs(d, exist_ok=True)
+    if "ERROR" in st or "CANCEL" in st:   # 24 Oct: an empty log = Kaggle infra failure (re-push, keep waiting); else a FAIL
+        run(cli(owner) + ["kernels", "output", f"{owner}/{slug}", "-p", d, "--file-pattern", r"[.]log$", "-o"], 900)
+        logs = [f for f in os.listdir(d) if f.endswith(".log")]
+        if logs and log_lines(os.path.join(d, logs[0])):
+            c = dict(status=st, done=True, passed=False, note="kernel error with log output")
+            json.dump(c, open(os.path.join(d, "codepath.json"), "w"), indent=1)
+            return c
+        return dict(status=st, done=False, passed=None, note="error with an empty log: infra failure, re-push and wait")
+    if "COMPLETE" not in st:
+        return dict(status=st, done=False, passed=None)
     pat = r"(^submission[.]csv$|[.]log$|^" + re.escape(diag) + r"$)"
     for _ in range(3):
         run(cli(owner) + ["kernels", "output", f"{owner}/{slug}", "-p", d, "--file-pattern", pat, "-o"], 900)
