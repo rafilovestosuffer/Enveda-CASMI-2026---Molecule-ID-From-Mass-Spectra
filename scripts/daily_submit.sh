@@ -47,4 +47,6 @@ while [ "$n" -lt 5 ] && [ -s "$Q" ]; do   # Kaggle allows 5/day; Rafi 17 Oct: "E
     echo "$(date -u +%FT%TZ) GATE FAIL $K"; echo "$line" >> reports/submit_queue_failed.txt
   fi
 done
+# 24 Oct: a Kaggle "system error" fails a submission without using its slot; resubmit it once (D-2026-10-24-11)
+timeout 900 /c/Users/Rafi/AppData/Local/hermes/hermes-agent/venv/Scripts/python.exe scripts/resubmit_system_errors.py 2>&1 | grep -v "^Warning: Looks like"
 exit 0
