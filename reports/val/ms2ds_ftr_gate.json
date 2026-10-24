@@ -1,0 +1,16 @@
+{
+ "pretrained": {
+  "rmse": 0.2451,
+  "best6": 0.367,
+  "top1": 0.268
+ },
+ "finetuned": {
+  "tag": "step20000",
+  "rmse": 0.3975,
+  "best6": 0.3926,
+  "top1": 0.29
+ },
+ "d_best6": 0.0256,
+ "d_top1": 0.022,
+ "gate_pass": false
+}
