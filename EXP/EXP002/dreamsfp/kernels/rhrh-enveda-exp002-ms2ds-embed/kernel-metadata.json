@@ -1,0 +1,18 @@
+{
+  "id": "rhrhrhrhrh/enveda-exp002-ms2ds-embed",
+  "title": "enveda exp002 ms2ds embed",
+  "code_file": "enveda_exp002_ms2ds_embed.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "ahmedberatozer/casmi26-spec-cache",
+    "ahmedberatozer/casmi26-sim1x-oof"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
