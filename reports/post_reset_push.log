@@ -1173,3 +1173,8 @@ enveda-exp002-probe-lean-v0|2
 enveda-exp002-probe-lean-v2|2
 2026-10-24T20:29:38Z chain v12 finished rc=0
 2026-10-24T20:33:53Z queue fix: smoke_check.sh wrote version 1 into every queue line; c068's line pointed at its dead v1 (current v2) -> fixed to v2; every other queued kernel checked against the API (Rafi and rhrh): versions match. smoke_check.sh now writes the current version (scripts/kernel_version.py; kg_rhrh.sh gains --py)
+2026-10-24T20:33:32Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T20:39:24Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T20:48:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T20:58:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T21:08:51Z supervisor: another instance is alive (pid 18690), exiting
