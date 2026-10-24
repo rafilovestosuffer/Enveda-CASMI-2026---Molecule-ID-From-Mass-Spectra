@@ -2,7 +2,6 @@ day1024|scripts/after_submit_day2.sh 2026-10-24 read_1024
 day1025|scripts/after_submit_day2.sh 2026-10-25 read_1025
 c067|scripts/c067_after.sh
 c068|scripts/c068_after_v2.sh
-c069|scripts/c069_after_v2.sh
 c070|scripts/c070_after.sh
 c071|scripts/c071_after.sh
 dswapr|scripts/dswapr_after.sh
@@ -16,5 +15,4 @@ codepath|scripts/codepath_wait.sh
 c073|scripts/c073_after.sh
 c074|scripts/c074_after.sh
 reorder1025|scripts/reorder_1025.sh
-c075|scripts/c075_after.sh
 r3x|scripts/r3x_chain.sh
