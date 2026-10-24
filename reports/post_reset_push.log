@@ -1080,3 +1080,28 @@ rhrhrhrhrh/enveda-exp002-probe-g1ud-c060b
 2026-10-24T15:53:28Z ranklab: pushed s1
 2026-10-24T15:53:44Z ranklab: pushed s2
 2026-10-24T15:53:58Z ranklab: pushed s3
+2026-10-24T15:55:09Z supervisor: started r3hk (pid 58398)
+2026-10-24T15:55:09Z chain r3hk started: scripts/r3hk_after.sh
+2026-10-24T16:02:11Z allr: ms2ds-export complete: {"cfg":{"min_mz":10.0,"max_mz":1000.0,"mz_bin_width":0.1,"nbin":9900,"intensity_scaling":0.5,"metadata":["ionmode_positive_is_1","precursor_mz_div_1000"],"layers":["linear+relu","linear+tanh"],"model":"zenodo17826815ms2deepscore_model.pt(CCBY4.0)","package":"m
+2026-10-24T16:03:00Z allr: pushed probe_lean_allrm
+2026-10-24T16:03:52Z enveda-exp002-probe-lean-allr v1 smoke OK () vs probe-lean-gensub-dswapr smoke: 10 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T16:05:34Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T16:11:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T16:13:04Z enveda-exp002-probe-lean-allrm v1 smoke OK () vs probe-lean-gensub-dswapr smoke: 11 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T16:13:05Z allr: queued enveda-exp002-probe-lean-allr (end of queue)
+2026-10-24T16:13:06Z allr: queued enveda-exp002-probe-lean-allrm (end of queue)
+enveda-exp002-probe-lean-net
+enveda-exp002-probe-lean-netsw
+enveda-exp002-c070-c060b-net-r2
+enveda-exp002-probe-lean-gensub-dswapr
+enveda-exp002-c071-c070-netswap-r2
+rhrhrhrhrh/enveda-exp002-probe-f1g-c060b
+rhrhrhrhrh/enveda-exp002-probe-g1g-c060b
+enveda-exp002-c068-c060b-swapg-r2b
+enveda-exp002-c074-c064b-netsw-r2
+enveda-exp002-c073-c064b-net-r2
+rhrhrhrhrh/enveda-exp002-probe-f1ud-c060b
+rhrhrhrhrh/enveda-exp002-probe-g1ud-c060b
+enveda-exp002-probe-lean-allr
+enveda-exp002-probe-lean-allrm
+2026-10-24T16:13:07Z chain allr finished rc=0

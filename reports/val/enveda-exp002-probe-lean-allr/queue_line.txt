@@ -1,0 +1,1 @@
+enveda-exp002-probe-lean-allr|1|reports/val/enveda-exp002-probe-lean-allr/submission.csv|exp002 PROBE lean-ALLR: every generated product (config D derive + SWAP from engine 1's spectral parents), r2b order, no pool candidates; paired control for lean-ALLRM (D-2026-10-24-25). Not a final pick.
