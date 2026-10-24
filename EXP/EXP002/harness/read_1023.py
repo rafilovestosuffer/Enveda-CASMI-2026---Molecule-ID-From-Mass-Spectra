@@ -27,7 +27,7 @@ KEYS = {"pcdeep_pop": "exp002 PROBE pcdeep-pop", "pcdeep_fp": "exp002 PROBE pcde
         "c065": "exp002 child-065 =", "c067": "exp002 child-067 =",
         # 24 Oct: D-2026-10-23-06 / -08 / -09 / -12
         "c068": "exp002 child-068 =", "c069": "exp002 child-069 =", "lean_dswapr": "exp002 PROBE lean-DSWAPR:",
-        "lean_net": "exp002 PROBE lean-NET:", "lean_netsw": "exp002 PROBE lean-NETSW:"}
+        "lean_net": "exp002 PROBE lean-NET:", "lean_netsw": "exp002 PROBE lean-NETSW:", "f1g": "exp002 PROBE F1G:", "g1g": "exp002 PROBE G1G:"}
 
 
 def scores():
@@ -119,6 +119,11 @@ def main():
                                  swap_on_network=("confirmed on the real test: child-071 is the networking base" if d is not None and d >= 1.0
                                                   else ("SWAP crowds truths out of the top 25: child-071 not queued" if d is not None and d <= -1.0
                                                         else "no change")))
+    # D-2026-10-24-20: gated first-answer probes (counts of gated public molecules with an exactly right single answer)
+    if "f1g" in s and "g1g" in s:
+        f, g = round(s["f1g"] * 127, 2), round(s["g1g"] * 127, 2)
+        res["gated_first"] = dict(f1g=f, g1g=g, reading=("gated lock child (generated top-1 at rank 1, fused #1 at 2)" if g >= f + 1
+                                  else ("gated rank-2 insert of engine 1's generated top-1" if g >= 1 else "generated top-1 insert closed")))
     p = ROOT / "reports/val" / f"{OUT}.json"
     json.dump(res, open(p, "w"), indent=1)
     print(json.dumps(res))

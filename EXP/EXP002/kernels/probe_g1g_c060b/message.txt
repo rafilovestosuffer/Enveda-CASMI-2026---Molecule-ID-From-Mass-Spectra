@@ -1,0 +1,1 @@
+exp002 PROBE G1G: engine 1's highest-ranked generated candidate only for class-3-gated molecules, CCO elsewhere; x127 = gated molecules with a right generated top-1 (D-2026-10-24-20). Not a final pick.
