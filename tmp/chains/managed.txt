@@ -17,3 +17,4 @@ c073|scripts/c073_after.sh
 c074|scripts/c074_after.sh
 reorder1025|scripts/reorder_1025.sh
 c075|scripts/c075_after.sh
+r3x|scripts/r3x_chain.sh
