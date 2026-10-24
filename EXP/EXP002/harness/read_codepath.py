@@ -21,6 +21,7 @@ TESTS = {   # slug: (owner, diag file, kind)
     "enveda-exp002-t-leannetsw-full": ("rafiurrahman01", "net_diag.json", "leannetsw"),   # D-2026-10-24-10
     "enveda-exp002-t-c073-d2-full-k4": ("shahedtheboss", "net_c070.json", "c070"),   # D-2026-10-24-14
     "enveda-exp002-t-c074-d2-full-k4": ("shahedtheboss", "net_c070.json", "c071"),
+    "enveda-exp002-t-c075-d2-full-k4": ("shahedtheboss", "none.json", "c075"),   # D-2026-10-24-16
 }
 GITBASH = r"C:\Users\Rafi\Desktop\Git\usr\bin\bash.exe"
 BASE_DUMMY = "reports/val/k4-timing/enveda-exp002-t-c063b-r3-full-k4/submission.csv"   # c060b-equivalent, expA159
@@ -130,6 +131,12 @@ def read(slug, owner, diag, kind):
             c["dummy"] = dict(molecules=len(g), with_edge=sum(bool(v["edges"]) for v in g.values()),
                               truth_derivable=sum(1 for m, v in g.items() if truth.get(m) in {(k or "")[:14] for k in v["derived_all"]}),
                               parents=sum(bool(v["parent"]) for v in g.values()))
+    elif kind == "c075":
+        _, rt, _ = marker(L, "C075_ROUTE "); c["route"] = rt
+        c["route_failed"] = any(x.startswith("C075_ROUTE_FAILED") for _, x in L)
+        ok = (not tb and wall_h is not None and wall_h <= 8.0 and bool(rt) and rt.get("routed", 0) > 0 and not c["route_failed"])
+        if os.path.exists(os.path.join(d, "submission.csv")):
+            c["dummy"] = dummy_scores(os.path.join(d, "submission.csv"))
     elif kind == "leannetsw":
         _, ns, _ = marker(L, "NETSW_APPLIED"); c["netsw"] = ns
         c["logits_failed_lines"] = sum(1 for _, x in L if x.startswith(("lean-NET logits failed", "child-071 logits failed")))
