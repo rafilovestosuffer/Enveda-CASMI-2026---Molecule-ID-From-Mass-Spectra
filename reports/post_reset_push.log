@@ -1112,3 +1112,4 @@ enveda-exp002-probe-lean-allrm
 2026-10-24T16:50:56Z parentlab3: fine-tune reading (1): FAIL {"pretrained": {"rmse": 0.2451, "best6": 0.367, "top1": 0.268}, "finetuned": {"tag": "step30000", "rmse": 0.2085, "best6": 0.3837, "top1": 0.2863}, "d_best6": 0.0167, "d_top1": 0.0183, "gate_pass": false}
 2026-10-24T16:50:56Z parentlab3: no lab v11 (reading 1 not passed)
 2026-10-24T16:50:57Z chain parentlab3 finished rc=0
+2026-10-24T16:54:08Z ms2ds-ftr: pushed (k4 GPU; listwise retrieval fine-tune, D-2026-10-24-28)
