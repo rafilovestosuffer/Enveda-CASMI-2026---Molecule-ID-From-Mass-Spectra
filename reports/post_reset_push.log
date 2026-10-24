@@ -548,3 +548,27 @@ v6lab reading: {"nplib": {"n": 400, "union": 210, "d2": 0.3095, "r2b": 0.3667, "
 2026-10-23T20:38:24Z dayreaders_up: day1025 pid 37029
 2026-10-23T20:38:30Z 2026-10-23 scores: 5/5 scored; running read_1023.py -> read_1023
 2026-10-23T20:38:41Z read_1023: {"scores": {"pcdeep_fp": 0.042, "pcdeep_pop": 0.039, "c059s": 0.448}, "pcdeep": {"m_pop": 4.95, "m_fp": 5.33, "pcsub": 5.5, "readings": ["(c) missing molecules mostly class 3: generation"]}}
+2026-10-24T00:13:30Z chains_up2: c060 pid 1748
+2026-10-24T00:13:30Z chains_up2: c062 pid 1750
+2026-10-24T00:13:30Z chains_up2: c064 pid 1754
+2026-10-24T00:13:30Z chains_up2: c066 pid 1760
+2026-10-24T00:13:31Z chains_up2: c065 pid 1766
+2026-10-24T00:13:31Z chains_up2: c063b pid 1775
+2026-10-24T00:13:31Z chains_up2: day1024 pid 1789
+2026-10-24T00:13:31Z c062: r2b rule (iii): PASS -0.0022 [-0.008199999999999999, 0.0038] 1 3 | fp-only 0.0658 [0.0456, 0.0859]
+2026-10-24T00:13:32Z chains_up2: day1025 pid 1792
+2026-10-24T00:13:32Z chains_up2: c067 pid 1801
+2026-10-24T00:13:33Z chains_up2: c068v2 pid 1810
+2026-10-24T00:13:33Z chains_up2: c069v2 pid 1821
+2026-10-24T00:13:33Z chains_up2: c070 pid 1827
+2026-10-24T00:13:34Z chains_up2: dswapr pid 1831
+2026-10-24T00:13:34Z chains_up2: leannet2 pid 1837
+2026-10-24T00:13:34Z chains_up2: r2fg pid 1844
+2026-10-24T00:13:35Z chains_up2: ens4 pid 1853
+2026-10-24T00:13:35Z chains_up2: r3h pid 1862
+2026-10-24T00:13:36Z chains_up2: v7lab pid 1868
+2026-10-24T00:13:36Z chains_up2: r3he pid 1875
+2026-10-24T00:13:48Z c060: pushed tmp/c060b_gluzdov_v18_rhrh
+2026-10-24T00:13:48Z c060: c060a smoke failed
+2026-10-24T00:14:09Z enveda-exp002-probe-lean-gensub-dswapr v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 9 top-1 differ (queue line written, NOT queued)
+2026-10-24T00:14:09Z enveda-exp002-probe-lean-net v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
