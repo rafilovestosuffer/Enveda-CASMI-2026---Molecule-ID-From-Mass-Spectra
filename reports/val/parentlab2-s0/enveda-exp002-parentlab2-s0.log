@@ -1,0 +1,42 @@
+[{"stream_name":"stdout","time":2.564391224,"data":"[    1.6s] training code /kaggle/input/datasets/ahmedberatozer/casmi26-training-code | spec cache /kaggle/input/datasets/ahmedberatozer/casmi26-spec-cache/cache | pool /kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool\n"}
+,{"stream_name":"stdout","time":2.656734014,"data":"[    1.7s] downloading https://zenodo.org/records/10997887/files/ssl_model.ckpt?download=1\n"}
+,{"stream_name":"stdout","time":918.745454501,"data":"[  917.7s] ssl_model.ckpt md5 4deee91dd4486c2b6cbcde1f200b8f50\n"}
+,{"stream_name":"stderr","time":923.539569659,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":923.539761821,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":923.539775607,"data":"    import torch, torch_xla, numba; print(torch.__version__, torch_xla.__version__)\n"}
+,{"stream_name":"stderr","time":923.539782436,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":923.539805836,"data":"ModuleNotFoundError: No module named 'torch_xla'\n"}
+,{"stream_name":"stdout","time":924.632987128,"data":"[  923.6s] === phase 0: parentlab2_0\n"}
+,{"stream_name":"stdout","time":932.806254867,"data":"[    6.7s] rdkit 2026.03.3\n"}
+,{"stream_name":"stdout","time":957.542177416,"data":"[Library] 2,539,608 spectra, 275,810 structures, 133,228,108 peaks (21.2s)\n"}
+,{"stream_name":"stdout","time":973.404401139,"data":"[Pool] 710,701 structures, nbits 10226, frag yes (15.9s)\n"}
+,{"stream_name":"stdout","time":976.96147471,"data":"[Engine] reps 445,686 (0.7s)\n"}
+,{"stream_name":"stdout","time":991.31562798,"data":"[   65.2s] engine ready; D2 ['DreamsFP'] | A+B 2\n"}
+,{"stream_name":"stdout","time":992.348445446,"data":"[   66.2s] swaplib 152063\n"}
+,{"stream_name":"stdout","time":992.549695227,"data":"[   66.4s] queries 250 | hidden structures 250 | hidden library spectra 56783\n"}
+,{"stream_name":"stdout","time":998.060298365,"data":"[   71.9s] query data 250\n"}
+,{"stream_name":"stdout","time":998.146286432,"data":"[   72.0s] library parent structures 275560 | fingerprint bits 10226\n"}
+,{"stream_name":"stdout","time":1001.351925056,"data":"[   75.2s] library fingerprints unpacked (275560, 10226) 2.82 GB\n"}
+,{"stream_name":"stdout","time":1001.538888712,"data":"[   75.4s] ms2ds embeddings (446099, 500) float16\n"}
+,{"stream_name":"stdout","time":1001.660545065,"data":"[   75.5s] library representatives 442873 | with an MS2DeepScore embedding 442873\n"}
+,{"stream_name":"stdout","time":1012.505854074,"data":"[   86.4s] representative embeddings in memory (442873, 500) 0.44 GB\n"}
+,{"stream_name":"stdout","time":1012.508672156,"data":"[   86.4s] shard 0 of 3 | queries 84\n"}
+,{"stream_name":"stdout","time":1980.908320804,"data":"[ 1054.8s] 10/84 {'SPEC': 6, 'FPT': 4, 'FPD': 1, 'MS2': 4, 'MS2U': 6, 'ORC': 7} 96.8s/q\n"}
+,{"stream_name":"stdout","time":2578.374319137,"data":"[ 1652.2s] 20/84 {'SPEC': 13, 'FPT': 7, 'FPD': 5, 'MS2': 11, 'MS2U': 12, 'ORC': 15} 78.3s/q\n"}
+,{"stream_name":"stdout","time":3595.425299579,"data":"[ 2669.3s] 30/84 {'SPEC': 18, 'FPT': 12, 'FPD': 11, 'MS2': 18, 'MS2U': 19, 'ORC': 24} 86.1s/q\n"}
+,{"stream_name":"stdout","time":3832.711224538,"data":"[ 2906.6s] 40/84 {'SPEC': 24, 'FPT': 17, 'FPD': 14, 'MS2': 24, 'MS2U': 26, 'ORC': 33} 70.5s/q\n"}
+,{"stream_name":"stdout","time":4515.307445116,"data":"[ 3589.2s] 50/84 {'SPEC': 31, 'FPT': 22, 'FPD': 21, 'MS2': 31, 'MS2U': 35, 'ORC': 43} 70.0s/q\n"}
+,{"stream_name":"stdout","time":4893.200225605,"data":"[ 3967.0s] 60/84 {'SPEC': 37, 'FPT': 26, 'FPD': 25, 'MS2': 37, 'MS2U': 42, 'ORC': 52} 64.7s/q\n"}
+,{"stream_name":"stdout","time":5548.039084705,"data":"[ 4621.9s] 70/84 {'SPEC': 42, 'FPT': 30, 'FPD': 29, 'MS2': 42, 'MS2U': 49, 'ORC': 60} 64.8s/q\n"}
+,{"stream_name":"stdout","time":6228.381300744,"data":"[ 5302.2s] 80/84 {'SPEC': 49, 'FPT': 33, 'FPD': 32, 'MS2': 44, 'MS2U': 56, 'ORC': 69} 65.2s/q\n"}
+,{"stream_name":"stdout","time":6330.451350439,"data":"[ 5404.3s] 84/84 {'SPEC': 50, 'FPT': 33, 'FPD': 33, 'MS2': 45, 'MS2U': 57, 'ORC': 73} 63.3s/q\n"}
+,{"stream_name":"stdout","time":6330.451402575,"data":"[ 5404.3s] done\n"}
+,{"stream_name":"stdout","time":6332.935529077,"data":"[ 6331.9s] === phase 0 exit 0\n"}
+,{"stream_name":"stdout","time":6332.935573399,"data":"[ 6331.9s] launcher done\n"}
+,{"stream_name":"stderr","time":6335.902575261,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6335.902614761,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6336.259717847,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6336.25974967,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6337.225610644,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6338.608231254,"data":"[NbConvertApp] Writing 475731 bytes to __results__.html\n"}
+]

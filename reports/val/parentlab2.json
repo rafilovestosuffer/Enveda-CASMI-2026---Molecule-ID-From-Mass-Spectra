@@ -1,0 +1,55 @@
+{
+ "shards": 3,
+ "queries": 250,
+ "SPEC": {
+  "recall": 0.54,
+  "mrr": 0.3663,
+  "rank1": 80,
+  "n_mean": 106.7,
+  "orc_hits_mean": 0.84,
+  "best_tan_median": 0.722
+ },
+ "FPT": {
+  "recall": 0.284,
+  "mrr": 0.2119,
+  "rank1": 46,
+  "n_mean": 70.7,
+  "orc_hits_mean": 0.612,
+  "best_tan_median": 0.491
+ },
+ "FPD": {
+  "recall": 0.364,
+  "mrr": 0.2767,
+  "rank1": 60,
+  "n_mean": 90.1,
+  "orc_hits_mean": 0.868,
+  "best_tan_median": 0.597
+ },
+ "MS2": {
+  "recall": 0.484,
+  "mrr": 0.3226,
+  "rank1": 69,
+  "n_mean": 111.9,
+  "orc_hits_mean": 0.832,
+  "best_tan_median": 0.724
+ },
+ "MS2U": {
+  "recall": 0.62,
+  "mrr": 0.3975,
+  "rank1": 85,
+  "n_mean": 138.7,
+  "orc_hits_mean": 1.204,
+  "best_tan_median": 0.787
+ },
+ "ORC": {
+  "recall": 0.884,
+  "mrr": 0.5054,
+  "rank1": 102,
+  "n_mean": 117.5,
+  "orc_hits_mean": 6.0,
+  "best_tan_median": 0.876
+ },
+ "gain_ms2u_pts": 8.0,
+ "gain_ms2_alone_pts": -5.6,
+ "ms2_parents_adopted": true
+}

@@ -72,8 +72,8 @@ def find(name):
 
 
 off = np.load(find('spec_off.npy'))
-MZ = np.load(find('spec_mz.npy'), mmap_mode='r')
-IT = np.load(find('spec_it.npy'), mmap_mode='r')
+MZ = np.load(find('spec_mz.npy'))                    # in RAM: random access during training (smoke: mmap page faults)
+IT = np.load(find('spec_it.npy'))
 meta = pd.read_parquet(find('spec_meta.parquet'), columns=['sid', 'lib', 'mode', 'precursor_mz', 'n_clean'])
 SID = meta.sid.values.astype(np.int64)
 LIB = meta.lib.values.astype(np.int64)
@@ -219,20 +219,24 @@ def augment(m, x, prec, r):
 
 
 def tensorize(idx, r=None):
-    X = np.zeros((len(idx), NBIN), np.float32)
+    ms, xs, rw = [], [], []
     M = np.zeros((len(idx), 2), np.float32)
     for k, i in enumerate(idx):
         m, x = peaks(i)
         if r is not None:
             m, x = augment(m, x, PREC[i], r)
         sel = (m >= S.min_mz) & (m < S.max_mz)
-        m, x = m[sel], x[sel]
-        if len(m):
-            bi = ((m - S.min_mz) / S.mz_bin_width).astype(np.int64)
-            np.maximum.at(X[k], bi, x ** S.intensity_scaling)
+        ms.append(m[sel]); xs.append(x[sel]); rw.append(np.full(int(sel.sum()), k, np.int64))
         M[k, 0] = 1.0 if MODE[i] > 0 else 0.0
         M[k, 1] = PREC[i] / 1000.0
-    return torch.from_numpy(X), torch.from_numpy(M)
+    m = np.concatenate(ms) if ms else np.zeros(0)
+    x = np.concatenate(xs) if xs else np.zeros(0)
+    flat = np.concatenate(rw) * NBIN + ((m - S.min_mz) / S.mz_bin_width).astype(np.int64)
+    X = torch.zeros(len(idx) * NBIN, dtype=torch.float32, device=dev)
+    if len(flat):
+        X.scatter_reduce_(0, torch.from_numpy(flat).to(dev), torch.from_numpy((x ** S.intensity_scaling).astype(np.float32)).to(dev),
+                          reduce='amax', include_self=True)
+    return X.view(len(idx), NBIN), torch.from_numpy(M).to(dev)
 
 
 # ---- the hand-written tensoriser must reproduce ms2deepscore's (binning, metadata order) exactly
@@ -246,6 +250,7 @@ for i in chk:
                         metadata={'precursor_mz': float(PREC[i]), 'ionmode': 'positive' if MODE[i] > 0 else 'negative'}))
 Xr, Mr = tensorize_spectra(spx, S)
 Xm, Mm = tensorize(chk)
+Xm, Mm = Xm.cpu(), Mm.cpu()
 log('tensoriser check: max |dX|', float((Xr - Xm).abs().max()), '| max |dM|', float((Mr - Mm).abs().max()))
 assert float((Xr - Xm).abs().max()) < 1e-5 and float((Mr - Mm).abs().max()) < 1e-6, 'tensoriser mismatch'
 
@@ -256,7 +261,7 @@ def embed(idx, bs=1024):
     out = np.empty((len(idx), int(S.embedding_dim)), np.float32)
     for a in range(0, len(idx), bs):
         X, M = tensorize(idx[a:a + bs])
-        e = enc(X.to(dev), M.to(dev)).float()
+        e = enc(X, M).float()
         out[a:a + len(X)] = torch.nn.functional.normalize(e, dim=1).cpu().numpy()
     return out
 
@@ -319,7 +324,7 @@ for step in range(1, A.steps + 1):
     ia = np.array([rand_spec(s, rt) for s in an]); ib = np.array([rand_spec(s, rt) for s in pa])
     X1, M1 = tensorize(ia, rt); X2, M2 = tensorize(ib, rt)
     with torch.autocast(device_type=dev.type, dtype=torch.float16, enabled=dev.type == 'cuda'):
-        e1 = enc(X1.to(dev), M1.to(dev)); e2 = enc(X2.to(dev), M2.to(dev))
+        e1 = enc(X1, M1); e2 = enc(X2, M2)
     pred = torch.nn.functional.cosine_similarity(e1.float(), e2.float(), dim=1, eps=1e-6)
     loss = torch.nn.functional.mse_loss(pred, torch.from_numpy(lab).to(dev))
     opt.zero_grad(set_to_none=True)

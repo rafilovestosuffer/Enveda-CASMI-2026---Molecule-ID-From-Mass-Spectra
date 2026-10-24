@@ -995,3 +995,72 @@ enveda-exp002-c068-c060b-swapg-r2b
 2026-10-24T12:44:03Z chain ungatedprobes started: scripts/ungated_probes_after.sh
 2026-10-24T12:44:39Z ungatedprobes: pushed enveda-exp002-probe-f1ud-c060b (rhrh)
 2026-10-24T12:45:22Z ungatedprobes: push refused (enveda-exp002-probe-g1ud-c060b): Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T12:46:12Z supervisor: started day1027 (pid 37108)
+2026-10-24T12:46:13Z chain day1027 started: scripts/after_submit_day2.sh 2026-10-27 read_1027
+2026-10-24T12:46:17Z supervisor: started day1026 (pid 37128)
+2026-10-24T12:46:18Z chain day1026 started: scripts/after_submit_day2.sh 2026-10-26 read_1026
+2026-10-24T12:50:18Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T12:58:52Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T13:04:53Z enveda-exp002-c074-c064b-netsw-r2 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c064b-c3sr3-r2b smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T13:08:52Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T13:11:39Z c073: pushed enveda-exp002-c073-c064b-net-r2
+2026-10-24T13:15:45Z ungatedprobes: pushed enveda-exp002-probe-g1ud-c060b (rhrh)
+2026-10-24T13:16:20Z c074: queued enveda-exp002-c074-c064b-netsw-r2 (end of queue)
+enveda-exp002-probe-lean-net
+enveda-exp002-probe-lean-netsw
+enveda-exp002-c070-c060b-net-r2
+enveda-exp002-probe-lean-gensub-dswapr
+enveda-exp002-c071-c070-netswap-r2
+rhrhrhrhrh/enveda-exp002-probe-f1g-c060b
+rhrhrhrhrh/enveda-exp002-probe-g1g-c060b
+enveda-exp002-c068-c060b-swapg-r2b
+enveda-exp002-c074-c064b-netsw-r2
+2026-10-24T13:16:20Z chain c074 finished rc=0
+2026-10-24T13:17:30Z enveda-exp002-probe-f1ud-c060b v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
+2026-10-24T13:17:31Z ungatedprobes: queued enveda-exp002-probe-f1ud-c060b (end of queue)
+2026-10-24T13:18:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T13:28:53Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T13:41:21Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T13:41:56Z enveda-exp002-c073-c064b-net-r2 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c064b-c3sr3-r2b smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T13:42:03Z c073: queued enveda-exp002-c073-c064b-net-r2 (end of queue)
+enveda-exp002-probe-lean-net
+enveda-exp002-probe-lean-netsw
+enveda-exp002-c070-c060b-net-r2
+enveda-exp002-probe-lean-gensub-dswapr
+enveda-exp002-c071-c070-netswap-r2
+rhrhrhrhrh/enveda-exp002-probe-f1g-c060b
+rhrhrhrhrh/enveda-exp002-probe-g1g-c060b
+enveda-exp002-c068-c060b-swapg-r2b
+enveda-exp002-c074-c064b-netsw-r2
+rhrhrhrhrh/enveda-exp002-probe-f1ud-c060b
+enveda-exp002-c073-c064b-net-r2
+2026-10-24T13:42:05Z chain c073 finished rc=0
+2026-10-24T13:42:25Z enveda-exp002-probe-g1ud-c060b v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
+2026-10-24T13:42:26Z ungatedprobes: queued enveda-exp002-probe-g1ud-c060b (end of queue)
+enveda-exp002-probe-lean-net
+enveda-exp002-probe-lean-netsw
+enveda-exp002-c070-c060b-net-r2
+enveda-exp002-probe-lean-gensub-dswapr
+enveda-exp002-c071-c070-netswap-r2
+rhrhrhrhrh/enveda-exp002-probe-f1g-c060b
+rhrhrhrhrh/enveda-exp002-probe-g1g-c060b
+enveda-exp002-c068-c060b-swapg-r2b
+enveda-exp002-c074-c064b-netsw-r2
+rhrhrhrhrh/enveda-exp002-probe-f1ud-c060b
+enveda-exp002-c073-c064b-net-r2
+rhrhrhrhrh/enveda-exp002-probe-g1ud-c060b
+2026-10-24T13:42:26Z chain ungatedprobes finished rc=0
+2026-10-24T13:48:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T13:58:53Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T14:08:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T14:18:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T14:19:58Z parentlab2: reading (D-2026-10-24-22): {"shards": 3, "queries": 250, "SPEC": {"recall": 0.54, "mrr": 0.3663, "rank1": 80, "n_mean": 106.7, "orc_hits_mean": 0.84, "best_tan_median": 0.722}, "FPT": {"recall": 0.284, "mrr": 0.2119, "rank1": 46, "n_mean": 70.7, "orc_hits_mean": 0.612, "best_tan_median": 0.491}, "FPD": {"recall": 0.364, "mrr": 0.2767, "rank1": 60, "n_mean": 90.1, "orc_hits_mean": 0.868, "best_tan_median": 0.597}, "MS2": {"recall": 0.484, "mrr": 0.3226, "rank1": 69, "n_mean": 111.9, "orc_hits_mean": 0.832, "best_tan_median": 0.724}, "MS2U": {"recall": 0.62, "mrr": 0.3975, "rank1": 85, "n_mean": 138.7, "orc_hits_mean": 1.204, "best_tan_median": 0.787}, "ORC": {"recall": 0.884, "mrr": 0.5054, "rank1": 102, "n_mean": 117.5, "orc_hits_mean": 6.0, "best_tan_median": 0.876}, "gain_ms2u_pts": 8.0, "gain_ms2_alone_pts": -5.6, "ms2_parents_adopted": true}
+2026-10-24T14:19:58Z chain parentlab2 finished rc=0
+2026-10-24T14:28:52Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T14:38:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T14:48:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T14:58:52Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T15:08:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T15:18:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T15:28:52Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T15:37:55Z ms2ds-ft: smoke read (tensoriser parity exact; RMSE 0.245 -> 0.236 in 300 steps, retrieval flat; 0.77 s/step from mmap page faults + per-spectrum binning); speed-fixed full run pushed on k4 GPU (30k steps, lr 5e-5, D-2026-10-24-24)
