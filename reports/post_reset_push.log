@@ -1146,3 +1146,30 @@ enveda-exp002-probe-lean-allrm
 2026-10-24T19:59:09Z supervisor: another instance is alive (pid 18690), exiting
 2026-10-24T20:05:21Z v12: bisection V0f / V0e COMPLETE (setup 6.1 GB, + models 7.7 GB) -> crash is in the generation loop; loop rebuilt with forked workers (4, crash isolation, 600 s alarm, numba workqueue layer); diagnostic V0g (6 molecules) pushed
 2026-10-24T20:18:55Z v12: V0g diagnostic COMPLETE (6 molecules, 28-44 s each in forked workers, no crash / timeout; ~1.5-2 h projected for 400); V0 / V2 rebuilt with the forked-worker loop; chain re-armed (queue lines get the pushed version)
+2026-10-24T20:19:42Z supervisor: started v12 (pid 88308)
+2026-10-24T20:19:42Z chain v12 started: scripts/v12_after.sh
+2026-10-24T20:20:05Z v12: pushed probe_lean_v0 (version 2)
+2026-10-24T20:20:25Z v12: pushed probe_lean_v2 (version 2)
+2026-10-24T20:21:15Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T20:29:08Z enveda-exp002-probe-lean-v0 v1 smoke OK () vs probe-lean-allrm smoke: 11 lists / 2 top-1 differ (queue line written, NOT queued)
+2026-10-24T20:29:34Z enveda-exp002-probe-lean-v2 v1 smoke OK () vs probe-lean-allrm smoke: 12 lists / 8 top-1 differ (queue line written, NOT queued)
+2026-10-24T20:29:37Z v12: queued enveda-exp002-probe-lean-v0 version 2 (end of queue)
+2026-10-24T20:29:38Z v12: queued enveda-exp002-probe-lean-v2 version 2 (end of queue)
+enveda-exp002-probe-lean-net|2
+enveda-exp002-probe-lean-netsw|1
+enveda-exp002-c070-c060b-net-r2|1
+enveda-exp002-probe-lean-gensub-dswapr|1
+enveda-exp002-c071-c070-netswap-r2|1
+rhrhrhrhrh/enveda-exp002-probe-f1g-c060b|1
+rhrhrhrhrh/enveda-exp002-probe-g1g-c060b|1
+enveda-exp002-c068-c060b-swapg-r2b|1
+enveda-exp002-c074-c064b-netsw-r2|1
+enveda-exp002-c073-c064b-net-r2|1
+rhrhrhrhrh/enveda-exp002-probe-f1ud-c060b|1
+rhrhrhrhrh/enveda-exp002-probe-g1ud-c060b|1
+enveda-exp002-probe-lean-allr|1
+enveda-exp002-probe-lean-allrm|1
+enveda-exp002-probe-lean-v0|2
+enveda-exp002-probe-lean-v2|2
+2026-10-24T20:29:38Z chain v12 finished rc=0
+2026-10-24T20:33:53Z queue fix: smoke_check.sh wrote version 1 into every queue line; c068's line pointed at its dead v1 (current v2) -> fixed to v2; every other queued kernel checked against the API (Rafi and rhrh): versions match. smoke_check.sh now writes the current version (scripts/kernel_version.py; kg_rhrh.sh gains --py)

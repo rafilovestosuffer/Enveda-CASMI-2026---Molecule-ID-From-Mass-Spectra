@@ -45,6 +45,10 @@ info=$(grep -o -E "\+ PubChemLite CC0 [0-9,]+ new structures|pool [0-9,]+ struct
 id=$S; [ "$O" = rhrhrhrhrh ] && id="$O/$S"
 # k4 (shahedtheboss) runs are dry runs: never a queue line (D-2026-10-22-11)
 if [ "$O" = shahedtheboss ]; then echo "$O/$S dry run OK|$MSG" > "$D/dryrun_ok.txt"; say "$S k4 dry run OK ($info) vs ${B#enveda-exp002-}: $dl lists / $d1 top-1 differ (not submittable)"; exit 0; fi
-echo "$id|1|$D/submission.csv|$MSG" > "$D/queue_line.txt"
-say "$S v1 smoke OK ($info) vs ${B#enveda-exp002-} smoke: $dl lists / $d1 top-1 differ (queue line written, NOT queued)"
+# 25 Oct: the queue line carries the kernel's CURRENT version (was hard-coded 1: c068 v2, V0 / V2 v2 would have been submitted as their dead v1)
+if [ "$O" = rhrhrhrhrh ]; then VER=$(bash scripts/kg_rhrh.sh --py scripts/kernel_version.py "$O/$S" 2>/dev/null | grep -P "^\Q$O/$S\E	\d+$" | cut -f2)
+else VER=$(/c/Users/Rafi/AppData/Local/hermes/hermes-agent/venv/Scripts/python.exe scripts/kernel_version.py "$O/$S" 2>/dev/null | grep -P "^\Q$O/$S\E	\d+$" | cut -f2); fi
+[ -n "$VER" ] || { say "$S version lookup failed: no queue line"; exit 8; }
+echo "$id|$VER|$D/submission.csv|$MSG" > "$D/queue_line.txt"
+say "$S v$VER smoke OK ($info) vs ${B#enveda-exp002-} smoke: $dl lists / $d1 top-1 differ (queue line written, NOT queued)"
 exit 0

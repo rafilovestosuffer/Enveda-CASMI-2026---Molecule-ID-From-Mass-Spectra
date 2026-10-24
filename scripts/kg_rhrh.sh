@@ -6,4 +6,5 @@ F="${RHRH_TOKEN_FILE:-C:/Users/Rafi/Desktop/New Text Document.txt}"
 [ -s "$F" ] || { echo "missing token file"; exit 2; }
 T=$(grep -o 'KGAT_[A-Za-z0-9]*' "$F" | head -1)
 [ -n "$T" ] || { echo "no KGAT_ token in file"; exit 2; }
+if [ "${1:-}" = "--py" ]; then shift; KAGGLE_API_TOKEN="$T" exec python "$@"; fi   # 25 Oct: as kg_k4.sh (scripts/kernel_version.py)
 KAGGLE_API_TOKEN="$T" exec kaggle "$@"
