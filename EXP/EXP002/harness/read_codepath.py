@@ -20,14 +20,15 @@ TESTS = {   # slug: (owner, diag file, kind)
     "enveda-exp002-t-c071-d2-full-k4": ("shahedtheboss", "net_c070.json", "c071"),
     "enveda-exp002-t-leannetsw-full": ("rafiurrahman01", "net_diag.json", "leannetsw"),   # D-2026-10-24-10
 }
+GITBASH = r"C:\Users\Rafi\Desktop\Git\usr\bin\bash.exe"
 BASE_DUMMY = "reports/val/k4-timing/enveda-exp002-t-c063b-r3-full-k4/submission.csv"   # c060b-equivalent, expA159
 
 
 def cli(owner):
-    if owner == "shahedtheboss":
-        return ["bash", "scripts/kg_k4.sh"]
+    if owner == "shahedtheboss":   # 24 Oct: full Git-Bash path; a bare "bash" resolves to System32's WSL launcher
+        return [GITBASH, "scripts/kg_k4.sh"]
     if owner == "rhrhrhrhrh":
-        return ["bash", "scripts/kg_rhrh.sh"]
+        return [GITBASH, "scripts/kg_rhrh.sh"]
     return ["kaggle"]
 
 

@@ -1,0 +1,31 @@
+{
+ "complete": true,
+ "no_traceback": true,
+ "wall_h": 2.66,
+ "net": {
+  "molecules": 400,
+  "parents": 400,
+  "edges": 370,
+  "targets_with_edges": 185,
+  "derived": 1118,
+  "kept": 1014,
+  "with_cands": 81,
+  "ranked_r2b": 81
+ },
+ "insert": {
+  "gated": 400,
+  "inserted": 81,
+  "molecules": 400,
+  "net_molecules": 81
+ },
+ "insert_failed": false,
+ "dummy": {
+  "mrr": 0.9908,
+  "mrr_base": 0.9912,
+  "top1_lost": 0,
+  "top1_gained": 0
+ },
+ "passed": true,
+ "status": "shahedtheboss/enveda-exp002-t-c070-d2-full-k4 has status \"KernelWorkerStatus.COMPLETE\"",
+ "done": true
+}

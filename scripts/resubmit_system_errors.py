@@ -19,6 +19,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 C = "enveda-CASMI26-molecule-id-mass-spectra"
 SUFFIX = " (resubmit after a Kaggle system error)"
 PY = os.path.join(ROOT, ".venv", "Scripts", "python.exe")
+GITBASH = r"C:\Users\Rafi\Desktop\Git\usr\bin\bash.exe"
 
 
 def now():
@@ -57,7 +58,7 @@ def main():
             print(f"{now()} SYSTEM ERROR resubmit GATE FAIL {k}")
             continue
         kid = k if "/" in k else f"rafiurrahman01/{k}"
-        cli = ["bash", "scripts/kg_rhrh.sh"] if kid.startswith("rhrhrhrhrh/") else ["kaggle"]
+        cli = [GITBASH, "scripts/kg_rhrh.sh"] if kid.startswith("rhrhrhrhrh/") else ["kaggle"]   # full path: bare "bash" = WSL
         o = subprocess.run(cli + ["competitions", "submit", "-c", C, "-k", kid, "-v", v, "-f", "submission.csv", "-m", msg + SUFFIX],
                            cwd=ROOT, capture_output=True, text=True, timeout=300)
         last = [x for x in (o.stdout + o.stderr).splitlines() if x.strip() and not x.startswith("Warning: Looks like")][-1:]
