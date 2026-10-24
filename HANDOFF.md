@@ -10,6 +10,17 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 24 Oct ~15:00 Dhaka (09:00 UTC) — Claude Code: research pass; c073 / c074 / c075 armed; 24 Oct readings in
+
+- **24 Oct public:** child-060b **0.464** (= v19), child-062b 0.463, child-065 0.464, **child-064b r3 0.465** (best, first own lever >= base), child-066 resubmission pending (5 h at 09:00 UTC). All within one molecule: public SE of a difference is ~0.016, decide on labs + pre-registered rules.
+- **Research (`reports/GOLD_PLAN_2026-10-24.md`, read it):** host bans NIST and NIST-derived weights (stricter than CLAUDE.md's 17 Oct note); CC BY-NC open data now allowed; top-6 team says no extra data needed; isomer errors dominate the DB route; class-3 gains are tiny for everyone; de novo generation still ~2 % top-1 (the 31 % MIST + MolForge claim is a bug, arXiv 2606.19624, co-authored by the host). A team at ranks ~6-60 offers a merger (discussion 750572): Rafi's decision.
+- **Class-3 findings today:** expA167 (engine 1's own generated / DB balance is fine; the fusion buries class 3) -> **child-075** routing (gated molecules get engine 1's own list, on child-066; D-2026-10-24-16). expA163 / 166 / 168: sibling-generation ceiling ~1/3 of NP-family molecules; rules + SWAP cover it; extensions (deletion, more sugars) add ~nothing.
+- **New children (all watchdog-managed, all gated, none queued yet):** child-073 / 074 = child-064b r3 + network insert (rules / rules + SWAP), D-2026-10-24-14, k4 tests t-c073 / t-c074 running; child-075 routing, k4 test t-c075 waits for a k4 GPU slot. 26 Oct candidates: c070, c071, c073, c074 (only if lean-NET GO), c075.
+- **Seeds / models:** ens4 FAIL (+0.001, CI includes 0): r2b alone stays. Hard-negative recipe ADOPTED (expA165); r3hp (r2b recipe + hard negatives) queued on Rafi's TPU; its CPU eval vs r2b decides replacement (chain r3hp).
+- **lean-NETSW full test** has run 4.6 h (expected < 2 h; local profile: SWAP step 21 min for 185 molecules, no pathological molecule): re-push it by hand if still RUNNING after ~10:30 UTC.
+- **Watchdog:** every new message to this Claude session kills all chains (console close); EnvedaWatchdog restarts them within 10 min and the push guards prevent duplicates (verified 3 times today). Do not relaunch chains by hand.
+- **25 Oct queue order:** reorder_1025 puts lean-NET + lean-NETSW first at 12:20 UTC (D-2026-10-24-15).
+
 ## Live 24 Oct ~11:25 Dhaka (05:25 UTC) — Claude Code: all chains died again; now self-healing (watchdog); NAP closed; r3hp armed
 
 - **~04:30 UTC every chain died** at a console-close event (Task Scheduler launches too: 0xC000013A; no reboot). Fixed for good (D-2026-10-24-13): each chain runs as `scripts/run_chain.sh <name> <script>` in task EnvedaCh_<name>; **EnvedaWatchdog** (every 10 min) restarts any chain in `tmp/chains/managed.txt` that has no `tmp/chains/<name>.done`; every push is behind `scripts/lib_restart.sh` (no re-push of a running / complete kernel). All 15 chains restarted 05:18 UTC; guards skipped c070, c071, ens4, v7lab s0-s2, k4 lab s0 and re-push k4 lab s1 / s2 (empty-log infra errors). **Do not relaunch chains by hand; check the log for "watchdog: started" / "chain <name> finished rc=" lines.** The old one-time tasks (EnvedaChains, EnvedaC071, EnvedaCodepath, EnvedaNetsw, EnvedaDayReaders) are superseded.
