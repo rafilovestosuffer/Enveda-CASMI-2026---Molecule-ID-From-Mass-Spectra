@@ -1,0 +1,17 @@
+{
+ "min_mz": 10.0,
+ "max_mz": 1000.0,
+ "mz_bin_width": 0.1,
+ "nbin": 9900,
+ "intensity_scaling": 0.5,
+ "metadata": [
+  "ionmode_positive_is_1",
+  "precursor_mz_div_1000"
+ ],
+ "layers": [
+  "linear+relu",
+  "linear+tanh"
+ ],
+ "model": "zenodo 17826815 ms2deepscore_model.pt (CC BY 4.0)",
+ "package": "ms2deepscore==2.11.0"
+}

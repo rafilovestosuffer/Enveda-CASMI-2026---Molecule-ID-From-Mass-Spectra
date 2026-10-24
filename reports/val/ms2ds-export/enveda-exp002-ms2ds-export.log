@@ -1,0 +1,24 @@
+[{"stream_name":"stderr","time":44.980965871,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":44.981022921,"data":"bigframes 2.48.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":44.981030109,"data":"ydata-profiling 4.18.4 requires matplotlib\u003c=3.10,\u003e=3.5, but you have matplotlib 3.11.2 which is incompatible.\n"}
+,{"stream_name":"stderr","time":203.542708977,"data":"/usr/local/lib/python3.13/dist-packages/psims/mzmlb/writer.py:33: UserWarning: hdf5plugin is missing! Only the slower GZIP compression scheme will be available! Please install hdf5plugin to be able to use Blosc.\n"}
+,{"stream_name":"stderr","time":203.542756174,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":265.534643791,"data":"[  264.6s] spectra 2539608 | representatives 445686\n"}
+,{"stream_name":"stdout","time":269.598780288,"data":"[  268.6s] checks: max |dX| 0.0 | max |dM| 0.0 | max |d embedding| package vs plain 1.2218952178955078e-06\n"}
+,{"stream_name":"stdout","time":273.131619156,"data":"[  272.1s] 2048/445686 4s\n"}
+,{"stream_name":"stdout","time":358.711852472,"data":"[  357.7s] 53248/445686 89s\n"}
+,{"stream_name":"stdout","time":444.484709831,"data":"[  443.5s] 104448/445686 175s\n"}
+,{"stream_name":"stdout","time":529.700196213,"data":"[  528.7s] 155648/445686 260s\n"}
+,{"stream_name":"stdout","time":615.173125404,"data":"[  614.2s] 206848/445686 346s\n"}
+,{"stream_name":"stdout","time":700.761132191,"data":"[  699.8s] 258048/445686 431s\n"}
+,{"stream_name":"stdout","time":786.702582216,"data":"[  785.7s] 309248/445686 517s\n"}
+,{"stream_name":"stdout","time":872.532969557,"data":"[  871.5s] 360448/445686 603s\n"}
+,{"stream_name":"stdout","time":958.386714635,"data":"[  957.4s] 411648/445686 689s\n"}
+,{"stream_name":"stdout","time":1015.648236276,"data":"[ 1014.7s] done {\"cfg\": {\"min_mz\": 10.0, \"max_mz\": 1000.0, \"mz_bin_width\": 0.1, \"nbin\": 9900, \"intensity_scaling\": 0.5, \"metadata\": [\"ionmode_positive_is_1\", \"precursor_mz_div_1000\"], \"layers\": [\"linear+relu\", \"linear+tanh\"], \"model\": \"zenodo 17826815 ms2deepscore_model.pt (CC BY 4.0)\", \"package\": \"ms2deepscore==2.11.0\"}, \"n_rep\": 445686, \"checks\": {\"dX\": 0.0, \"dM\": 0.0, \"dE\": 1.2218952178955078e-06}, \"wall_s\": 1014.7}\n"}
+,{"stream_name":"stderr","time":1021.274133417,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1021.274181131,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1021.553661426,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1021.553691583,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1022.524950422,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1023.201551566,"data":"[NbConvertApp] Writing 318746 bytes to __results__.html\n"}
+]
