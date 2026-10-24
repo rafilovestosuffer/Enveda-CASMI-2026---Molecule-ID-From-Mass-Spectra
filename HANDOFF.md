@@ -10,6 +10,14 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 24 Oct ~10:00 Dhaka (04:00 UTC) — Claude Code: child-066 system error resubmitted; lean-NETSW probe; NAP lab running
+
+- **child-066's 02:08 UTC submission ERRORed with a Kaggle "system error"** (not a code fault); resubmitted 03:52 UTC (same kernel v1, gated), accepted as the 5th slot (system errors do not use one). Day readers now ignore ERROR rows (`after_submit_day2.sh`, Task Scheduler **EnvedaDayReaders** -> `scripts/dayreaders_up2.sh`; old pids 1789 / 1792 stopped). The hourly submitter now ends with `scripts/resubmit_system_errors.py` (one gated resubmission per system-error row). D-2026-10-24-11.
+- **Smokes OK (commit v1, queue lines written, not queued):** child-070, child-071 (both 0 / 12 differences on the dummy, as expected), probe lean-NETSW.
+- **Code paths:** t-leannet-full PASS (expA161, dummy is a family-free null network: 370 false edges). Still running: t-c070 / t-c071 (k4 GPU), t-leannetsw-full (Rafi CPU). lean-NETSW (D-2026-10-24-10) queues itself right after lean-NET from 12:05 UTC (Task Scheduler **EnvedaNetsw**) only after its full test passes; Track A now stops only if both lean-NET and lean-NETSW read < 0.5.
+- **Labs:** lab v4 NAP (`shahedtheboss/enveda-exp002-naplab`, D-2026-10-24-09) running; child-072 builder ready (`EXP/EXP002/children/child-072/build.py`, decision id D-2026-10-24-12 when logged), builds only if the lab adopts NAP. Oracle edit coverage (expA163, `tmp/np_edit_types.py`, resumable) re-running locally: partial 150 / 250 rules 31, SWAP 31, either 46 of 67 with a close sibling.
+- **Task Scheduler tasks in use:** EnvedaChains (chains_up2.sh; do not rerun blindly), EnvedaC071, EnvedaCodepath, EnvedaNetsw, EnvedaDayReaders, EnvedaDailySubmit (hourly). After a reboot rerun only the ones whose chain has no final log line.
+
 ## Live 24 Oct ~08:50 Dhaka (02:50 UTC) — Claude Code: 24 Oct slate submitted; networking code-path tests; child-071
 
 - **24 Oct slate all in:** child-060b (rhrh, 01:04 UTC), child-062b, child-065, child-064b r3, child-066 (02:07-02:08 UTC); all PENDING at 02:40. The submitter's CLI-warning fix worked (c060b SKIP as already submitted, then 4 x SUBMITTED). day1024 -> read_1024.json -> c067 / c068v2 / c069v2 gates.
