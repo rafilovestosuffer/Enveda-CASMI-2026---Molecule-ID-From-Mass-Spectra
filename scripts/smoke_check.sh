@@ -19,7 +19,11 @@ for i in $(seq 1 "$W"); do
 done
 case "$s" in *COMPLETE*) ;; *) say "$S not complete after $W min: $s"; exit 3 ;; esac
 D=reports/val/$S; mkdir -p "$D"
-PYTHONUTF8=1 PYTHONIOENCODING=utf-8 cli kernels output "$O/$S" -p "$D" --file-pattern '(^submission[.]csv$|[.]log$)' -o >/dev/null 2>&1
+for try in 1 2 3; do   # 24 Oct: a transient download failure failed two healthy smokes (c064b, c066); retry
+  PYTHONUTF8=1 PYTHONIOENCODING=utf-8 cli kernels output "$O/$S" -p "$D" --file-pattern '(^submission[.]csv$|[.]log$)' -o >/dev/null 2>&1
+  [ -s "$D/submission.csv" ] && ls "$D"/*.log >/dev/null 2>&1 && break
+  sleep 60
+done
 L=$(ls "$D"/*.log 2>/dev/null | head -1)
 [ -s "$D/submission.csv" ] && [ -n "$L" ] || { say "$S missing csv/log"; exit 4; }
 IFS='|' read -r -a ms <<< "$MARKS"

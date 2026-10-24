@@ -1,0 +1,1 @@
+enveda-exp002-c066-c060b-swap-r2b|1|reports/val/enveda-exp002-c066-c060b-swap-r2b/submission.csv|exp002 child-066 = child-060b (gluzdov v19 recipe) + SWAP products (30 parents) ranked by engine 1 (r2b pre-selection); lean-DSWAP 5.3 vs D 2.3 public molecules; D-2026-10-22-09

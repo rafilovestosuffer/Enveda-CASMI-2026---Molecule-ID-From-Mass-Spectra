@@ -573,3 +573,39 @@ v6lab reading: {"nplib": {"n": 400, "union": 210, "d2": 0.3095, "r2b": 0.3667, "
 2026-10-24T00:14:09Z enveda-exp002-probe-lean-gensub-dswapr v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 9 top-1 differ (queue line written, NOT queued)
 2026-10-24T00:14:09Z enveda-exp002-probe-lean-net v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
 2026-10-24T00:15:44Z c069: k4 diagnostic: OK wall 3.32 h traceback False {"gen_top1": 4, "eligible": 2, "already_top": 0, "moved": 2, "inserted": 0} moved_from [2, 3]
+2026-10-24T00:37:45Z enveda-exp002-c060b-gluzdov-v18 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c053-c027-pcl smoke: 10 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T00:37:46Z c060: queued c060: b
+rhrhrhrhrh/enveda-exp002-c060b-gluzdov-v18
+2026-10-24T00:38:47Z c064: pushed enveda-exp002-c064b-c3sr3-r2b
+2026-10-24T00:38:47Z c066: pushed enveda-exp002-c066-c060b-swap-r2b
+2026-10-24T00:38:47Z c065: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T00:38:53Z c062: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T00:48:54Z c065: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T00:48:59Z c062: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T00:59:01Z c065: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T00:59:05Z c062: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T01:09:06Z c065: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T01:09:12Z c062: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T01:14:20Z enveda-exp002-c066-c060b-swap-r2b missing csv/log
+2026-10-24T01:14:20Z c066: c066 smoke failed
+2026-10-24T01:14:21Z enveda-exp002-c064b-c3sr3-r2b missing csv/log
+2026-10-24T01:14:21Z c064: c064 smoke failed
+2026-10-24T01:18:46Z c063b: child-064b r3 failed: smoking c063b r3 as its fallback
+2026-10-24T01:18:53Z c063b: pushed c063b r3
+2026-10-24T01:19:13Z c065: pushed enveda-exp002-c065-c062b-c3sr3-r2b
+2026-10-24T01:19:20Z c062: pushed enveda-exp002-c062b-r2b
+2026-10-24T01:23:49Z netlab2 reading (D-2026-10-24-05): {"n": 250, "pass1_ab_top1": 0.5, "queries_with_neighbours": 217, "recall_A": 0.36, "recall_A_ORC": 0.456, "recall_A_REAL": 0.44, "gain_ORC": 0.096, "gain_REAL": 0.08, "rank1_A": 72, "rank1_ORC": 82, "rank1_REAL": 82, "n_mean_A": 25.0, "n_mean_REAL": 40.0, "track_A_continues": true, "recall_A_RSW": 0.476, "gain_RSW_over_REAL": 0.036, "rank1_RSW": 84, "n_mean_RSW": 87.8, "swap_new": 9, "mrr_REAL": 0.3592, "mrr_RSW": 0.3692, "swap_on_network_adopted": true}
+2026-10-24T01:44:38Z enveda-exp002-c062b-r2b v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T01:44:38Z c062: queued enveda-exp002-c062b-r2b
+rhrhrhrhrh/enveda-exp002-c060b-gluzdov-v18
+enveda-exp002-c062b-r2b
+2026-10-24T01:48:57Z enveda-exp002-c065-c062b-c3sr3-r2b v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T01:48:57Z c065: queued enveda-exp002-c065-c062b-c3sr3-r2b
+rhrhrhrhrh/enveda-exp002-c060b-gluzdov-v18
+enveda-exp002-c062b-r2b
+enveda-exp002-c065-c062b-c3sr3-r2b
+2026-10-24T01:53:27Z chains: c063b_fallback (pid 1775) stopped: its trigger 'c064 smoke failed' was a transient output-download failure (child-064b COMPLETE, all markers present); c063b r3 runs on rhrh but is not queued (D-2026-10-24-06)
+2026-10-24T01:55:45Z enveda-exp002-c064b-c3sr3-r2b v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T01:55:46Z c064: queued enveda-exp002-c064b-c3sr3-r2b (re-checked by hand after a transient download failure, D-2026-10-24-06)
+2026-10-24T01:57:41Z enveda-exp002-c066-c060b-swap-r2b v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 12 lists / 1 top-1 differ (queue line written, NOT queued)
+2026-10-24T01:57:42Z c066: queued enveda-exp002-c066-c060b-swap-r2b (re-checked by hand after a transient download failure, D-2026-10-24-06)

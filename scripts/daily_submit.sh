@@ -33,7 +33,7 @@ while [ "$n" -lt 5 ] && [ -s "$Q" ]; do   # Kaggle allows 5/day; Rafi 17 Oct: "E
   case "$K" in */*) KID=$K ;; *) KID=rafiurrahman01/$K ;; esac   # "owner/slug" = kernel committed on that account
   KG=kaggle; [ "${KID%%/*}" = rhrhrhrhrh ] && KG="bash scripts/kg_rhrh.sh"   # team account submits its own kernels
   if $PY scripts/submit_gate.py --file "$F" --message "$M" --submissions-today "$n" 2>&1 | grep -q "GATE PASS"; then
-    r=$(timeout 300 $KG competitions submit -c $C -k "$KID" -v "$V" -f submission.csv -m "$M" 2>&1 | tail -1)
+    r=$(timeout 300 $KG competitions submit -c $C -k "$KID" -v "$V" -f submission.csv -m "$M" 2>&1 | grep -v "^Warning: Looks like you" | tail -1)   # 24 Oct: skip the CLI version warning (D-2026-10-24-04)
     case "$r" in
       *"submissions remaining"*|*uccessfully*)
         echo "$(date -u +%FT%TZ) SUBMITTED $K v$V | $r"
