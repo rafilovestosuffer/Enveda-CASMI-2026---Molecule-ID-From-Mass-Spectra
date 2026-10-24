@@ -1145,3 +1145,4 @@ enveda-exp002-probe-lean-allrm
 2026-10-24T19:51:20Z v12: V0d diagnostic also ERROR with an empty log within ~6 min (V notebooks only; other Rafi kernels complete); bisection kernels V0f (shared cells only) and V0e (+ r2b / MS2 setup, no loop) pushed
 2026-10-24T19:59:09Z supervisor: another instance is alive (pid 18690), exiting
 2026-10-24T20:05:21Z v12: bisection V0f / V0e COMPLETE (setup 6.1 GB, + models 7.7 GB) -> crash is in the generation loop; loop rebuilt with forked workers (4, crash isolation, 600 s alarm, numba workqueue layer); diagnostic V0g (6 molecules) pushed
+2026-10-24T20:18:55Z v12: V0g diagnostic COMPLETE (6 molecules, 28-44 s each in forked workers, no crash / timeout; ~1.5-2 h projected for 400); V0 / V2 rebuilt with the forked-worker loop; chain re-armed (queue lines get the pushed version)
