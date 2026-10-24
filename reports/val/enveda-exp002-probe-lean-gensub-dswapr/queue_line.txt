@@ -1,0 +1,1 @@
+enveda-exp002-probe-lean-gensub-dswapr|1|reports/val/enveda-exp002-probe-lean-gensub-dswapr/submission.csv|exp002 PROBE lean-DSWAPR: engine 1's generated candidates (config D + SWAP, D2 pre-selection) re-ordered by DreamsFP-v2 r2b; read vs lean-DSWAP 0.042 (D-2026-10-23-06). Not a final pick.

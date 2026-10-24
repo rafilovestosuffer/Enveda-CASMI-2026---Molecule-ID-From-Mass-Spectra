@@ -1,0 +1,1 @@
+enveda-exp002-probe-lean-netsw|1|reports/val/enveda-exp002-probe-lean-netsw/submission.csv|exp002 PROBE lean-NETSW: lean-NET candidates + SWAP products of the network parents, r2b order; read x127 vs lean-NET (D-2026-10-24-10). Not a final pick.

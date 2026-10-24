@@ -1,0 +1,49 @@
+{
+ "summary": {
+  "np": {
+   "n": 83,
+   "D": 44,
+   "SWAP": 12,
+   "union": 65,
+   "D_n": 71.2,
+   "SWAP_n": 90.9,
+   "U_fzrank1": 29,
+   "U_fzrank_le3": 41,
+   "ISO": 9,
+   "ISO_n": 89.5,
+   "rank1_d2": 29,
+   "rank1_ab": 24,
+   "rank1_e": 33,
+   "rank1_r1i": 29,
+   "rank1_dr": 32,
+   "top3_d2": 41,
+   "top3_r1i": 37,
+   "top3_dr": 39,
+   "rank1_x2": 30,
+   "top3_x2": 41
+  },
+  "nplib": {
+   "n": 133,
+   "D": 27,
+   "SWAP": 24,
+   "union": 57,
+   "D_n": 44.9,
+   "SWAP_n": 81.3,
+   "U_fzrank1": 23,
+   "U_fzrank_le3": 33,
+   "ISO": 6,
+   "ISO_n": 83.2,
+   "rank1_d2": 23,
+   "rank1_ab": 18,
+   "rank1_e": 20,
+   "rank1_r1i": 23,
+   "rank1_dr": 25,
+   "top3_d2": 33,
+   "top3_r1i": 33,
+   "top3_dr": 35,
+   "rank1_x2": 25,
+   "top3_x2": 36
+  }
+ },
+ "seconds": 6965
+}

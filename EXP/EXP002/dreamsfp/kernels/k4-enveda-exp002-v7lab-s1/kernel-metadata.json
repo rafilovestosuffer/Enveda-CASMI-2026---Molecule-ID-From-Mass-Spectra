@@ -1,0 +1,27 @@
+{
+  "id": "shahedtheboss/enveda-exp002-v7lab-k4-s1",
+  "title": "enveda exp002 v7lab k4 s1",
+  "code_file": "enveda_exp002_v7lab_k4_s1.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "ahmedberatozer/casmi26-training-code",
+    "ahmedberatozer/casmi26-spec-cache",
+    "ahmedberatozer/casmi26-v2-pool",
+    "ahmedberatozer/casmi26-v3-models",
+    "ahmedberatozer/casmi26-v4b-models",
+    "ahmedberatozer/casmi26-dreamsfp-d2",
+    "ahmedberatozer/casmi26-sim1x-oof",
+    "shahedtheboss/enveda-swaplib"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "shahedtheboss/enveda-exp002-dfp-v2-r2e",
+    "shahedtheboss/enveda-exp002-dfp-v2-r3he"
+  ],
+  "model_sources": []
+}

@@ -1,0 +1,4 @@
+rhrhrhrhrh/enveda-exp002-c060b-gluzdov-v18|1|reports/val/enveda-exp002-c060b-gluzdov-v18/submission.csv|exp002 child-060b = gluzdov v18 fork with 6 generator parents = his v19 recipe (public 0.464); new base, D-2026-10-22-01/10
+enveda-exp002-c062b-r2b|1|reports/val/enveda-exp002-c062b-r2b/submission.csv|exp002 child-062b = child-060b (gluzdov v18 fork) + our DreamsFP-v2 r2b ordering the PubChem-only list (A+B part -> A+B+r2b mean, gates unchanged); D-2026-10-22-02
+enveda-exp002-c065-c062b-c3sr3-r2b|1|reports/val/enveda-exp002-c065-c062b-c3sr3-r2b/submission.csv|exp002 child-065 = child-060b (gluzdov v19 recipe) + r2b PubChem ordering (child-062) + class-3 insert at rank 3 ranked by r2b (child-064); bold stack, D-2026-10-22-10
+enveda-exp002-c064b-c3sr3-r2b|1|reports/val/enveda-exp002-c064b-c3sr3-r2b/submission.csv|exp002 child-064b r3 = child-060b (gluzdov v19 recipe) + class-3 insert at rank 3, SWAP products ranked by our DreamsFP-v2 r2b; D-2026-10-22-05

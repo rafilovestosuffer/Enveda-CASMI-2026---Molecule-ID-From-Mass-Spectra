@@ -1,0 +1,52 @@
+[{"stream_name":"stdout","time":32.015936066,"data":"[   30.7s] training code /kaggle/input/datasets/ahmedberatozer/casmi26-training-code | spec cache /kaggle/input/datasets/ahmedberatozer/casmi26-spec-cache/cache | pool /kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool\n"}
+,{"stream_name":"stdout","time":39.069505186,"data":"[   37.8s] using attached /kaggle/input/notebooks/rhrhrhrhrh/enveda-exp002-dreams-ssl-ckpt/ssl_model.ckpt\n"}
+,{"stream_name":"stdout","time":49.279181141,"data":"[   48.0s] ssl_model.ckpt md5 4deee91dd4486c2b6cbcde1f200b8f50\n"}
+,{"stream_name":"stderr","time":55.607221878,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":55.60743126,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":55.607467418,"data":"    import torch, torch_xla, numba; print(torch.__version__, torch_xla.__version__)\n"}
+,{"stream_name":"stderr","time":55.607473716,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":55.607478615,"data":"ModuleNotFoundError: No module named 'torch_xla'\n"}
+,{"stream_name":"stdout","time":102.33721107,"data":"[  101.1s] === phase 0: v7lab1\n"}
+,{"stream_name":"stdout","time":111.990887258,"data":"[    7.7s] rdkit 2026.03.3\n"}
+,{"stream_name":"stdout","time":111.990926294,"data":"[    7.7s] v4 code /kaggle/input/datasets/ahmedberatozer/casmi26-v4b-models/code\n"}
+,{"stream_name":"stdout","time":153.22549372,"data":"[Library] 2,539,608 spectra, 275,810 structures, 133,228,108 peaks (34.7s)\n"}
+,{"stream_name":"stdout","time":185.176633794,"data":"[Pool] 710,701 structures, nbits 10226, frag yes (31.9s)\n"}
+,{"stream_name":"stdout","time":192.735272637,"data":"[Engine] reps 445,686 (0.7s)\n"}
+,{"stream_name":"stdout","time":229.727428653,"data":"[  125.5s] engine ready; D2 bank ['DreamsFP']\n"}
+,{"stream_name":"stdout","time":237.570291574,"data":"[  133.3s] r1i bank /kaggle/input/notebooks/rhrhrhrhrh/enveda-exp002-dfp-v2-r2d/dfp_out/dfp_v2_r2d_s12000.pt ['DreamsFP']\n"}
+,{"stream_name":"stdout","time":242.945867845,"data":"[  138.7s] x2 bank /kaggle/input/notebooks/rhrhrhrhrh/enveda-exp002-dfp-v2-r3h/dfp_out/dfp_v2_r3h_s12000.pt ['DreamsFP']\n"}
+,{"stream_name":"stdout","time":244.917030897,"data":"[  140.6s] swaplib 152063\n"}
+,{"stream_name":"stdout","time":247.269876013,"data":"[  143.0s] queries 217 {'np': 84, 'nplib': 133}\n"}
+,{"stream_name":"stdout","time":474.786700455,"data":"[  370.5s] 10/217 {'D': 2, 'SWAP': 5, 'ISO': 0, 'U': 7} D 5.6s swap 7.2s per query\n"}
+,{"stream_name":"stdout","time":640.711652283,"data":"[  536.4s] 20/217 {'D': 4, 'SWAP': 5, 'ISO': 0, 'U': 9} D 7.6s swap 5.3s per query\n"}
+,{"stream_name":"stdout","time":850.258199908,"data":"[  746.0s] 30/217 {'D': 5, 'SWAP': 7, 'ISO': 0, 'U': 12} D 6.7s swap 7.1s per query\n"}
+,{"stream_name":"stdout","time":1084.313742681,"data":"[  980.0s] 40/217 {'D': 9, 'SWAP': 7, 'ISO': 0, 'U': 16} D 7.0s swap 6.8s per query\n"}
+,{"stream_name":"stdout","time":1442.504693775,"data":"[ 1338.2s] 50/217 {'D': 12, 'SWAP': 9, 'ISO': 0, 'U': 21} D 9.9s swap 5.9s per query\n"}
+,{"stream_name":"stdout","time":1939.37496693,"data":"[ 1835.1s] 60/217 {'D': 12, 'SWAP': 11, 'ISO': 0, 'U': 23} D 9.1s swap 8.8s per query\n"}
+,{"stream_name":"stdout","time":2119.373680287,"data":"[ 2015.1s] 70/217 {'D': 15, 'SWAP': 13, 'ISO': 0, 'U': 28} D 8.6s swap 8.6s per query\n"}
+,{"stream_name":"stdout","time":2249.204468662,"data":"[ 2144.9s] 80/217 {'D': 17, 'SWAP': 17, 'ISO': 0, 'U': 34} D 8.0s swap 8.2s per query\n"}
+,{"stream_name":"stdout","time":2701.78797322,"data":"[ 2597.5s] 90/217 {'D': 23, 'SWAP': 18, 'ISO': 0, 'U': 41} D 10.2s swap 8.5s per query\n"}
+,{"stream_name":"stdout","time":2876.044827244,"data":"[ 2771.8s] 100/217 {'D': 28, 'SWAP': 19, 'ISO': 1, 'U': 48} D 9.9s swap 8.3s per query\n"}
+,{"stream_name":"stdout","time":3358.860207509,"data":"[ 3254.6s] 110/217 {'D': 31, 'SWAP': 21, 'ISO': 2, 'U': 54} D 9.9s swap 10.2s per query\n"}
+,{"stream_name":"stdout","time":3628.851739889,"data":"[ 3524.6s] 120/217 {'D': 33, 'SWAP': 23, 'ISO': 2, 'U': 58} D 9.7s swap 10.0s per query\n"}
+,{"stream_name":"stdout","time":3751.742966185,"data":"[ 3647.5s] 130/217 {'D': 34, 'SWAP': 27, 'ISO': 2, 'U': 63} D 9.3s swap 9.7s per query\n"}
+,{"stream_name":"stdout","time":4226.89170987,"data":"[ 4122.6s] 140/217 {'D': 39, 'SWAP': 29, 'ISO': 2, 'U': 70} D 9.7s swap 10.1s per query\n"}
+,{"stream_name":"stdout","time":4546.561684967,"data":"[ 4442.3s] 150/217 {'D': 44, 'SWAP': 31, 'ISO': 2, 'U': 77} D 9.9s swap 10.2s per query\n"}
+,{"stream_name":"stdout","time":5204.233141772,"data":"[ 5100.0s] 160/217 {'D': 49, 'SWAP': 32, 'ISO': 2, 'U': 83} D 10.2s swap 10.7s per query\n"}
+,{"stream_name":"stdout","time":5407.765633432,"data":"[ 5303.5s] 170/217 {'D': 53, 'SWAP': 35, 'ISO': 3, 'U': 91} D 10.2s swap 10.4s per query\n"}
+,{"stream_name":"stdout","time":5900.39754059,"data":"[ 5796.1s] 180/217 {'D': 60, 'SWAP': 37, 'ISO': 3, 'U': 100} D 11.2s swap 10.4s per query\n"}
+,{"stream_name":"stdout","time":6137.439590422,"data":"[ 6033.2s] 190/217 {'D': 68, 'SWAP': 37, 'ISO': 3, 'U': 108} D 11.2s swap 10.2s per query\n"}
+,{"stream_name":"stdout","time":6545.957559575,"data":"[ 6441.7s] 200/217 {'D': 73, 'SWAP': 38, 'ISO': 3, 'U': 114} D 11.5s swap 10.3s per query\n"}
+,{"stream_name":"stdout","time":6707.869502888,"data":"[ 6603.6s] 210/217 {'D': 79, 'SWAP': 40, 'ISO': 4, 'U': 123} D 11.3s swap 10.0s per query\n"}
+,{"stream_name":"stdout","time":7020.199803709,"data":"[ 6915.9s] 217/217 {'D': 81, 'SWAP': 41, 'ISO': 6, 'U': 128} D 11.5s swap 10.1s per query\n"}
+,{"stream_name":"stdout","time":7020.216458135,"data":"[ 6915.9s] SUMMARY {\"np\": {\"n\": 84, \"D\": 46, \"SWAP\": 14, \"union\": 64, \"D_n\": 84.1, \"SWAP_n\": 94.4, \"U_fzrank1\": 31, \"U_fzrank_le3\": 39, \"ISO\": 4, \"ISO_n\": 87.2, \"rank1_d2\": 31, \"rank1_ab\": 16, \"rank1_e\": 25, \"rank1_r1i\": 31, \"rank1_dr\": 29, \"top3_d2\": 39, \"top3_r1i\": 37, \"top3_dr\": 39, \"rank1_x2\": 32, \"top3_x2\": 41}, \"nplib\": {\"n\": 133, \"D\": 35, \"SWAP\": 27, \"union\": 64, \"D_n\": 51.7, \"SWAP_n\": 78.2, \"U_fzrank1\": 19, \"U_fzrank_le3\": 25, \"ISO\": 2, \"ISO_n\": 90.0, \"rank1_d2\": 19, \"rank1_ab\": 21, \"rank1_e\": 23, \"rank1_r1i\": 25, \"rank1_dr\": 25, \"top3_d2\": 25, \"top3_r1i\": 31, \"top3_dr\": 31, \"rank1_x2\": 26, \"top3_x2\": 29}}\n"}
+,{"stream_name":"stdout","time":7020.216503587,"data":"[ 6915.9s] [dfp] ALL_DONE\n"}
+,{"stream_name":"stdout","time":7022.371973986,"data":"[ 7021.1s] === phase 0 exit 0\n"}
+,{"stream_name":"stdout","time":7022.372015892,"data":"[ 7021.1s] launcher done\n"}
+,{"stream_name":"stderr","time":7026.186096952,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":7026.186150776,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":7026.729049688,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":7026.729084188,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7027.918700381,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":7029.660550225,"data":"[NbConvertApp] Writing 482047 bytes to __results__.html\n"}
+]

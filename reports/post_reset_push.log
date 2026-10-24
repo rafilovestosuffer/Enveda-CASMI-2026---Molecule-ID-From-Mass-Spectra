@@ -609,3 +609,269 @@ enveda-exp002-c065-c062b-c3sr3-r2b
 2026-10-24T01:55:46Z c064: queued enveda-exp002-c064b-c3sr3-r2b (re-checked by hand after a transient download failure, D-2026-10-24-06)
 2026-10-24T01:57:41Z enveda-exp002-c066-c060b-swap-r2b v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 12 lists / 1 top-1 differ (queue line written, NOT queued)
 2026-10-24T01:57:42Z c066: queued enveda-exp002-c066-c060b-swap-r2b (re-checked by hand after a transient download failure, D-2026-10-24-06)
+2026-10-24T02:32:19Z r2f reading (D-2026-10-23-04): rule (i) A+B+ours vs A+B: {"mean_clean_diff": 0.0241, "ci90": [0.0176, 0.0302], "worst_set": 0.0139, "adopt": true} (ii) A+B+ours vs A+B+D2: {"mean_clean_diff": 0.0066, "ci90": [0.0015, 0.0116], "worst_set": 0.0009, "adopt": true, "pass": true} PASS (i) True | PASS (ii) True written reports/val/dfp_v2_r2f_rule.json 
+2026-10-24T02:32:25Z r2g reading (D-2026-10-23-04): rule (i) A+B+ours vs A+B: {"mean_clean_diff": 0.0233, "ci90": [0.017, 0.0295], "worst_set": 0.013, "adopt": true} (ii) A+B+ours vs A+B+D2: {"mean_clean_diff": 0.0059, "ci90": [0.0009, 0.0107], "worst_set": 0.0, "adopt": true, "pass": true} PASS (i) True | PASS (ii) True written reports/val/dfp_v2_r2g_rule.json 
+2026-10-24T02:33:47Z ens4: members beyond r2b + r2c: dfp_v2_r2f_s12000.pt dfp_v2_r2g.pt
+2026-10-24T02:33:53Z ens4: pushed enveda-exp002-dfp-ev-ens4
+2026-10-24T02:46:56Z codepath enveda-exp002-t-leannet-full: {"passed": true, "wall_h": 0.5, "net": {"molecules": 400, "parents": 400, "edges": 370, "targets_with_edges": 185, "derived": 1118, "kept": 1014, "with_cands": 81, "ranked_r2b": 81}, "insert": null, "netsw": null, "diag": {"molecules": 400, "with_edges": 185, "with_net": 81, "seconds": 16.3}, "dummy": {"molecules": 400, "with_edge": 185, "truth_derivable": 0, "parents": 400}, "inconclusive": false}
+2026-10-24T02:50:02Z r3h reading part 1 (D-2026-10-23-07): hard negatives k=16 m=32: windows with hard block 497/511, top-m Tanimoto 0.342 vs random-window 0.280\n | {"r3h_best_step": 12000, "vs_r2d": {"mean_clean_diff": 0.0045, "ci90": [0.0, 0.009], "worst_set": 0.0025, "adopt": true}, "part1_pass": true}
+2026-10-24T02:51:47Z v7lab: r3h snapshot for the lab: dfp_v2_r3h_s12000.pt
+2026-10-24T02:51:56Z v7lab: pushed s0
+2026-10-24T02:52:04Z v7lab: pushed s1
+2026-10-24T02:52:12Z v7lab: pushed s2
+2026-10-24T03:02:48Z r3he: part 1: hard negatives k=16 m=32: windows with hard block 497/511, top-m Tanimoto 0.342 vs random-window 0.279\n | {"r3he_best_step": 24000, "vs_r2e": {"mean_clean_diff": 0.0055, "ci90": [0.0013, 0.0098], "worst_set": 0.0025, "adopt": true}, "part1_pass": true}
+2026-10-24T03:02:57Z r3he: pushed lab s0
+2026-10-24T03:03:05Z r3he: pushed lab s1
+2026-10-24T03:03:11Z r3he: pushed lab s2
+2026-10-24T03:03:57Z c070: pushed enveda-exp002-c070-c060b-net-r2
+2026-10-24T03:20:50Z c071: pushed enveda-exp002-c071-c070-netswap-r2
+2026-10-24T03:29:42Z enveda-exp002-c070-c060b-net-r2 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T03:44:54Z enveda-exp002-c071-c070-netswap-r2 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T03:45:24Z enveda-exp002-probe-lean-netsw v1 smoke OK () vs probe-lean-net smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T03:55:06Z chains: day1024 (pid 1789) / day1025 (pid 1792) stopped: after_submit_day.sh waits for a score on ERROR rows; relaunched on after_submit_day2.sh (D-2026-10-24-11)
+2026-10-24T03:55:16Z dayreaders_up2: day1024 pid 9113
+2026-10-24T03:55:16Z dayreaders_up2: day1025 pid 9115
+2026-10-24T04:22:58Z leannetsw: t-leannetsw-full v1 ERROR with an empty log (no cell ran; infra failure like child-066's system error) -> re-pushed as v2
+2026-10-24T05:18:02Z watchdog: started day1024 (task EnvedaCh_day1024, was Ready)
+2026-10-24T05:18:03Z watchdog: started day1025 (task EnvedaCh_day1025, was Ready)
+2026-10-24T05:18:04Z chain day1024 started: scripts/after_submit_day2.sh 2026-10-24 read_1024
+2026-10-24T05:18:04Z watchdog: started c067 (task EnvedaCh_c067, was Ready)
+2026-10-24T05:18:05Z chain day1025 started: scripts/after_submit_day2.sh 2026-10-25 read_1025
+2026-10-24T05:18:06Z watchdog: started c068 (task EnvedaCh_c068, was Ready)
+2026-10-24T05:18:07Z chain c067 started: scripts/c067_after.sh
+2026-10-24T05:18:08Z watchdog: started c069 (task EnvedaCh_c069, was Ready)
+2026-10-24T05:18:08Z chain c068 started: scripts/c068_after_v2.sh
+2026-10-24T05:18:09Z watchdog: started c070 (task EnvedaCh_c070, was Ready)
+2026-10-24T05:18:10Z chain c069 started: scripts/c069_after_v2.sh
+2026-10-24T05:18:11Z watchdog: started c071 (task EnvedaCh_c071, was Ready)
+2026-10-24T05:18:12Z chain c070 started: scripts/c070_after.sh
+2026-10-24T05:18:13Z watchdog: started dswapr (task EnvedaCh_dswapr, was Ready)
+2026-10-24T05:18:13Z chain c071 started: scripts/c071_after.sh
+2026-10-24T05:18:15Z chain dswapr started: scripts/dswapr_after.sh
+2026-10-24T05:18:15Z watchdog: started leannet2 (task EnvedaCh_leannet2, was Ready)
+2026-10-24T05:18:18Z watchdog: started leannetsw (task EnvedaCh_leannetsw, was Ready)
+2026-10-24T05:18:18Z chain leannet2 started: scripts/leannet_after_v2.sh
+2026-10-24T05:18:21Z chain leannetsw started: scripts/leannetsw_after.sh
+2026-10-24T05:18:22Z watchdog: started ens4 (task EnvedaCh_ens4, was Ready)
+2026-10-24T05:18:25Z watchdog: started v7lab (task EnvedaCh_v7lab, was Ready)
+2026-10-24T05:18:26Z restart guard: EXP/EXP002/kernels/c071_c070_netswap_r2 already has a running / queued / complete version, not re-pushed
+2026-10-24T05:18:28Z chain v7lab started: scripts/v7lab_after_r3h.sh
+2026-10-24T05:18:28Z restart guard: EXP/EXP002/kernels/c070_c060b_net_r2 already has a running / queued / complete version, not re-pushed
+2026-10-24T05:18:29Z chain ens4 started: scripts/ens4_after_r2fg.sh
+2026-10-24T05:18:30Z watchdog: started r3he (task EnvedaCh_r3he, was Ready)
+2026-10-24T05:18:31Z v7lab: r3h snapshot for the lab: dfp_v2_r3h_s12000.pt
+2026-10-24T05:18:41Z ens4: members beyond r2b + r2c: dfp_v2_r2f_s12000.pt dfp_v2_r2g.pt
+2026-10-24T05:18:41Z watchdog: started r3hp (task EnvedaCh_r3hp, was Ready)
+2026-10-24T05:18:44Z chain r3he started: scripts/r3he_chain.sh
+2026-10-24T05:18:45Z chain r3hp started: scripts/r3hp_after.sh
+2026-10-24T05:18:47Z watchdog: started codepath (task EnvedaCh_codepath, was Ready)
+2026-10-24T05:18:51Z chain codepath started: scripts/codepath_wait.sh
+2026-10-24T05:19:08Z restart guard: EXP/EXP002/dreamsfp/kernels/rhrh-enveda-exp002-v7lab-s0 already has a running / queued / complete version, not re-pushed
+2026-10-24T05:19:15Z restart guard: EXP/EXP002/dreamsfp/kernels/enveda-exp002-dfp-ev-ens4 already has a running / queued / complete version, not re-pushed
+2026-10-24T05:19:32Z enveda-exp002-probe-lean-gensub-dswapr v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 9 top-1 differ (queue line written, NOT queued)
+2026-10-24T05:19:39Z enveda-exp002-probe-lean-netsw v1 smoke OK () vs probe-lean-net smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T05:19:40Z enveda-exp002-probe-lean-net v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
+2026-10-24T05:19:45Z restart guard: EXP/EXP002/dreamsfp/kernels/rhrh-enveda-exp002-v7lab-s1 already has a running / queued / complete version, not re-pushed
+2026-10-24T05:20:06Z restart guard: EXP/EXP002/dreamsfp/kernels/rhrh-enveda-exp002-v7lab-s2 already has a running / queued / complete version, not re-pushed
+2026-10-24T05:20:20Z r3he: part 1: hard negatives k=16 m=32: windows with hard block 497/511, top-m Tanimoto 0.342 vs random-window 0.279\n | {"r3he_best_step": 24000, "vs_r2e": {"mean_clean_diff": 0.0055, "ci90": [0.0013, 0.0098], "worst_set": 0.0025, "adopt": true}, "part1_pass": true}
+2026-10-24T05:20:28Z enveda-exp002-c071-c070-netswap-r2 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T05:20:30Z c069: k4 diagnostic: OK wall 3.32 h traceback False {"gen_top1": 4, "eligible": 2, "already_top": 0, "moved": 2, "inserted": 0} moved_from [2, 3]
+2026-10-24T05:20:30Z enveda-exp002-c070-c060b-net-r2 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T05:20:36Z restart guard: EXP/EXP002/dreamsfp/kernels/k4-enveda-exp002-v7lab-s0 already has a running / queued / complete version, not re-pushed
+2026-10-24T05:20:57Z r3he: pushed lab s1
+2026-10-24T05:21:20Z v7lab: r3h reading part 2 (D-2026-10-23-07): {"shards": 3, "queries": 650, "recovered": 385, "mean_rr_diff": 0.0232, "ci90": [0.0037, 0.0428], "part2_pass": true, "by_fold": {"np": {"n": 192, "rank1_r2d": 0.448, "rank1_r3h": 0.469, "mrr_r2d": 0.5301, "mrr_r3h": 0.5562}, "nplib": {"n": 193, "rank1_r2d": 0.373, "rank1_r3h": 0.409, "mrr_r2d": 0.4813, "mrr_r3h": 0.5016}}, "part1_pass": true, "recipe_adopted": true}
+2026-10-24T05:21:21Z chain v7lab finished rc=0
+2026-10-24T05:21:26Z r3he: pushed lab s2
+2026-10-24T06:36:19Z codepath enveda-exp002-t-c070-d2-full-k4: {"passed": true, "wall_h": 2.66, "net": {"molecules": 400, "parents": 400, "edges": 370, "targets_with_edges": 185, "derived": 1118, "kept": 1014, "with_cands": 81, "ranked_r2b": 81}, "insert": {"gated": 400, "inserted": 81, "molecules": 400, "net_molecules": 81}, "netsw": null, "diag": null, "dummy": {"mrr": 0.9908, "mrr_base": 0.9912, "top1_lost": 0, "top1_gained": 0}, "inconclusive": null}
+2026-10-24T06:36:19Z codepath enveda-exp002-t-c071-d2-full-k4: {"passed": true, "wall_h": 3.04, "net": {"molecules": 400, "parents": 400, "edges": 370, "targets_with_edges": 185, "derived": 1118, "kept": 1014, "with_cands": 81, "ranked_r2b": 81}, "insert": {"gated": 400, "inserted": 176, "molecules": 400, "net_molecules": 176}, "netsw": {"gated_with_edges": 185, "products": 33011, "added": 14407, "now_top1": 172, "budget_hit": 0, "logits_failed": 0}, "diag": null, "dummy": {"mrr": 0.99, "mrr_base": 0.9912, "top1_lost": 0, "top1_gained": 0}, "inconclusive": null}
+2026-10-24T06:36:20Z chain codepath finished rc=0
+2026-10-24T07:23:25Z r3he: part 2 (D-2026-10-23-10): {"shards": 3, "queries": 650, "recovered": 385, "mean_rr_diff": 0.0266, "ci90": [0.0068, 0.0464], "by_fold": {"np": {"n": 192, "rank1_r2e": 0.479, "rank1_r3he": 0.458, "mrr_r2e": 0.5567, "mrr_r3he": 0.5544}, "nplib": {"n": 193, "rank1_r2e": 0.352, "rank1_r3he": 0.425, "mrr_r2e": 0.4648, "mrr_r3he": 0.5202}}, "part1_pass": true, "replicate_agrees": true}
+2026-10-24T07:23:26Z chain r3he finished rc=0
+2026-10-24T07:24:53Z r3hp: hard-negative recipe (r3h part 2 mean_rr_diff / ci90, r3h-e mean_rr_diff): GO 0.0232 [0.0037, 0.0428] 0.0266
+2026-10-24T07:25:05Z r3hp: pushed enveda-exp002-dfp-v2-r3hp (Rafi TPU)
+2026-10-24T08:28:18Z watchdog: started day1024 (task EnvedaCh_day1024, was Ready)
+2026-10-24T08:28:19Z watchdog: started day1025 (task EnvedaCh_day1025, was Ready)
+2026-10-24T08:28:21Z chain day1024 started: scripts/after_submit_day2.sh 2026-10-24 read_1024
+2026-10-24T08:28:22Z watchdog: started c067 (task EnvedaCh_c067, was Ready)
+2026-10-24T08:28:25Z watchdog: started c068 (task EnvedaCh_c068, was Ready)
+2026-10-24T08:28:25Z chain day1025 started: scripts/after_submit_day2.sh 2026-10-25 read_1025
+2026-10-24T08:28:50Z chain c067 started: scripts/c067_after.sh
+2026-10-24T08:28:51Z watchdog: started c069 (task EnvedaCh_c069, was Ready)
+2026-10-24T08:28:53Z chain c068 started: scripts/c068_after_v2.sh
+2026-10-24T08:28:57Z watchdog: started c070 (task EnvedaCh_c070, was Ready)
+2026-10-24T08:29:01Z chain c069 started: scripts/c069_after_v2.sh
+2026-10-24T08:29:01Z watchdog: started c071 (task EnvedaCh_c071, was Ready)
+2026-10-24T08:29:04Z watchdog: started dswapr (task EnvedaCh_dswapr, was Ready)
+2026-10-24T08:29:04Z chain c070 started: scripts/c070_after.sh
+2026-10-24T08:29:06Z watchdog: started leannet2 (task EnvedaCh_leannet2, was Ready)
+2026-10-24T08:29:07Z chain c071 started: scripts/c071_after.sh
+2026-10-24T08:29:10Z chain dswapr started: scripts/dswapr_after.sh
+2026-10-24T08:29:13Z chain leannet2 started: scripts/leannet_after_v2.sh
+2026-10-24T08:29:15Z watchdog: started leannetsw (task EnvedaCh_leannetsw, was Ready)
+2026-10-24T08:29:23Z watchdog: started ens4 (task EnvedaCh_ens4, was Ready)
+2026-10-24T08:29:23Z chain leannetsw started: scripts/leannetsw_after.sh
+2026-10-24T08:29:29Z restart guard: EXP/EXP002/kernels/c070_c060b_net_r2 already has a running / queued / complete version, not re-pushed
+2026-10-24T08:29:30Z chain ens4 started: scripts/ens4_after_r2fg.sh
+2026-10-24T08:29:30Z restart guard: EXP/EXP002/kernels/c071_c070_netswap_r2 already has a running / queued / complete version, not re-pushed
+2026-10-24T08:29:31Z watchdog: started r3hp (task EnvedaCh_r3hp, was Ready)
+2026-10-24T08:29:42Z ens4: members beyond r2b + r2c: dfp_v2_r2f_s12000.pt dfp_v2_r2g.pt
+2026-10-24T08:29:44Z chain r3hp started: scripts/r3hp_after.sh
+2026-10-24T08:29:57Z watchdog: started c073 (task EnvedaCh_c073, was Ready)
+2026-10-24T08:30:06Z r3hp: hard-negative recipe (r3h part 2 mean_rr_diff / ci90, r3h-e mean_rr_diff): GO 0.0232 [0.0037, 0.0428] 0.0266
+2026-10-24T08:30:12Z watchdog: started c074 (task EnvedaCh_c074, was Ready)
+2026-10-24T08:30:13Z chain c073 started: scripts/c073_after.sh
+2026-10-24T08:30:21Z chain c074 started: scripts/c074_after.sh
+2026-10-24T08:30:23Z watchdog: started reorder1025 (task EnvedaCh_reorder1025, was Ready)
+2026-10-24T08:30:33Z restart guard: EXP/EXP002/dreamsfp/kernels/enveda-exp002-dfp-v2-r3hp already has a running / queued / complete version, not re-pushed
+2026-10-24T08:30:35Z chain reorder1025 started: scripts/reorder_1025.sh
+2026-10-24T08:30:39Z restart guard: EXP/EXP002/dreamsfp/kernels/enveda-exp002-dfp-ev-ens4 already has a running / queued / complete version, not re-pushed
+2026-10-24T08:30:55Z enveda-exp002-probe-lean-net v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
+2026-10-24T08:31:08Z enveda-exp002-probe-lean-gensub-dswapr v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 9 top-1 differ (queue line written, NOT queued)
+2026-10-24T08:31:09Z enveda-exp002-probe-lean-netsw v1 smoke OK () vs probe-lean-net smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T08:31:22Z c069: k4 diagnostic: OK wall 3.32 h traceback False {"gen_top1": 4, "eligible": 2, "already_top": 0, "moved": 2, "inserted": 0} moved_from [2, 3]
+2026-10-24T08:31:25Z enveda-exp002-c070-c060b-net-r2 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T08:31:26Z enveda-exp002-c071-c070-netswap-r2 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T08:48:01Z watchdog: started day1024 (task EnvedaCh_day1024, was Ready)
+2026-10-24T08:48:02Z watchdog: started day1025 (task EnvedaCh_day1025, was Ready)
+2026-10-24T08:48:03Z chain day1024 started: scripts/after_submit_day2.sh 2026-10-24 read_1024
+2026-10-24T08:48:03Z watchdog: started c067 (task EnvedaCh_c067, was Ready)
+2026-10-24T08:48:08Z chain day1025 started: scripts/after_submit_day2.sh 2026-10-25 read_1025
+2026-10-24T08:48:09Z watchdog: started c068 (task EnvedaCh_c068, was Ready)
+2026-10-24T08:48:12Z chain c067 started: scripts/c067_after.sh
+2026-10-24T08:48:13Z watchdog: started c069 (task EnvedaCh_c069, was Ready)
+2026-10-24T08:48:15Z chain c068 started: scripts/c068_after_v2.sh
+2026-10-24T08:48:17Z chain c069 started: scripts/c069_after_v2.sh
+2026-10-24T08:48:17Z watchdog: started c070 (task EnvedaCh_c070, was Ready)
+2026-10-24T08:48:18Z watchdog: started c071 (task EnvedaCh_c071, was Ready)
+2026-10-24T08:48:20Z chain c070 started: scripts/c070_after.sh
+2026-10-24T08:48:20Z watchdog: started dswapr (task EnvedaCh_dswapr, was Ready)
+2026-10-24T08:48:20Z chain c071 started: scripts/c071_after.sh
+2026-10-24T08:48:22Z watchdog: started leannet2 (task EnvedaCh_leannet2, was Ready)
+2026-10-24T08:48:23Z chain dswapr started: scripts/dswapr_after.sh
+2026-10-24T08:48:24Z watchdog: started leannetsw (task EnvedaCh_leannetsw, was Ready)
+2026-10-24T08:48:25Z chain leannet2 started: scripts/leannet_after_v2.sh
+2026-10-24T08:48:27Z watchdog: started ens4 (task EnvedaCh_ens4, was Ready)
+2026-10-24T08:48:28Z chain leannetsw started: scripts/leannetsw_after.sh
+2026-10-24T08:48:31Z watchdog: started r3hp (task EnvedaCh_r3hp, was Ready)
+2026-10-24T08:48:33Z chain ens4 started: scripts/ens4_after_r2fg.sh
+2026-10-24T08:48:42Z watchdog: started c073 (task EnvedaCh_c073, was Ready)
+2026-10-24T08:48:42Z restart guard: EXP/EXP002/kernels/c070_c060b_net_r2 already has a running / queued / complete version, not re-pushed
+2026-10-24T08:48:44Z chain r3hp started: scripts/r3hp_after.sh
+2026-10-24T08:48:44Z restart guard: EXP/EXP002/kernels/c071_c070_netswap_r2 already has a running / queued / complete version, not re-pushed
+2026-10-24T08:48:44Z ens4: members beyond r2b + r2c: dfp_v2_r2f_s12000.pt dfp_v2_r2g.pt
+2026-10-24T08:48:46Z r3hp: hard-negative recipe (r3h part 2 mean_rr_diff / ci90, r3h-e mean_rr_diff): GO 0.0232 [0.0037, 0.0428] 0.0266
+2026-10-24T08:48:47Z watchdog: started c074 (task EnvedaCh_c074, was Ready)
+2026-10-24T08:48:51Z chain c074 started: scripts/c074_after.sh
+2026-10-24T08:48:51Z watchdog: started reorder1025 (task EnvedaCh_reorder1025, was Ready)
+2026-10-24T08:48:52Z chain c073 started: scripts/c073_after.sh
+2026-10-24T08:48:59Z chain reorder1025 started: scripts/reorder_1025.sh
+2026-10-24T08:49:01Z restart guard: EXP/EXP002/dreamsfp/kernels/enveda-exp002-dfp-v2-r3hp already has a running / queued / complete version, not re-pushed
+2026-10-24T08:49:05Z restart guard: EXP/EXP002/dreamsfp/kernels/enveda-exp002-dfp-ev-ens4 already has a running / queued / complete version, not re-pushed
+2026-10-24T08:49:15Z enveda-exp002-probe-lean-net v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
+2026-10-24T08:49:17Z enveda-exp002-probe-lean-gensub-dswapr v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 9 top-1 differ (queue line written, NOT queued)
+2026-10-24T08:49:19Z enveda-exp002-probe-lean-netsw v1 smoke OK () vs probe-lean-net smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T08:49:50Z ens4: reading (D-2026-10-23-04): ens vs r2b: {"mean_clean_diff": 0.001, "ci90": [-0.0025, 0.0044], "worst_set": -0.0023, "adopt": false, "pass": false} per set: {"np-lock": 0.0025, "npo": -0.0023, "syn": -0.0001, "plusk": 0.0037} (i) ens vs A+B: {"mean_clean_diff": 0.025, "ci90": [0.019, 0.0308], "worst_set": 0.0146, "adopt": true} (ii) ens vs A+B+D2: {"mean_clean_diff": 0.0076, "ci90": [0.0024, 0.0126], "worst_set": 0.0017, "adopt": true} D-2026-10-23-01 (3): ensemble replaces r2b: False written reports/val/dfp_ens4_rule.json 
+2026-10-24T08:49:50Z chain ens4 finished rc=0
+2026-10-24T08:49:52Z enveda-exp002-c070-c060b-net-r2 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T08:49:53Z enveda-exp002-c071-c070-netswap-r2 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T08:50:20Z c069: k4 diagnostic: OK wall 3.32 h traceback False {"gen_top1": 4, "eligible": 2, "already_top": 0, "moved": 2, "inserted": 0} moved_from [2, 3]
+2026-10-24T09:15:15Z watchdog: started day1024 (task EnvedaCh_day1024, was Ready)
+2026-10-24T09:15:33Z watchdog: started day1025 (task EnvedaCh_day1025, was Ready)
+2026-10-24T09:15:39Z watchdog: started c067 (task EnvedaCh_c067, was Ready)
+2026-10-24T09:15:43Z watchdog: started c068 (task EnvedaCh_c068, was Ready)
+2026-10-24T09:15:50Z watchdog: started c069 (task EnvedaCh_c069, was Ready)
+2026-10-24T09:15:52Z chain c067 started: scripts/c067_after.sh
+2026-10-24T09:23:22Z watchdog: started day1024 (task EnvedaCh_day1024, was Ready)
+2026-10-24T09:23:25Z watchdog: started day1025 (task EnvedaCh_day1025, was Ready)
+2026-10-24T09:23:28Z watchdog: started c067 (task EnvedaCh_c067, was Ready)
+2026-10-24T09:23:32Z watchdog: started c068 (task EnvedaCh_c068, was Ready)
+2026-10-24T09:23:36Z watchdog: started c069 (task EnvedaCh_c069, was Ready)
+2026-10-24T09:23:38Z watchdog: started c070 (task EnvedaCh_c070, was Ready)
+2026-10-24T09:23:41Z watchdog: started c071 (task EnvedaCh_c071, was Ready)
+2026-10-24T09:23:42Z watchdog: started dswapr (task EnvedaCh_dswapr, was Ready)
+2026-10-24T09:23:43Z watchdog: started leannet2 (task EnvedaCh_leannet2, was Ready)
+2026-10-24T09:23:44Z watchdog: started leannetsw (task EnvedaCh_leannetsw, was Ready)
+2026-10-24T09:23:47Z watchdog: started r3hp (task EnvedaCh_r3hp, was Ready)
+2026-10-24T09:23:48Z watchdog: started c073 (task EnvedaCh_c073, was Ready)
+2026-10-24T09:23:50Z watchdog: started c074 (task EnvedaCh_c074, was Ready)
+2026-10-24T09:23:52Z watchdog: started reorder1025 (task EnvedaCh_reorder1025, was Ready)
+2026-10-24T09:23:53Z watchdog: started c075 (task EnvedaCh_c075, was Ready)
+2026-10-24T09:23:56Z watchdog: started r3x (task EnvedaCh_r3x, was Ready)
+2026-10-24T09:27:39Z chain c073 started: scripts/c073_after.sh
+2026-10-24T09:51:04Z watchdog: started day1024 (task EnvedaCh_day1024, was Ready)
+2026-10-24T09:51:08Z watchdog: started day1025 (task EnvedaCh_day1025, was Ready)
+2026-10-24T09:51:12Z watchdog: started c067 (task EnvedaCh_c067, was Ready)
+2026-10-24T09:51:17Z watchdog: started c068 (task EnvedaCh_c068, was Ready)
+2026-10-24T09:51:19Z watchdog: started c069 (task EnvedaCh_c069, was Ready)
+2026-10-24T09:51:22Z watchdog: started c070 (task EnvedaCh_c070, was Ready)
+2026-10-24T09:51:26Z watchdog: started c071 (task EnvedaCh_c071, was Ready)
+2026-10-24T09:51:30Z watchdog: started dswapr (task EnvedaCh_dswapr, was Ready)
+2026-10-24T09:51:34Z watchdog: started leannet2 (task EnvedaCh_leannet2, was Ready)
+2026-10-24T09:51:39Z watchdog: started leannetsw (task EnvedaCh_leannetsw, was Ready)
+2026-10-24T09:51:46Z watchdog: started r3hp (task EnvedaCh_r3hp, was Ready)
+2026-10-24T09:51:59Z watchdog: started c074 (task EnvedaCh_c074, was Ready)
+2026-10-24T09:52:11Z watchdog: started reorder1025 (task EnvedaCh_reorder1025, was Ready)
+2026-10-24T09:52:16Z watchdog: started c075 (task EnvedaCh_c075, was Ready)
+2026-10-24T09:52:20Z watchdog: started r3x (task EnvedaCh_r3x, was Ready)
+2026-10-24T09:57:09Z supervisor: started (pid 18690)
+2026-10-24T09:57:30Z supervisor: started day1024 (pid 18710)
+2026-10-24T09:57:34Z chain day1024 started: scripts/after_submit_day2.sh 2026-10-24 read_1024
+2026-10-24T09:57:42Z supervisor: started day1025 (pid 18734)
+2026-10-24T09:57:44Z chain day1025 started: scripts/after_submit_day2.sh 2026-10-25 read_1025
+2026-10-24T09:57:52Z supervisor: started c067 (pid 18759)
+2026-10-24T09:57:56Z chain c067 started: scripts/c067_after.sh
+2026-10-24T09:58:07Z supervisor: started c068 (pid 18793)
+2026-10-24T09:58:10Z chain c068 started: scripts/c068_after_v2.sh
+2026-10-24T09:58:20Z supervisor: started c069 (pid 18815)
+2026-10-24T09:58:23Z chain c069 started: scripts/c069_after_v2.sh
+2026-10-24T09:58:25Z 2026-10-24 scores: 5/5 scored; running read_1023.py -> read_1024
+2026-10-24T09:58:27Z supervisor: started c070 (pid 18846)
+2026-10-24T09:58:31Z chain c070 started: scripts/c070_after.sh
+2026-10-24T09:58:35Z supervisor: started c071 (pid 18866)
+2026-10-24T09:58:39Z chain c071 started: scripts/c071_after.sh
+2026-10-24T09:58:47Z supervisor: started dswapr (pid 18892)
+2026-10-24T09:58:49Z chain dswapr started: scripts/dswapr_after.sh
+2026-10-24T09:58:54Z supervisor: started leannet2 (pid 18917)
+2026-10-24T09:58:56Z chain leannet2 started: scripts/leannet_after_v2.sh
+2026-10-24T09:58:58Z read_1024: {"scores": {"c066": 0.414, "c064b_r3": 0.465, "c065": 0.464, "c062b": 0.463, "c060b": 0.464, "pcdeep_fp": 0.042, "pcdeep_pop": 0.039, "c059s": 0.448}, "pcdeep": {"m_pop": 4.95, "m_fp": 5.33, "pcsub": 5.5, "readings": ["(c) missing molecules mostly class 3: generation"]}, "c060": {"a": null, "b": 0.464, "best": "b", "v17_parents_effect": null, "reading": "new base = child-060b"}, "c062b": {"delta": -0.001, "reading": "Pick B"}, "c064b_r3": {"delta": 0.001, "reading": "Pick B"}, "c066": {"delta": -0.05, "reading": "drop"}, "c065": {"delta": 0.0, "reading": "Pick B", "vs_better_parent": {"delta": -0.001, "reading": "keep as Pick B"}}}
+2026-10-24T09:58:59Z restart guard: EXP/EXP002/kernels/c070_c060b_net_r2 already has a running / queued / complete version, not re-pushed
+2026-10-24T09:59:00Z chain day1024 finished rc=0
+2026-10-24T09:59:01Z supervisor: started leannetsw (pid 18952)
+2026-10-24T09:59:03Z chain leannetsw started: scripts/leannetsw_after.sh
+2026-10-24T09:59:12Z supervisor: started r3hp (pid 19004)
+2026-10-24T09:59:13Z restart guard: EXP/EXP002/kernels/c071_c070_netswap_r2 already has a running / queued / complete version, not re-pushed
+2026-10-24T09:59:14Z chain r3hp started: scripts/r3hp_after.sh
+2026-10-24T09:59:20Z r3hp: hard-negative recipe (r3h part 2 mean_rr_diff / ci90, r3h-e mean_rr_diff): GO 0.0232 [0.0037, 0.0428] 0.0266
+2026-10-24T09:59:28Z supervisor: started c073 (pid 19058)
+2026-10-24T09:59:31Z chain c073 started: scripts/c073_after.sh
+2026-10-24T09:59:37Z supervisor: started c074 (pid 19089)
+2026-10-24T09:59:39Z chain c074 started: scripts/c074_after.sh
+2026-10-24T09:59:43Z supervisor: started reorder1025 (pid 19110)
+2026-10-24T09:59:44Z chain reorder1025 started: scripts/reorder_1025.sh
+2026-10-24T09:59:46Z restart guard: EXP/EXP002/dreamsfp/kernels/enveda-exp002-dfp-v2-r3hp already has a running / queued / complete version, not re-pushed
+2026-10-24T09:59:49Z supervisor: started c075 (pid 19143)
+2026-10-24T09:59:50Z chain c075 started: scripts/c075_after.sh
+2026-10-24T09:59:55Z supervisor: started r3x (pid 19183)
+2026-10-24T09:59:57Z chain r3x started: scripts/r3x_chain.sh
+2026-10-24T10:00:03Z enveda-exp002-probe-lean-gensub-dswapr v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 9 top-1 differ (queue line written, NOT queued)
+2026-10-24T10:00:07Z c067: gate: NO c066 {'delta': -0.05, 'reading': 'drop'} c062b {'delta': -0.001, 'reading': 'Pick B'} timing 3.59 h
+2026-10-24T10:00:08Z c067: child-067 not smoked
+2026-10-24T10:00:12Z chain c067 finished rc=0
+2026-10-24T10:00:17Z enveda-exp002-probe-lean-net v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
+2026-10-24T10:00:23Z c068: gate: GO c066 {'delta': -0.05, 'reading': 'drop'} dry ok timing 3.59 h
+2026-10-24T10:00:24Z enveda-exp002-probe-lean-netsw v1 smoke OK () vs probe-lean-net smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T10:00:49Z c069: k4 diagnostic: OK wall 3.32 h traceback False {"gen_top1": 4, "eligible": 2, "already_top": 0, "moved": 2, "inserted": 0} moved_from [2, 3]
+2026-10-24T10:00:52Z c069: gate: diagnostic OK | child-066 scored: yes
+2026-10-24T10:00:53Z enveda-exp002-c070-c060b-net-r2 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T10:00:54Z enveda-exp002-c071-c070-netswap-r2 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T10:00:58Z c075: k4 test push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T10:01:01Z r3x: pushed enveda-exp002-dfp-v2-r3x (rhrh TPU)
+2026-10-24T10:01:09Z c068: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T10:01:24Z c069: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T10:05:26Z chains: c069 and c075 cancelled (built on child-066, read 0.414 = -0.050 vs c060b; D-2026-10-24-19)
+2026-10-24T10:05:42Z c070: queued by hand for 25 Oct (D-2026-10-24-19: c067 gate NO and c069 cancelled leave a 25 Oct slot; smoke OK, t-c070 PASS)
+2026-10-24T10:07:05Z c071: queued enveda-exp002-c071-c070-netswap-r2 after child-070 (end of queue)
+enveda-exp002-c070-c060b-net-r2
+enveda-exp002-c071-c070-netswap-r2
+2026-10-24T10:07:07Z chain c071 finished rc=0
+2026-10-24T10:11:33Z c068: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.

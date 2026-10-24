@@ -1,0 +1,17 @@
+{
+ "stats": {
+  "gen_top1": 4,
+  "eligible": 2,
+  "already_top": 0,
+  "moved": 2,
+  "inserted": 0,
+  "moved_from": [
+   2,
+   3
+  ]
+ },
+ "wall_h": 3.32,
+ "traceback": false,
+ "status": "shahedtheboss/enveda-exp002-t-c069-d2-full-k4 has status \"KernelWorkerStatus.COMPLETE\"",
+ "ok": true
+}

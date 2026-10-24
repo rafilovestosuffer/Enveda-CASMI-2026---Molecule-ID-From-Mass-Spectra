@@ -1,0 +1,1 @@
+enveda-exp002-c071-c070-netswap-r2|1|reports/val/enveda-exp002-c071-c070-netswap-r2/submission.csv|exp002 child-071 = child-070 + SWAP products of the network parents (lab v3), r2b order; D-2026-10-24-08

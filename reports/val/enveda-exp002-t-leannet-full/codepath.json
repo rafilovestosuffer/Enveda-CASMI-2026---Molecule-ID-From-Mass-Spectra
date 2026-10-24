@@ -1,0 +1,32 @@
+{
+ "complete": true,
+ "no_traceback": true,
+ "wall_h": 0.5,
+ "net": {
+  "molecules": 400,
+  "parents": 400,
+  "edges": 370,
+  "targets_with_edges": 185,
+  "derived": 1118,
+  "kept": 1014,
+  "with_cands": 81,
+  "ranked_r2b": 81
+ },
+ "logits_failed_lines": 0,
+ "diag": {
+  "molecules": 400,
+  "with_edges": 185,
+  "with_net": 81,
+  "seconds": 16.3
+ },
+ "inconclusive": false,
+ "dummy": {
+  "molecules": 400,
+  "with_edge": 185,
+  "truth_derivable": 0,
+  "parents": 400
+ },
+ "passed": true,
+ "status": "rafiurrahman01/enveda-exp002-t-leannet-full has status \"KernelWorkerStatus.COMPLETE\"",
+ "done": true
+}

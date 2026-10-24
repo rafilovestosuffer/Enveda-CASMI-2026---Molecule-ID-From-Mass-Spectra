@@ -1,0 +1,27 @@
+{
+ "summary": {
+  "n": 250,
+  "pass1_ab_top1": 0.5,
+  "queries_with_neighbours": 217,
+  "recall_A": 0.36,
+  "recall_A_ORC": 0.456,
+  "recall_A_REAL": 0.44,
+  "gain_ORC": 0.096,
+  "gain_REAL": 0.08,
+  "rank1_A": 72,
+  "rank1_ORC": 82,
+  "rank1_REAL": 82,
+  "n_mean_A": 25.0,
+  "n_mean_REAL": 40.0,
+  "track_A_continues": true,
+  "recall_A_RSW": 0.476,
+  "gain_RSW_over_REAL": 0.036,
+  "rank1_RSW": 84,
+  "n_mean_RSW": 87.8,
+  "swap_new": 9,
+  "mrr_REAL": 0.3592,
+  "mrr_RSW": 0.3692,
+  "swap_on_network_adopted": true
+ },
+ "seconds": 3614
+}

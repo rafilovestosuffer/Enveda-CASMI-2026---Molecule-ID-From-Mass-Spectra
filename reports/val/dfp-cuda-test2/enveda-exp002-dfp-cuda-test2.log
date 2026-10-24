@@ -1,0 +1,52 @@
+[{"stream_name":"stdout","time":54.267506393,"data":"[   53.6s] training code /kaggle/input/datasets/ahmedberatozer/casmi26-training-code | spec cache /kaggle/input/datasets/ahmedberatozer/casmi26-spec-cache/cache | pool /kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool\n"}
+,{"stream_name":"stdout","time":67.218950793,"data":"[   66.6s] downloading https://zenodo.org/records/10997887/files/ssl_model.ckpt?download=1\n"}
+,{"stream_name":"stdout","time":1067.992887461,"data":"[ 1067.3s] ssl_model.ckpt md5 4deee91dd4486c2b6cbcde1f200b8f50\n"}
+,{"stream_name":"stderr","time":1073.52215661,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1073.522436052,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1073.522461096,"data":"    import torch, torch_xla, numba; print(torch.__version__, torch_xla.__version__)\n"}
+,{"stream_name":"stderr","time":1073.522468786,"data":"    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1073.52247406,"data":"ModuleNotFoundError: No module named 'torch_xla'\n"}
+,{"stream_name":"stdout","time":1090.519133988,"data":"[ 1089.9s] === phase 0: cudatest\n"}
+,{"stream_name":"stdout","time":1090.599551306,"data":"22:12:27 [dfp] cfg {\"name\": \"cudatest\", \"device\": \"cuda\", \"steps\": 300, \"bs\": 32, \"n_peaks\": 100, \"lr_backbone\": 3e-05, \"lr_head\": 0.0003, \"wd_backbone\": 0.01, \"wd_head\": 0.05, \"warm\": 50, \"lr_end\": 0.05, \"K\": 63, \"lam\": 1.0, \"mu\": 0.1, \"merge_p\": 0.5, \"ema\": 0.999, \"seed\": 12, \"neg_arm\": \"control\", \"dropout\": 0.1, \"holdout\": \"np,nplib,syn,plusk,twin\", \"workers\": 4, \"prefetch\": 4, \"log_every\": 25, \"eval_every\": 0, \"eval_final\": true, \"eval_bs\": 128, \"save_every\": 0, \"max_minutes\": 25, \"out_dir\": \"/kaggle/working/dfp_out\", \"work\": \"/tmp/dfpwork\", \"tc\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-training-code\", \"ssl_ckpt\": \"/tmp/dfpwork/ssl_model.ckpt\", \"init_ckpt\": \"\", \"nprocs\": 0, \"eval_ema\": true, \"resume\": false, \"eval_limit\": 150, \"cond_instr\": false, \"eval_instr\": -1, \"eval_extra\": true, \"baselines\": {\"A\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-v3-models/fpnet_0.pt\"}, \"fourier\": \"exact\", \"eval_ckpt\": \"\", \"sc\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-spec-cache/cache\", \"pool\": \"/kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool\"}\n"}
+,{"stream_name":"stdout","time":3529.459219927,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":3529.462774727,"data":"[Data] train spectra 2,409,534 groups 364,451 pool 710,701 nbits 10226\n"}
+,{"stream_name":"stdout","time":3530.866966778,"data":"22:53:07 [dfp] world 2; train spectra 2,409,534; positives 268,839; nbits 10226; holdout ('np', 'nplib', 'syn', 'plusk', 'twin')\n"}
+,{"stream_name":"stdout","time":3532.430530868,"data":"[dreams] loaded 64 tensors (95.55M params) from /tmp/dfpwork/ssl_model.ckpt; missing 0, unexpected 0; ssl heads skipped (3 keys); step 71500\n"}
+,{"stream_name":"stdout","time":3548.29715672,"data":"22:53:25 step 25 bce 0.6698 ctr 4.1197 top1 0.034 el 1.106 gn 2.22 scale 0.500 15s 107 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3559.812242648,"data":"22:53:36 step 50 bce 0.5066 ctr 3.9944 top1 0.077 el 0.181 gn 2.82 scale 1.000 26s 133 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3570.76776008,"data":"22:53:47 step 75 bce 0.4191 ctr 3.8085 top1 0.085 el 0.143 gn 5.01 scale 0.979 37s 146 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3581.340853691,"data":"22:53:58 step 100 bce 0.3886 ctr 3.7019 top1 0.111 el 0.127 gn 5.95 scale 0.913 48s 145 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3591.901110741,"data":"22:54:09 step 125 bce 0.3751 ctr 3.4973 top1 0.155 el 0.115 gn 6.91 scale 0.809 59s 152 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3602.455036976,"data":"22:54:19 step 150 bce 0.3633 ctr 3.4454 top1 0.185 el 0.108 gn 7.64 scale 0.677 69s 152 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3613.158360923,"data":"22:54:30 step 175 bce 0.3591 ctr 3.3645 top1 0.191 el 0.101 gn 7.81 scale 0.531 80s 149 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3624.160432643,"data":"22:54:41 step 200 bce 0.3525 ctr 3.2985 top1 0.196 el 0.097 gn 7.48 scale 0.384 91s 145 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3635.378776363,"data":"22:54:52 step 225 bce 0.3451 ctr 3.2510 top1 0.195 el 0.095 gn 7.74 scale 0.251 102s 143 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3646.479506538,"data":"22:55:03 step 250 bce 0.3448 ctr 3.1587 top1 0.256 el 0.095 gn 8.80 scale 0.144 113s 144 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3657.420301476,"data":"22:55:14 step 275 bce 0.3429 ctr 3.1209 top1 0.234 el 0.094 gn 8.17 scale 0.075 124s 146 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3668.193112784,"data":"22:55:25 step 300 bce 0.3433 ctr 3.2229 top1 0.203 el 0.092 gn 8.30 scale 0.050 135s 149 spec/s (global)\n"}
+,{"stream_name":"stdout","time":3668.93611816,"data":"22:55:26 [dfp] saved /kaggle/working/dfp_out/cudatest.pt (step 300)\n"}
+,{"stream_name":"stdout","time":3668.961532695,"data":"/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.\n"}
+,{"stream_name":"stdout","time":3668.961557441,"data":"  return func(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":3668.96353072,"data":"22:55:26 [dfp] fp16 loss scaling skipped 2 steps; final scale 8192\n"}
+,{"stream_name":"stdout","time":3677.780379996,"data":"22:55:34 [eval] 26476 queries ({'np': 1564, 'nplib': 12491, 'npo': 1462, 'plusk': 3281, 'syn': 7678}), 5347 windows\n"}
+,{"stream_name":"stdout","time":3682.807461044,"data":"22:55:39 [eval] logits (781, 10226) 5s\n"}
+,{"stream_name":"stdout","time":3683.127113514,"data":"[Evaluator] cudatest@300 done 0s  np_merged=0.3661 np_molecule=0.3710 np_single=0.2808 nplib_merged=0.4081 nplib_molecule=0.4188 nplib_single=0.4116 npo_merged=0.4222 npo_molecule=0.3302 npo_single=0.3570 plusk_merged=0.3118 plusk_molecule=0.3465 plusk_single=0.3120\n"}
+,{"stream_name":"stdout","time":3683.137572626,"data":"22:55:40 EVAL 300 {\"score\": 0.3138, \"np_merged\": 0.3661, \"np_molecule\": 0.371, \"np_single\": 0.2808, \"nplib_merged\": 0.4081, \"nplib_molecule\": 0.4188, \"nplib_single\": 0.4116, \"npo_merged\": 0.4222, \"npo_molecule\": 0.3302, \"npo_single\": 0.357, \"plusk_merged\": 0.3118, \"plusk_molecule\": 0.3465, \"plusk_single\": 0.312}\n"}
+,{"stream_name":"stdout","time":3683.310904719,"data":"22:55:40 [dfp] best step 300 -\u003e /kaggle/working/dfp_out/cudatest_best.pt\n"}
+,{"stream_name":"stdout","time":3690.001079498,"data":"22:55:47 [eval] 26476 queries ({'np': 1564, 'nplib': 12491, 'npo': 1462, 'plusk': 3281, 'syn': 7678}), 5347 windows\n"}
+,{"stream_name":"stdout","time":3695.123945107,"data":"22:55:52 [eval] logits (781, 10226) 5s\n"}
+,{"stream_name":"stdout","time":3695.39753943,"data":"[Evaluator] cudatest@best done 0s  np_merged=0.3661 np_molecule=0.3710 np_single=0.2808 nplib_merged=0.4081 nplib_molecule=0.4188 nplib_single=0.4116 npo_merged=0.4222 npo_molecule=0.3302 npo_single=0.3570 plusk_merged=0.3118 plusk_molecule=0.3465 plusk_single=0.3120\n"}
+,{"stream_name":"stdout","time":3772.128583016,"data":"22:57:09 [eval] A logits 77s\n"}
+,{"stream_name":"stdout","time":3772.423161765,"data":"[Evaluator] A done 0s  np_merged=0.5188 np_molecule=0.5833 np_single=0.4983 nplib_merged=0.5297 nplib_molecule=0.5625 nplib_single=0.5437 npo_merged=0.4804 npo_molecule=0.4869 npo_single=0.4878 plusk_merged=0.5485 plusk_molecule=0.5297 plusk_single=0.5126\n"}
+,{"stream_name":"stdout","time":3772.787148711,"data":"[Evaluator] A+ours done 0s  np_merged=0.5546 np_molecule=0.5675 np_single=0.4820 nplib_merged=0.5259 nplib_molecule=0.5608 nplib_single=0.5416 npo_merged=0.4719 npo_molecule=0.4688 npo_single=0.4779 plusk_merged=0.5141 plusk_molecule=0.5612 plusk_single=0.5183\n"}
+,{"stream_name":"stdout","time":3772.796034887,"data":"22:57:09 EVAL baselines {\"ours\": {\"np_merged\": 0.3661, \"np_molecule\": 0.371, \"np_single\": 0.2808, \"nplib_merged\": 0.4081, \"nplib_molecule\": 0.4188, \"nplib_single\": 0.4116, \"npo_merged\": 0.4222, \"npo_molecule\": 0.3302, \"npo_single\": 0.357, \"plusk_merged\": 0.3118, \"plusk_molecule\": 0.3465, \"plusk_single\": 0.312}, \"A\": {\"np_merged\": 0.5188, \"np_molecule\": 0.5833, \"np_single\": 0.4983, \"nplib_merged\": 0.5297, \"nplib_molecule\": 0.5625, \"nplib_single\": 0.5437, \"npo_merged\": 0.4804, \"npo_molecule\": 0.4869, \"npo_single\": 0.4878, \"plusk_merged\": 0.5485, \"plusk_molecule\": 0.5297, \"plusk_single\": 0.5126}, \"A+ours\": {\"np_merged\": 0.5546, \"np_molecule\": 0.5675, \"np_single\": 0.482, \"nplib_merged\": 0.5259, \"nplib_molecule\": 0.5608, \"nplib_single\": 0.5416, \"npo_merged\": 0.4719, \"npo_molecule\": 0.4688, \"npo_single\": 0.4779, \"plusk_merged\": 0.5141, \"plusk_molecule\": 0.5612, \"plusk_single\": 0.5183}}\n"}
+,{"stream_name":"stdout","time":3772.797156418,"data":"22:57:09 [dfp] ALL_DONE\n"}
+,{"stream_name":"stdout","time":3777.813316644,"data":"[ 3777.2s] === phase 0 exit 0\n"}
+,{"stream_name":"stdout","time":3777.813351013,"data":"[ 3777.2s] launcher done\n"}
+,{"stream_name":"stderr","time":3779.775046316,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3779.77507268,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3779.997032938,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3779.99707451,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3780.733724115,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3781.627739709,"data":"[NbConvertApp] Writing 408075 bytes to __results__.html\n"}
+]
