@@ -23,3 +23,4 @@ parentlab|scripts/parentlab_after.sh
 parentlab2|scripts/parentlab2_after.sh
 ungatedprobes|scripts/ungated_probes_after.sh
 parentlab3|scripts/parentlab3_after.sh
+allr|scripts/allr_after.sh

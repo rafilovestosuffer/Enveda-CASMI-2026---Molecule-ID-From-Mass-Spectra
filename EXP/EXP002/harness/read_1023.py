@@ -28,7 +28,8 @@ KEYS = {"pcdeep_pop": "exp002 PROBE pcdeep-pop", "pcdeep_fp": "exp002 PROBE pcde
         # 24 Oct: D-2026-10-23-06 / -08 / -09 / -12
         "c068": "exp002 child-068 =", "c069": "exp002 child-069 =", "lean_dswapr": "exp002 PROBE lean-DSWAPR:",
         "lean_net": "exp002 PROBE lean-NET:", "lean_netsw": "exp002 PROBE lean-NETSW:", "f1g": "exp002 PROBE F1G:", "g1g": "exp002 PROBE G1G:",
-        "f1ud": "exp002 PROBE F1UD:", "g1ud": "exp002 PROBE G1UD:"}
+        "f1ud": "exp002 PROBE F1UD:", "g1ud": "exp002 PROBE G1UD:",
+        "allr": "exp002 PROBE lean-ALLR:", "allrm": "exp002 PROBE lean-ALLRM:"}
 
 
 def scores():
@@ -131,6 +132,12 @@ def main():
         f, g = round(s["f1ud"] * 127, 2), round(s["g1ud"] * 127, 2)
         res["ungated_first"] = dict(f1ud=f, g1ud=g, reading=("ungated generated lock child (engine 1's generated top-1 at rank 1, fused #1 at 2)" if g >= f + 1
                                     else ("rank-2 placement of engine 1's generated top-1 on that subset" if g > f else "closed: the fusion's top-1 is right at least as often")))
+    # D-2026-10-24-25: paired lean probes, every generated product in r2b order, without / with MS2DeepScore parents
+    if "allr" in s and "allrm" in s:
+        a_, m_ = round(s["allr"] * 127, 2), round(s["allrm"] * 127, 2)
+        res["ms2_parents_real"] = dict(allr=a_, allrm=m_, delta=round(m_ - a_, 2),
+                                       reading=("MS2DeepScore parents enter the next class-3 child's generator" if m_ - a_ >= 1.0
+                                                else ("closed: MS2DeepScore parents add decoys" if m_ - a_ <= -1.0 else "no visible real-test effect; no child")))
     p = ROOT / "reports/val" / f"{OUT}.json"
     json.dump(res, open(p, "w"), indent=1)
     print(json.dumps(res))

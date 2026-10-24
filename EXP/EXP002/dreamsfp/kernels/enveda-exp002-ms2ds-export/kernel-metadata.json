@@ -1,0 +1,17 @@
+{
+  "id": "rafiurrahman01/enveda-exp002-ms2ds-export",
+  "title": "enveda exp002 ms2ds export",
+  "code_file": "enveda_exp002_ms2ds_export.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "ahmedberatozer/casmi26-spec-cache"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
