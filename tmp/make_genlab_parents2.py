@@ -16,6 +16,7 @@ truth among the generated candidates, rank = truth's D2 f.z rank in each candida
   SPEC  engine 1's own spectral analogs (as lab v9 / production);
   FPT   the 6 library structures (|dm| <= 200 Da) with the highest soft Tanimoto between the A+B predicted bit
         probabilities and the structure's pool bits (lab v9's FP used the raw f.z dot product);
+  FPD   the same with the D2 (DreamsFP) bit probabilities (reported, not gating);
   MS2   the 6 library structures (|dm| <= 200 Da) whose representative spectra have the highest MS2DeepScore cosine to
         any of the query's spectra (dual-mode model, Zenodo 17826815, CC BY 4.0; embeddings from the lab v10 stage-1
         kernel enveda-exp002-ms2ds-embed);
@@ -88,7 +89,7 @@ def pool_tanimoto(fa, sids):
 SHARD, NSH = int(C.get('shard', 0)), int(C.get('n_shards', 1))
 sids = [s for i, s in enumerate(D) if i % NSH == SHARD]
 log('shard', SHARD, 'of', NSH, '| queries', len(sids))
-NAMES = ('SPEC', 'FPT', 'MS2', 'MS2U', 'ORC')
+NAMES = ('SPEC', 'FPT', 'FPD', 'MS2', 'MS2U', 'ORC')
 rows = []
 for qi, sid in enumerate(sids):
     t1 = time.time(); d = D[sid]; target, tk = d['target'], d['key']
@@ -105,9 +106,11 @@ for qi, sid in enumerate(sids):
     if len(cand):
         pab = (1.0 / (1.0 + np.exp(-zab.astype(np.float64)))).astype(np.float32)
         sel['FPT'] = [int(cand[i]) for i in np.argsort(-win_scores(lo, hi, pab, tanimoto=True), kind='stable')[:6]]
+        pd2 = (1.0 / (1.0 + np.exp(-zd2.astype(np.float64)))).astype(np.float32)
+        sel['FPD'] = [int(cand[i]) for i in np.argsort(-win_scores(lo, hi, pd2, tanimoto=True), kind='stable')[:6]]
         sel['ORC'] = ([int(cand[i]) for i in np.argsort(-win_scores(lo, hi, tfp, tanimoto=True), kind='stable')[:6]] if tfp is not None else [])
     else:
-        sel['FPT'], sel['ORC'] = [], []
+        sel['FPT'], sel['FPD'], sel['ORC'] = [], [], []
     sel['MS2'] = ms2_parents(sid, target)
     sel['MS2U'] = list(dict.fromkeys(sel['SPEC'] + sel['MS2']))
     out = dict(sid=sid, n_cand_lib=int(len(cand)), sec=0.0)

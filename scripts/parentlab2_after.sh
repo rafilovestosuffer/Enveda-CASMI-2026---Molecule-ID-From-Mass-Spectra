@@ -34,7 +34,7 @@ R = pd.concat([pd.read_parquet(f) for f in fs], ignore_index=True)
 def mrr(col):
     r = R[col]; return float(np.where(r >= 1, 1.0 / r.clip(lower=1), 0.0).mean())
 out = dict(shards=len(fs), queries=len(R))
-for k in ('SPEC', 'FPT', 'MS2', 'MS2U', 'ORC'):
+for k in ('SPEC', 'FPT', 'FPD', 'MS2', 'MS2U', 'ORC'):
     out[k] = dict(recall=round(float(R[f'{k}_gen'].mean()), 4), mrr=round(mrr(f'{k}_rank'), 4), rank1=int((R[f'{k}_rank'] == 1).sum()),
                   n_mean=round(float(R[f'{k}_n'].mean()), 1), orc_hits_mean=round(float(R[f'{k}_orc_hits'].mean()), 3),
                   best_tan_median=round(float(R[f'{k}_best_tan'].median()), 3))
