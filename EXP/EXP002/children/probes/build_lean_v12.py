@@ -164,9 +164,20 @@ def _v_swap_raw_one(psmi, target):
 V_RANK = '__RANK__'
 _vte = pd.read_parquet(os.path.join(COMP, 'test.parquet'))
 _vte['nm'] = chem.neutral_mass(_vte.precursor_mz.values.astype(np.float64), _vte.adduct.values)
-_vrows, _vstat = {}, dict(molecules=0, with_cands=0, cands=0, parents_spec=0, parents_ms2=0, logits_failed=0)
+# 25 Oct: the first V0 / V2 smokes died with empty logs inside this loop (bisection: setup and model loading complete). Each
+# molecule's generation now runs in a forked worker (4 at a time, 600 s alarm per molecule): a native crash or a runaway
+# molecule costs that molecule only ('CCO'), and the parent keeps logging. torch (r2b logits, MS2DeepScore) stays in the parent.
+# Both probes compute the same features; only the final ordering differs (paired runtime profile).
+import concurrent.futures as _vcf, multiprocessing as _vmp, signal as _vsig, resource as _vres
+import numba as _vnb
+_vnb.config.THREADING_LAYER = 'workqueue'   # fork-safe: torch's OpenMP is live in the parent; no numba parallel region has run yet
+_VN = int('__NMOL__')
+_vstat = dict(molecules=0, tasks=0, with_cands=0, cands=0, parents_spec=0, parents_ms2=0, logits_failed=0, crashed=0, timeouts=0)
+_vtasks = []
 for _vm, _vsub in _vte.groupby('molecule_id', sort=False):
     _vstat['molecules'] += 1
+    if _VN and _vstat['molecules'] > _VN:
+        break
     _nms = _vsub.nm.values[np.isfinite(_vsub.nm.values)]
     if not len(_nms):
         continue
@@ -189,59 +200,71 @@ for _vm, _vsub in _vte.groupby('molecule_id', sort=False):
     if z is None:
         _vstat['logits_failed'] += 1
         continue
-    analogs = E.analogs(sq, target)
-    spec = [int(a[0]) for a in analogs if a[1] >= E.cfg.gen_min_sim][:E.cfg.gen_n_analog]
     try:
-        ms2 = _ms2_parent_sids(sq, target)
+        ms2 = [int(s) for s in _ms2_parent_sids(sq, target)]
     except Exception:
         ms2 = []
-    parents = list(dict.fromkeys(spec + [int(s) for s in ms2]))
-    _vstat['parents_spec'] += len(spec); _vstat['parents_ms2'] += len([s for s in ms2 if s not in spec])
-    win = P.window(target, E.cfg.ppm_win)
-    excl = set(P.key[c] for c in win)
-    cand = {}
-    for p in parents:
-        for k, std, fp in _v_derive_one(L.struct_smiles[p], target, excl):
-            c = cand.setdefault(k, dict(smiles=std, fp=fp, par=set()))
-            c['par'].add(p)
-    swr = {}
-    for p in parents:
-        for ps in _v_swap_raw_one(L.struct_smiles[p], target):
-            swr.setdefault(ps, set()).add(p)
-    if swr:
-        ok_, fps_ = [], []
-        for s in swr:
-            f = chem.raw_fingerprint(s)
-            if f is None:
-                continue
-            ok_.append(s); fps_.append(f[P.bits].astype(np.float32))
-        if ok_:
-            fz = np.stack(fps_) @ z
-            tol = max(0.004, target * 10e-6); n_sw = 0
-            for i in np.argsort(-fz, kind='stable'):
-                std = chem.standardize_smiles(ok_[i])
-                if std is None:
+    _vtasks.append((str(_vm), target, sq, z, ms2))
+print('V tasks prepared', len(_vtasks), '| molecules', _vstat['molecules'], f'{time.time() - T0:.0f}s | maxrss MB',
+      _vres.getrusage(_vres.RUSAGE_SELF).ru_maxrss // 1024, flush=True)
+
+
+def _v_alarm(signum, frame):
+    raise TimeoutError('molecule over 600 s')
+
+
+def _v_task(task):
+    mid, target, sq, z, ms2 = task
+    t0 = time.time()
+    _vsig.signal(_vsig.SIGALRM, _v_alarm); _vsig.alarm(600)
+    try:
+        analogs = E.analogs(sq, target)
+        spec = [int(a[0]) for a in analogs if a[1] >= E.cfg.gen_min_sim][:E.cfg.gen_n_analog]
+        parents = list(dict.fromkeys(spec + ms2))
+        win = P.window(target, E.cfg.ppm_win)
+        excl = set(P.key[c] for c in win)
+        cand = {}
+        for p in parents:
+            for k, std, fp in _v_derive_one(L.struct_smiles[p], target, excl):
+                c = cand.setdefault(k, dict(smiles=std, fp=fp, par=set()))
+                c['par'].add(p)
+        swr = {}
+        for p in parents:
+            for ps in _v_swap_raw_one(L.struct_smiles[p], target):
+                swr.setdefault(ps, set()).add(p)
+        if swr:
+            ok_, fps_ = [], []
+            for s in swr:
+                f = chem.raw_fingerprint(s)
+                if f is None:
                     continue
-                k = chem.score_key(std)
-                if k is None or k in excl:
-                    continue
-                pr = chem.mol_props(std)
-                if pr is None or abs(pr[1] - target) > tol:
-                    continue
-                f2 = chem.raw_fingerprint(std)
-                if f2 is None:
-                    continue
-                if k not in cand:
-                    if n_sw >= 100:
+                ok_.append(s); fps_.append(f[P.bits].astype(np.float32))
+            if ok_:
+                fz = np.stack(fps_) @ z
+                tol = max(0.004, target * 10e-6); n_sw = 0
+                for i in np.argsort(-fz, kind='stable'):
+                    std = chem.standardize_smiles(ok_[i])
+                    if std is None:
                         continue
-                    cand[k] = dict(smiles=std, fp=f2[P.bits].astype(np.float32), par=set())
-                    n_sw += 1
-                cand[k]['par'] |= swr[ok_[i]]
-    if not cand:
-        continue
-    keys = list(cand)
-    f_ = np.array([float(cand[k]['fp'] @ z) for k in keys])
-    if V_RANK == 'R2':
+                    k = chem.score_key(std)
+                    if k is None or k in excl:
+                        continue
+                    pr = chem.mol_props(std)
+                    if pr is None or abs(pr[1] - target) > tol:
+                        continue
+                    f2 = chem.raw_fingerprint(std)
+                    if f2 is None:
+                        continue
+                    if k not in cand:
+                        if n_sw >= 100:
+                            continue
+                        cand[k] = dict(smiles=std, fp=f2[P.bits].astype(np.float32), par=set())
+                        n_sw += 1
+                    cand[k]['par'] |= swr[ok_[i]]
+        if not cand:
+            return mid, [], dict(spec=len(spec), ms2=len([s for s in ms2 if s not in spec]), cands=0, sec=round(time.time() - t0, 1))
+        keys = list(cand)
+        f_ = np.array([float(cand[k]['fp'] @ z) for k in keys])
         peaks = []
         for s in sq:
             m_, v_ = _vsp.prep_query(np.asarray(s['mz'], np.float64), np.asarray(s['it'], np.float64), 0.002, 128, 1.0, False)
@@ -250,12 +273,50 @@ for _vm, _vsub in _vte.groupby('molecule_id', sort=False):
         fr = np.array([float(_vfr.frag_features(_vfr.fragments_for_smiles(cand[k]['smiles']), peaks)[0]) if peaks else 0.0 for k in keys])
         npar = np.array([len(cand[k]['par']) for k in keys], np.float64)
         zf = (f_ - f_.mean()) / (f_.std() + 1e-9) if len(f_) > 1 else f_ * 0.0
-        sc = zf + 2.0 * np.log1p(npar) + 2.0 * fr
-    else:
-        sc = f_
-    order = np.argsort(-sc, kind='stable')
-    _vrows[str(_vm)] = [cand[keys[i]]['smiles'] for i in order[:25]]
-    _vstat['with_cands'] += 1; _vstat['cands'] += len(keys)
+        sc = (zf + 2.0 * np.log1p(npar) + 2.0 * fr) if V_RANK == 'R2' else f_
+        order = np.argsort(-sc, kind='stable')
+        return mid, [cand[keys[i]]['smiles'] for i in order[:25]], dict(spec=len(spec), ms2=len([s for s in ms2 if s not in spec]),
+                                                                        cands=len(keys), sec=round(time.time() - t0, 1))
+    except TimeoutError:
+        return mid, None, dict(timeout=1, sec=round(time.time() - t0, 1))
+    finally:
+        _vsig.alarm(0)
+
+
+_vrows, _vtries, _vpend, _vdone = {}, {}, list(_vtasks), 0
+_VCTX = _vmp.get_context('fork')
+while _vpend:
+    batch, _vpend = _vpend, []
+    try:
+        with _vcf.ProcessPoolExecutor(max_workers=4, mp_context=_VCTX) as _vex:
+            futs = {_vex.submit(_v_task, tk): tk for tk in batch}
+            for f in _vcf.as_completed(futs):
+                tk = futs[f]
+                try:
+                    mid, lst, st = f.result()
+                except _vcf.process.BrokenProcessPool:
+                    _vtries[tk[0]] = _vtries.get(tk[0], 0) + 1
+                    if _vtries[tk[0]] < 2:
+                        _vpend.append(tk)
+                    else:
+                        _vstat['crashed'] += 1
+                        print('V molecule crashed twice -> CCO', tk[0], flush=True)
+                    continue
+                _vdone += 1
+                if lst is None:
+                    _vstat['timeouts'] += 1
+                elif lst:
+                    _vrows[mid] = lst; _vstat['with_cands'] += 1; _vstat['cands'] += st.get('cands', 0)
+                _vstat['parents_spec'] += st.get('spec', 0); _vstat['parents_ms2'] += st.get('ms2', 0)
+                if _VN or _vdone % 20 == 0 or _vdone == len(_vtasks):
+                    print('V done', _vdone, '/', len(_vtasks), mid, json.dumps(st), f'{time.time() - T0:.0f}s', flush=True)
+    except Exception as _vx:
+        print('V pool error', repr(_vx), flush=True)
+        _pids = {x[0] for x in _vpend}
+        for tk in batch:
+            if tk[0] not in _vrows and _vtries.get(tk[0], 0) < 2 and tk[0] not in _pids:
+                _vtries[tk[0]] = _vtries.get(tk[0], 0) + 1; _vpend.append(tk); _pids.add(tk[0])
+_vstat['tasks'] = len(_vtasks)
 _lss = pd.read_csv(os.path.join(COMP, 'sample_submission.csv'), dtype=str, keep_default_na=False)
 _lr = pd.DataFrame([(m, ';'.join(_vrows[str(m)]) if _vrows.get(str(m)) else 'CCO') for m in _lss.molecule_id], columns=['molecule_id', 'smiles'])
 assert _lr.molecule_id.is_unique and _lr.smiles.map(lambda v: 1 <= len(v.split(';')) <= 25).all()
@@ -273,7 +334,8 @@ assert [sum(src(c).startswith(k) for c in kept) for k in KEEP] == [1] * len(KEEP
 lean = dict(nb, cells=[dict(cell_type="markdown", metadata={}, source=[f"**LEAN PROBE {CFG}** (D-2026-10-24-29): {MSG[CFG]} "
                                                                      "Built from c053-c027 by EXP/EXP002/children/probes/build_lean_v12.py."])]
             + [dict(c, outputs=[], execution_count=None) for c in kept])
-lean["cells"].append(mk(V_CELL.replace("__RANK__", "R2" if CFG == "V2" else "r2b").replace("__CFG__", CFG)))
+NMOL = sys.argv[2] if len(sys.argv) > 2 else "0"
+lean["cells"].append(mk(V_CELL.replace("__RANK__", "R2" if CFG == "V2" else "r2b").replace("__CFG__", CFG).replace("__NMOL__", NMOL)))
 for c in lean["cells"]:
     if c["cell_type"] == "code":
         compile("".join(l for l in src(c).splitlines(keepends=True) if not l.lstrip().startswith(("!", "%"))), "cell", "exec")

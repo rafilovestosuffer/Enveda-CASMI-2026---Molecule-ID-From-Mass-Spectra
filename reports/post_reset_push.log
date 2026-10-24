@@ -1143,3 +1143,5 @@ enveda-exp002-probe-lean-allrm
 2026-10-24T19:39:49Z v12: V0 / V2 smokes ended in ERROR with empty logs after ~1.6 h (infra kill?); neither queued; diagnostic V0d (6 smoke molecules, stage timings + memory) pushed on Rafi CPU
 2026-10-24T19:47:03Z supervisor: another instance is alive (pid 18690), exiting
 2026-10-24T19:51:20Z v12: V0d diagnostic also ERROR with an empty log within ~6 min (V notebooks only; other Rafi kernels complete); bisection kernels V0f (shared cells only) and V0e (+ r2b / MS2 setup, no loop) pushed
+2026-10-24T19:59:09Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T20:05:21Z v12: bisection V0f / V0e COMPLETE (setup 6.1 GB, + models 7.7 GB) -> crash is in the generation loop; loop rebuilt with forked workers (4, crash isolation, 600 s alarm, numba workqueue layer); diagnostic V0g (6 molecules) pushed
