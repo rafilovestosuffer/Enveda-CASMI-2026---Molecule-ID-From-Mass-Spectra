@@ -10,6 +10,12 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 24 Oct ~11:25 Dhaka (05:25 UTC) — Claude Code: all chains died again; now self-healing (watchdog); NAP closed; r3hp armed
+
+- **~04:30 UTC every chain died** at a console-close event (Task Scheduler launches too: 0xC000013A; no reboot). Fixed for good (D-2026-10-24-13): each chain runs as `scripts/run_chain.sh <name> <script>` in task EnvedaCh_<name>; **EnvedaWatchdog** (every 10 min) restarts any chain in `tmp/chains/managed.txt` that has no `tmp/chains/<name>.done`; every push is behind `scripts/lib_restart.sh` (no re-push of a running / complete kernel). All 15 chains restarted 05:18 UTC; guards skipped c070, c071, ens4, v7lab s0-s2, k4 lab s0 and re-push k4 lab s1 / s2 (empty-log infra errors). **Do not relaunch chains by hand; check the log for "watchdog: started" / "chain <name> finished rc=" lines.** The old one-time tasks (EnvedaChains, EnvedaC071, EnvedaCodepath, EnvedaNetsw, EnvedaDayReaders) are superseded.
+- **Readings since 04:00:** lab v4 NAP **FAIL** (CV top-1 +0.0 points; even true neighbours +1.2) -> class-2 network re-rank closed, child-072 not built (expA160). Oracle sibling coverage (expA163): rules 24.0 %, SWAP 22.4 %, either 32.8 % of the 250 NP examples. Hard negatives part 1 PASS on both replicates (r3h +0.0045, r3h-e +0.0055; all sets positive); part 2 labs running; **r3hp** (r2b recipe seed 13 + hard negatives, Rafi TPU) is pushed by `scripts/r3hp_after.sh` only if both part-2 readings adopt the recipe, then a CPU eval + `ens_rule.py` vs r2b CPU s18000 decides whether it replaces r2b in new children.
+- **24 Oct scores:** none yet at 05:20 UTC (c060b pending 4.3 h); child-066 resubmitted after the system error.
+
 ## Live 24 Oct ~10:00 Dhaka (04:00 UTC) — Claude Code: child-066 system error resubmitted; lean-NETSW probe; NAP lab running
 
 - **child-066's 02:08 UTC submission ERRORed with a Kaggle "system error"** (not a code fault); resubmitted 03:52 UTC (same kernel v1, gated), accepted as the 5th slot (system errors do not use one). Day readers now ignore ERROR rows (`after_submit_day2.sh`, Task Scheduler **EnvedaDayReaders** -> `scripts/dayreaders_up2.sh`; old pids 1789 / 1792 stopped). The hourly submitter now ends with `scripts/resubmit_system_errors.py` (one gated resubmission per system-error row). D-2026-10-24-11.
