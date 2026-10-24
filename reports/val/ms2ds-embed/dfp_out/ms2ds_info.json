@@ -1,0 +1,19 @@
+{
+ "n": 446099,
+ "n_rep": 445686,
+ "n_query": 672,
+ "n_empty": 19,
+ "dim": 500,
+ "settings": {
+  "embedding_dim": "500",
+  "min_mz": "10",
+  "max_mz": "1000",
+  "mz_bin_width": "0.1",
+  "intensity_scaling": "0.5",
+  "additional_metadata": "[['CategoricalToBinary', {'entries_becoming_one': 'positive', 'entries_becoming_zero': 'negative', 'metadata_field': 'ionmode'}], ['StandardScaler', {'mean': 0, 'metadata_field': 'precursor_mz', 'standard_deviation': 1000}]]",
+  "base_dims": "(10000,)"
+ },
+ "model": "zenodo 17826815 ms2deepscore_model.pt",
+ "package": "ms2deepscore==2.11.0",
+ "wall_s": 533.8
+}
