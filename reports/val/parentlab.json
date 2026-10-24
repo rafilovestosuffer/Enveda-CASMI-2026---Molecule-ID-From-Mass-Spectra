@@ -1,0 +1,30 @@
+{
+ "shards": 3,
+ "queries": 250,
+ "SPEC": {
+  "recall": 0.54,
+  "mrr": 0.3683,
+  "rank1": 81,
+  "n_mean": 106.7
+ },
+ "FP": {
+  "recall": 0.376,
+  "mrr": 0.2615,
+  "rank1": 58,
+  "n_mean": 113.9
+ },
+ "UNION": {
+  "recall": 0.608,
+  "mrr": 0.3778,
+  "rank1": 80,
+  "n_mean": 140.8
+ },
+ "ORC": {
+  "recall": 0.884,
+  "mrr": 0.5074,
+  "rank1": 103,
+  "n_mean": 117.5
+ },
+ "gain_union_pts": 6.8,
+ "fp_parents_adopted": true
+}
