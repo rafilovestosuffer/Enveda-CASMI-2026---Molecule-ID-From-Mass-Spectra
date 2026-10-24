@@ -10,6 +10,16 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 24 Oct ~21:50 Dhaka (15:50 UTC) — Claude Code: MS2DeepScore parents pass the lab; real-test pair ALLR / ALLRM armed
+
+- **Lab v9 (expA171, PASS by rule, flat at rank 1):** SPEC u fingerprint parents raise recall 0.540 -> 0.608 but rank-1 81 -> 80 (fingerprint-parent decoys push 10 SPEC rank-1 truths down). Even oracle parents leave 118 / 221 generated truths below rank 1 under D2: parents AND the ranking of generated candidates are both bottlenecks.
+- **Lab v10 (expA172, PASS, and it reaches rank 1):** MS2DeepScore parents (public dual-mode model, CC BY 4.0, allowed per host ruling 751373) are complementary to engine 1's spectral parents: SPEC u MS2 recall 0.540 -> **0.620**, MRR 0.366 -> **0.398**, rank-1 80 -> **85** (MS2 alone 0.484 / 0.323 / 69; oracle 0.884 / 0.505 / 102). Soft-Tanimoto fingerprint selectors are worse (FPT 0.284, FPD 0.364).
+- **Real-test check (D-2026-10-24-25):** paired lean probes **ALLR** (every derive + SWAP product of engine 1's spectral parents, r2b order) vs **ALLRM** (+ six MS2DeepScore parents per molecule), Rafi CPU, chain `scripts/allr_after.sh` (supervisor): ALLR pushed 15:46 UTC; ALLRM waits for `rafiurrahman01/enveda-exp002-ms2ds-export` (plain-torch encoder + 446k library embeddings; internet-off kernels need no matchms / ms2deepscore). Both queue together at the end (27 Oct). Reading: ALLRM - ALLR >= +1.0 molecule -> MS2DeepScore parents enter the next class-3 child.
+- **In-domain MS2DeepScore fine-tune (D-2026-10-24-24):** smoke OK (tensoriser parity exact; held-out RMSE 0.245 -> 0.236 in 300 steps; retrieval flat), speed-fixed full run (30k steps) on **k4 GPU** since 15:37 UTC; chain `parentlab3_after.sh` applies the retrieval gate (+0.02 best-of-6 Tanimoto) and then runs lab v11 (rank-based rule).
+- **New probes F1UD / G1UD (D-2026-10-24-23):** sim1x shows engine 1's own top-1 is right for 37 % of UNGATED class-3 NP queries (12 % of gated ones): the gate selects the hard cases. These probes count, on the real test, ungated molecules whose engine-1 generated top-1 differs from the fused top-1: g >= f + 1 -> lock child.
+- **Queue (reordered by hand to keep pairs together):** 25 Oct lean-NET, lean-NETSW, c070, lean-DSWAPR, c071; 26 Oct F1G, G1G, c068, c074, c073; 27 Oct F1UD, G1UD (+ ALLR, ALLRM after their smokes). Day readers day1025 / 1026 / 1027 run under the supervisor. **If lean-NET AND lean-NETSW both read < 0.5 on 25 Oct, take c073 / c074 out before 00:04 UTC 26 Oct.**
+- **Still queued for TPU:** r3hp (Rafi, since 07:25 UTC) and r3x (rhrh, since 10:01 UTC).
+
 ## Live 24 Oct ~18:15 Dhaka (12:15 UTC) — Claude Code: gold line 0.473; parent-selector labs v9 / v10 running
 
 - **Leaderboard (official CLI, 11:33 UTC):** 3,944 teams; **gold = rank 17 = 0.473**, silver cut (rank 198) 0.464, bronze 0.464; top 0.504. We are **0.465 = rank 125** (70 teams tied at 0.465, 351 at 0.464: public-notebook copies). Gold needs about +1 public molecule; on private, real gains only.

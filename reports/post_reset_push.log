@@ -1064,3 +1064,11 @@ rhrhrhrhrh/enveda-exp002-probe-g1ud-c060b
 2026-10-24T15:18:51Z supervisor: another instance is alive (pid 18690), exiting
 2026-10-24T15:28:52Z supervisor: another instance is alive (pid 18690), exiting
 2026-10-24T15:37:55Z ms2ds-ft: smoke read (tensoriser parity exact; RMSE 0.245 -> 0.236 in 300 steps, retrieval flat; 0.77 s/step from mmap page faults + per-spectrum binning); speed-fixed full run pushed on k4 GPU (30k steps, lr 5e-5, D-2026-10-24-24)
+2026-10-24T15:38:52Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T15:39:37Z supervisor: started parentlab3 (pid 56513)
+2026-10-24T15:39:37Z chain parentlab3 started: scripts/parentlab3_after.sh
+2026-10-24T15:42:24Z ms2ds-export: pushed (Rafi CPU: plain-torch MS2DeepScore encoder + 446k library representative embeddings for internet-off probes, D-2026-10-24-25)
+2026-10-24T15:46:07Z supervisor: started allr (pid 57202)
+2026-10-24T15:46:07Z chain allr started: scripts/allr_after.sh
+2026-10-24T15:46:20Z allr: pushed probe_lean_allr
+2026-10-24T15:46:27Z queue reordered by hand: pairs on the same day (26 Oct: F1G, G1G, c068, c074, c073; 27 Oct: F1UD, G1UD, then ALLR / ALLRM when their smokes pass)
