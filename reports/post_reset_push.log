@@ -875,3 +875,123 @@ enveda-exp002-c070-c060b-net-r2
 enveda-exp002-c071-c070-netswap-r2
 2026-10-24T10:07:07Z chain c071 finished rc=0
 2026-10-24T10:11:33Z c068: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T10:15:38Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T10:19:04Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T10:21:41Z c068: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T10:28:52Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T10:30:36Z leannetsw: t-leannetsw-full v2 still RUNNING after 6.1 h (work needs < 2 h; local profile 21 min for the SWAP step) -> re-pushed as v3
+2026-10-24T10:31:51Z c068: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T10:34:17Z supervisor: started gatedprobes (pid 22657)
+2026-10-24T10:34:18Z chain gatedprobes started: scripts/gated_probes_after.sh
+2026-10-24T10:34:37Z gatedprobes: pushed enveda-exp002-probe-f1g-c060b (rhrh)
+2026-10-24T10:34:57Z gatedprobes: pushed enveda-exp002-probe-g1g-c060b (rhrh)
+2026-10-24T10:38:53Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T10:41:58Z c068: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T10:47:05Z supervisor: started parentlab (pid 23997)
+2026-10-24T10:47:05Z chain parentlab started: scripts/parentlab_after.sh
+2026-10-24T10:47:17Z parentlab: pushed s0
+2026-10-24T10:47:35Z parentlab: pushed s1
+2026-10-24T10:47:45Z parentlab: pushed s2
+2026-10-24T10:48:52Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T10:52:05Z c068: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T10:58:53Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T11:01:50Z enveda-exp002-probe-f1g-c060b v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
+2026-10-24T11:01:50Z gatedprobes: queued enveda-exp002-probe-f1g-c060b (end of queue)
+2026-10-24T11:02:13Z c068: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T11:02:14Z reorder_1025: priority list amended (lean-NET, lean-NETSW, c070, lean-DSWAPR, c071 first; F1G / G1G together on 26 Oct); chain restarted by the supervisor
+2026-10-24T11:03:31Z enveda-exp002-probe-g1g-c060b v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
+2026-10-24T11:03:31Z gatedprobes: queued enveda-exp002-probe-g1g-c060b (end of queue)
+enveda-exp002-c070-c060b-net-r2
+enveda-exp002-c071-c070-netswap-r2
+rhrhrhrhrh/enveda-exp002-probe-f1g-c060b
+rhrhrhrhrh/enveda-exp002-probe-g1g-c060b
+2026-10-24T11:03:31Z chain gatedprobes finished rc=0
+2026-10-24T11:03:55Z supervisor: started reorder1025 (pid 25900)
+2026-10-24T11:03:55Z chain reorder1025 started: scripts/reorder_1025.sh
+2026-10-24T11:08:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T11:12:21Z c068: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T11:18:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T11:22:27Z c068: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T11:25:55Z leannetsw: t-leannetsw-full PASS: {"wall_h": 0.87, "net": {"molecules": 400, "parents": 400, "edges": 370, "targets_with_edges": 185, "derived": 1118, "kept": 1014, "with_cands": 81, "ranked_r2b": 81}, "netsw": {"gated_with_edges": 185, "products": 33011, "added": 14407, "now_top1": 171, "budget_hit": 0, "logits_failed": 0}}
+2026-10-24T11:28:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T11:32:34Z c068: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T11:38:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T11:42:40Z c068: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T11:48:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T11:49:30Z ms2ds-embed: pushed (lab v10 stage 1, k4 GPU, MS2DeepScore dual-mode embeddings of library reps + NP lab queries)
+2026-10-24T11:49:37Z ms2ds-embed: CORRECTION: the push above was REFUSED (k4: Maximum batch GPU session count of 2 reached); not running
+2026-10-24T11:51:21Z ms2ds-embed: pushed on rhrh GPU (lab v10 stage 1: MS2DeepScore dual-mode embeddings of library reps + NP lab queries)
+2026-10-24T11:52:54Z c068: pushed enveda-exp002-c068-c060b-swapg-r2b
+2026-10-24T11:54:15Z enveda-exp002-c068-c060b-swapg-r2b FAILED: rafiurrahman01/enveda-exp002-c068-c060b-swapg-r2b has status "KernelWorkerStatus.ERROR"
+2026-10-24T11:54:15Z c068: c068 smoke failed
+2026-10-24T11:54:15Z chain c068 finished rc=6
+2026-10-24T11:55:23Z c068: smoke v1 ERROR with an empty log (infra, no verdict, as t-leannetsw-full v1); chain re-armed for a re-push
+2026-10-24T11:56:55Z supervisor: started c068 (pid 31560)
+2026-10-24T11:56:56Z chain c068 started: scripts/c068_after_v2.sh
+2026-10-24T11:56:58Z c068: gate: GO c066 {'delta': -0.05, 'reading': 'drop'} dry ok timing 3.59 h
+2026-10-24T11:57:42Z c068: pushed enveda-exp002-c068-c060b-swapg-r2b
+2026-10-24T11:59:05Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T11:59:43Z supervisor: started parentlab2 (pid 32007)
+2026-10-24T11:59:43Z chain parentlab2 started: scripts/parentlab2_after.sh
+2026-10-24T12:00:24Z dswapr: queued enveda-exp002-probe-lean-gensub-dswapr (end of queue)
+enveda-exp002-c070-c060b-net-r2
+enveda-exp002-c071-c070-netswap-r2
+rhrhrhrhrh/enveda-exp002-probe-f1g-c060b
+rhrhrhrhrh/enveda-exp002-probe-g1g-c060b
+enveda-exp002-probe-lean-gensub-dswapr
+2026-10-24T12:00:26Z chain dswapr finished rc=0
+2026-10-24T12:00:30Z leannet: queued enveda-exp002-probe-lean-net (end of queue)
+enveda-exp002-c070-c060b-net-r2
+enveda-exp002-c071-c070-netswap-r2
+rhrhrhrhrh/enveda-exp002-probe-f1g-c060b
+rhrhrhrhrh/enveda-exp002-probe-g1g-c060b
+enveda-exp002-probe-lean-gensub-dswapr
+enveda-exp002-probe-lean-net
+2026-10-24T12:00:31Z chain leannet2 finished rc=0
+2026-10-24T12:00:35Z parentlab2: stage 1 not complete (rhrhrhrhrh/enveda-exp002-ms2ds-embed has status "KernelWorkerStatus.ERROR"): stop, no stage 2
+2026-10-24T12:00:35Z chain parentlab2 finished rc=3
+2026-10-24T12:01:11Z ms2ds-embed: v1 ERROR (ms2deepscore 2.11 imports onnxruntime unconditionally); v2 pushed with onnxruntime (rhrh GPU)
+2026-10-24T12:02:23Z parentlab2: chain re-armed for stage-1 v2
+2026-10-24T12:02:55Z supervisor: started parentlab2 (pid 32348)
+2026-10-24T12:02:56Z chain parentlab2 started: scripts/parentlab2_after.sh
+2026-10-24T12:06:00Z leannetsw: queued enveda-exp002-probe-lean-netsw at queue position 7 (right after lean-NET)
+enveda-exp002-c070-c060b-net-r2
+enveda-exp002-c071-c070-netswap-r2
+rhrhrhrhrh/enveda-exp002-probe-f1g-c060b
+rhrhrhrhrh/enveda-exp002-probe-g1g-c060b
+enveda-exp002-probe-lean-gensub-dswapr
+enveda-exp002-probe-lean-net
+enveda-exp002-probe-lean-netsw
+2026-10-24T12:06:01Z chain leannetsw finished rc=0
+2026-10-24T12:11:28Z parentlab2: stage 1 complete: {"n":446099,"n_rep":445686,"n_query":672,"n_empty":19,"dim":500,"settings":{"embedding_dim":"500","min_mz":"10","max_mz":"1000","mz_bin_width":"0.1","intensity_scaling":"0.5","additional_metadata":"[['CategoricalToBinary',{'entries_becoming_one':'positive','entries_becoming_zero':'negative','metadat
+2026-10-24T12:12:01Z parentlab2: pushed s0
+2026-10-24T12:12:28Z parentlab2: pushed s1
+2026-10-24T12:12:40Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T12:12:43Z parentlab2: pushed s2
+2026-10-24T12:16:17Z ms2ds-bundle: pushed (rhrh CPU, pinned c060b image: offline MS2DeepScore wheels + model for internet-off kernels)
+2026-10-24T12:20:19Z reorder_1025 (D-2026-10-24-15): queue now enveda-exp002-probe-lean-net / enveda-exp002-probe-lean-netsw / enveda-exp002-c070-c060b-net-r2 / enveda-exp002-probe-lean-gensub-dswapr / enveda-exp002-c071-c070-netswap-r2 / rhrhrhrhrh/enveda-exp002-probe-f1g-c060b / rhrhrhrhrh/enveda-exp002-probe-g1g-c060b
+2026-10-24T12:20:20Z chain reorder1025 finished rc=0
+2026-10-24T12:23:37Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T12:24:57Z ms2ds-bundle: COMPLETE (python 3.12.13 pinned image; index-free install OK; test embedding (3, 500)); it would replace numpy 2.5.4 / rdkit 2026.3.5 / numba / networkx: production use must install with --no-deps --target into a separate dir and embed in a subprocess
+2026-10-24T12:31:03Z c074: pushed enveda-exp002-c074-c064b-netsw-r2
+2026-10-24T12:31:03Z c073: push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-24T12:31:41Z enveda-exp002-c068-c060b-swapg-r2b v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-24T12:31:43Z c068: queued enveda-exp002-c068-c060b-swapg-r2b (end of queue)
+2026-10-24T12:31:43Z ms2ds-ft: smoke pushed (rhrh GPU; 300 steps; in-domain MS2DeepScore fine-tune, NP-example structures excluded)
+enveda-exp002-probe-lean-net
+enveda-exp002-probe-lean-netsw
+enveda-exp002-c070-c060b-net-r2
+enveda-exp002-probe-lean-gensub-dswapr
+enveda-exp002-c071-c070-netswap-r2
+rhrhrhrhrh/enveda-exp002-probe-f1g-c060b
+rhrhrhrhrh/enveda-exp002-probe-g1g-c060b
+enveda-exp002-c068-c060b-swapg-r2b
+2026-10-24T12:31:44Z chain c068 finished rc=0
+2026-10-24T12:32:48Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T12:32:56Z parentlab: reading (D-2026-10-24-21): {"shards": 3, "queries": 250, "SPEC": {"recall": 0.54, "mrr": 0.3683, "rank1": 81, "n_mean": 106.7}, "FP": {"recall": 0.376, "mrr": 0.2615, "rank1": 58, "n_mean": 113.9}, "UNION": {"recall": 0.608, "mrr": 0.3778, "rank1": 80, "n_mean": 140.8}, "ORC": {"recall": 0.884, "mrr": 0.5074, "rank1": 103, "n_mean": 117.5}, "gain_union_pts": 6.8, "fp_parents_adopted": true}
+2026-10-24T12:32:57Z chain parentlab finished rc=0
+2026-10-24T12:43:18Z supervisor list: day1026 / day1027 readers added (read_1023.py now also reads F1UD / G1UD, D-2026-10-24-23)
+2026-10-24T12:44:00Z supervisor: started ungatedprobes (pid 36922)
+2026-10-24T12:44:03Z chain ungatedprobes started: scripts/ungated_probes_after.sh
+2026-10-24T12:44:39Z ungatedprobes: pushed enveda-exp002-probe-f1ud-c060b (rhrh)
+2026-10-24T12:45:22Z ungatedprobes: push refused (enveda-exp002-probe-g1ud-c060b): Kernel push error: Maximum batch GPU session count of 2 reached.

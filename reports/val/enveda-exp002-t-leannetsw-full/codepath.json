@@ -1,0 +1,27 @@
+{
+ "complete": true,
+ "no_traceback": true,
+ "wall_h": 0.87,
+ "net": {
+  "molecules": 400,
+  "parents": 400,
+  "edges": 370,
+  "targets_with_edges": 185,
+  "derived": 1118,
+  "kept": 1014,
+  "with_cands": 81,
+  "ranked_r2b": 81
+ },
+ "netsw": {
+  "gated_with_edges": 185,
+  "products": 33011,
+  "added": 14407,
+  "now_top1": 171,
+  "budget_hit": 0,
+  "logits_failed": 0
+ },
+ "logits_failed_lines": 0,
+ "passed": true,
+ "status": "rafiurrahman01/enveda-exp002-t-leannetsw-full has status \"KernelWorkerStatus.COMPLETE\"",
+ "done": true
+}

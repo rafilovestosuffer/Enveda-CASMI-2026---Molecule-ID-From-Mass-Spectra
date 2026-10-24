@@ -1,5 +1,7 @@
 day1024|scripts/after_submit_day2.sh 2026-10-24 read_1024
 day1025|scripts/after_submit_day2.sh 2026-10-25 read_1025
+day1027|scripts/after_submit_day2.sh 2026-10-27 read_1027
+day1026|scripts/after_submit_day2.sh 2026-10-26 read_1026
 c067|scripts/c067_after.sh
 c068|scripts/c068_after_v2.sh
 c070|scripts/c070_after.sh
@@ -18,3 +20,5 @@ reorder1025|scripts/reorder_1025.sh
 r3x|scripts/r3x_chain.sh
 gatedprobes|scripts/gated_probes_after.sh
 parentlab|scripts/parentlab_after.sh
+parentlab2|scripts/parentlab2_after.sh
+ungatedprobes|scripts/ungated_probes_after.sh

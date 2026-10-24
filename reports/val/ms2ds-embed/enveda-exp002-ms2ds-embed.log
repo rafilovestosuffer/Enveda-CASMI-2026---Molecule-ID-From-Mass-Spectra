@@ -1,0 +1,27 @@
+[{"stream_name":"stderr","time":39.268150851,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":39.268194274,"data":"bigframes 2.48.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":39.268199995,"data":"ydata-profiling 4.18.4 requires matplotlib\u003c=3.10,\u003e=3.5, but you have matplotlib 3.11.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":48.555816868,"data":"[   47.6s] torch 2.11.0+cu128 | cuda True\n"}
+,{"stream_name":"stdout","time":363.236058859,"data":"[  362.2s] model file 416126840\n"}
+,{"stream_name":"stderr","time":366.418198561,"data":"/usr/local/lib/python3.13/dist-packages/psims/mzmlb/writer.py:33: UserWarning: hdf5plugin is missing! Only the slower GZIP compression scheme will be available! Please install hdf5plugin to be able to use Blosc.\n"}
+,{"stream_name":"stderr","time":366.418241441,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":406.287741658,"data":"[  405.3s] settings {'embedding_dim': '500', 'min_mz': '10', 'max_mz': '1000', 'mz_bin_width': '0.1', 'intensity_scaling': '0.5', 'additional_metadata': \"[['CategoricalToBinary', {'entries_becoming_one': 'positive', 'entries_becoming_zero': 'negative', 'metadata_field': 'ionmode'}], ['StandardScaler', {'mean': 0, 'metadata_field': 'precursor_mz', 'standard_deviation': 1000}]]\", 'base_dims': '(10000,)'}\n"}
+,{"stream_name":"stdout","time":408.35891178,"data":"[  407.4s] spectra 2539608 | peaks 133228108 float32\n"}
+,{"stream_name":"stdout","time":409.223275697,"data":"[  408.2s] representatives 445686 | lab query spectra 672 | to embed 446099\n"}
+,{"stream_name":"stdout","time":424.222500286,"data":"[  423.2s] 50000/446099 15.0s / chunk\n"}
+,{"stream_name":"stdout","time":438.040788448,"data":"[  437.0s] 100000/446099 13.8s / chunk\n"}
+,{"stream_name":"stdout","time":451.413384907,"data":"[  450.4s] 150000/446099 13.4s / chunk\n"}
+,{"stream_name":"stdout","time":465.508313791,"data":"[  464.5s] 200000/446099 14.1s / chunk\n"}
+,{"stream_name":"stdout","time":479.612309631,"data":"[  478.6s] 250000/446099 14.1s / chunk\n"}
+,{"stream_name":"stdout","time":493.978953387,"data":"[  493.0s] 300000/446099 14.4s / chunk\n"}
+,{"stream_name":"stdout","time":507.611408512,"data":"[  506.6s] 350000/446099 13.6s / chunk\n"}
+,{"stream_name":"stdout","time":521.624402254,"data":"[  520.6s] 400000/446099 14.0s / chunk\n"}
+,{"stream_name":"stdout","time":534.643807861,"data":"[  533.6s] 446099/446099 13.0s / chunk\n"}
+,{"stream_name":"stdout","time":534.771290294,"data":"[  533.8s] done {'n': 446099, 'n_rep': 445686, 'n_query': 672, 'n_empty': 19, 'dim': 500, 'settings': {'embedding_dim': '500', 'min_mz': '10', 'max_mz': '1000', 'mz_bin_width': '0.1', 'intensity_scaling': '0.5', 'additional_metadata': \"[['CategoricalToBinary', {'entries_becoming_one': 'positive', 'entries_becoming_zero': 'negative', 'metadata_field': 'ionmode'}], ['StandardScaler', {'mean': 0, 'metadata_field': 'precursor_mz', 'standard_deviation': 1000}]]\", 'base_dims': '(10000,)'}, 'model': 'zenodo 17826815 ms2deepscore_model.pt', 'package': 'ms2deepscore==2.11.0', 'wall_s': 533.8}\n"}
+,{"stream_name":"stderr","time":542.420806876,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":542.420838941,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":542.661015421,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":542.661048698,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":543.502384008,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":544.050232606,"data":"[NbConvertApp] Writing 304811 bytes to __results__.html\n"}
+]

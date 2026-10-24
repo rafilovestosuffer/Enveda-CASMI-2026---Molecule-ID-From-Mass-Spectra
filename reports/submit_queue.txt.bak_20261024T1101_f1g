@@ -1,0 +1,2 @@
+enveda-exp002-c070-c060b-net-r2|1|reports/val/enveda-exp002-c070-c060b-net-r2/submission.csv|exp002 child-070 = child-060b + test-set networking: top network-derived candidate at rank 2 for class-3-gated molecules; D-2026-10-24-03
+enveda-exp002-c071-c070-netswap-r2|1|reports/val/enveda-exp002-c071-c070-netswap-r2/submission.csv|exp002 child-071 = child-070 + SWAP products of the network parents (lab v3), r2b order; D-2026-10-24-08
