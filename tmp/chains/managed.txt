@@ -1,0 +1,15 @@
+day1024|scripts/after_submit_day2.sh 2026-10-24 read_1024
+day1025|scripts/after_submit_day2.sh 2026-10-25 read_1025
+c067|scripts/c067_after.sh
+c068|scripts/c068_after_v2.sh
+c069|scripts/c069_after_v2.sh
+c070|scripts/c070_after.sh
+c071|scripts/c071_after.sh
+dswapr|scripts/dswapr_after.sh
+leannet2|scripts/leannet_after_v2.sh
+leannetsw|scripts/leannetsw_after.sh
+ens4|scripts/ens4_after_r2fg.sh
+v7lab|scripts/v7lab_after_r3h.sh
+r3he|scripts/r3he_chain.sh
+r3hp|scripts/r3hp_after.sh
+codepath|scripts/codepath_wait.sh

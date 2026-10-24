@@ -6,6 +6,7 @@
 # like chains_up.sh; relaunch after a reboot if that file does not exist (check `kernels status` before re-pushing).
 set -u
 cd "$(dirname "$0")/.." || exit 1
+source scripts/lib_restart.sh
 export PATH="/c/Users/Rafi/AppData/Local/hermes/hermes-agent/venv/Scripts:$PATH"
 LOG=reports/post_reset_push.log
 say() { echo "$(date -u +%FT%TZ) ens4: $*" | tee -a "$LOG"; }
@@ -41,12 +42,14 @@ PY
   --phases EXP/EXP002/dreamsfp/phases_ens4.json --cpu --no_internet --extra_ds ahmedberatozer/casmi26-v3-models \
   --kernel_sources rafiurrahman01/enveda-exp002-dfp-v2-r2b,rafiurrahman01/enveda-exp002-dfp-v2-r2c,rafiurrahman01/enveda-exp002-dfp-v2-r2fg,rafiurrahman01/enveda-exp002-dreams-ssl-ckpt \
   >/dev/null || { say "build failed"; exit 4; }
-for i in $(seq 1 60); do
-  o=$(kaggle kernels push -p EXP/EXP002/dreamsfp/kernels/enveda-exp002-dfp-ev-ens4 2>&1 | tail -1)
-  case "$o" in *successfully*) say "pushed enveda-exp002-dfp-ev-ens4"; break ;; esac
-  [ $((i % 6)) = 1 ] && say "push refused: $o"
-  sleep 600
-done
+if needs_push_dir kaggle EXP/EXP002/dreamsfp/kernels/enveda-exp002-dfp-ev-ens4; then   # restart guard (D-2026-10-24-13)
+  for i in $(seq 1 60); do
+    o=$(kaggle kernels push -p EXP/EXP002/dreamsfp/kernels/enveda-exp002-dfp-ev-ens4 2>&1 | tail -1)
+    case "$o" in *successfully*) say "pushed enveda-exp002-dfp-ev-ens4"; break ;; esac
+    [ $((i % 6)) = 1 ] && say "push refused: $o"
+    sleep 600
+  done
+else echo "$(date -u +%FT%TZ) restart guard: EXP/EXP002/dreamsfp/kernels/enveda-exp002-dfp-ev-ens4 already has a running / queued / complete version, not re-pushed" >> reports/post_reset_push.log; fi
 bash scripts/dfp_wait.sh rafiurrahman01/enveda-exp002-dfp-ev-ens4 reports/val/dfp-ev-ens4 > tmp/chains/ens4_fetch.log 2>&1
 r=$(.venv/Scripts/python.exe EXP/EXP002/dreamsfp/ens_rule.py --dir reports/val/dfp-ev-ens4/dfp_out --name dfp_v2_ens4 \
     --out reports/val/dfp_ens4_rule.json 2>&1 | tail -6 | tr '\n' ' ')

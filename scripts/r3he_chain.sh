@@ -6,6 +6,7 @@
 # Launch detached like chains_up.sh; relaunch after a reboot if that file does not exist (check `kernels status` first).
 set -u
 cd "$(dirname "$0")/.." || exit 1
+source scripts/lib_restart.sh
 export PATH="/c/Users/Rafi/AppData/Local/hermes/hermes-agent/venv/Scripts:$PATH"
 LOG=reports/post_reset_push.log
 say() { echo "$(date -u +%FT%TZ) r3he: $*" | tee -a "$LOG"; }
@@ -50,12 +51,14 @@ PY
     --extra_ds ahmedberatozer/casmi26-v3-models,ahmedberatozer/casmi26-v4b-models,ahmedberatozer/casmi26-dreamsfp-d2,ahmedberatozer/casmi26-sim1x-oof,shahedtheboss/enveda-swaplib \
     --kernel_sources shahedtheboss/enveda-exp002-dfp-v2-r2e,shahedtheboss/enveda-exp002-dfp-v2-r3he \
     --out EXP/EXP002/dreamsfp/kernels/k4-enveda-exp002-v7lab-s$s >/dev/null || { say "build failed s$s"; exit 4; }
-  for i in $(seq 1 60); do
-    o=$(bash scripts/kg_k4.sh kernels push -p EXP/EXP002/dreamsfp/kernels/k4-enveda-exp002-v7lab-s$s 2>&1 | tail -1)
-    case "$o" in *successfully*) say "pushed lab s$s"; break ;; esac
-    [ $((i % 6)) = 1 ] && say "push refused (s$s): $o"
-    sleep 600
-  done
+  if needs_push_dir bash scripts/kg_k4.sh EXP/EXP002/dreamsfp/kernels/k4-enveda-exp002-v7lab-s$s; then   # restart guard (D-2026-10-24-13)
+      for i in $(seq 1 60); do
+        o=$(bash scripts/kg_k4.sh kernels push -p EXP/EXP002/dreamsfp/kernels/k4-enveda-exp002-v7lab-s$s 2>&1 | tail -1)
+        case "$o" in *successfully*) say "pushed lab s$s"; break ;; esac
+        [ $((i % 6)) = 1 ] && say "push refused (s$s): $o"
+        sleep 600
+      done
+  else echo "$(date -u +%FT%TZ) restart guard: EXP/EXP002/dreamsfp/kernels/k4-enveda-exp002-v7lab-s$s already has a running / queued / complete version, not re-pushed" >> reports/post_reset_push.log; fi
 done
 for s in 0 1 2; do
   bash scripts/dfp_wait.sh shahedtheboss/enveda-exp002-v7lab-k4-s$s reports/val/v7lab-k4-s$s k4 > tmp/chains/v7lab_k4_fetch_s$s.log 2>&1

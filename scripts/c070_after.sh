@@ -8,18 +8,21 @@
 # before re-pushing).
 set -u
 cd "$(dirname "$0")/.." || exit 1
+source scripts/lib_restart.sh
 LOG=reports/post_reset_push.log
 say() { echo "$(date -u +%FT%TZ) c070: $*" | tee -a "$LOG"; }
 export PATH="/c/Users/Rafi/AppData/Local/hermes/hermes-agent/venv/Scripts:$PATH"
 target=$(date -u -d "2026-10-24T03:00:00Z" +%s)
 while [ "$(date -u +%s)" -lt "$target" ]; do sleep 300; done
 S=enveda-exp002-c070-c060b-net-r2
-for i in $(seq 1 60); do
-  r=$(kaggle kernels push -p EXP/EXP002/kernels/c070_c060b_net_r2 2>&1 | tail -1)
-  case "$r" in *successfully*) say "pushed $S"; break ;; esac
-  [ $((i % 6)) = 1 ] && say "push refused: $r"
-  sleep 600
-done
+if needs_push_dir kaggle EXP/EXP002/kernels/c070_c060b_net_r2; then   # restart guard (D-2026-10-24-13)
+  for i in $(seq 1 60); do
+    r=$(kaggle kernels push -p EXP/EXP002/kernels/c070_c060b_net_r2 2>&1 | tail -1)
+    case "$r" in *successfully*) say "pushed $S"; break ;; esac
+    [ $((i % 6)) = 1 ] && say "push refused: $r"
+    sleep 600
+  done
+else echo "$(date -u +%FT%TZ) restart guard: EXP/EXP002/kernels/c070_c060b_net_r2 already has a running / queued / complete version, not re-pushed" >> reports/post_reset_push.log; fi
 SMOKE_WAIT_MIN=240 bash scripts/smoke_check.sh rafiurrahman01 "$S" enveda-exp002-c060b-gluzdov-v18 \
   "RERUN False|lean-NET r2b ranker:|NET_APPLIED|C070_INSERT|N1_CHALLENGER_FINAL" \
   "exp002 child-070 = child-060b + test-set networking: top network-derived candidate at rank 2 for class-3-gated molecules; D-2026-10-24-03" \

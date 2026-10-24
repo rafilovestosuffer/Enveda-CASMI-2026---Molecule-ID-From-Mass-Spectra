@@ -8,6 +8,7 @@
 # line exists yet (do not re-push a k4 slug that already ran: check `kernels status`).
 set -u
 cd "$(dirname "$0")/.." || exit 1
+source scripts/lib_restart.sh
 LOG=reports/post_reset_push.log
 say() { echo "$(date -u +%FT%TZ) c068: $*" | tee -a "$LOG"; }
 export PATH="/c/Users/Rafi/AppData/Local/hermes/hermes-agent/venv/Scripts:$PATH"
@@ -29,11 +30,13 @@ PY
 say "gate: $GO"
 case "$GO" in GO*) ;; *) say "child-068 not smoked"; exit 0 ;; esac
 S=enveda-exp002-c068-c060b-swapg-r2b
-for i in $(seq 1 30); do
-  r=$(kaggle kernels push -p EXP/EXP002/kernels/c068_c060b_swapg_r2b 2>&1 | tail -1)
-  case "$r" in *successfully*) say "pushed $S"; break ;; esac
-  say "push refused: $r"; sleep 600
-done
+if needs_push_dir kaggle EXP/EXP002/kernels/c068_c060b_swapg_r2b; then   # restart guard (D-2026-10-24-13)
+  for i in $(seq 1 30); do
+    r=$(kaggle kernels push -p EXP/EXP002/kernels/c068_c060b_swapg_r2b 2>&1 | tail -1)
+    case "$r" in *successfully*) say "pushed $S"; break ;; esac
+    say "push refused: $r"; sleep 600
+  done
+else echo "$(date -u +%FT%TZ) restart guard: EXP/EXP002/kernels/c068_c060b_swapg_r2b already has a running / queued / complete version, not re-pushed" >> reports/post_reset_push.log; fi
 SMOKE_WAIT_MIN=220 bash scripts/smoke_check.sh rafiurrahman01 "$S" enveda-exp002-c060b-gluzdov-v18 \
   "RERUN False|child-066 SWAP ranker r2b:|child-068 gated SWAP|C068_GATE|SWAP generator: library|ANALOGUE_PARENTS active=6|N1_CHALLENGER_FINAL" \
   "exp002 child-068 = child-066 with SWAP products only for molecules the class-3 gate flags (two-pass engine 1); D-2026-10-23-08" \
