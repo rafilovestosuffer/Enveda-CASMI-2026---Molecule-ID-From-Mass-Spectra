@@ -18,6 +18,7 @@ TESTS = {   # slug: (owner, diag file, kind)
     "enveda-exp002-t-leannet-full": ("rafiurrahman01", "net_diag.json", "leannet"),
     "enveda-exp002-t-c070-d2-full-k4": ("shahedtheboss", "net_c070.json", "c070"),
     "enveda-exp002-t-c071-d2-full-k4": ("shahedtheboss", "net_c070.json", "c071"),
+    "enveda-exp002-t-leannetsw-full": ("rafiurrahman01", "net_diag.json", "leannetsw"),   # D-2026-10-24-10
 }
 BASE_DUMMY = "reports/val/k4-timing/enveda-exp002-t-c063b-r3-full-k4/submission.csv"   # c060b-equivalent, expA159
 
@@ -118,6 +119,11 @@ def read(slug, owner, diag, kind):
             c["dummy"] = dict(molecules=len(g), with_edge=sum(bool(v["edges"]) for v in g.values()),
                               truth_derivable=sum(1 for m, v in g.items() if truth.get(m) in {(k or "")[:14] for k in v["derived_all"]}),
                               parents=sum(bool(v["parent"]) for v in g.values()))
+    elif kind == "leannetsw":
+        _, ns, _ = marker(L, "NETSW_APPLIED"); c["netsw"] = ns
+        c["logits_failed_lines"] = sum(1 for _, x in L if x.startswith(("lean-NET logits failed", "child-071 logits failed")))
+        ok = (not tb and bool(net) and net.get("with_cands", 0) > 0 and bool(ns) and ns.get("added", 0) > 0
+              and ns.get("logits_failed", 1) == 0 and c["logits_failed_lines"] == 0)
     else:
         _, ins, _ = marker(L, "C070_INSERT ")
         c["insert"] = ins; c["insert_failed"] = any(x.startswith("C070_INSERT_FAILED") for _, x in L)

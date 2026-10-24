@@ -1,5 +1,5 @@
 """child-072 = child-060b + network-consistency re-rank (NAP) of the final top 25 for class-3-gated molecules
-(D-2026-10-24-10; lab v4 expA160 / D-2026-10-24-09).
+(D-2026-10-24-11; lab v4 expA160 / D-2026-10-24-09).
 
 Cells added to child-060b (every existing cell byte-identical except child-059's RAW_TOP1 edit of the base-list cell):
   (1) right after the base-list cell: NAP_PREP = lean-NET's merged query spectra per molecule (NET_CORE's _NM block,
@@ -29,7 +29,7 @@ RECEIPT_MARK = "V43_DATASET_SOURCES = "
 NM_A, NM_B = "_NM = {}\n", "_NP = {}"
 assert BLN.NET_CORE.count(NM_A) == 1 and BLN.NET_CORE.count(NM_B) == 1
 NM_BLOCK = BLN.NET_CORE[BLN.NET_CORE.index(NM_A):BLN.NET_CORE.index(NM_B)]
-PREP = ('''# ---- child-072 NAP_PREP (D-2026-10-24-10): merged query spectra (lean-NET's _NM block) + the test-set spectral network
+PREP = ('''# ---- child-072 NAP_PREP (D-2026-10-24-11): merged query spectra (lean-NET's _NM block) + the test-set spectral network
 from casmi import spectra as _NSP
 ''' + NM_BLOCK.rstrip() + '''
 NAP_MIN_SIM, NAP_MAX_DM = 0.3, 200.0
@@ -51,7 +51,7 @@ for _a, _ma in enumerate(_nap_ids):                           # ordered pairs, a
 print('NAP_PREP', json.dumps(dict(molecules=len(_nap_ids), edges=sum(len(v) for v in NAP_NB.values()),
                                   with_nb=sum(1 for v in NAP_NB.values() if v), seconds=round(time.time() - _nap_t0, 1))), flush=True)
 ''')
-FINAL = '''# ---- child-072 (D-2026-10-24-10): network-consistency re-rank (NAP, lab v4 form R / P1) for class-3-gated molecules
+FINAL = '''# ---- child-072 (D-2026-10-24-11): network-consistency re-rank (NAP, lab v4 form R / P1) for class-3-gated molecules
 NAP_MU, NAP_TOP_TH, NAP_LIB_TH = __MU__, 1.5, 0.8
 _nap_strict = not bool(globals().get('IS_RERUN', True))
 _napb = None
@@ -132,7 +132,7 @@ def build(mu, test=False):
     nb["cells"].insert(base[0] + 1, mk(PREP))
     md = [i for i, c in enumerate(nb["cells"]) if c["cell_type"] == "markdown"][0]
     nb["cells"][md]["source"] = ("> **child-072:** child-060b + network-consistency re-rank (NAP) of the final top 25 for "
-                                 f"class-3-gated molecules, MU = {mu}; D-2026-10-24-10.\n\n" + src(nb["cells"][md])).splitlines(keepends=True)
+                                 f"class-3-gated molecules, MU = {mu}; D-2026-10-24-11.\n\n" + src(nb["cells"][md])).splitlines(keepends=True)
     old = [src(c) for c in before["cells"]]
     assert len(nb["cells"]) == len(before["cells"]) + 2
     assert sum(1 for c in nb["cells"] if src(c) in old) == len(before["cells"]) - 2   # markdown + base-list cell changed

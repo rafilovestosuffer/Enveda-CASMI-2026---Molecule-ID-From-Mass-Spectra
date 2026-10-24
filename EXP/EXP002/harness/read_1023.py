@@ -27,7 +27,7 @@ KEYS = {"pcdeep_pop": "exp002 PROBE pcdeep-pop", "pcdeep_fp": "exp002 PROBE pcde
         "c065": "exp002 child-065 =", "c067": "exp002 child-067 =",
         # 24 Oct: D-2026-10-23-06 / -08 / -09 / -12
         "c068": "exp002 child-068 =", "c069": "exp002 child-069 =", "lean_dswapr": "exp002 PROBE lean-DSWAPR:",
-        "lean_net": "exp002 PROBE lean-NET:"}
+        "lean_net": "exp002 PROBE lean-NET:", "lean_netsw": "exp002 PROBE lean-NETSW:"}
 
 
 def scores():
@@ -110,6 +110,15 @@ def main():
         m = round(s["lean_net"] * 127, 2)
         res["lean_net"] = dict(m=m, reading="build child-070 (networking in engine 1)" if m >= 1.5
                                else ("relative-hidden lab decides" if m >= 0.5 else "Track A stops"))
+    # D-2026-10-24-10: lean-NETSW (lean-NET + SWAP on the network parents); Track A stops only if both probes read < 0.5
+    if "lean_netsw" in s:
+        m2 = round(s["lean_netsw"] * 127, 2)
+        m1 = round(s["lean_net"] * 127, 2) if "lean_net" in s else None
+        d = None if m1 is None else round(m2 - m1, 2)
+        res["lean_netsw"] = dict(m=m2, vs_lean_net=d, track_a="continues" if max(m2, m1 or 0) >= 0.5 else "stops",
+                                 swap_on_network=("confirmed on the real test: child-071 is the networking base" if d is not None and d >= 1.0
+                                                  else ("SWAP crowds truths out of the top 25: child-071 not queued" if d is not None and d <= -1.0
+                                                        else "no change")))
     p = ROOT / "reports/val" / f"{OUT}.json"
     json.dump(res, open(p, "w"), indent=1)
     print(json.dumps(res))
