@@ -1133,3 +1133,11 @@ enveda-exp002-probe-lean-allrm
 2026-10-24T18:22:52Z parentlab4: fine-tune reading (1): FAIL {"pretrained": {"rmse": 0.2451, "best6": 0.367, "top1": 0.268}, "finetuned": {"tag": "step20000", "rmse": 0.3975, "best6": 0.3926, "top1": 0.29}, "d_best6": 0.0256, "d_top1": 0.022, "gate_pass": false}
 2026-10-24T18:22:52Z parentlab4: no lab v11 (reading 1 not passed)
 2026-10-24T18:22:52Z chain parentlab4 finished rc=0
+2026-10-24T18:56:34Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T19:35:30Z enveda-exp002-probe-lean-v0 FAILED: rafiurrahman01/enveda-exp002-probe-lean-v0 has status "KernelWorkerStatus.ERROR"
+2026-10-24T19:35:33Z v12: enveda-exp002-probe-lean-v0 smoke failed
+2026-10-24T19:36:13Z enveda-exp002-probe-lean-v2 FAILED: rafiurrahman01/enveda-exp002-probe-lean-v2 has status "KernelWorkerStatus.ERROR"
+2026-10-24T19:36:14Z v12: enveda-exp002-probe-lean-v2 smoke failed
+2026-10-24T19:36:16Z v12: a smoke failed: neither probe queued (paired)
+2026-10-24T19:36:19Z chain v12 finished rc=6
+2026-10-24T19:39:49Z v12: V0 / V2 smokes ended in ERROR with empty logs after ~1.6 h (infra kill?); neither queued; diagnostic V0d (6 smoke molecules, stage timings + memory) pushed on Rafi CPU
