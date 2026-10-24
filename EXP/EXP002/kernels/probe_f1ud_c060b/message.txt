@@ -1,0 +1,1 @@
+exp002 PROBE F1UD: child-060b's final top-1 only for ungated molecules whose engine-1 top-1 is a different, generated structure; CCO elsewhere; x127 = right fused top-1s there (D-2026-10-24-23). Not a final pick.

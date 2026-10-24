@@ -1,0 +1,1 @@
+exp002 PROBE G1UD: engine 1's generated top-1 only for ungated molecules where it differs from child-060b's final top-1; CCO elsewhere; x127 = right generated top-1s there (D-2026-10-24-23). Not a final pick.
