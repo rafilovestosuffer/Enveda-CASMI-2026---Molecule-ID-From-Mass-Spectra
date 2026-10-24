@@ -572,3 +572,4 @@ v6lab reading: {"nplib": {"n": 400, "union": 210, "d2": 0.3095, "r2b": 0.3667, "
 2026-10-24T00:13:48Z c060: c060a smoke failed
 2026-10-24T00:14:09Z enveda-exp002-probe-lean-gensub-dswapr v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 9 top-1 differ (queue line written, NOT queued)
 2026-10-24T00:14:09Z enveda-exp002-probe-lean-net v1 smoke OK () vs probe-lean-gensub-dswap smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
+2026-10-24T00:15:44Z c069: k4 diagnostic: OK wall 3.32 h traceback False {"gen_top1": 4, "eligible": 2, "already_top": 0, "moved": 2, "inserted": 0} moved_from [2, 3]

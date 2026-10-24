@@ -10,6 +10,13 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 24 Oct ~06:30 Dhaka (00:30 UTC) — Claude Code: session restart killed all chains; relaunched via Task Scheduler; lab PASS
+
+- **All chains died at a Claude Code session restart (no reboot; boot still 23 Oct 06:04 UTC)**, Start-Process-detached ones included. Relaunched 24 Oct 00:13 UTC through Task Scheduler: task **EnvedaChains** runs `scripts/chains_up2.sh` (19 pending chains, one copy each; c068 uses `c068_after_v2.sh`, which starts from its passed k4 dry run). Task **EnvedaNetlab2** runs `scripts/netlab2_wait.sh`. After a reboot or another restart: check `ps -ef | grep scripts/`, then `schtasks /run /tn EnvedaChains` (its chains are idempotent from their logged state).
+- **24 Oct reset:** child-060b pushed on rhrh 00:13 UTC (11 min late, smoke running); 062b / 064b / 066 / 065 follow on Rafi's GPU when its queue line appears; Rafi GPU 30 h / TPU 20 h fresh. r2f / r2g RUNNING on Rafi's TPU; r3h (rhrh) and r3h-e (k4) still queued.
+- **Relative-hidden lab PASS (expA154, D-2026-10-24-01):** class-3 recall 36.0 % -> 44.0 % with realistic network parents (oracle 45.6 %); 20 network-only truths, 12 at rank 1; MRR 0.306 -> 0.360. Track A continues; child-070 stays behind lean-NET's 25 Oct reading. Lab v3 (SWAP on network parents, D-2026-10-24-05) running on k4's CPU.
+- **CLI fix (D-2026-10-24-04)** is in place; read_1023 written (pcdeep (c)); pcdis 0 / pcdisF 13 / e2dis 2 molecules (expA156).
+
 ## Live 24 Oct ~01:40 Dhaka (23 Oct 19:40 UTC) — Claude Code: strategy reset to Track A (test-set networking); lab and probe built
 
 - **Plan:** `reports/GOLD_PLAN_2026-10-23.md` (read it first). Main bet = test-set molecular networking (D-2026-10-23-12); sub-molecule lever families closed.
