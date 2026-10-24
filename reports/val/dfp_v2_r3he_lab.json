@@ -1,0 +1,28 @@
+{
+ "shards": 3,
+ "queries": 650,
+ "recovered": 385,
+ "mean_rr_diff": 0.0266,
+ "ci90": [
+  0.0068,
+  0.0464
+ ],
+ "by_fold": {
+  "np": {
+   "n": 192,
+   "rank1_r2e": 0.479,
+   "rank1_r3he": 0.458,
+   "mrr_r2e": 0.5567,
+   "mrr_r3he": 0.5544
+  },
+  "nplib": {
+   "n": 193,
+   "rank1_r2e": 0.352,
+   "rank1_r3he": 0.425,
+   "mrr_r2e": 0.4648,
+   "mrr_r3he": 0.5202
+  }
+ },
+ "part1_pass": true,
+ "replicate_agrees": true
+}

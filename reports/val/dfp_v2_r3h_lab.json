@@ -1,0 +1,29 @@
+{
+ "shards": 3,
+ "queries": 650,
+ "recovered": 385,
+ "mean_rr_diff": 0.0232,
+ "ci90": [
+  0.0037,
+  0.0428
+ ],
+ "part2_pass": true,
+ "by_fold": {
+  "np": {
+   "n": 192,
+   "rank1_r2d": 0.448,
+   "rank1_r3h": 0.469,
+   "mrr_r2d": 0.5301,
+   "mrr_r3h": 0.5562
+  },
+  "nplib": {
+   "n": 193,
+   "rank1_r2d": 0.373,
+   "rank1_r3h": 0.409,
+   "mrr_r2d": 0.4813,
+   "mrr_r3h": 0.5016
+  }
+ },
+ "part1_pass": true,
+ "recipe_adopted": true
+}
