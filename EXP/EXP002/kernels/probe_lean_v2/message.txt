@@ -1,0 +1,1 @@
+exp002 PROBE lean-V2: lean-V0's candidates ranked by lab v12's ranker (z(r2b) + 2 log1p(n_par) + 2 fr_int); V2 - V0 = the real-test effect of the ranker (D-2026-10-24-29). Not a final pick.

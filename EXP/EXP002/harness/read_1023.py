@@ -29,7 +29,8 @@ KEYS = {"pcdeep_pop": "exp002 PROBE pcdeep-pop", "pcdeep_fp": "exp002 PROBE pcde
         "c068": "exp002 child-068 =", "c069": "exp002 child-069 =", "lean_dswapr": "exp002 PROBE lean-DSWAPR:",
         "lean_net": "exp002 PROBE lean-NET:", "lean_netsw": "exp002 PROBE lean-NETSW:", "f1g": "exp002 PROBE F1G:", "g1g": "exp002 PROBE G1G:",
         "f1ud": "exp002 PROBE F1UD:", "g1ud": "exp002 PROBE G1UD:",
-        "allr": "exp002 PROBE lean-ALLR:", "allrm": "exp002 PROBE lean-ALLRM:"}
+        "allr": "exp002 PROBE lean-ALLR:", "allrm": "exp002 PROBE lean-ALLRM:",
+        "v0": "exp002 PROBE lean-V0:", "v2": "exp002 PROBE lean-V2:"}
 
 
 def scores():
@@ -138,6 +139,12 @@ def main():
         res["ms2_parents_real"] = dict(allr=a_, allrm=m_, delta=round(m_ - a_, 2),
                                        reading=("MS2DeepScore parents enter the next class-3 child's generator" if m_ - a_ >= 1.0
                                                 else ("closed: MS2DeepScore parents add decoys" if m_ - a_ <= -1.0 else "no visible real-test effect; no child")))
+    # D-2026-10-24-29: paired lean probes, lab v12's generator, r2b order (V0) vs lab v12's ranker (V2)
+    if "v0" in s and "v2" in s:
+        a_, b_ = round(s["v0"] * 127, 2), round(s["v2"] * 127, 2)
+        res["v12_ranker_real"] = dict(v0=a_, v2=b_, delta=round(b_ - a_, 2),
+                                      reading=("the ranker enters child-076's class-3 stash" if b_ - a_ >= 1.0
+                                               else ("closed: the ranker loses on the real test" if b_ - a_ <= -1.0 else "no visible real-test effect; child-076 orders by r2b only")))
     p = ROOT / "reports/val" / f"{OUT}.json"
     json.dump(res, open(p, "w"), indent=1)
     print(json.dumps(res))

@@ -27,3 +27,4 @@ allr|scripts/allr_after.sh
 ranklab|scripts/ranklab_after.sh
 r3hk|scripts/r3hk_after.sh
 parentlab4|scripts/parentlab4_after.sh
+v12|scripts/v12_after.sh

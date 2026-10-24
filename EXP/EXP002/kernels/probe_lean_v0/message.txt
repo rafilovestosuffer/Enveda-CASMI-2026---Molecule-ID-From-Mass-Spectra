@@ -1,0 +1,1 @@
+exp002 PROBE lean-V0: lab v12's class-3 generator (spectral u MS2DeepScore parents, per-parent derive + SWAP) for every molecule, r2b order; paired control for lean-V2 (D-2026-10-24-29). Not a final pick.
