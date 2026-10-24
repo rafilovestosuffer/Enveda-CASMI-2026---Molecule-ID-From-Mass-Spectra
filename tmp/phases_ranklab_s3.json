@@ -1,0 +1,5 @@
+[{"name": "ranklab_3", "entry": "genlab_rank.py", "device": "cpu",
+  "v4code": "__DIR__casmi26-v4b-models/**/casmi/engine.py", "sim1x": "__FIND__sim1x_oof_np_nplib.parquet",
+  "d2": "__FIND__casmi26-dreamsfp-d2/dreamsfp_d2.pt", "v3mod": "__DIR__casmi26-v3-models/fpnet_0.pt",
+  "swaplib": "__FIND__swaplib.parquet", "ms2ds_dir": "__DIR__ms2ds_out/idx.npy", "nplib_n": 500,
+  "out_dir": "/kaggle/working/dfp_out", "shard": 3, "n_shards": 4}]
