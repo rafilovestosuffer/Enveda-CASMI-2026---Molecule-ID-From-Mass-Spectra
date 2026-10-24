@@ -1105,3 +1105,10 @@ rhrhrhrhrh/enveda-exp002-probe-g1ud-c060b
 enveda-exp002-probe-lean-allr
 enveda-exp002-probe-lean-allrm
 2026-10-24T16:13:07Z chain allr finished rc=0
+2026-10-24T16:25:24Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T16:32:08Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T16:38:52Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T16:48:56Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T16:50:56Z parentlab3: fine-tune reading (1): FAIL {"pretrained": {"rmse": 0.2451, "best6": 0.367, "top1": 0.268}, "finetuned": {"tag": "step30000", "rmse": 0.2085, "best6": 0.3837, "top1": 0.2863}, "d_best6": 0.0167, "d_top1": 0.0183, "gate_pass": false}
+2026-10-24T16:50:56Z parentlab3: no lab v11 (reading 1 not passed)
+2026-10-24T16:50:57Z chain parentlab3 finished rc=0

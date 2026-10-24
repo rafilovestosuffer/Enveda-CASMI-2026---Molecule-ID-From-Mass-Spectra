@@ -1,0 +1,91 @@
+[{"stream_name":"stderr","time":30.477460594,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":30.477518408999998,"data":"bigframes 2.48.0 requires google-cloud-bigquery-storage\u003c3.0.0,\u003e=2.30.0, which is not installed.\n"}
+,{"stream_name":"stderr","time":30.477525504,"data":"ydata-profiling 4.18.4 requires matplotlib\u003c=3.10,\u003e=3.5, but you have matplotlib 3.11.2 which is incompatible.\n"}
+,{"stream_name":"stdout","time":37.667306595,"data":"[   36.9s] torch 2.11.0+cu128 | device cuda | args {'steps': 30000, 'bs': 128, 'lr': 5e-05, 'warm': 1000, 'eval_every': 5000, 'smoke': False}\n"}
+,{"stream_name":"stderr","time":185.860441191,"data":"/usr/local/lib/python3.13/dist-packages/psims/mzmlb/writer.py:33: UserWarning: hdf5plugin is missing! Only the slower GZIP compression scheme will be available! Please install hdf5plugin to be able to use Blosc.\n"}
+,{"stream_name":"stderr","time":185.860506295,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":234.694437483,"data":"[  234.0s] spectra 2539608 | usable for training / reps 2375136 | excluded NP-example structures 250\n"}
+,{"stream_name":"stdout","time":234.7479327,"data":"[  234.0s] structures with spectra 275145 | train 266924 | held out 8221\n"}
+,{"stream_name":"stdout","time":412.866321818,"data":"[  412.1s] fingerprints 275145 of 275145 178s\n"}
+,{"stream_name":"stdout","time":476.099288167,"data":"[  475.4s] neighbour table (275145, 64) 60s | median top-1 Tanimoto 0.8224522471427917\n"}
+,{"stream_name":"stdout","time":476.436896438,"data":"[  475.7s] tensoriser check: max |dX| 0.0 | max |dM| 0.0\n"}
+,{"stream_name":"stdout","time":478.026377836,"data":"[  477.3s] validation pairs 20000 | retrieval queries (timsTOF, held out) 1500 | training representatives 427694\n"}
+,{"stream_name":"stdout","time":672.213927994,"data":"[  671.5s] EVAL {\"tag\": \"pretrained\", \"rmse\": 0.2451, \"rmse_per_bin\": {\"-0.0\": 0.1984, \"0.1\": 0.2061, \"0.2\": 0.181, \"0.3\": 0.1678, \"0.4\": 0.1648, \"0.5\": 0.2039, \"0.6\": 0.2478, \"0.7\": 0.3069, \"0.8\": 0.3462, \"0.9\": 0.3621}, \"retrieval_top1_tan\": 0.268, \"retrieval_best6_tan\": 0.367, \"retrieval_n\": 1500, \"sec\": 194.2}\n"}
+,{"stream_name":"stdout","time":677.408320625,"data":"[  676.7s] step 1/30000 loss 0.08081 lr 1.00e-07 0.502s/step\n"}
+,{"stream_name":"stderr","time":677.408338984,"data":"/kaggle/src/script.py:333: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":677.408376713,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":677.408383274,"data":"  run = 0.98 * run + 0.02 * float(loss) if step \u003e 1 else float(loss)\n"}
+,{"stream_name":"stdout","time":716.688713928,"data":"[  716.0s] step 500/30000 loss 0.05671 lr 2.50e-05 0.080s/step\n"}
+,{"stream_name":"stdout","time":756.26745595,"data":"[  755.5s] step 1000/30000 loss 0.05536 lr 4.99e-05 0.079s/step\n"}
+,{"stream_name":"stdout","time":796.019814839,"data":"[  795.3s] step 1500/30000 loss 0.05276 lr 4.97e-05 0.079s/step\n"}
+,{"stream_name":"stdout","time":835.792138015,"data":"[  835.1s] step 2000/30000 loss 0.05174 lr 4.95e-05 0.079s/step\n"}
+,{"stream_name":"stdout","time":875.436350273,"data":"[  874.7s] step 2500/30000 loss 0.05107 lr 4.91e-05 0.079s/step\n"}
+,{"stream_name":"stdout","time":915.173747147,"data":"[  914.4s] step 3000/30000 loss 0.04977 lr 4.88e-05 0.079s/step\n"}
+,{"stream_name":"stdout","time":955.419511433,"data":"[  954.7s] step 3500/30000 loss 0.04926 lr 4.83e-05 0.080s/step\n"}
+,{"stream_name":"stdout","time":995.884525428,"data":"[  995.2s] step 4000/30000 loss 0.04970 lr 4.78e-05 0.080s/step\n"}
+,{"stream_name":"stdout","time":1036.289255105,"data":"[ 1035.6s] step 4500/30000 loss 0.04936 lr 4.73e-05 0.080s/step\n"}
+,{"stream_name":"stdout","time":1076.734790766,"data":"[ 1076.0s] step 5000/30000 loss 0.04828 lr 4.67e-05 0.080s/step\n"}
+,{"stream_name":"stdout","time":1272.273410418,"data":"[ 1271.5s] EVAL {\"tag\": \"step5000\", \"rmse\": 0.2176, \"rmse_per_bin\": {\"-0.0\": 0.1872, \"0.1\": 0.2184, \"0.2\": 0.1914, \"0.3\": 0.1536, \"0.4\": 0.1504, \"0.5\": 0.1561, \"0.6\": 0.1954, \"0.7\": 0.2485, \"0.8\": 0.2868, \"0.9\": 0.3018}, \"retrieval_top1_tan\": 0.2763, \"retrieval_best6_tan\": 0.375, \"retrieval_n\": 1500, \"sec\": 195.5}\n"}
+,{"stream_name":"stdout","time":1313.025299008,"data":"[ 1312.3s] step 5500/30000 loss 0.04797 lr 4.60e-05 0.116s/step\n"}
+,{"stream_name":"stdout","time":1353.088662893,"data":"[ 1352.4s] step 6000/30000 loss 0.04758 lr 4.52e-05 0.113s/step\n"}
+,{"stream_name":"stdout","time":1393.160882618,"data":"[ 1392.4s] step 6500/30000 loss 0.04831 lr 4.44e-05 0.110s/step\n"}
+,{"stream_name":"stdout","time":1433.436089858,"data":"[ 1432.7s] step 7000/30000 loss 0.04824 lr 4.36e-05 0.108s/step\n"}
+,{"stream_name":"stdout","time":1473.498029842,"data":"[ 1472.8s] step 7500/30000 loss 0.04715 lr 4.27e-05 0.106s/step\n"}
+,{"stream_name":"stdout","time":1513.655493839,"data":"[ 1512.9s] step 8000/30000 loss 0.04709 lr 4.17e-05 0.105s/step\n"}
+,{"stream_name":"stdout","time":1553.882826533,"data":"[ 1553.2s] step 8500/30000 loss 0.04653 lr 4.07e-05 0.103s/step\n"}
+,{"stream_name":"stdout","time":1594.106795365,"data":"[ 1593.4s] step 9000/30000 loss 0.04682 lr 3.97e-05 0.102s/step\n"}
+,{"stream_name":"stdout","time":1634.420811216,"data":"[ 1633.7s] step 9500/30000 loss 0.04641 lr 3.86e-05 0.101s/step\n"}
+,{"stream_name":"stdout","time":1674.842939994,"data":"[ 1674.1s] step 10000/30000 loss 0.04601 lr 3.75e-05 0.100s/step\n"}
+,{"stream_name":"stdout","time":1871.025082751,"data":"[ 1870.3s] EVAL {\"tag\": \"step10000\", \"rmse\": 0.2125, \"rmse_per_bin\": {\"-0.0\": 0.178, \"0.1\": 0.2149, \"0.2\": 0.1892, \"0.3\": 0.1523, \"0.4\": 0.1511, \"0.5\": 0.1535, \"0.6\": 0.1911, \"0.7\": 0.2425, \"0.8\": 0.2787, \"0.9\": 0.2903}, \"retrieval_top1_tan\": 0.2813, \"retrieval_best6_tan\": 0.3797, \"retrieval_n\": 1500, \"sec\": 196.2}\n"}
+,{"stream_name":"stdout","time":1912.402250771,"data":"[ 1911.7s] step 10500/30000 loss 0.04582 lr 3.63e-05 0.118s/step\n"}
+,{"stream_name":"stdout","time":1952.86253278,"data":"[ 1952.1s] step 11000/30000 loss 0.04458 lr 3.52e-05 0.116s/step\n"}
+,{"stream_name":"stdout","time":1993.214629039,"data":"[ 1992.5s] step 11500/30000 loss 0.04631 lr 3.40e-05 0.114s/step\n"}
+,{"stream_name":"stdout","time":2033.576073586,"data":"[ 2032.8s] step 12000/30000 loss 0.04518 lr 3.27e-05 0.113s/step\n"}
+,{"stream_name":"stdout","time":2074.066893174,"data":"[ 2073.3s] step 12500/30000 loss 0.04504 lr 3.15e-05 0.112s/step\n"}
+,{"stream_name":"stdout","time":2114.308965352,"data":"[ 2113.6s] step 13000/30000 loss 0.04490 lr 3.02e-05 0.111s/step\n"}
+,{"stream_name":"stdout","time":2154.538663337,"data":"[ 2153.8s] step 13500/30000 loss 0.04479 lr 2.89e-05 0.109s/step\n"}
+,{"stream_name":"stdout","time":2194.849604,"data":"[ 2194.1s] step 14000/30000 loss 0.04482 lr 2.76e-05 0.108s/step\n"}
+,{"stream_name":"stdout","time":2235.294289033,"data":"[ 2234.6s] step 14500/30000 loss 0.04533 lr 2.63e-05 0.107s/step\n"}
+,{"stream_name":"stdout","time":2275.811222031,"data":"[ 2275.1s] step 15000/30000 loss 0.04518 lr 2.50e-05 0.107s/step\n"}
+,{"stream_name":"stdout","time":2471.803870107,"data":"[ 2471.1s] EVAL {\"tag\": \"step15000\", \"rmse\": 0.2102, \"rmse_per_bin\": {\"-0.0\": 0.172, \"0.1\": 0.2109, \"0.2\": 0.1867, \"0.3\": 0.1508, \"0.4\": 0.1522, \"0.5\": 0.1539, \"0.6\": 0.1908, \"0.7\": 0.2416, \"0.8\": 0.2768, \"0.9\": 0.2869}, \"retrieval_top1_tan\": 0.284, \"retrieval_best6_tan\": 0.3835, \"retrieval_n\": 1500, \"sec\": 196.0}\n"}
+,{"stream_name":"stdout","time":2512.689229399,"data":"[ 2512.0s] step 15500/30000 loss 0.04558 lr 2.37e-05 0.118s/step\n"}
+,{"stream_name":"stdout","time":2552.93617313,"data":"[ 2552.2s] step 16000/30000 loss 0.04448 lr 2.24e-05 0.117s/step\n"}
+,{"stream_name":"stdout","time":2593.000684821,"data":"[ 2592.3s] step 16500/30000 loss 0.04521 lr 2.11e-05 0.116s/step\n"}
+,{"stream_name":"stdout","time":2633.182651972,"data":"[ 2632.5s] step 17000/30000 loss 0.04458 lr 1.98e-05 0.115s/step\n"}
+,{"stream_name":"stdout","time":2673.550895306,"data":"[ 2672.8s] step 17500/30000 loss 0.04509 lr 1.85e-05 0.114s/step\n"}
+,{"stream_name":"stdout","time":2713.916641408,"data":"[ 2713.2s] step 18000/30000 loss 0.04392 lr 1.73e-05 0.113s/step\n"}
+,{"stream_name":"stdout","time":2754.171047673,"data":"[ 2753.4s] step 18500/30000 loss 0.04439 lr 1.60e-05 0.112s/step\n"}
+,{"stream_name":"stdout","time":2794.525153412,"data":"[ 2793.8s] step 19000/30000 loss 0.04414 lr 1.48e-05 0.111s/step\n"}
+,{"stream_name":"stdout","time":2834.807174997,"data":"[ 2834.1s] step 19500/30000 loss 0.04396 lr 1.37e-05 0.111s/step\n"}
+,{"stream_name":"stdout","time":2874.927759126,"data":"[ 2874.2s] step 20000/30000 loss 0.04414 lr 1.25e-05 0.110s/step\n"}
+,{"stream_name":"stdout","time":3069.154819903,"data":"[ 3068.4s] EVAL {\"tag\": \"step20000\", \"rmse\": 0.209, \"rmse_per_bin\": {\"-0.0\": 0.1727, \"0.1\": 0.2122, \"0.2\": 0.188, \"0.3\": 0.1511, \"0.4\": 0.1516, \"0.5\": 0.1511, \"0.6\": 0.1876, \"0.7\": 0.2379, \"0.8\": 0.2728, \"0.9\": 0.2828}, \"retrieval_top1_tan\": 0.286, \"retrieval_best6_tan\": 0.3845, \"retrieval_n\": 1500, \"sec\": 194.2}\n"}
+,{"stream_name":"stdout","time":3110.162990689,"data":"[ 3109.4s] step 20500/30000 loss 0.04559 lr 1.14e-05 0.119s/step\n"}
+,{"stream_name":"stdout","time":3150.360890759,"data":"[ 3149.6s] step 21000/30000 loss 0.04423 lr 1.03e-05 0.118s/step\n"}
+,{"stream_name":"stdout","time":3190.685888206,"data":"[ 3190.0s] step 21500/30000 loss 0.04330 lr 9.27e-06 0.117s/step\n"}
+,{"stream_name":"stdout","time":3230.856635107,"data":"[ 3230.1s] step 22000/30000 loss 0.04336 lr 8.27e-06 0.116s/step\n"}
+,{"stream_name":"stdout","time":3270.987274425,"data":"[ 3270.3s] step 22500/30000 loss 0.04453 lr 7.32e-06 0.115s/step\n"}
+,{"stream_name":"stdout","time":3311.149928309,"data":"[ 3310.4s] step 23000/30000 loss 0.04371 lr 6.42e-06 0.115s/step\n"}
+,{"stream_name":"stdout","time":3351.414054809,"data":"[ 3350.7s] step 23500/30000 loss 0.04331 lr 5.57e-06 0.114s/step\n"}
+,{"stream_name":"stdout","time":3391.58403113,"data":"[ 3390.9s] step 24000/30000 loss 0.04454 lr 4.77e-06 0.113s/step\n"}
+,{"stream_name":"stdout","time":3431.510883445,"data":"[ 3430.8s] step 24500/30000 loss 0.04383 lr 4.03e-06 0.112s/step\n"}
+,{"stream_name":"stdout","time":3471.470678834,"data":"[ 3470.7s] step 25000/30000 loss 0.04337 lr 3.35e-06 0.112s/step\n"}
+,{"stream_name":"stdout","time":3664.567846808,"data":"[ 3663.8s] EVAL {\"tag\": \"step25000\", \"rmse\": 0.2086, \"rmse_per_bin\": {\"-0.0\": 0.1706, \"0.1\": 0.2095, \"0.2\": 0.1858, \"0.3\": 0.1502, \"0.4\": 0.153, \"0.5\": 0.1529, \"0.6\": 0.1894, \"0.7\": 0.2396, \"0.8\": 0.274, \"0.9\": 0.283}, \"retrieval_top1_tan\": 0.2858, \"retrieval_best6_tan\": 0.3846, \"retrieval_n\": 1500, \"sec\": 193.1}\n"}
+,{"stream_name":"stdout","time":3705.312037969,"data":"[ 3704.6s] step 25500/30000 loss 0.04406 lr 2.72e-06 0.119s/step\n"}
+,{"stream_name":"stdout","time":3745.307953531,"data":"[ 3744.6s] step 26000/30000 loss 0.04499 lr 2.16e-06 0.118s/step\n"}
+,{"stream_name":"stdout","time":3785.294634999,"data":"[ 3784.6s] step 26500/30000 loss 0.04401 lr 1.66e-06 0.117s/step\n"}
+,{"stream_name":"stdout","time":3825.310382322,"data":"[ 3824.6s] step 27000/30000 loss 0.04409 lr 1.22e-06 0.117s/step\n"}
+,{"stream_name":"stdout","time":3865.261632348,"data":"[ 3864.5s] step 27500/30000 loss 0.04437 lr 8.52e-07 0.116s/step\n"}
+,{"stream_name":"stdout","time":3905.219949356,"data":"[ 3904.5s] step 28000/30000 loss 0.04292 lr 5.46e-07 0.115s/step\n"}
+,{"stream_name":"stdout","time":3945.157358757,"data":"[ 3944.4s] step 28500/30000 loss 0.04428 lr 3.08e-07 0.115s/step\n"}
+,{"stream_name":"stdout","time":3984.950173385,"data":"[ 3984.2s] step 29000/30000 loss 0.04362 lr 1.37e-07 0.114s/step\n"}
+,{"stream_name":"stdout","time":4024.803225723,"data":"[ 4024.1s] step 29500/30000 loss 0.04397 lr 3.43e-08 0.113s/step\n"}
+,{"stream_name":"stdout","time":4064.564178196,"data":"[ 4063.8s] step 30000/30000 loss 0.04439 lr 0.00e+00 0.113s/step\n"}
+,{"stream_name":"stdout","time":4256.694308534,"data":"[ 4256.0s] EVAL {\"tag\": \"step30000\", \"rmse\": 0.2085, \"rmse_per_bin\": {\"-0.0\": 0.1709, \"0.1\": 0.21, \"0.2\": 0.1863, \"0.3\": 0.1505, \"0.4\": 0.1528, \"0.5\": 0.1524, \"0.6\": 0.1888, \"0.7\": 0.239, \"0.8\": 0.2734, \"0.9\": 0.2824}, \"retrieval_top1_tan\": 0.2863, \"retrieval_best6_tan\": 0.3837, \"retrieval_n\": 1500, \"sec\": 192.1}\n"}
+,{"stream_name":"stdout","time":4295.667464921,"data":"[ 4294.9s] done {\"tag\": \"pretrained\", \"rmse\": 0.2451, \"rmse_per_bin\": {\"-0.0\": 0.1984, \"0.1\": 0.2061, \"0.2\": 0.181, \"0.3\": 0.1678, \"0.4\": 0.1648, \"0.5\": 0.2039, \"0.6\": 0.2478, \"0.7\": 0.3069, \"0.8\": 0.3462, \"0.9\": 0.3621}, \"retrieval_top1_tan\": 0.268, \"retrieval_best6_tan\": 0.367, \"retrieval_n\": 1500, \"sec\": 194.2} {\"tag\": \"step30000\", \"rmse\": 0.2085, \"rmse_per_bin\": {\"-0.0\": 0.1709, \"0.1\": 0.21, \"0.2\": 0.1863, \"0.3\": 0.1505, \"0.4\": 0.1528, \"0.5\": 0.1524, \"0.6\": 0.1888, \"0.7\": 0.239, \"0.8\": 0.2734, \"0.9\": 0.2824}, \"retrieval_top1_tan\": 0.2863, \"retrieval_best6_tan\": 0.3837, \"retrieval_n\": 1500, \"sec\": 192.1}\n"}
+,{"stream_name":"stderr","time":4302.418165648,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4302.418195651,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4302.630616991,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4302.630643497,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4303.393412277,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4303.992579521,"data":"[NbConvertApp] Writing 390506 bytes to __results__.html\n"}
+]
