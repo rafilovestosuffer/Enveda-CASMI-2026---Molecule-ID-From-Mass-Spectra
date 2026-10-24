@@ -1072,3 +1072,5 @@ rhrhrhrhrh/enveda-exp002-probe-g1ud-c060b
 2026-10-24T15:46:07Z chain allr started: scripts/allr_after.sh
 2026-10-24T15:46:20Z allr: pushed probe_lean_allr
 2026-10-24T15:46:27Z queue reordered by hand: pairs on the same day (26 Oct: F1G, G1G, c068, c074, c073; 27 Oct: F1UD, G1UD, then ALLR / ALLRM when their smokes pass)
+2026-10-24T15:48:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T15:52:35Z r3hk: pushed enveda-exp002-dfp-v2-r3hk (k4 TPU; r3hp's recipe with seed 16; D-2026-10-24-27)
