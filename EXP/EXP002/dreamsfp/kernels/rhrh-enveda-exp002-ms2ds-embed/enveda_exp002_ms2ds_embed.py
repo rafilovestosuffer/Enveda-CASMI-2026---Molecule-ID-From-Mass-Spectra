@@ -19,7 +19,7 @@ def log(*a):
     print(f'[{time.time() - T0:7.1f}s]', *a, flush=True)
 
 
-subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'ms2deepscore==2.11.0'], check=True)
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'ms2deepscore==2.11.0', 'onnxruntime'], check=True)
 import numpy as np                                  # noqa: E402
 import pandas as pd                                 # noqa: E402
 import torch                                        # noqa: E402
