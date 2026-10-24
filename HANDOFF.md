@@ -10,6 +10,15 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 24 Oct ~18:15 Dhaka (12:15 UTC) — Claude Code: gold line 0.473; parent-selector labs v9 / v10 running
+
+- **Leaderboard (official CLI, 11:33 UTC):** 3,944 teams; **gold = rank 17 = 0.473**, silver cut (rank 198) 0.464, bronze 0.464; top 0.504. We are **0.465 = rank 125** (70 teams tied at 0.465, 351 at 0.464: public-notebook copies). Gold needs about +1 public molecule; on private, real gains only.
+- **Public frontier:** gluzdov's notebook is at version 26 = our v19 base + a sixth PubChem slot at rank 24 (v20, public 0.464, no change) + sanpier's candidate-aware PubChem promotion (promotion judged on the leading proposal's own S / pop / rel; sanpier public 0.465, v26 unscored). Diff saved in `tmp/gz_latest/diff_vs_c060b.txt`. Neither is a lever worth a slot.
+- **Rules watch:** discussion **752297** (24 Oct, unanswered) asks whether automated processing across test spectra is allowed. Every networking child (lean-NET, c070, c071, c073, c074) depends on the answer; re-check before final picks. Host ruling 751373: spectrum models trained only on public libraries (MS2DeepScore, FIORA-OS) are allowed.
+- **Class-3 parent selection (expA169 -> labs):** oracle parents give 74 % recall at K = 1. **Lab v9** (k4, D-2026-10-24-21), partial (167 / 250 queries): SPEC recall 0.563 / MRR 0.385; FP (A+B f.z) 0.395 / 0.267; UNION 0.641 / 0.388; ORC 0.868 / 0.498. The chain writes `reports/val/parentlab.json` when shard 2 lands. **Lab v10** (rhrh, D-2026-10-24-22): stage 1 MS2DeepScore embeddings done (446,099 spectra, 9 min on GPU); stage 2 (SPEC / FPT / FPD / MS2 / MS2U / ORC) pushed 12:12 UTC -> `reports/val/parentlab2.json`. Earlier evidence to keep in mind: FP parents added recall but not rank-1 hits in engine 1 (expA89 / 95; lean-DF12 0.013 vs D 0.018).
+- **c068:** smoke v1 failed with an empty log (infra), chain re-armed, v2 running on Rafi's GPU.
+- **Deadlines:** entry / merger 7 Dec, final 14 Dec 2026 23:59 UTC.
+
 ## Live 24 Oct ~16:15 Dhaka (10:15 UTC) — Claude Code: child-066 = 0.414 (SWAP-in-engine-1 dropped); supervisor runs the chains
 
 - **child-066 0.414 (-0.050 = -6.4 public molecules)**: SWAP products ranked inside engine 1 for every molecule are decoys on real non-library molecules (no harm on the dummy's library molecules). SWAP-in-engine-1 leaves every stack (D-2026-10-24-19). child-069 (lock) and child-075 (routing), both built on c066, are **cancelled**; c067 fails its gate; **c068** (SWAP only for class-3-gated molecules) proceeds as pre-registered. Lesson: generated candidates must enter as bounded inserts below rank 1 for gated molecules (c064b 0.465, c070-c074), never as extra engine-1 candidates for all molecules.

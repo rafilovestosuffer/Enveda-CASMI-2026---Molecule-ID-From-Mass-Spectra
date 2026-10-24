@@ -1,0 +1,86 @@
+--- c060b
++++ latest
+@@ -331,4 +331,8 @@
+ TOPN, ICE_LAM, ICE_BUDGET, ICE_PC = 60, 1.0, 5400, True
+ SLOTS_AGG, SLOTS_GENTLE = [2, 4, 6, 8, 10], [4, 8, 12, 16, 20]
++PC_SIXTH_SLOT = 24
++SLOTS_AGG = SLOTS_AGG + [PC_SIXTH_SLOT]
++SLOTS_GENTLE = SLOTS_GENTLE + [PC_SIXTH_SLOT]
++print("PUBCHEM_SIXTH_SLOT active=" + str(PC_SIXTH_SLOT) + " aggressive=" + str(SLOTS_AGG) + " gentle=" + str(SLOTS_GENTLE), flush=True)
+ os.makedirs('/kaggle/working/numba_cache', exist_ok=True)
+ os.environ['NUMBA_CACHE_DIR'] = '/kaggle/working/numba_cache'
+@@ -561,8 +565,8 @@
+ '''
+ 
+-V17_PATCH = '\n\n# ---- v17 patch: popularity prior (log1p SID + log1p PMID from PubChem, mapped onto this store by stereo-stripped SMILES) ----\n_POP_DIR = os.environ.get(\'CASMI_POP_DIR\'); _POP_LAM = float(os.environ.get(\'CASMI_POP_LAM\', \'0\')); _POP_UNION = int(os.environ.get(\'CASMI_POP_UNION\', \'0\'))\n_SRC_BONUS = float(os.environ.get(\'CASMI_SRC_BONUS\', \'0\')); _SRC_BITS = int(os.environ.get(\'CASMI_SRC_BITS\', \'0\'))   # v5 depositor-source bonus\n_NP_BONUS = float(os.environ.get(\'CASMI_NP_BONUS\', \'0\'))   # natural-product membership bonus (data notebook v5)\n_LOTUS_W = fl ...[9931 chars]
++V17_PATCH = '\n\n# ---- v17 patch: popularity prior (log1p SID + log1p PMID from PubChem, mapped onto this store by stereo-stripped SMILES) ----\n_POP_DIR = os.environ.get(\'CASMI_POP_DIR\'); _POP_LAM = float(os.environ.get(\'CASMI_POP_LAM\', \'0\')); _POP_UNION = int(os.environ.get(\'CASMI_POP_UNION\', \'0\'))\n_SRC_BONUS = float(os.environ.get(\'CASMI_SRC_BONUS\', \'0\')); _SRC_BITS = int(os.environ.get(\'CASMI_SRC_BITS\', \'0\'))   # v5 depositor-source bonus\n_NP_BONUS = float(os.environ.get(\'CASMI_NP_BONUS\', \'0\'))   # natural-product membership bonus (data notebook v5)\n_LOTUS_W = fl ...[10135 chars]
+ '''PubChem-only channel in its own process (S1 code snapshot + FPNet A+B of casmi26-v3-models) -- identical to v3.6'''
+ CORE = '"""P_pubchem probe core (lever 3). Embedded verbatim into the Kaggle notebook (written to /kaggle/working and imported,\nso worker processes can import it) and imported directly by the local smoke test.\n\nPer molecule:\n  1. f.z logits of the A+B FPNet ensemble, exactly like Engine.model_logits: z = 0.5 * (mean per-spectrum logits +\n     mean per-polarity merged-spectrum logits); models averaged inside ModelBank.\n  2. PubChem window: +-10 ppm around the target neutral mass (median over the molecule\'s spectra), no subsampling.\n  3. pass 1 (src/casmi/pubchem.py tier): partial f.z o ...[6659 chars]
+-RUNNER = '"""PubChem-only channel for the final submission (runs in its own process so its casmi package\n(S1 snapshot, FPNet A+B) never collides with the v1 engine\'s casmi package).\n\nPer molecule: z = z_AB + 0.5 * mean(z_fold0..z_fold4), with the unchanged molecule views;\nbest_pool_fz = max f.z over the pool window (+-10 ppm, fallback 30 ppm) with the same z (as P1 logits.py);\nPubChem-only list = probe_core2.probe_one (top 25 by f.z, keys not in the pool) with f.z values and score keys.\nWrites a json {molecule_id: {pc, pc_fz, pc_keys, best_pool_fz, target}}.\nusage: python pc_runner.py ...[7614 chars]
++RUNNER = '"""PubChem-only channel for the final submission (runs in its own process so its casmi package\n(S1 snapshot, FPNet A+B) never collides with the v1 engine\'s casmi package).\n\nPer molecule: z = z_AB + 0.5 * mean(z_fold0..z_fold4), with the unchanged molecule views;\nbest_pool_fz = max f.z over the pool window (+-10 ppm, fallback 30 ppm) with the same z (as P1 logits.py);\nPubChem-only list = probe_core2.probe_one (top 25 by f.z, keys not in the pool) with f.z values and score keys.\nWrites a json {molecule_id: {pc, pc_fz, pc_keys, best_pool_fz, target}}.\nusage: python pc_runner.py ...[7668 chars]
+ open('/kaggle/working/probe_core2.py', 'w').write(CORE + V17_PATCH)
+ open('/kaggle/working/pc_runner.py', 'w').write(RUNNER)
+@@ -800,8 +804,4 @@
+ print('engine FP bank:', _FULL[0] if _FULL else 'fpnet_0 (A) FALLBACK', flush=True)
+ L, E = _external_reference_engine(_EXTERNAL_REFERENCE_STATE, L, P, tfp, bank)
+-# Kino Lutor, Kaggle discussion 750241. Keep all other generation limits.
+-GEN_N_ANALOG = 6
+-E.cfg.gen_n_analog = GEN_N_ANALOG
+-print("ANALOGUE_PARENTS active=" + str(E.cfg.gen_n_analog) + " max_total=" + str(E.cfg.gen_max_total), flush=True)
+ V = v1engine.V1FE(E, [os.path.join(V4MOD, m['file']) for m in MAN['fe_models']], MAN['families'], device=dev)
+ if 'derivation' in MAN['families']:
+@@ -2289,4 +2289,17 @@
+ print('merge/promote self-test OK')
+ 
++def candidate_promotion_evidence(p):
++    """Promotion evidence of the current PubChem leader, looked up by its retrieval key (sanpier, LB 0.465)."""
++    key = p['pc_keys'][0]
++    evidence = p.get('promotion_evidence', {}).get(key)
++    assert evidence is not None, 'Missing candidate promotion evidence: ' + str(key)
++    assert evidence['smiles'] == p['pc'][0], 'PubChem identity/representative mismatch'
++    S, pop, raw = (float(evidence[x]) for x in ('S', 'pop', 'raw_fz'))
++    assert all(np.isfinite(v) for v in (S, pop, raw)), 'Nonfinite promotion evidence'
++    rel = raw - p['best_pool_fz'] if np.isfinite(p['best_pool_fz']) else 1e9
++    return S, pop, rel
++
++
++promotion_changed = 0
+ rows, stats = [], dict(untouched=0, gentle=0, aggressive=0, no_pc=0, promoted=0)
+ for mid in te.molecule_id.unique():
+@@ -2301,9 +2314,11 @@
+         slots = SLOTS_AGG if rel > REL_TH else SLOTS_GENTLE
+         stats['aggressive' if rel > REL_TH else 'gentle'] += 1
+-        S = p.get('S'); pop_top = float(p.get('top_pop') or 0.0)
+-        # Skomuro LB 0.403 Rule: Promote on Popularity OR Structure-Evidence Margin!
+-        # rel > 250 captures confident PubChem outliers that popularity alone misses
+-        # v49: rel promotion threshold 150.0 (seyitkaangunes/casmi26-e006-pubchem-promo-rel-150-lb-0-446)
+-        if (S is not None and float(S) > S_TAU and pop_top >= POP_TAU) or (rel > 150.0):
++        old_S = p.get('S'); old_pop = float(p.get('top_pop') or 0.0)
++        old_promote = bool((old_S is not None and float(old_S) > S_TAU and old_pop >= POP_TAU) or rel > 150.0)
++        # Promotion uses the evidence of the candidate that leads the list (sanpier, LB 0.465); interleaving slots keep the channel margin.
++        S, pop_top, candidate_rel = candidate_promotion_evidence(p)
++        new_promote = bool((S > S_TAU and pop_top >= POP_TAU) or candidate_rel > 150.0)
++        promotion_changed += old_promote != new_promote
++        if new_promote:
+             stats['promoted'] += 1
+             final = promote(smis, keys, p['pc'], p['pc_keys'], slots)
+@@ -2313,4 +2328,5 @@
+     rows.append((mid, ';'.join(final[:25])))
+ print('merge stats', stats)
++print('CANDIDATE PROMOTION: decisions changed', promotion_changed)
+ sub = pd.DataFrame(rows, columns=['molecule_id', 'smiles'])
+ samp = pd.read_csv(os.path.join(COMP, 'sample_submission.csv'))
+@@ -3112,5 +3128,5 @@
+     stages = scope['E004_REPORT']['stages']
+     result = dict(
+-        version=49, method='canqiang_E006_window40_ice_fallback_plus_v7c_fragment_gap_plus_e2_rank2_rel150_e2_bags_chebi_lmsd_pubchem_spectral_bonus_np_bonus_pubchemlite_lotus_refs_depth6_poplam015_fold0_n1a_syn050_pcdelta_extlib_n1challenger_jointicegl_parents20_fivefold',
++        version=49, method='canqiang_E006_window40_ice_fallback_plus_v7c_fragment_gap_plus_e2_rank2_rel150_e2_bags_chebi_lmsd_pubchem_spectral_bonus_np_bonus_pubchemlite_lotus_refs_depth6_poplam015_fold0_n1a_syn050_pcdelta_extlib_n1challenger_jointicegl_fivefold_pcslot6',
+         source_notebook_sha256=V43_E006_SHA256,
+         determinism=scope.get('V43_DETERMINISM', {'applied': False}),
+@@ -3160,5 +3176,5 @@
+         branch = 'strong library match: PubChem proposals not inserted'
+     else:
+-        branch = 'PubChem proposals at ranks 2, 4, 6, 8, 10' if _delta > REL_TH else 'PubChem proposals at ranks 4, 8, 12, 16, 20'
++        branch = 'PubChem proposals at ranks ' + ', '.join(map(str, globals().get('SLOTS_AGG', [2, 4, 6, 8, 10]) if _delta > REL_TH else globals().get('SLOTS_GENTLE', [4, 8, 12, 16, 20])))
+         if (proposal.get('S') is not None and float(proposal['S']) > S_TAU and
+             float(proposal.get('top_pop') or 0.0) >= POP_TAU) or _delta > 150.0:
