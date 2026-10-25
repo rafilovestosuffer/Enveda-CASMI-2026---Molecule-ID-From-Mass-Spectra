@@ -1,0 +1,1 @@
+exp002 child-079L = child-064b r3 (public 0.465) + engine 1's generated top-1 locked at rank 1 for ungated molecules where it differs from the final top-1; D-2026-10-26-01 / D-2026-10-24-23 (G1UD >= F1UD + 1)
