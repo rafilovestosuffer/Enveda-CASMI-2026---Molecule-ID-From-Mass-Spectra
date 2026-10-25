@@ -29,3 +29,5 @@ r3hk|scripts/r3hk_after.sh
 parentlab4|scripts/parentlab4_after.sh
 v12|scripts/v12_after.sh
 c077|scripts/c077_after.sh
+c078|scripts/c078_after.sh
+nrr|scripts/nrr_after.sh

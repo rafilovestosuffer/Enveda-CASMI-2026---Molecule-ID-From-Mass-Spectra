@@ -1,0 +1,1 @@
+exp002 child-078 = child-064b r3 (public 0.465) + sanpier's fixed neural rerank of the final 25 (casmi-spectrum-model-v1, RRF weight 0.15, offset 3; the 0.466 public lever); D-2026-10-25-03

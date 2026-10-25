@@ -10,6 +10,14 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 25 Oct ~15:00 Dhaka (09:00 UTC) — Claude Code: public frontier = neural rerank; child-078 and own-NRR (expA176) in flight
+
+- **Frontier 0.466 (58 teams)** = sanpier/pubchem-neural025-lb-0-466 (team best 0.466 verified): a 0.465 base + RRF of the final 25 with sanpier/casmi-spectrum-model-v1 (weight 0.15, offset 3). gwey1025's 0.466 is the same lever. Model trained from scratch on train.parquet only, code public in the dataset -> compliant (licence field 'unknown', recorded). Notebook diffs / extracted modules: `tmp/pub_1025/`.
+- **child-078 (D-2026-10-25-03)** = child-064b r3 + that rerank, `children/child-078/build.py`, pushed on Rafi GPU 07:52 UTC, chain `c078` smokes it and queues it **before lean-V0** (27 Oct: ALLR, ALLRM, c078 [+ c077]; V0 / V2 slip to 28 Oct). Reading vs c064b r3: d >= 0 -> new stacking base; d <= -1.0 -> closed.
+- **sanpier's model is undertrained** (16 epochs x 17 s = ~5 GPU min, loss still falling) and its weight untuned. **expA176 own-NRR (D-2026-10-25-04):** his public code (vendored in `EXP/EXP002/nrr/sanpier_src/`, one alias patch) retrained by us with all 250 NP examples + 1,200 HOLD-180 molecules held out; kernels `rhrhrhrhrh/enveda-exp002-nrr-prep` (CPU) -> `-nrr-train` (GPU, variants E16 / ELONG); chain `nrr` fetches the checkpoints and runs `EXP/EXP002/nrr/eval_nrr.py` (H = HOLD-180 forward-model composite + RRF; N = NPX lib / dbdrop final lists) -> `reports/val/nrr/eval_own_*.json`. Choose (variant, w) on H (CI90 low > 0), confirm on N; pass -> `nrr-refit` + child-079.
+- child-077 lock / r2 smokes COMPLETE on rhrh (chain verifying). Decision on 26 Oct after F1G / G1G.
+- **Laptop warning:** a local test that loaded train.parquet in 4 spawned workers took RAM to 0.9 GB free and stalled the supervisor ~20 min (it recovered). Load train.parquet only through `pyarrow.dataset` filters in local scripts.
+
 ## Live 25 Oct ~13:40 Dhaka (07:40 UTC) — Claude Code: networking dead; engine 1 beats r2b on generated candidates; child-077 committed
 
 - **25 Oct public:** lean-NET **0.001**, lean-NETSW **0.001** (both < 0.5 molecule-eq) -> **Track A (test-set networking) stopped**; child-073 / 074 out of the queue (`reports/submit_queue_hold_net.txt`); child-070 / 071 pending (calibration only). **lean-DSWAPR 0.022 vs lean-DSWAP 0.042**: engine 1's own order beats r2b on generated candidates by ~2.5 public molecules -> new class-3 children use engine 1's order; child-076 (r2b / R2 stash) is not pushed (D-2026-10-25-01). r3hp failed vs r2b (CI90 low -0.0005): r2b stays.

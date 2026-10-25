@@ -1,0 +1,2 @@
+Copied unchanged from the public Kaggle dataset sanpier/casmi-spectrum-model-v1 (files dated 2026-10-23; licence field "unknown").
+features.py / model.py / config.json SHA-256 equal the pins in sanpier/pubchem-neural025-lb-0-466. Used by EXP/EXP002/nrr (expA176).

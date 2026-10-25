@@ -1215,3 +1215,8 @@ enveda-exp002-probe-lean-v2|2
 2026-10-25T07:36:20Z chain c077 started: scripts/c077_after.sh
 2026-10-25T07:36:34Z c077: pushed enveda-exp002-c077-c060b-gen1-lock (rhrh)
 2026-10-25T07:36:44Z c077: pushed enveda-exp002-c077-c060b-gen1-r2 (rhrh)
+2026-10-25T07:52:41Z supervisor: started c078 (pid 11736)
+2026-10-25T07:52:42Z chain c078 started: scripts/c078_after.sh
+2026-10-25T07:52:53Z c078: pushed enveda-exp002-c078-c064b-nrr015
+2026-10-25T08:29:44Z enveda-exp002-c077-c060b-gen1-lock v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-25T08:29:44Z c077: enveda-exp002-c077-c060b-gen1-lock smoke OK (queue line written, NOT queued)
