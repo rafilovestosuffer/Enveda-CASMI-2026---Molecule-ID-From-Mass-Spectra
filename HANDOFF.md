@@ -14,7 +14,7 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 
 - **expA176 FAIL (D-2026-10-25-07):** our own model (NP + HOLD-180 held out) trained longer is much stronger alone (diagnostic MRR 0.683 vs sanpier-recipe 0.500) but adds only +0.0024 on HOLD-180 (w 0.25) and loses on NP lib / dbdrop (-0.0021 / -0.0030). sanpier's own model at w 0.15: ~0 on HOLD / NP-lib, -0.0014 on NP-dbdrop (D-2026-10-25-06). The 0.466 frontier is noise. No refit, no child-079.
 - **child-078 reads 27 Oct** under the stricter rule: base only if >= +1.0 molecule vs child-064b r3.
-- **26 Oct to do (by hand, after the 26 Oct scores):** read F1G / G1G (x127 = f, g) -> g >= f + 1: append `reports/val/enveda-exp002-c077-c060b-gen1-lock/queue_line.txt` to the queue BEFORE lean-V0; 1 <= g < f + 1: the `-r2` line; g < 1: neither. Read c068 vs c060b (kill <= -0.008). F1UD / G1UD (D-2026-10-24-23).
+- **26 Oct (automated, D-2026-10-25-08):** chain `c077read` reads F1G / G1G when scored and queues child-077 (c060b) + pushes / smokes / queues child-077s (c064b r3) of the chosen variant before lean-V0. Check `reports/post_reset_push.log` for `c077read:` lines. Read c068 vs c060b (kill <= -0.008). F1UD / G1UD (D-2026-10-24-23).
 - New reusable tool: `EXP/EXP002/nrr/eval_nrr.py` (H = HOLD-180 forward-model composite lists, N = NPX final lists; any candidate scorer can be plugged in; ~45 min CPU per model).
 
 ## Live 25 Oct ~15:00 Dhaka (09:00 UTC) — Claude Code: public frontier = neural rerank; child-078 and own-NRR (expA176) in flight

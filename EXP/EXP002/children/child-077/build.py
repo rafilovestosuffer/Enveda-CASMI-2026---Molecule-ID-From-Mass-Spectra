@@ -103,6 +103,41 @@ def build(var):
     print("built", out.relative_to(ROOT), m["id"], "| kernel_sources", m["kernel_sources"], "| datasets", len(m["dataset_sources"]))
 
 
+SRC_S = ROOT / "EXP/EXP002/kernels/c064b_r3"
+MSG_S = {"lock": "exp002 child-077sL = child-064b r3 (public 0.465) + engine 1's generated top-1 locked at rank 1 for class-3-gated molecules; stack of D-2026-10-25-08",
+         "r2": "exp002 child-077sI = child-064b r3 (public 0.465) + engine 1's generated top-1 inserted at rank 2 for class-3-gated molecules; stack of D-2026-10-25-08"}
+
+
+def build_s(var):
+    """child-077s: the same cell on child-064b r3 (Rafi account: its swaplib / r2b sources are Rafi's). child-064b already
+    records RAW_TOP1; only GEN_FIRST is added. The cell runs after child-064b's rank-3 insert."""
+    nb = json.loads(next(SRC_S.glob("*.ipynb")).read_text(encoding="utf-8"))
+    code = [i for i, c in enumerate(nb["cells"]) if c["cell_type"] == "code"]
+    base = [i for i in code if src(nb["cells"][i]).startswith(L59["BASE_MARK"])]
+    c3 = [i for i in code if src(nb["cells"][i]).startswith("# ---- child-063")]
+    assert len(base) == 1 and len(c3) == 1 and base[0] < c3[0]
+    bs = src(nb["cells"][base[0]])
+    raw = "    RAW_TOP1[str(mid)] = float(scs[0]) if scs else None   # child-063\n"
+    assert bs.count(L59["BASE_INIT"]) == 1 and bs.count(raw) == 1 and "pids_.append(int(C.pid[i]))" in bs and "GEN_FIRST" not in bs
+    bs = bs.replace(L59["BASE_INIT"], L59["BASE_INIT"] + "GEN_FIRST = {}   # child-077s (= probe G1G): engine 1's highest-ranked generated candidate (pid < 0)\n")
+    bs = bs.replace(raw, raw + "    GEN_FIRST[str(mid)] = next((smis[_gi] for _gi in range(len(pids_)) if pids_[_gi] < 0), None)   # child-077s\n")
+    nb["cells"][base[0]]["source"] = bs.splitlines(keepends=True)
+    nb["cells"].insert(c3[0] + 1, mk(CELL.replace("__RANK__", str(VARIANTS[var])).replace("child-060b file kept", "child-064b file kept")))
+    for c in nb["cells"]:
+        if c["cell_type"] == "code":
+            compile("\n".join(l for l in src(c).splitlines() if not l.lstrip().startswith(("!", "%"))), "c", "exec")
+    meta = json.loads((SRC_S / "kernel-metadata.json").read_text(encoding="utf-8"))
+    slug = f"enveda-exp002-c077s-c064b-gen1-{var}"
+    m = dict(meta, id=f"rafiurrahman01/{slug}", title=slug.replace("-", " "), code_file=f"{slug}.ipynb")
+    out = ROOT / f"EXP/EXP002/kernels/c077s_c064b_gen1_{var}"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"{slug}.ipynb").write_text(json.dumps(nb, indent=1, ensure_ascii=False), encoding="utf-8")
+    (out / "kernel-metadata.json").write_text(json.dumps(m, indent=2), encoding="utf-8")
+    (out / "message.txt").write_text(MSG_S[var], encoding="utf-8")
+    print("built", out.relative_to(ROOT), m["id"])
+
+
 if __name__ == "__main__":
+    import sys
     for v in VARIANTS:
-        build(v)
+        (build_s if sys.argv[1:] == ["s"] else build)(v)
