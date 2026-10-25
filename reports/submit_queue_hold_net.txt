@@ -1,0 +1,2 @@
+enveda-exp002-c074-c064b-netsw-r2|1|reports/val/enveda-exp002-c074-c064b-netsw-r2/submission.csv|exp002 child-074 = child-064b r3 (public 0.465) + test-set networking insert at rank 2 with SWAP on network parents (child-071's cells) before its rank-3 SWAP insert; D-2026-10-24-14
+enveda-exp002-c073-c064b-net-r2|1|reports/val/enveda-exp002-c073-c064b-net-r2/submission.csv|exp002 child-073 = child-064b r3 (public 0.465) + test-set networking insert at rank 2 (child-070's cells) before its rank-3 SWAP insert; D-2026-10-24-14

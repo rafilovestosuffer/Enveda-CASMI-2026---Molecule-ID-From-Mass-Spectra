@@ -1,0 +1,1 @@
+exp002 child-077L = child-060b + engine 1's generated top-1 locked at rank 1 for class-3-gated molecules (fused #1 at rank 2); D-2026-10-25-01 / D-2026-10-24-20 (G1G >= F1G + 1)

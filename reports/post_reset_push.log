@@ -1205,3 +1205,13 @@ enveda-exp002-probe-lean-v2|2
 2026-10-25T03:46:16Z r3hp: pushed enveda-exp002-dfp-ev-r3hp-cpu (Rafi CPU)
 2026-10-25T03:47:07Z enveda-exp002-c070-c060b-net-r2 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
 2026-10-25T03:50:14Z child-076 prepared (EXP/EXP002/children/child-076/build.py; c076 R2 rank 3 + code-path test t-c076, gate open for all) - NOT pushed: Rafi GPU 25.55 / 30 h used this week; push only after the 26-28 Oct readings. r3hp TPU run finished; its CPU eval is running.
+2026-10-25T07:25:14Z r3x: part 1 (D-2026-10-24-17): hard negatives k=24 m=8: windows with hard block 497/511, top-m Tanimoto 0.418 vs random-window 0.281\n | {"r3x_best_step": 12000, "vs_r3h": {"mean_clean_diff": -0.0014, "ci90": [-0.0063, 0.0035], "worst_set": -0.0088, "adopt": false}, "part1_pass": true}
+2026-10-25T07:25:17Z r3hp: r3hp vs r2b (D-2026-10-23-01 (3): CI90 low > 0 and no clean set < -0.005 -> r3hp replaces r2b in NEW children only): written reports/val/dfp_r3hp_rule.json
+2026-10-25T07:25:17Z chain r3hp finished rc=0
+2026-10-25T07:25:27Z r3x: pushed lab s0
+2026-10-25T07:25:39Z r3x: pushed lab s1
+2026-10-25T07:25:54Z r3x: pushed lab s2
+2026-10-25T07:36:20Z supervisor: started c077 (pid 9744)
+2026-10-25T07:36:20Z chain c077 started: scripts/c077_after.sh
+2026-10-25T07:36:34Z c077: pushed enveda-exp002-c077-c060b-gen1-lock (rhrh)
+2026-10-25T07:36:44Z c077: pushed enveda-exp002-c077-c060b-gen1-r2 (rhrh)

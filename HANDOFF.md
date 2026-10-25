@@ -10,6 +10,15 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 25 Oct ~13:40 Dhaka (07:40 UTC) — Claude Code: networking dead; engine 1 beats r2b on generated candidates; child-077 committed
+
+- **25 Oct public:** lean-NET **0.001**, lean-NETSW **0.001** (both < 0.5 molecule-eq) -> **Track A (test-set networking) stopped**; child-073 / 074 out of the queue (`reports/submit_queue_hold_net.txt`); child-070 / 071 pending (calibration only). **lean-DSWAPR 0.022 vs lean-DSWAP 0.042**: engine 1's own order beats r2b on generated candidates by ~2.5 public molecules -> new class-3 children use engine 1's order; child-076 (r2b / R2 stash) is not pushed (D-2026-10-25-01). r3hp failed vs r2b (CI90 low -0.0005): r2b stays.
+- **Board (07:30 UTC):** 3,997 teams; **gold = rank 17 = 0.473**, silver cut 0.465 (we are 0.465, rank ~120, on the silver line), bronze 0.464. +1 public molecule (0.473) = gold on public; private needs real gains.
+- **child-077 (D-2026-10-25-02):** child-060b + engine 1's generated top-1 for class-3-gated molecules, lock (rank 1) and rank-2 variants, pushed on rhrh GPU 07:36 UTC, chain `c077` smokes them (queue lines written, NOT queued). **26 Oct, after F1G / G1G read (x127 = f, g):** g >= f + 1 -> append `reports/val/enveda-exp002-c077-c060b-gen1-lock/queue_line.txt` to the queue; 1 <= g < f + 1 -> the `-r2` line; g < 1 -> neither.
+- **Queue now:** 26 Oct F1G, G1G, c068, F1UD, G1UD; 27 Oct ALLR, ALLRM, V0, V2.
+- **Quota (25 Oct):** Rafi GPU 4.45 h / TPU 18.3 h; rhrh GPU 26.4 h / TPU 16.6 h; k4 GPU 5.9 h / TPU 18.3 h; account 3 key still rejected. Use rhrh for GPU work this week.
+- Host still silent on networking legality (752297); irrelevant now. Merger offer 750572 (0.455 public lineage) is no lever.
+
 ## Live 24 Oct ~21:50 Dhaka (15:50 UTC) — Claude Code: MS2DeepScore parents pass the lab; real-test pair ALLR / ALLRM armed
 
 - **Lab v9 (expA171, PASS by rule, flat at rank 1):** SPEC u fingerprint parents raise recall 0.540 -> 0.608 but rank-1 81 -> 80 (fingerprint-parent decoys push 10 SPEC rank-1 truths down). Even oracle parents leave 118 / 221 generated truths below rank 1 under D2: parents AND the ranking of generated candidates are both bottlenecks.
