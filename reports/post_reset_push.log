@@ -1178,3 +1178,25 @@ enveda-exp002-probe-lean-v2|2
 2026-10-24T20:48:51Z supervisor: another instance is alive (pid 18690), exiting
 2026-10-24T20:58:51Z supervisor: another instance is alive (pid 18690), exiting
 2026-10-24T21:08:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T21:18:53Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T21:28:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-24T21:38:51Z supervisor: another instance is alive (pid 18690), exiting
+2026-10-25T03:42:02Z supervisor: started (pid 276)
+2026-10-25T03:42:14Z supervisor: started day1025 (pid 381)
+2026-10-25T03:42:17Z chain day1025 started: scripts/after_submit_day2.sh 2026-10-25 read_1025
+2026-10-25T03:42:28Z supervisor: started day1027 (pid 402)
+2026-10-25T03:42:29Z chain day1027 started: scripts/after_submit_day2.sh 2026-10-27 read_1027
+2026-10-25T03:43:39Z supervisor: started day1026 (pid 457)
+2026-10-25T03:43:39Z chain day1026 started: scripts/after_submit_day2.sh 2026-10-26 read_1026
+2026-10-25T03:43:53Z supervisor: started c070 (pid 497)
+2026-10-25T03:43:54Z chain c070 started: scripts/c070_after.sh
+2026-10-25T03:44:27Z supervisor: another instance is alive (pid 276), exiting
+2026-10-25T03:44:28Z restart guard: EXP/EXP002/kernels/c070_c060b_net_r2 already has a running / queued / complete version, not re-pushed
+2026-10-25T03:44:31Z supervisor: started r3hp (pid 594)
+2026-10-25T03:44:32Z chain r3hp started: scripts/r3hp_after.sh
+2026-10-25T03:44:34Z r3hp: hard-negative recipe (r3h part 2 mean_rr_diff / ci90, r3h-e mean_rr_diff): GO 0.0232 [0.0037, 0.0428] 0.0266
+2026-10-25T03:44:36Z supervisor: started r3x (pid 648)
+2026-10-25T03:44:37Z chain r3x started: scripts/r3x_chain.sh
+2026-10-25T03:44:41Z restart guard: EXP/EXP002/dreamsfp/kernels/enveda-exp002-dfp-v2-r3hp already has a running / queued / complete version, not re-pushed
+2026-10-25T03:44:46Z r3x: restart guard: r3x already pushed
+2026-10-25T03:44:48Z supervisor: started r3hk (pid 734)
