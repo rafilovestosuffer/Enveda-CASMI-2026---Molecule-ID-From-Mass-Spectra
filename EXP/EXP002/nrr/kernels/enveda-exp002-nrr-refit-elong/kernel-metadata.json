@@ -1,0 +1,20 @@
+{
+  "id": "rhrhrhrhrh/enveda-exp002-nrr-refit-elong",
+  "title": "enveda exp002 nrr refit elong",
+  "code_file": "enveda-exp002-nrr-refit-elong.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "kernel_sources": [
+    "rhrhrhrhrh/enveda-exp002-nrr-prep"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

@@ -1,0 +1,16 @@
+{
+  "E16": {
+    "best_epoch": 16,
+    "best_diagnostic_mrr25": 0.49975238784528764,
+    "completed_epochs": 16,
+    "time_budget_exhausted": false,
+    "seconds": 2486
+  },
+  "ELONG": {
+    "best_epoch": 57,
+    "best_diagnostic_mrr25": 0.6832617605461796,
+    "completed_epochs": 65,
+    "time_budget_exhausted": false,
+    "seconds": 1802
+  }
+}

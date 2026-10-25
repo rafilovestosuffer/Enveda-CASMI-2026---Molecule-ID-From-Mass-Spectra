@@ -14,6 +14,7 @@ column of train.parquet). Nothing else changed.
     .venv/Scripts/python.exe EXP/EXP002/nrr/build.py
 """
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -125,3 +126,26 @@ def write(slug, cell, gpu, sources):
 
 write('enveda-exp002-nrr-prep', PREP, False, [])
 write('enveda-exp002-nrr-train', TRAINK, True, [f'{OWNER}/enveda-exp002-nrr-prep'])
+
+# nrr-refit (GPU; only after D-2026-10-25-04 passes): the chosen variant re-trained on ALL molecules (held-out panels
+# included) for its best epoch count; final_model.pt + config.json. Build: python build.py refit <VARIANT> <EPOCHS>
+REFIT = HEAD + r'''import numpy as np, pandas as pd, torch
+import train as T
+WORK = next(p.parent for p in Path('/kaggle/input').rglob('nrr_split.json'))
+cfg = dict(CFG0, work=str(WORK), **__OVER__)
+data = T.Data(cfg)
+out = Path('/kaggle/working/refit'); out.mkdir(parents=True, exist_ok=True)
+t0 = time.time()
+r = T.train_stage(data, cfg, out, torch.device('cuda'), refit=True, epochs=__EPOCHS__, deadline=time.monotonic() + 3.0 * 3600)
+r['seconds'] = round(time.time() - t0)
+(out / 'config.json').write_text(json.dumps(cfg, indent=2))
+for _n in ('features.py', 'model.py'):
+    (out / _n).write_text(SRC[_n])
+(out / 'refit_result.json').write_text(json.dumps(r, indent=2))
+print('NRR_REFIT_DONE', json.dumps(r), flush=True)
+'''
+if len(sys.argv) > 1 and sys.argv[1] == 'refit':
+    _v, _e = sys.argv[2], int(sys.argv[3])
+    _over = {'E16': {}, 'ELONG': {'epochs': 200, 'patience': 8}}[_v]
+    write(f'enveda-exp002-nrr-refit-{_v.lower()}', REFIT.replace('__OVER__', repr(_over)).replace('__EPOCHS__', str(_e)), True,
+          [f'{OWNER}/enveda-exp002-nrr-prep'])
