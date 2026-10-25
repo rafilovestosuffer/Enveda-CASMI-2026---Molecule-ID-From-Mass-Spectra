@@ -1,0 +1,9 @@
+{
+  "holdout_ik14": 1450,
+  "holdout_rows_ik14": 1450,
+  "holdout_keys": 1450,
+  "val_molecules": 1450,
+  "val_spectra": 59544,
+  "train_molecules": 272383,
+  "seconds": 1756
+}

@@ -152,6 +152,8 @@ def panel_h(score) -> dict:
         g = spec.get(ik)
         neural = score(g, [smis[i] for i in keep]) if g is not None else None
         ns += neural is not None
+        if (j + 1) % 100 == 0:
+            print('H', j + 1, 'molecules', flush=True)
         for w in WEIGHTS:
             o2 = keep[rrf_order(len(keep), neural, w)]
             rr[w][j] = FHE.rr_of(o2, L['truth'], L['keys'], 25)
