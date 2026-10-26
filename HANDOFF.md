@@ -10,6 +10,13 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 26 Oct ~13:45 Dhaka (07:45 UTC) — Claude Code: 26 Oct slate submitted late (laptop asleep); Rafi GPU overdrawn -> rhrh
+
+- **26 Oct submits went out 06:50 UTC** (laptop off ~22:40-06:49 UTC; the watchdog restarted the supervisor and chains on wake): F1G, G1G, c068, F1UD, G1UD, all scoring. Keep the laptop awake around 00:00 UTC.
+- **Rafi GPU 37.3 / 30 h (overdrawn until 31 Oct)** -> all child-064b / child-068 children run on **rhrh** with `rhrhrhrhrh/enveda-c064b-assets` (swaplib + r2b checkpoint). Retarget helper `EXP/EXP002/children/to_rhrh.py` (metadata only).
+- **Automated readers (D-2026-10-26-02):** `c077read2` (F1G / G1G -> c077 + c077s), `c079read2` (F1UD / G1UD -> c079), `c068read` (c068 > -0.008 vs c060b -> c075b routing + c069b lock on c068). All push on rhrh, smoke, and queue. Log lines `c077read2:`, `c079read2:`, `c068read:` in `reports/post_reset_push.log`.
+- Queue now: 27 Oct ALLR, ALLRM, c078, V0, V2 (c077 / c077s go before V0 if selected; c079 / c075b / c069b append at the end).
+
 ## Live 25 Oct ~18:45 Dhaka (12:45 UTC) — Claude Code: neural-rerank lever closed (expA176 FAIL); next decisions are 26 Oct F1G / G1G
 
 - **expA176 FAIL (D-2026-10-25-07):** our own model (NP + HOLD-180 held out) trained longer is much stronger alone (diagnostic MRR 0.683 vs sanpier-recipe 0.500) but adds only +0.0024 on HOLD-180 (w 0.25) and loses on NP lib / dbdrop (-0.0021 / -0.0030). sanpier's own model at w 0.15: ~0 on HOLD / NP-lib, -0.0014 on NP-dbdrop (D-2026-10-25-06). The 0.466 frontier is noise. No refit, no child-079.

@@ -17,10 +17,15 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 SRC_DIR = ROOT / "EXP/EXP002/kernels/c066_c060b_swap_r2b"
+
+ON_C068 = "c068" in sys.argv[1:]   # D-2026-10-26-02: the same cells rebased on child-068 (after its reading)
+if ON_C068:
+    SRC_DIR = ROOT / "EXP/EXP002/kernels/c068_c060b_swapg_r2b"
 _s = importlib.util.spec_from_file_location("bln75", ROOT / "EXP/EXP002/children/probes/build_leannet.py")
 BLN = importlib.util.module_from_spec(_s); _s.loader.exec_module(BLN)
 L59 = BLN.L59
@@ -93,9 +98,9 @@ def build():
         if c["cell_type"] == "code":
             compile("\n".join(l for l in src(c).splitlines() if not l.lstrip().startswith(("!", "%"))), "c", "exec")
     meta = json.loads((SRC_DIR / "kernel-metadata.json").read_text(encoding="utf-8"))
-    slug = "enveda-exp002-c075-c066-route-r1"
+    slug = "enveda-exp002-c075b-c068-route-r1" if ON_C068 else "enveda-exp002-c075-c066-route-r1"
     m = dict(meta, id=f"rafiurrahman01/{slug}", title=slug.replace("-", " "), code_file=f"{slug}.ipynb")
-    out = ROOT / "EXP/EXP002/kernels/c075_c066_route_r1"
+    out = ROOT / ("EXP/EXP002/kernels/c075b_c068_route_r1" if ON_C068 else "EXP/EXP002/kernels/c075_c066_route_r1")
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{slug}.ipynb").write_text(json.dumps(nb, indent=1), encoding="utf-8")
     (out / "kernel-metadata.json").write_text(json.dumps(m, indent=2), encoding="utf-8")

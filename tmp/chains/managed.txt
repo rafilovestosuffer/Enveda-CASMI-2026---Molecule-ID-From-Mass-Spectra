@@ -33,3 +33,6 @@ c078|scripts/c078_after.sh
 nrr|scripts/nrr_after.sh
 c077read|scripts/c077_read_after.sh
 c079read|scripts/c079_read_after.sh
+c077read2|scripts/c077_read_rhrh.sh
+c079read2|scripts/c079_read_rhrh.sh
+c068read|scripts/c068_read_rhrh.sh

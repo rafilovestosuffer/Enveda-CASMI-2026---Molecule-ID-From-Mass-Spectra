@@ -1245,3 +1245,27 @@ enveda-exp002-probe-lean-v2
 2026-10-25T08:38:41Z c070: gate: NO lean_net 0.13 lab_gain_REAL 0.08
 2026-10-25T08:38:43Z c070: child-070 not queued
 2026-10-25T08:38:44Z chain c070 finished rc=0
+2026-10-25T09:07:40Z nrr: pushed enveda-exp002-nrr-train
+2026-10-25T10:00:00Z r3x: part 2 (D-2026-10-24-17): {"shards": 2, "queries": 433, "recovered": 250, "mean_rr_diff": -0.0412, "ci90": [-0.0672, -0.0161], "part2_pass": false, "by_fold": {"np": {"n": 129, "mrr_r3h": 0.573, "mrr_r3x": 0.5129}, "nplib": {"n": 121, "mrr_r3h": 0.5027, "mrr_r3x": 0.4816}}, "part1_pass": true, "recipe_adopted": false}
+2026-10-25T10:00:01Z chain r3x finished rc=0
+2026-10-25T10:21:05Z nrr: train result: {"E16":{"best_epoch":16,"best_diagnostic_mrr25":0.49975238784528764,"completed_epochs":16,"time_budget_exhausted":false,"seconds":2486},"ELONG":{"best_epoch":57,"best_diagnostic_mrr25":0.6832617605461796,"completed_epochs":65,"time_budget_exhausted":false,"seconds":1802}}
+2026-10-25T11:12:21Z nrr: eval own_E16 written
+2026-10-25T12:02:53Z nrr: eval own_ELONG written
+2026-10-25T12:02:53Z chain nrr finished rc=0
+2026-10-25T14:08:19Z r3hk: in-kernel snapshot dfp_v2_r3hk.pt; CPU evaluation vs r2b CPU s18000 (D-2026-10-23-01 (3))
+2026-10-25T14:08:51Z r3hk: pushed enveda-exp002-dfp-ev-r3hk-cpu (k4 CPU)
+2026-10-25T17:19:37Z r3hk: r3hk vs r2b (D-2026-10-23-01 (3): CI90 low > 0 and no clean set < -0.005 -> may replace r2b in NEW children): written reports/val/dfp_r3hk_rule.json
+2026-10-25T17:19:41Z chain r3hk finished rc=0
+2026-10-25T19:49:54Z supervisor: started c077read (pid 90082)
+2026-10-25T19:49:55Z chain c077read started: scripts/c077_read_after.sh
+2026-10-25T22:37:55Z supervisor: started c079read (pid 105970)
+2026-10-25T22:37:55Z chain c079read started: scripts/c079_read_after.sh
+2026-10-26T06:49:37Z supervisor: started (pid 890)
+2026-10-26T06:50:06Z supervisor: started day1027 (pid 990)
+2026-10-26T06:50:07Z chain day1027 started: scripts/after_submit_day2.sh 2026-10-27 read_1027
+2026-10-26T06:50:12Z supervisor: started day1026 (pid 1011)
+2026-10-26T06:50:12Z chain day1026 started: scripts/after_submit_day2.sh 2026-10-26 read_1026
+2026-10-26T06:50:30Z supervisor: started c077read (pid 1228)
+2026-10-26T06:50:31Z chain c077read started: scripts/c077_read_after.sh
+2026-10-26T06:50:33Z supervisor: started c079read (pid 1246)
+2026-10-26T06:50:33Z chain c079read started: scripts/c079_read_after.sh

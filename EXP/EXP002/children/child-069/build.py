@@ -25,6 +25,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 SRC_DIR = ROOT / "EXP/EXP002/kernels/c066_c060b_swap_r2b"
+
+ON_C068 = "c068" in sys.argv[1:]   # D-2026-10-26-02: the same cells rebased on child-068 (after its reading)
+if ON_C068:
+    SRC_DIR = ROOT / "EXP/EXP002/kernels/c068_c060b_swapg_r2b"
 _t = ast.parse((ROOT / "EXP/EXP002/children/child-059/build.py").read_text(encoding="utf-8"))
 L59 = {t.id: ast.literal_eval(n.value) for n in _t.body if isinstance(n, ast.Assign) for t in n.targets
        if getattr(t, "id", None) in ("BASE_MARK", "BASE_INIT", "POOLPOP")}
@@ -100,8 +104,9 @@ def write(nb, m, out, slug):
 
 def build():
     nb, meta = build_nb()
-    slug = "enveda-exp002-c069-c066-gentop1-r2b"
-    write(nb, dict(meta, id=f"rafiurrahman01/{slug}", title=slug.replace("-", " ")), ROOT / "EXP/EXP002/kernels/c069_c066_gentop1_r2b", slug)
+    slug = "enveda-exp002-c069b-c068-gentop1-r2b" if ON_C068 else "enveda-exp002-c069-c066-gentop1-r2b"
+    write(nb, dict(meta, id=f"rafiurrahman01/{slug}", title=slug.replace("-", " ")),
+          ROOT / ("EXP/EXP002/kernels/c069b_c068_gentop1_r2b" if ON_C068 else "EXP/EXP002/kernels/c069_c066_gentop1_r2b"), slug)
 
 
 def build_k4diag():
@@ -124,4 +129,4 @@ def build_k4diag():
 
 
 if __name__ == "__main__":
-    build_k4diag() if (len(sys.argv) > 1 and sys.argv[1] == "k4diag") else build()
+    build_k4diag() if "k4diag" in sys.argv[1:] else build()
