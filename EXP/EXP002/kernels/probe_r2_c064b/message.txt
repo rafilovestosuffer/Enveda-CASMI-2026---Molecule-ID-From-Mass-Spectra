@@ -1,0 +1,1 @@
+exp002 PROBE R2: child-064b r3's rank-2 structure alone, one candidate; x127 = truths at rank 2 (D-2026-10-27-02). Not a final pick.

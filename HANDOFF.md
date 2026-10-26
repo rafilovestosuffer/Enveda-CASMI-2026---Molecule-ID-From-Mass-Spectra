@@ -10,6 +10,13 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 27 Oct ~02:30 Dhaka (26 Oct 20:30 UTC) — Claude Code: expA180 not built; rank-map probes R2 / R3P for 28 Oct
+
+- **expA180 dropped (D-2026-10-27-01, post-hoc diagnostics):** with only kernel-available features the HOLD-180 learned-ranker gain needs popularity x neural (population-specific; without popularity +0.006 n.s.), sits only in low-confidence molecules, and three real-test readings (c028 E1 final rerank -3 top-1, ICE b420 -0.015, PubChem lead 0 / 13) say forward-model evidence on the final list hurts. Do not re-open without a test-like (OOF engine) training population.
+- **Probes R2 / R3P (D-2026-10-27-02, rhrh, chain `rankmap`):** R2 = rank-2 structure alone (n2), R3P = ranks 3-25 in place with methane / ethane at 1-2 (tail mass T). With SWAP12 they give n1 / n2 / T exactly. Queued after SWAP12 for 28 Oct (fills the 2 free slots). Rules in the decision log: n2 >= 10 -> rank-1/2 arbiter main project; n2 / 2 + 127 T <= 3 -> no more 2-25 re-order children.
+- **Public frontier 0.468** (romanrozen V2 = leader-safe neural RRF, ranks 2-25 w 0.5; kozykappa adds a 1-slot tail rescue, unmeasured): same lineage, < 1 molecule over 0.465. Pulled to `tmp/pub_1027/`. Board top 0.505 (independent pipelines).
+- **27 Oct slate goes at 00:04 UTC** (ALLR, ALLRM, c078, c078b-a, c080). Keep the laptop awake then. rhrh GPU 22.7 h left; Rafi -8 h until 31 Oct.
+
 ## Live 26 Oct ~23:00 Dhaka (17:00 UTC) — Claude Code: diagnosis done; learned isomer fusion is the main project
 
 - **Read first:** `reports/DIAGNOSIS_2026-10-26.md` (score = top-1 accuracy; ~half the molecules have no right candidate; ~10-19 public molecules hold the truth below rank 1; class-3 generated mass ~5.3 molecules sits below generated rank 1).
