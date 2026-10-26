@@ -1,0 +1,26 @@
+{
+ "comp_with_e1": 0.5809,
+ "comp_no_e1": 0.5432,
+ "sets": {
+  "P-noE1": {
+   "mrr": 0.5573,
+   "d_vs_noE1_composite": 0.0141,
+   "ci90": [
+    0.0043,
+    0.0238
+   ],
+   "wins": 137,
+   "losses": 88
+  },
+  "P-noE1+N": {
+   "mrr": 0.5709,
+   "d_vs_noE1_composite": 0.0277,
+   "ci90": [
+    0.0187,
+    0.0375
+   ],
+   "wins": 168,
+   "losses": 69
+  }
+ }
+}
