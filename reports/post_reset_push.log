@@ -1269,3 +1269,32 @@ enveda-exp002-probe-lean-v2
 2026-10-26T06:50:31Z chain c077read started: scripts/c077_read_after.sh
 2026-10-26T06:50:33Z supervisor: started c079read (pid 1246)
 2026-10-26T06:50:33Z chain c079read started: scripts/c079_read_after.sh
+2026-10-26T07:38:05Z supervisor: started c077read2 (pid 6916)
+2026-10-26T07:38:05Z chain c077read2 started: scripts/c077_read_rhrh.sh
+2026-10-26T07:38:08Z supervisor: started c079read2 (pid 6934)
+2026-10-26T07:38:08Z chain c079read2 started: scripts/c079_read_rhrh.sh
+2026-10-26T07:38:10Z supervisor: started c068read (pid 6953)
+2026-10-26T07:38:10Z chain c068read started: scripts/c068_read_rhrh.sh
+2026-10-26T11:00:08Z c079read2: reading: none f=0.89 g=0.00 F1UD=0.007 G1UD=0.0
+2026-10-26T11:00:08Z c079read2: g <= f: no child-079 (D-2026-10-24-23)
+2026-10-26T11:00:08Z chain c079read2 finished rc=0
+2026-10-26T11:02:38Z c077read2: reading: none f=23.88 g=0.89 F1G=0.188 G1G=0.007
+2026-10-26T11:02:38Z c077read2: g < 1: no child-077 queued (D-2026-10-24-20)
+2026-10-26T11:02:38Z chain c077read2 finished rc=0
+2026-10-26T11:11:39Z supervisor: started c078b (pid 34463)
+2026-10-26T11:11:39Z chain c078b started: scripts/c078b_after.sh
+2026-10-26T11:25:31Z supervisor: started c080 (pid 36118)
+2026-10-26T11:25:31Z chain c080 started: scripts/c080_after.sh
+2026-10-26T11:25:45Z c080: pushed enveda-exp002-t-c080-c068-gen3-r2 (rhrh)
+2026-10-26T11:25:56Z c080: pushed enveda-exp002-c080-c068-gen3-r2 (rhrh)
+2026-10-26T11:50:52Z c078b: expA177 E16 reading: a {"a": [true, -0.0004, 0.0004, -0.0003, -0.0012], "b": [false, -0.0057, -0.0013, -0.003, -0.0127]}
+2026-10-26T11:51:27Z c078b: pushed enveda-exp002-c078ba-c064b-nrr (rhrh)
+2026-10-26T11:52:03Z 2026-10-26 scores: 5/5 scored; running read_1023.py -> read_1026
+2026-10-26T11:52:11Z read_1026: {"scores": {"g1ud": 0.0, "f1ud": 0.007, "c068": 0.431, "g1g": 0.007, "f1g": 0.188, "lean_dswapr": 0.022, "lean_netsw": 0.001, "lean_net": 0.001, "c066": 0.414, "c064b_r3": 0.465, "c065": 0.464, "c062b": 0.463, "c060b": 0.464, "pcdeep_fp": 0.042, "pcdeep_pop": 0.039, "c059s": 0.448}, "pcdeep": {"m_pop": 4.95, "m_fp": 5.33, "pcsub": 5.5, "readings": ["(c) missing molecules mostly class 3: generation"]}, "c060": {"a": null, "b": 0.464, "best": "b", "v17_parents_effect": null, "reading": "new base = child-060b"}, "c062b": {"delta": -0.001, "reading": "Pick B"}, "c064b_r3": {"delta": 0.001, "reading": "Pick B"}, "c066": {"delta": -0.05, "reading": "drop"}, "c065": {"delta": 0.0, "reading": "Pick B", "vs_better_parent": {"delta": -0.001, "reading": "keep as Pick B"}}, "c068": {"delta": -0.033, "reading": "drop", "vs_c066": {"delta": 0.017, "reading": "gating stays (ungated SWAP costs classes 1
+2026-10-26T11:52:11Z chain day1026 finished rc=0
+2026-10-26T11:57:08Z c080: t-c080 status: "KernelWorkerStatus.COMPLETE"
+2026-10-26T11:58:53Z c080: t-c080:  | tracebacks 0 | swap-pass failures 0
+2026-10-26T11:58:54Z c080: t-c080 code-path test FAILED: child-080 not queued
+2026-10-26T11:58:55Z chain c080 finished rc=1
+2026-10-26T12:01:07Z enveda-exp002-c080-c068-gen3-r2 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c060b-gluzdov-v18 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-26T12:01:20Z c080: queued enveda-exp002-c080-c068-gen3-r2 before lean-V0 (by hand after the t-c080 parse fix; t-c080: gated 12, recorded 12, inserted 36)

@@ -1,0 +1,1 @@
+rhrhrhrhrh/enveda-exp002-c080-c068-gen3-r2|1|reports/val/enveda-exp002-c080-c068-gen3-r2/submission.csv|exp002 child-080 = child-060b fused list + engine 1's top-3 generated candidates from a SWAP second pass at ranks 2-4 for class-3-gated molecules (rank 1 untouched, engine-1 order); D-2026-10-26-05

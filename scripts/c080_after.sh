@@ -25,7 +25,7 @@ for i in $(seq 1 300); do s=$(R kernels status rhrhrhrhrh/$T 2>&1 | tail -1); ca
 say "t-c080 status: ${s##* }"
 PYTHONUTF8=1 R kernels output rhrhrhrhrh/$T -p "$D" --file-pattern '[.]log$' -o >/dev/null 2>&1
 L=$(ls "$D"/*.log 2>/dev/null | head -1)
-A=$(grep -o 'C80_GEN_APPLIED[^\]*}' "$L" 2>/dev/null | head -1)
+A=$(.venv/Scripts/python.exe -c "import json,sys; print(next((e.get('data','').strip() for e in json.load(open(sys.argv[1],encoding='utf-8')) if 'C80_GEN_APPLIED' in e.get('data','')), ''))" "$L" 2>/dev/null)   # 26 Oct fix: the log is JSON with escaped quotes
 say "t-c080: $A | tracebacks $(grep -c Traceback "$L" 2>/dev/null) | swap-pass failures $(grep -c 'child-080 SWAP pass failed' "$L" 2>/dev/null)"
 .venv/Scripts/python.exe -c "
 import json, sys
