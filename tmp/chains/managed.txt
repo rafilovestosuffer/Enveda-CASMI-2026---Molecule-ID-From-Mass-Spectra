@@ -37,3 +37,4 @@ c077read2|scripts/c077_read_rhrh.sh
 c079read2|scripts/c079_read_rhrh.sh
 c068read|scripts/c068_read_rhrh.sh
 c078b|scripts/c078b_after.sh
+c080|scripts/c080_after.sh
