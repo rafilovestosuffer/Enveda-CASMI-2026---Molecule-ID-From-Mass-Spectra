@@ -10,6 +10,14 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 26 Oct ~23:00 Dhaka (17:00 UTC) — Claude Code: diagnosis done; learned isomer fusion is the main project
+
+- **Read first:** `reports/DIAGNOSIS_2026-10-26.md` (score = top-1 accuracy; ~half the molecules have no right candidate; ~10-19 public molecules hold the truth below rank 1; class-3 generated mass ~5.3 molecules sits below generated rank 1).
+- **26 Oct readings:** F1G 0.188 / G1G 0.007, F1UD 0.007 / G1UD 0.000 (generated top-1 locks closed); c068 0.431 (SWAP decoys in engine 1, closed); expA177: public 0.467 recipe ~0 on our panels (c078b-a queued), 0.468 consensus loses (N_dbdrop -0.013); expA178: MetFrag-lite for every molecule hurts every panel.
+- **expA179 PASS (D-2026-10-26-10):** a LEARNED ranker (LightGBM lambdarank, 5-fold by molecule, HOLD-180) beats the hand composite: without E1 +0.014 (pipeline evidence) and **+0.028 with the neural score** (168W / 69L). The information is there; hand / RRF blends waste it. **Next: expA180 learned final-list re-ranker** with kernel-available features, trained on enveda-180-only HOLD molecules run through the full kernel (same features at train and test), pre-registered before any child.
+- **Queue:** 27 Oct ALLR, ALLRM, c078, c078b-a, **c080** (fused rank 1 + engine-1 SWAP generated at ranks 2-4 for gated molecules; t-c080 PASS). 28 Oct V0, V2, **SWAP12** (size of the rank-2 reservoir), 2 free slots.
+- rhrh smokes sometimes fail on a transient output download ("missing csv/log"): re-run `scripts/smoke_check.sh` by hand; never download a c064b kernel's outputs without `--file-pattern` (1+ GB).
+
 ## Live 26 Oct ~13:45 Dhaka (07:45 UTC) — Claude Code: 26 Oct slate submitted late (laptop asleep); Rafi GPU overdrawn -> rhrh
 
 - **26 Oct submits went out 06:50 UTC** (laptop off ~22:40-06:49 UTC; the watchdog restarted the supervisor and chains on wake): F1G, G1G, c068, F1UD, G1UD, all scoring. Keep the laptop awake around 00:00 UTC.
