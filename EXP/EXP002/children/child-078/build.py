@@ -144,5 +144,48 @@ def build():
     return out, CELL
 
 
+RECIPES = {'a': (0.25, 1.0, None), 'b': (0.25, 1.0, 0.5)}   # D-2026-10-26-04: (a) public 0.467, (b) romanrozen 0.468 consensus
+MSG_B = {'a': "exp002 child-078b-a = child-064b r3 (public 0.465) + sanpier's neural rerank, RRF weight 0.25 offset 1 (the public 0.467 recipe); D-2026-10-26-04 / expA177",
+         'b': "exp002 child-078b-b = child-064b r3 (public 0.465) + sanpier's neural rerank, leader-safe consensus: rank 1 from RRF 0.25 offset 1, ranks 2-25 from RRF 0.50 offset 1 (romanrozen 0.468 recipe); D-2026-10-26-04 / expA177"}
+
+
+def build_b(r):
+    """child-078b: child-078's cell with a public recipe (rank 1 can change at offset 1); built for rhrh (D-2026-10-26-02)."""
+    w, off, mid = RECIPES[r]
+    cell = CELL.replace('N78_WEIGHT, N78_OFFSET = 0.15, 3.0', f'N78_WEIGHT, N78_OFFSET, N78_MID = {w}, {off}, {mid}')
+    old = "                    _new = [_nc[i] for i in _n78_rrf(_comb.mean(0), N78_WEIGHT, N78_OFFSET)]\n"
+    assert cell.count(old) == 1
+    cell = cell.replace(old, "                    _sc = _comb.mean(0)\n"
+                             "                    _ord = list(_n78_rrf(_sc, N78_WEIGHT, N78_OFFSET))\n"
+                             "                    if N78_MID is not None:   # leader-safe consensus: keep the lead, re-order ranks 2-25 at N78_MID\n"
+                             "                        _ord = [_ord[0]] + [i for i in _n78_rrf(_sc, N78_MID, N78_OFFSET) if i != _ord[0]]\n"
+                             "                    _new = [_nc[i] for i in _ord]\n")
+    cell = cell.replace('# ---- child-078 (D-2026-10-25-03)', f'# ---- child-078b-{r} (D-2026-10-26-04)')
+    nb = json.loads(next(SRC_DIR.glob('*.ipynb')).read_text(encoding='utf-8'))
+    cells = nb['cells']
+    ins = [i for i, c in enumerate(cells) if c['cell_type'] == 'code' and src(c).startswith('# ---- child-063 (D-2026-10-22-03, = child-059')]
+    assert len(ins) == 1
+    cells.insert(ins[0] + 1, mk(cell))
+    for c in cells:
+        if c['cell_type'] == 'code':
+            compile('\n'.join(l for l in src(c).splitlines() if not l.lstrip().startswith(('!', '%'))), 'c', 'exec')
+    meta = json.loads((SRC_DIR / 'kernel-metadata.json').read_text(encoding='utf-8'))
+    slug = f'enveda-exp002-c078b{r}-c064b-nrr'
+    meta.update(id=f'rafiurrahman01/{slug}', title=slug.replace('-', ' '), code_file=f'{slug}.ipynb')
+    meta['dataset_sources'] = list(dict.fromkeys(list(meta['dataset_sources']) + [MODEL_DS]))
+    out = ROOT / f'EXP/EXP002/kernels/c078b{r}_c064b_nrr'
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f'{slug}.ipynb').write_text(json.dumps(nb, indent=1, ensure_ascii=False), encoding='utf-8')
+    (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
+    (out / 'message.txt').write_text(MSG_B[r], encoding='utf-8')
+    print('built', out.relative_to(ROOT), meta['id'])
+    return out, cell
+
+
 if __name__ == '__main__':
-    build()
+    import sys
+    if sys.argv[1:2] == ['b']:
+        for _r in RECIPES:
+            build_b(_r)
+    else:
+        build()

@@ -1,0 +1,1 @@
+exp002 child-078b-b = child-064b r3 (public 0.465) + sanpier's neural rerank, leader-safe consensus: rank 1 from RRF 0.25 offset 1, ranks 2-25 from RRF 0.50 offset 1 (romanrozen 0.468 recipe); D-2026-10-26-04 / expA177
