@@ -1,0 +1,1 @@
+exp002 PROBE SWAP12: child-064b r3 with ranks 1 and 2 swapped; n2 = n1 + 2N (SWAP12 - 0.465) = molecules with the truth at rank 2 (D-2026-10-26-07). Not a final pick.
