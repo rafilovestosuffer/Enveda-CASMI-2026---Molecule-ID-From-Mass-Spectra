@@ -61,3 +61,17 @@ closed.
 Gold is 0.474 (rank 18 of 4,074 on 26 Oct); we are 0.465. That is about +1 public molecule, but the private set is 2/3 of
 the test, so only a real gain counts. The ~5.3 molecules of generated mass is the largest real-test reservoir we have
 measured; capturing a third of it is gold-sized.
+
+## 6. How the top teams get 0.48-0.50 (board + their own posts, 26 Oct)
+
+- They experiment a lot more: top-30 median 79 submissions vs 27 for the 0.465-0.467 public copies. MarvinTMB reached 0.484
+  on 8 Oct with 16 submissions and says no NIST or extra data is needed: an independent pipeline, not the public lineage.
+- Udam Liyanage (discussion 743254): 98 % of database-route errors are **same-formula isomers**; structure-aware evidence
+  (in-silico fragmentation) is where their gains came from; generated candidates did not pay off for them either.
+- Class 3 is flat on the leaderboard for everyone (751300, 750241).
+- Some top scores may come from NIST-trained models (banned, hard to enforce, 744470). We will not use them.
+
+**So the gap to gold is mostly in ranking isomers we already list, not in finding new molecules.** Our own numbers agree:
+ranks 2-25 add ~0.037, i.e. roughly 10-19 public molecules have the right answer below rank 1 — about three times the
+class-3 generated reservoir. Probe SWAP12 (ranks 1 and 2 swapped, 28 Oct) measures exactly how many sit at rank 2; if
+that is 10 or more, a rank-1 / rank-2 isomer arbiter built on structure-aware evidence becomes the main project.
