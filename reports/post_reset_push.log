@@ -1311,3 +1311,25 @@ enveda-exp002-probe-lean-v2
 2026-10-26T16:57:13Z c078b: queued enveda-exp002-c078ba-c064b-nrr after c078 (by hand, smoke re-run after a transient download failure)
 2026-10-26T16:59:03Z enveda-exp002-probe-swap12-c064b v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c064b-c3sr3-r2b smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
 2026-10-26T16:59:03Z swap12: queued enveda-exp002-probe-swap12-c064b (end; by hand after a transient download failure)
+2026-10-26T19:58:44Z supervisor: started rankmap (pid 68786)
+2026-10-26T19:58:44Z chain rankmap started: scripts/rankmap_after.sh
+2026-10-26T19:59:39Z rankmap: pushed enveda-exp002-probe-r2-c064b (rhrh)
+2026-10-26T20:00:03Z rankmap: pushed enveda-exp002-probe-r3p-c064b (rhrh)
+2026-10-26T20:26:11Z enveda-exp002-probe-r2-c064b v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c064b-c3sr3-r2b smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
+2026-10-26T20:26:13Z rankmap: queued enveda-exp002-probe-r2-c064b (end of queue)
+2026-10-26T20:34:40Z enveda-exp002-probe-r3p-c064b v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c064b-c3sr3-r2b smoke: 12 lists / 12 top-1 differ (queue line written, NOT queued)
+2026-10-26T20:34:41Z rankmap: queued enveda-exp002-probe-r3p-c064b (end of queue)
+enveda-exp002-probe-lean-allr
+enveda-exp002-probe-lean-allrm
+enveda-exp002-c078-c064b-nrr015
+rhrhrhrhrh/enveda-exp002-c078ba-c064b-nrr
+rhrhrhrhrh/enveda-exp002-c080-c068-gen3-r2
+enveda-exp002-probe-lean-v0
+enveda-exp002-probe-lean-v2
+rhrhrhrhrh/enveda-exp002-probe-swap12-c064b
+rhrhrhrhrh/enveda-exp002-probe-r2-c064b
+rhrhrhrhrh/enveda-exp002-probe-r3p-c064b
+2026-10-26T20:34:41Z chain rankmap finished rc=0
+2026-10-27T05:46:51Z 2026-10-27 scores: 5/5 scored; running read_1023.py -> read_1027
+2026-10-27T05:47:19Z read_1027: {"scores": {"allrm": 0.019, "allr": 0.022, "g1ud": 0.0, "f1ud": 0.007, "c068": 0.431, "g1g": 0.007, "f1g": 0.188, "lean_dswapr": 0.022, "lean_netsw": 0.001, "lean_net": 0.001, "c066": 0.414, "c064b_r3": 0.465, "c065": 0.464, "c062b": 0.463, "c060b": 0.464, "pcdeep_fp": 0.042, "pcdeep_pop": 0.039, "c059s": 0.448}, "pcdeep": {"m_pop": 4.95, "m_fp": 5.33, "pcsub": 5.5, "readings": ["(c) missing molecules mostly class 3: generation"]}, "c060": {"a": null, "b": 0.464, "best": "b", "v17_parents_effect": null, "reading": "new base = child-060b"}, "c062b": {"delta": -0.001, "reading": "Pick B"}, "c064b_r3": {"delta": 0.001, "reading": "Pick B"}, "c066": {"delta": -0.05, "reading": "drop"}, "c065": {"delta": 0.0, "reading": "Pick B", "vs_better_parent": {"delta": -0.001, "reading": "keep as Pick B"}}, "c068": {"delta": -0.033, "reading": "drop", "vs_c066": {"delta": 0.017, "reading": "gating stay
+2026-10-27T05:47:32Z chain day1027 finished rc=0

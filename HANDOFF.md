@@ -10,6 +10,13 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 28 Oct ~00:30 Dhaka (27 Oct 18:30 UTC) — Claude Code: 27 Oct readings; frontier 0.472; next-lever workflow running
+
+- **27 Oct public (D-2026-10-28-01):** child-078b-a **0.466** (+0.001 vs child-064b r3 0.465, < 1 molecule: not a new base under the stricter rule, but our best public); child-078 0.465 (0.000); **child-080 0.460** (-0.005 vs c064b r3, -0.004 vs c060b: no gain, not a base; generated candidates at ranks 2-4 do not pay); lean-ALLR 0.022 / lean-ALLRM 0.019 (m - a = -0.4 molecule: no visible real-test effect of MS2DeepScore parents, no child, D-2026-10-24-25).
+- **Board 27 Oct 18:00 UTC:** 4,183 teams; we are rank 484. Gold (rank 18) **0.476**, silver (209) 0.468, bronze (418) 0.467. ~555 teams >= 0.466: the public lineage clump. Top 0.513 (Savko), 0.509, 0.499.
+- **Public frontier 0.472** = alexchilton "Leader-Safe, Ranks 2-25 at 0.75" (same lineage, neural RRF of ranks 2-25). Many forks at 0.472. Not chased before the rank-map probes read (D-2026-10-27-02).
+- **28 Oct slate (00:04 UTC):** lean-V0, lean-V2, SWAP12, R2, R3P. Keep the laptop awake.
+
 ## Live 27 Oct ~02:30 Dhaka (26 Oct 20:30 UTC) — Claude Code: expA180 not built; rank-map probes R2 / R3P for 28 Oct
 
 - **expA180 dropped (D-2026-10-27-01, post-hoc diagnostics):** with only kernel-available features the HOLD-180 learned-ranker gain needs popularity x neural (population-specific; without popularity +0.006 n.s.), sits only in low-confidence molecules, and three real-test readings (c028 E1 final rerank -3 top-1, ICE b420 -0.015, PubChem lead 0 / 13) say forward-model evidence on the final list hurts. Do not re-open without a test-like (OOF engine) training population.
