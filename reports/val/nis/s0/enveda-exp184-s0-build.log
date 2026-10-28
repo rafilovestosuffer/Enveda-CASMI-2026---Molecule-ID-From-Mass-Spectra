@@ -1,0 +1,129 @@
+[{"stream_name":"stdout","time":10.554120099,"data":"[      9s] run frag_atoms.py --parity 300\n"}
+,{"stream_name":"stdout","time":24.726596488,"data":"PARITY OK: 300 SMILES equal to frag_v7c mass sets per level, 0 unparsable by both; numba True; 8.6s\n"}
+,{"stream_name":"stdout","time":24.728033954,"data":"unique fragments per structure: mean 137, median 90, max 997; tokens mean 112; capped at 256: 10.0%\n"}
+,{"stream_name":"stdout","time":25.313798640999998,"data":"[     24s] frag_atoms.py exit 0\n"}
+,{"stream_name":"stdout","time":25.313836653,"data":"[     24s] run build_nis.py --out /kaggle/working/nis_s0 --workers 4 --budget-h 10.5\n"}
+,{"stream_name":"stdout","time":35.427093813,"data":"[      9s] phase A {'n_enveda180_ik14': 182941, 'n_excluded_keys': 38415, 'n_holdout_ik14': 41372, 'n_pool': 710701, 'n_pool_excluded': 1453, 'n_with_pool_row': 182941, 'drop_excluded': 1203, 'drop_novel_holdout': 27629, 'drop_same_key': 0, 'n_with_7_decoys': 127005, 'n_covered_structs': 241700, 'n_covered_by_prov': {1: 178674, 2: 63026}, 'n_formula_groups': 6885}\n"}
+,{"stream_name":"stdout","time":326.781058301,"data":"[    301s] phase C {'n_spectrum_rows': 808095, 'n_spectra_kept': 717111, 'n_pos_without_spectra': 0, 'spectra_per_pos': {'mean': 5.65, 'n8': 42657}}\n"}
+,{"stream_name":"stdout","time":347.266990014,"data":"[    321s] split {'train': 120654, 'dev': 6351}\n"}
+,{"stream_name":"stdout","time":350.278376207,"data":"[    324s] phase B: 60 chunks, 60 to do, 241700 structures\n"}
+,{"stream_name":"stdout","time":384.567924149,"data":"[    358s]   chunk 10/60\n"}
+,{"stream_name":"stdout","time":407.083479763,"data":"[    381s]   chunk 20/60\n"}
+,{"stream_name":"stdout","time":441.148170888,"data":"[    415s]   chunk 30/60\n"}
+,{"stream_name":"stdout","time":466.633738524,"data":"[    441s]   chunk 40/60\n"}
+,{"stream_name":"stdout","time":503.34301891,"data":"[    477s]   chunk 50/60\n"}
+,{"stream_name":"stdout","time":530.560512648,"data":"[    504s]   chunk 60/60\n"}
+,{"stream_name":"stdout","time":612.854028157,"data":"[    587s] S0 DONE {\"n_queries\": {\"train\": 119978, \"dev\": 6351, \"dropped_unparsable_or_few_decoys\": 676, \"no_spectra\": 0}, \"structs\": {\"n\": 241700, \"valid\": 241700, \"frag_mean\": 81.6, \"frag_capped_256\": 0.0, \"tokens\": 19715083, \"fragments\": 19715122}, \"dev\": {\"n\": 6351, \"list_size_mean\": 22.41, \"decoy_train_identity_share\": 0.7102, \"mfl_top1\": 0.6531, \"random_top1\": 0.049}}\n"}
+,{"stream_name":"stdout","time":613.516140765,"data":"[    612s] build_nis.py exit 0\n"}
+,{"stream_name":"stdout","time":613.516183589,"data":"[    612s] run panels_nis.py --out /kaggle/working/nis_s0 --workers 4\n"}
+,{"stream_name":"stdout","time":642.07977824,"data":"[     22s] H dumped 1200\n"}
+,{"stream_name":"stdout","time":917.46232112,"data":"[    298s] N_lib dumped 250\n"}
+,{"stream_name":"stdout","time":999.350428386,"data":"[    380s] N_dbdrop dumped 250\n"}
+,{"stream_name":"stdout","time":999.395991427,"data":"[    380s] parity with mfl/cache.pkl: exact {'H': {'n': 1200, 'n_none': 0, 'parity': 'exact'}, 'N_lib': {'n': 250, 'n_none': 0, 'parity': 'exact'}, 'N_dbdrop': {'n': 250, 'n_none': 0, 'parity': 'exact'}}\n"}
+,{"stream_name":"stdout","time":1024.712056405,"data":"[    405s] panels written {\"rule\": \"D-2026-10-28-05\", \"parity\": {\"H\": {\"n\": 1200, \"n_none\": 0, \"parity\": \"exact\"}, \"N_lib\": {\"n\": 250, \"n_none\": 0, \"parity\": \"exact\"}, \"N_dbdrop\": {\"n\": 250, \"n_none\": 0, \"parity\": \"exact\"}}, \"limit\": 0, \"n_smiles\": 37723, \"n_unparsable\": 0, \"n_spectra\": 8943, \"lists_without_spectra\": {\"H\": 0, \"N_lib\": 0, \"N_dbdrop\": 0}, \"secs\": 405}\n"}
+,{"stream_name":"stdout","time":1026.19455869,"data":"[   1025s] panels_nis.py exit 0\n"}
+,{"stream_name":"stdout","time":1026.274225816,"data":"{\n"}
+,{"stream_name":"stdout","time":1026.274281143,"data":" \"rule\": \"D-2026-10-28-05\",\n"}
+,{"stream_name":"stdout","time":1026.274287857,"data":" \"phase_a\": {\n"}
+,{"stream_name":"stdout","time":1026.274292168,"data":"  \"n_enveda180_ik14\": 182941,\n"}
+,{"stream_name":"stdout","time":1026.274296188,"data":"  \"n_excluded_keys\": 38415,\n"}
+,{"stream_name":"stdout","time":1026.274299935,"data":"  \"n_holdout_ik14\": 41372,\n"}
+,{"stream_name":"stdout","time":1026.274303508,"data":"  \"n_pool\": 710701,\n"}
+,{"stream_name":"stdout","time":1026.274307205,"data":"  \"n_pool_excluded\": 1453,\n"}
+,{"stream_name":"stdout","time":1026.274310812,"data":"  \"n_with_pool_row\": 182941,\n"}
+,{"stream_name":"stdout","time":1026.274314611,"data":"  \"drop_excluded\": 1203,\n"}
+,{"stream_name":"stdout","time":1026.274318233,"data":"  \"drop_novel_holdout\": 27629,\n"}
+,{"stream_name":"stdout","time":1026.274322965,"data":"  \"drop_same_key\": 0,\n"}
+,{"stream_name":"stdout","time":1026.27432662,"data":"  \"n_with_7_decoys\": 127005,\n"}
+,{"stream_name":"stdout","time":1026.274329902,"data":"  \"n_covered_structs\": 241700,\n"}
+,{"stream_name":"stdout","time":1026.274332373,"data":"  \"n_covered_by_prov\": {\n"}
+,{"stream_name":"stdout","time":1026.274334781,"data":"   \"1\": 178674,\n"}
+,{"stream_name":"stdout","time":1026.274337194,"data":"   \"2\": 63026\n"}
+,{"stream_name":"stdout","time":1026.274339502,"data":"  },\n"}
+,{"stream_name":"stdout","time":1026.274341728,"data":"  \"n_formula_groups\": 6885\n"}
+,{"stream_name":"stdout","time":1026.27434442,"data":" },\n"}
+,{"stream_name":"stdout","time":1026.274346763,"data":" \"phase_c\": {\n"}
+,{"stream_name":"stdout","time":1026.274349094,"data":"  \"n_spectrum_rows\": 808095,\n"}
+,{"stream_name":"stdout","time":1026.274351462,"data":"  \"n_spectra_kept\": 717111,\n"}
+,{"stream_name":"stdout","time":1026.274353833,"data":"  \"n_pos_without_spectra\": 0,\n"}
+,{"stream_name":"stdout","time":1026.274356184,"data":"  \"spectra_per_pos\": {\n"}
+,{"stream_name":"stdout","time":1026.274358464,"data":"   \"mean\": 5.65,\n"}
+,{"stream_name":"stdout","time":1026.274360775,"data":"   \"n8\": 42657\n"}
+,{"stream_name":"stdout","time":1026.274363465,"data":"  },\n"}
+,{"stream_name":"stdout","time":1026.274366803,"data":"  \"adduct_share\": {\n"}
+,{"stream_name":"stdout","time":1026.274370613,"data":"   \"[M+H]+\": 0.5092,\n"}
+,{"stream_name":"stdout","time":1026.274374143,"data":"   \"[2M+Na]+\": 0.1712,\n"}
+,{"stream_name":"stdout","time":1026.274377853,"data":"   \"[M-H]-\": 0.1522,\n"}
+,{"stream_name":"stdout","time":1026.274381543,"data":"   \"[2M+H]+\": 0.07859,\n"}
+,{"stream_name":"stdout","time":1026.27438542,"data":"   \"[2M-H]-\": 0.04654,\n"}
+,{"stream_name":"stdout","time":1026.27438926,"data":"   \"[M+CH2O2-H]-\": 0.02017,\n"}
+,{"stream_name":"stdout","time":1026.274393343,"data":"   \"[M+Na]+\": 0.01405,\n"}
+,{"stream_name":"stdout","time":1026.27439692,"data":"   \"[M+NH4]+\": 0.00404,\n"}
+,{"stream_name":"stdout","time":1026.274400595,"data":"   \"[M+Cl]-\": 0.00198,\n"}
+,{"stream_name":"stdout","time":1026.274404219,"data":"   \"[M+K]+\": 0.00094,\n"}
+,{"stream_name":"stdout","time":1026.274407725,"data":"   \"[2M+CH2O2-H]-\": 0.00054,\n"}
+,{"stream_name":"stdout","time":1026.274411434,"data":"   \"[M+C2H4O2-H]-\": 0.00035,\n"}
+,{"stream_name":"stdout","time":1026.274415183,"data":"   \"[2M+C2H4O2-H]-\": 0.00018,\n"}
+,{"stream_name":"stdout","time":1026.274418879,"data":"   \"[M+Br]-\": 2e-05\n"}
+,{"stream_name":"stdout","time":1026.274422737,"data":"  },\n"}
+,{"stream_name":"stdout","time":1026.274426242,"data":"  \"test_adducts\": [\n"}
+,{"stream_name":"stdout","time":1026.274435543,"data":"   \"[M+CH2O2-H]-\",\n"}
+,{"stream_name":"stdout","time":1026.274439274,"data":"   \"[M+Cl]-\",\n"}
+,{"stream_name":"stdout","time":1026.274442729,"data":"   \"[M+H]+\",\n"}
+,{"stream_name":"stdout","time":1026.274445101,"data":"   \"[M+K]+\",\n"}
+,{"stream_name":"stdout","time":1026.274447387,"data":"   \"[M+NH4]+\",\n"}
+,{"stream_name":"stdout","time":1026.274449687,"data":"   \"[M+Na]+\",\n"}
+,{"stream_name":"stdout","time":1026.274452136,"data":"   \"[M-H]-\"\n"}
+,{"stream_name":"stdout","time":1026.274454552,"data":"  ],\n"}
+,{"stream_name":"stdout","time":1026.274456799,"data":"  \"adducts_needing_entry\": [\n"}
+,{"stream_name":"stdout","time":1026.274460151,"data":"   \"[2M+H]+\",\n"}
+,{"stream_name":"stdout","time":1026.274463669,"data":"   \"[2M+Na]+\",\n"}
+,{"stream_name":"stdout","time":1026.27446718,"data":"   \"[2M-H]-\",\n"}
+,{"stream_name":"stdout","time":1026.274470961,"data":"   \"[M+CH2O2-H]-\",\n"}
+,{"stream_name":"stdout","time":1026.274475053,"data":"   \"[M+Cl]-\",\n"}
+,{"stream_name":"stdout","time":1026.274479759,"data":"   \"[M+H]+\",\n"}
+,{"stream_name":"stdout","time":1026.274483793,"data":"   \"[M+K]+\",\n"}
+,{"stream_name":"stdout","time":1026.274487465,"data":"   \"[M+NH4]+\",\n"}
+,{"stream_name":"stdout","time":1026.274491097,"data":"   \"[M+Na]+\",\n"}
+,{"stream_name":"stdout","time":1026.274494595,"data":"   \"[M-H]-\"\n"}
+,{"stream_name":"stdout","time":1026.274498138,"data":"  ],\n"}
+,{"stream_name":"stdout","time":1026.274501626,"data":"  \"unknown_adduct_spectra\": 0\n"}
+,{"stream_name":"stdout","time":1026.274505227,"data":" },\n"}
+,{"stream_name":"stdout","time":1026.274508933,"data":" \"n_queries\": {\n"}
+,{"stream_name":"stdout","time":1026.274512586,"data":"  \"train\": 119978,\n"}
+,{"stream_name":"stdout","time":1026.274516301,"data":"  \"dev\": 6351,\n"}
+,{"stream_name":"stdout","time":1026.274519992,"data":"  \"dropped_unparsable_or_few_decoys\": 676,\n"}
+,{"stream_name":"stdout","time":1026.274523701,"data":"  \"no_spectra\": 0\n"}
+,{"stream_name":"stdout","time":1026.274527263,"data":" },\n"}
+,{"stream_name":"stdout","time":1026.274530738,"data":" \"n_scaffolds\": {\n"}
+,{"stream_name":"stdout","time":1026.274534338,"data":"  \"train\": 52378,\n"}
+,{"stream_name":"stdout","time":1026.274538362,"data":"  \"dev\": 2882\n"}
+,{"stream_name":"stdout","time":1026.274541899,"data":" },\n"}
+,{"stream_name":"stdout","time":1026.274544968,"data":" \"structs\": {\n"}
+,{"stream_name":"stdout","time":1026.274547343,"data":"  \"n\": 241700,\n"}
+,{"stream_name":"stdout","time":1026.274549648,"data":"  \"valid\": 241700,\n"}
+,{"stream_name":"stdout","time":1026.274553046,"data":"  \"frag_mean\": 81.6,\n"}
+,{"stream_name":"stdout","time":1026.274556842,"data":"  \"frag_capped_256\": 0.0,\n"}
+,{"stream_name":"stdout","time":1026.274560888,"data":"  \"tokens\": 19715083,\n"}
+,{"stream_name":"stdout","time":1026.274564679,"data":"  \"fragments\": 19715122\n"}
+,{"stream_name":"stdout","time":1026.274568783,"data":" },\n"}
+,{"stream_name":"stdout","time":1026.274572273,"data":" \"pools\": {\n"}
+,{"stream_name":"stdout","time":1026.274576054,"data":"  \"train_identity_mean\": 74.6,\n"}
+,{"stream_name":"stdout","time":1026.274579865,"data":"  \"nontrain_mean\": 14.2\n"}
+,{"stream_name":"stdout","time":1026.274583532,"data":" },\n"}
+,{"stream_name":"stdout","time":1026.274599167,"data":" \"dev\": {\n"}
+,{"stream_name":"stdout","time":1026.27460318,"data":"  \"n\": 6351,\n"}
+,{"stream_name":"stdout","time":1026.274633591,"data":"  \"list_size_mean\": 22.41,\n"}
+,{"stream_name":"stdout","time":1026.274642256,"data":"  \"decoy_train_identity_share\": 0.7102,\n"}
+,{"stream_name":"stdout","time":1026.274646542,"data":"  \"mfl_top1\": 0.6531,\n"}
+,{"stream_name":"stdout","time":1026.274650243,"data":"  \"random_top1\": 0.049\n"}
+,{"stream_name":"stdout","time":1026.274654072,"data":" },\n"}
+,{"stream_name":"stdout","time":1026.274657825,"data":" \"secs\": 587\n"}
+,{"stream_name":"stdout","time":1026.274661672,"data":"}\n"}
+,{"stream_name":"stderr","time":1029.297588666,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1029.297646108,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1029.820536572,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1029.820574435,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1031.004316556,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1032.755365973,"data":"[NbConvertApp] Writing 288641 bytes to __results__.html\n"}
+]

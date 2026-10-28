@@ -1,0 +1,18 @@
+{
+ "n_enveda180_ik14": 182941,
+ "n_excluded_keys": 38415,
+ "n_holdout_ik14": 41372,
+ "n_pool": 710701,
+ "n_pool_excluded": 1453,
+ "n_with_pool_row": 182941,
+ "drop_excluded": 1203,
+ "drop_novel_holdout": 27629,
+ "drop_same_key": 0,
+ "n_with_7_decoys": 127005,
+ "n_covered_structs": 241700,
+ "n_covered_by_prov": {
+  "1": 178674,
+  "2": 63026
+ },
+ "n_formula_groups": 6885
+}

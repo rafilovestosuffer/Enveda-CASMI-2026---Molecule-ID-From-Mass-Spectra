@@ -1,0 +1,30 @@
+{
+ "rule": "D-2026-10-28-05",
+ "parity": {
+  "H": {
+   "n": 1200,
+   "n_none": 0,
+   "parity": "exact"
+  },
+  "N_lib": {
+   "n": 250,
+   "n_none": 0,
+   "parity": "exact"
+  },
+  "N_dbdrop": {
+   "n": 250,
+   "n_none": 0,
+   "parity": "exact"
+  }
+ },
+ "limit": 0,
+ "n_smiles": 37723,
+ "n_unparsable": 0,
+ "n_spectra": 8943,
+ "lists_without_spectra": {
+  "H": 0,
+  "N_lib": 0,
+  "N_dbdrop": 0
+ },
+ "secs": 405
+}

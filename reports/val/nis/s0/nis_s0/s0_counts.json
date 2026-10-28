@@ -1,0 +1,98 @@
+{
+ "rule": "D-2026-10-28-05",
+ "phase_a": {
+  "n_enveda180_ik14": 182941,
+  "n_excluded_keys": 38415,
+  "n_holdout_ik14": 41372,
+  "n_pool": 710701,
+  "n_pool_excluded": 1453,
+  "n_with_pool_row": 182941,
+  "drop_excluded": 1203,
+  "drop_novel_holdout": 27629,
+  "drop_same_key": 0,
+  "n_with_7_decoys": 127005,
+  "n_covered_structs": 241700,
+  "n_covered_by_prov": {
+   "1": 178674,
+   "2": 63026
+  },
+  "n_formula_groups": 6885
+ },
+ "phase_c": {
+  "n_spectrum_rows": 808095,
+  "n_spectra_kept": 717111,
+  "n_pos_without_spectra": 0,
+  "spectra_per_pos": {
+   "mean": 5.65,
+   "n8": 42657
+  },
+  "adduct_share": {
+   "[M+H]+": 0.5092,
+   "[2M+Na]+": 0.1712,
+   "[M-H]-": 0.1522,
+   "[2M+H]+": 0.07859,
+   "[2M-H]-": 0.04654,
+   "[M+CH2O2-H]-": 0.02017,
+   "[M+Na]+": 0.01405,
+   "[M+NH4]+": 0.00404,
+   "[M+Cl]-": 0.00198,
+   "[M+K]+": 0.00094,
+   "[2M+CH2O2-H]-": 0.00054,
+   "[M+C2H4O2-H]-": 0.00035,
+   "[2M+C2H4O2-H]-": 0.00018,
+   "[M+Br]-": 2e-05
+  },
+  "test_adducts": [
+   "[M+CH2O2-H]-",
+   "[M+Cl]-",
+   "[M+H]+",
+   "[M+K]+",
+   "[M+NH4]+",
+   "[M+Na]+",
+   "[M-H]-"
+  ],
+  "adducts_needing_entry": [
+   "[2M+H]+",
+   "[2M+Na]+",
+   "[2M-H]-",
+   "[M+CH2O2-H]-",
+   "[M+Cl]-",
+   "[M+H]+",
+   "[M+K]+",
+   "[M+NH4]+",
+   "[M+Na]+",
+   "[M-H]-"
+  ],
+  "unknown_adduct_spectra": 0
+ },
+ "n_queries": {
+  "train": 119978,
+  "dev": 6351,
+  "dropped_unparsable_or_few_decoys": 676,
+  "no_spectra": 0
+ },
+ "n_scaffolds": {
+  "train": 52378,
+  "dev": 2882
+ },
+ "structs": {
+  "n": 241700,
+  "valid": 241700,
+  "frag_mean": 81.6,
+  "frag_capped_256": 0.0,
+  "tokens": 19715083,
+  "fragments": 19715122
+ },
+ "pools": {
+  "train_identity_mean": 74.6,
+  "nontrain_mean": 14.2
+ },
+ "dev": {
+  "n": 6351,
+  "list_size_mean": 22.41,
+  "decoy_train_identity_share": 0.7102,
+  "mfl_top1": 0.6531,
+  "random_top1": 0.049
+ },
+ "secs": 587
+}

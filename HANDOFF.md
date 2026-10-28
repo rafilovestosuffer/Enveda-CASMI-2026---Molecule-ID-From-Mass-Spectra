@@ -31,6 +31,13 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
   - K1 `shahedtheboss/enveda-exp184-s0-build` was pushed at 10:40 UTC as a CPU kernel with a 10.5 h budget. It is RUNNING.
   - K2 cpusmoke waits for K1's output.
 - **GPU (S1 pilot) is not pushed.** It waits for the 28 Oct probe reading under the R gate (D-2026-10-27-02). The 5 probes were still PENDING at 10:45 UTC.
+- **S0 build (K1) COMPLETE in 17 min** (log in `reports/val/nis/s0/`).
+  - Fragment parity with frag_v7c: OK.
+  - Training queries: 127,005 with at least 7 decoys. Dev set: 6,351 lists. Dev MFL top-1 is 0.6531; random is 0.049.
+  - 241,700 structures, none over the 256-token cap. 717,111 spectra.
+  - Panels H, N_lib and N_dbdrop match `mfl/cache.pkl` exactly.
+  - K2 cpusmoke was pushed at 10:55 UTC.
+- **Fallback risk for c078b-a: resolved for the run that was scored.** Public c078b-a is 0.466 and c064b r3 is 0.465. A silent fallback would reproduce c064b r3 exactly. The neural stage therefore changed the hidden-run output, so it ran.
 - **Open.**
   - Pool licence not checked (plan risk 5).
   - The eval kernel needs `build_kernels.py --line-gpu-hours H` before it is pushed.

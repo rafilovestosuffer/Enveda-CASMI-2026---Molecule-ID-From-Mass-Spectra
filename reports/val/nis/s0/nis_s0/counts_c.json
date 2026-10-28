@@ -1,0 +1,47 @@
+{
+ "n_spectrum_rows": 808095,
+ "n_spectra_kept": 717111,
+ "n_pos_without_spectra": 0,
+ "spectra_per_pos": {
+  "mean": 5.65,
+  "n8": 42657
+ },
+ "adduct_share": {
+  "[M+H]+": 0.5092,
+  "[2M+Na]+": 0.1712,
+  "[M-H]-": 0.1522,
+  "[2M+H]+": 0.07859,
+  "[2M-H]-": 0.04654,
+  "[M+CH2O2-H]-": 0.02017,
+  "[M+Na]+": 0.01405,
+  "[M+NH4]+": 0.00404,
+  "[M+Cl]-": 0.00198,
+  "[M+K]+": 0.00094,
+  "[2M+CH2O2-H]-": 0.00054,
+  "[M+C2H4O2-H]-": 0.00035,
+  "[2M+C2H4O2-H]-": 0.00018,
+  "[M+Br]-": 2e-05
+ },
+ "test_adducts": [
+  "[M+CH2O2-H]-",
+  "[M+Cl]-",
+  "[M+H]+",
+  "[M+K]+",
+  "[M+NH4]+",
+  "[M+Na]+",
+  "[M-H]-"
+ ],
+ "adducts_needing_entry": [
+  "[2M+H]+",
+  "[2M+Na]+",
+  "[2M-H]-",
+  "[M+CH2O2-H]-",
+  "[M+Cl]-",
+  "[M+H]+",
+  "[M+K]+",
+  "[M+NH4]+",
+  "[M+Na]+",
+  "[M-H]-"
+ ],
+ "unknown_adduct_spectra": 0
+}
