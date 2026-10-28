@@ -38,6 +38,14 @@ Rafi has used 38 of 30 h, and rhrh's push was refused with "Maximum weekly GPU q
 - Copies: `c078bc_c064b_nrr_k4`, `t_c076_c064b_r2_r3_k4`.
 - Asset uploads started at 15:25 UTC. Push both copies once the datasets are ready.
 
+### Update 16:20 UTC
+- **k4 has a 30 h/week GPU quota too.** Its push was refused, so all three working accounts are out of GPU.
+- **The k4 CPU dry runs failed at the pipeline's first cell** (`assert 'T4' in gpu`, no nvidia-smi). The inherited pipeline cannot run on CPU.
+- **Chain `c076c078bc` (`scripts/c076_c078bc_after.sh`) is now under the supervisor.** It retries the rhrh push every 30 min until the reset, then:
+  1. Smokes c078b-c and t-c076, and queues c078b-c.
+  2. Pushes the real child-076 only if t-c076 shows `with_cands > 0` and `inserted > 0`.
+  3. Smokes child-076 and queues it.
+
 ### After the reset
 For each child:
 1. Push it on rhrh.
