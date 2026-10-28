@@ -10,6 +10,13 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 28 Oct ~13:50 Dhaka (07:50 UTC) — Claude Code: root cause written; expA181 on a Kaggle CPU kernel; 28 Oct slate submitted late
+
+- **Read `reports/ROOT_CAUSE_2026-10-28.md`.** Summary: our 0.466 is the public lineage's score (own work added +0.001); we have no ranking component of our own; no offline panel has ever predicted a public change (4 robust wrong-sign misses); the class-3 / generated / networking line took ~27 of 72 submits for ~+0.001. **N_public = 127 verified** (1 molecule = 0.0079). Correction: the same-list full score of c027 is 0.450 (not 0.454) -> ranks 2-25 hold ~4.2 RR units; recall ~0.50-0.58. Unverified risk: c078b-a's neural / ICE / GL stages fall back silently on the hidden rerun (try/except, `_n78_strict = not IS_RERUN`).
+- **Rafi 28 Oct: heavy CPU runs on Kaggle CPU kernels, not the laptop** (memory heavy-cpu-on-kaggle). expA181 (D-2026-10-28-02) features were built locally (`EXP/EXP002/rrf/build_train.py`, 5,000 molecules, 110k rows; `feats.py`); evaluation runs on `rafiurrahman01/enveda-exp181-rrf-eval` (CPU) with dataset `rafiurrahman01/enveda-exp181-rrf-inputs`; output `eval_rrf.json` -> `reports/val/rrf/`.
+- **28 Oct slate submitted 07:31-07:48 UTC** (laptop asleep at 00:04 UTC; the submitter logged lean-V0 as ERROR although Kaggle accepted it, ref 57729179). Read SWAP12 / R2 / R3P under D-2026-10-27-02 and V0 / V2 when scored.
+- **Compliance question for Rafi (root-cause section 3.1):** rules.txt forbids one person using several Kaggle accounts; k4 (shahedtheboss) and account "3" are not team members. Not used this session; Rafi to rule.
+
 ## Live 28 Oct ~00:30 Dhaka (27 Oct 18:30 UTC) — Claude Code: 27 Oct readings; frontier 0.472; next-lever workflow running
 
 - **27 Oct public (D-2026-10-28-01):** child-078b-a **0.466** (+0.001 vs child-064b r3 0.465, < 1 molecule: not a new base under the stricter rule, but our best public); child-078 0.465 (0.000); **child-080 0.460** (-0.005 vs c064b r3, -0.004 vs c060b: no gain, not a base; generated candidates at ranks 2-4 do not pay); lean-ALLR 0.022 / lean-ALLRM 0.019 (m - a = -0.4 molecule: no visible real-test effect of MS2DeepScore parents, no child, D-2026-10-24-25).

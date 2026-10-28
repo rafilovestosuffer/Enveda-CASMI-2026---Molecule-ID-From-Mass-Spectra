@@ -484,3 +484,80 @@ Tue 10/27/2026 21:05:01.41 run-ok rc=0
 Tue 10/27/2026 22:04:18.48 run-ok rc=0 
 Tue 10/27/2026 23:07:12.61 run-ok rc=0 
 Wed 10/28/2026  0:04:32.66 run-ok rc=0 
+Wed 10/28/2026  2:39:56.33 run-ok rc=0 
+Traceback (most recent call last):
+  File "C:\Users\Rafi\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\urllib3\connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "C:\Users\Rafi\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\urllib3\connectionpool.py", line 1093, in _validate_conn
+    conn.connect()
+  File "C:\Users\Rafi\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\urllib3\connection.py", line 796, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rafi\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\urllib3\connection.py", line 975, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "C:\Users\Rafi\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\urllib3\util\ssl_.py", line 483, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rafi\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\urllib3\util\ssl_.py", line 527, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rafi\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\ssl.py", line 517, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rafi\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\ssl.py", line 1104, in _create
+    self.do_handshake()
+  File "C:\Users\Rafi\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\ssl.py", line 1382, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLEOFError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Rafi\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\urllib3\connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rafi\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\urllib3\connectionpool.py", line 488, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Rafi\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\requests\adapters.py", line 645, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "C:\Users\Rafi\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\urllib3\connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rafi\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\urllib3\util\retry.py", line 535, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/competitions.CompetitionApiService/ListSubmissions (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)')))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Rafi\Desktop\ENVEDA-CASMI\scripts\resubmit_system_errors.py", line 71, in <module>
+    main()
+  File "C:\Users\Rafi\Desktop\ENVEDA-CASMI\scripts\resubmit_system_errors.py", line 31, in main
+    rows = [s.to_dict() for s in api.competition_submissions(C)]
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rafi\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\kaggle\api\kaggle_api_extended.py", line 2067, in competition_submissions
+    response = kaggle.competitions.competition_api_client.list_submissions(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rafi\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\kagglesdk\competitions\services\competition_api_service.py", line 47, in list_submissions
+    return self._client.call("competitions.CompetitionApiService", "ListSubmissions", request, ApiListSubmissionsResponse)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rafi\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\kagglesdk\kaggle_http_client.py", line 104, in call
+    http_response = self._session.send(http_request, **settings)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rafi\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\requests\sessions.py", line 706, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Rafi\AppData\Local\hermes\hermes-agent\venv\Lib\site-packages\requests\adapters.py", line 676, in send
+    raise SSLError(e, request=request)
+requests.exceptions.SSLError: HTTPSConnectionPool(host='api.kaggle.com', port=443): Max retries exceeded with url: /v1/competitions.CompetitionApiService/ListSubmissions (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1016)')))
+Wed 10/28/2026  3:11:35.71 run-ok rc=0 
+2026-10-28T07:31:06Z SUBMIT ERROR enveda-exp002-probe-lean-v0 v2 |  -> line put back at the head; retry next hour
+Wed 10/28/2026 13:31:49.19 run-ok rc=0 
