@@ -10,6 +10,24 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 29 Oct ~04:45 Dhaka — Claude Code: expA185 FIORA-OS shadow eval FAIL; Colab compute route working
+
+- **GPU state 29 Oct 03:00-04:40:** Kaggle GPU out on all accounts until 31 Oct 00:00 UTC (rafiurrahman01 38 / 30 h; 18.3 TPU-h left). **Colab T4: none free on any of the 3 accounts** (acct 1 "Service Unavailable", acct 2 / 3 "precondition failed"; acct 3 gave one T4 at 03:05 that was reclaimed while idle). **Colab TPU v5e1 runtimes were free on acct 2 and 3**: 24 vCPU / 47 GB host, but a CPU quota of about 4 cores in practice.
+- **expA185 (D-2026-10-29-01 pre-registered, D-2026-10-29-02 FAIL):** FIORA-OS v1.0.0 (host-allowed, MSnLib-trained) as a same-formula re-scorer on expA178's lists. H d = -0.003 [-0.007, +0.001], top-1 W/L 11 / 20. No child. Do not retry FIORA re-ranking on H lists. Note for any future forward-model work: 212 / 250 NP truths are in MSnLib (`pluskal_ms2`), so the N panels leak for MSnLib-trained models.
+- **Reusable Colab pipeline:** `EXP/EXP002/fiora/` has `prep_fiora.py` (panel inputs), `colab/job.py`, `colab/launcher.py` (SHARDS / NSHARD CPU sharding, PyPI deps), `colab/status.py`, `merge_scores.py` and `eval_fiora.py`.
+  - Colab quirks: uploads over ~10 MB abort, so split them (`split -b 10m`) and md5-check after rejoining. `/kaggle` is read-only on Colab. Set `TORCH_DEVICE_BACKEND_AUTOLOAD=0` on TPU VMs. Idle sessions are reclaimed within about 30 min.
+- **Unchanged:** the c076 / c078b-c chain still waits for the Kaggle GPU reset (Codex fixes to child-076 are uncommitted in the working tree, not touched here). Submit queue, frozen CV and k4 copies were not touched.
+
+## 28 Oct late evening Dhaka — Codex: verified position and repaired child-076 before its GPU run
+
+- Read `reports/CODEX_SCORE_AUDIT_2026-10-28.md`; concise Claude continuation: `reports/CLAUDE_NEXT_ACTION_2026-10-28_CODEX.md`.
+- Official CLI snapshot 23:17 Dhaka: **0.466, rank 636/4255**, public rank-18 boundary **0.479**, gap **+0.013**. Download includes one rank-0 row, excluded from team count. No new score this session.
+- Fixed c076's copied collector referencing undefined `_VN`; fixed test mode forcing generation but not insertion. Production eligibility and ranking are unchanged. Rebuilt the rhrh real/test notebooks; metadata identical; only cells 40 and 57 changed.
+- Added `from_c76` insertion counter. The chain now requires it > 0 on t-c076 and rejects `V pool error`; fallback-only insertion cannot pass. **12 synthetic integration tests pass**. Real GPU smoke is still pending.
+- The same guard is in `scripts/smoke_check.sh`, loaded at the smoke step even by the already-running supervisor chain; no restart needed. Avoid duplicate chains. k4 copies were not rebuilt.
+- Correction to the entry below: tail reciprocal-rank mass does **not** identify the number of absent truths or the oracle reorder ceiling. See the audit. expA181 FAIL / expA184 STOP and D-2026-10-28-06/08 remain unchanged.
+- No push, submit, queue edit, frozen-split edit, or heavy local data processing by Codex. Build hashes: `reports/codex_position_20261028/c076_build_receipts.json`.
+
 ## Live 28 Oct ~21:30 Dhaka (15:30 UTC) — Claude Code: 28 Oct probes read; expA184 STOP; child-076 R2 + child-078b-c wait for the GPU reset
 
 ### Probe readings
