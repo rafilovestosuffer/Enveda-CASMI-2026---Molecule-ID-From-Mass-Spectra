@@ -1,0 +1,22 @@
+{
+  "id": "shahedtheboss/enveda-exp184-cpusmoke",
+  "title": "enveda exp184 cpusmoke",
+  "code_file": "enveda_exp184_cpusmoke.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "shahedtheboss/enveda-nis-inputs",
+    "metric/rdkit-2026-3-3-wheel"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "kernel_sources": [
+    "shahedtheboss/enveda-exp184-s0-build"
+  ],
+  "model_sources": []
+}

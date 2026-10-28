@@ -1,0 +1,27 @@
+{
+  "id": "shahedtheboss/enveda-exp184-eval",
+  "title": "enveda exp184 eval",
+  "code_file": "enveda_exp184_eval.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "shahedtheboss/enveda-nis-inputs",
+    "metric/rdkit-2026-3-3-wheel"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "kernel_sources": [
+    "shahedtheboss/enveda-exp184-s0-build",
+    "shahedtheboss/enveda-exp184-train-s0",
+    "shahedtheboss/enveda-exp184-train-s1",
+    "shahedtheboss/enveda-exp184-train-s2",
+    "shahedtheboss/enveda-exp184-s1-pilot"
+  ],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}
