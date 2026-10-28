@@ -10,6 +10,12 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 28 Oct ~14:45 Dhaka (08:45 UTC) — Claude Code: expA181 FAIL; class mix not identifiable; PC_N1 dropped
+
+- **expA181 FAIL (D-2026-10-28-03):** hand fragment features ~0 on HOLD-180, -0.034 N_dbdrop. Do not retry hand fragment features.
+- **Class mix / recall (`reports/CLASSMIX_RECALL_2026-10-28.md`):** class-3 share is not identifiable from our probes (hard range 0-0.56); the 28 % class-1 prior is rejected; a perfect re-rank of c027's list gives >= 0.485 under every panel shape, so gold is reachable inside existing lists in most cases. PC_N1 widening is < 1 molecule (NP windows lose only 2.4 % at the shortlist): spare-CPU only (expA182 design in `tmp/classmix/kernel_pcn1/`, not pushed). Corrections to ROOT_CAUSE: its 'about 4 molecules' for PC_N1 and 'class 3 <= 41 %' have no script behind them; R2 / R3P generated allowance is 6.5, not 3.5.
+- **Next (gated by SWAP12 / R2 / R3P, D-2026-10-27-02):** if n2 / 2 + 127 T > 3, build a LEARNED neural same-formula isomer scorer (spectrum x structure, listwise, train.parquet with same-formula pool decoys, InChIKey14-disjoint from HOLD-180 / NP, no popularity / provenance / E1 inputs), overlay ranks 1-5 on c078b-a for lists without a library hit >= 0.9; pre-register before training. If <= 3, stop re-ranking work.
+
 ## Live 28 Oct ~13:50 Dhaka (07:50 UTC) — Claude Code: root cause written; expA181 on a Kaggle CPU kernel; 28 Oct slate submitted late
 
 - **Read `reports/ROOT_CAUSE_2026-10-28.md`.** Summary: our 0.466 is the public lineage's score (own work added +0.001); we have no ranking component of our own; no offline panel has ever predicted a public change (4 robust wrong-sign misses); the class-3 / generated / networking line took ~27 of 72 submits for ~+0.001. **N_public = 127 verified** (1 molecule = 0.0079). Correction: the same-list full score of c027 is 0.450 (not 0.454) -> ranks 2-25 hold ~4.2 RR units; recall ~0.50-0.58. Unverified risk: c078b-a's neural / ICE / GL stages fall back silently on the hidden rerun (try/except, `_n78_strict = not IS_RERUN`).
