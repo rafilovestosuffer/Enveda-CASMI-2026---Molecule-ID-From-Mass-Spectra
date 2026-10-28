@@ -1,0 +1,268 @@
+{
+ "rule": "D-2026-10-28-02",
+ "n_train_mols": 5000,
+ "oof": {
+  "n": 5000,
+  "top1_model": 0.7306,
+  "top1_mfl": 0.7092,
+  "random": 0.0516
+ },
+ "seeds": {
+  "0": {
+   "H": {
+    "base": 0.5809,
+    "blend": {
+     "d": -0.0009,
+     "ci90": [
+      -0.0058,
+      0.0039
+     ],
+     "wins": 44,
+     "losses": 48,
+     "top1_w": 17,
+     "top1_l": 21,
+     "n_frozen": 0
+    },
+    "pure_posthoc": {
+     "d": -0.1199,
+     "ci90": [
+      -0.1345,
+      -0.1052
+     ],
+     "wins": 83,
+     "losses": 325,
+     "top1_w": 54,
+     "top1_l": 241,
+     "n_frozen": 0
+    }
+   },
+   "N_lib": {
+    "base": 0.9624,
+    "blend": {
+     "d": -0.2207,
+     "ci90": [
+      -0.2505,
+      -0.1918
+     ],
+     "wins": 4,
+     "losses": 108,
+     "top1_w": 2,
+     "top1_l": 101,
+     "n_frozen": 110
+    },
+    "pure_posthoc": {
+     "d": -0.6918,
+     "ci90": [
+      -0.7257,
+      -0.656
+     ],
+     "wins": 3,
+     "losses": 215,
+     "top1_w": 2,
+     "top1_l": 205,
+     "n_frozen": 110
+    }
+   },
+   "N_dbdrop": {
+    "base": 0.4235,
+    "blend": {
+     "d": -0.0325,
+     "ci90": [
+      -0.054,
+      -0.011
+     ],
+     "wins": 37,
+     "losses": 111,
+     "top1_w": 13,
+     "top1_l": 13,
+     "n_frozen": 149
+    },
+    "pure_posthoc": {
+     "d": -0.1882,
+     "ci90": [
+      -0.222,
+      -0.154
+     ],
+     "wins": 32,
+     "losses": 169,
+     "top1_w": 10,
+     "top1_l": 38,
+     "n_frozen": 149
+    }
+   }
+  },
+  "1": {
+   "H": {
+    "base": 0.5809,
+    "blend": {
+     "d": 0.0001,
+     "ci90": [
+      -0.0048,
+      0.0047
+     ],
+     "wins": 47,
+     "losses": 51,
+     "top1_w": 18,
+     "top1_l": 20,
+     "n_frozen": 0
+    },
+    "pure_posthoc": {
+     "d": -0.1179,
+     "ci90": [
+      -0.1333,
+      -0.1031
+     ],
+     "wins": 79,
+     "losses": 319,
+     "top1_w": 55,
+     "top1_l": 239,
+     "n_frozen": 0
+    }
+   },
+   "N_lib": {
+    "base": 0.9624,
+    "blend": {
+     "d": -0.2031,
+     "ci90": [
+      -0.2329,
+      -0.1733
+     ],
+     "wins": 4,
+     "losses": 99,
+     "top1_w": 3,
+     "top1_l": 93,
+     "n_frozen": 110
+    },
+    "pure_posthoc": {
+     "d": -0.7075,
+     "ci90": [
+      -0.741,
+      -0.6741
+     ],
+     "wins": 2,
+     "losses": 219,
+     "top1_w": 1,
+     "top1_l": 209,
+     "n_frozen": 110
+    }
+   },
+   "N_dbdrop": {
+    "base": 0.4235,
+    "blend": {
+     "d": -0.0364,
+     "ci90": [
+      -0.0582,
+      -0.0145
+     ],
+     "wins": 34,
+     "losses": 106,
+     "top1_w": 11,
+     "top1_l": 12,
+     "n_frozen": 149
+    },
+    "pure_posthoc": {
+     "d": -0.1932,
+     "ci90": [
+      -0.2258,
+      -0.1611
+     ],
+     "wins": 27,
+     "losses": 170,
+     "top1_w": 8,
+     "top1_l": 36,
+     "n_frozen": 149
+    }
+   }
+  },
+  "2": {
+   "H": {
+    "base": 0.5809,
+    "blend": {
+     "d": -0.0017,
+     "ci90": [
+      -0.0067,
+      0.0032
+     ],
+     "wins": 48,
+     "losses": 51,
+     "top1_w": 18,
+     "top1_l": 24,
+     "n_frozen": 0
+    },
+    "pure_posthoc": {
+     "d": -0.1166,
+     "ci90": [
+      -0.1319,
+      -0.1012
+     ],
+     "wins": 88,
+     "losses": 327,
+     "top1_w": 59,
+     "top1_l": 241,
+     "n_frozen": 0
+    }
+   },
+   "N_lib": {
+    "base": 0.9624,
+    "blend": {
+     "d": -0.1945,
+     "ci90": [
+      -0.2247,
+      -0.1664
+     ],
+     "wins": 4,
+     "losses": 94,
+     "top1_w": 2,
+     "top1_l": 89,
+     "n_frozen": 110
+    },
+    "pure_posthoc": {
+     "d": -0.7122,
+     "ci90": [
+      -0.745,
+      -0.6784
+     ],
+     "wins": 3,
+     "losses": 220,
+     "top1_w": 2,
+     "top1_l": 211,
+     "n_frozen": 110
+    }
+   },
+   "N_dbdrop": {
+    "base": 0.4235,
+    "blend": {
+     "d": -0.0323,
+     "ci90": [
+      -0.054,
+      -0.01
+     ],
+     "wins": 38,
+     "losses": 104,
+     "top1_w": 12,
+     "top1_l": 11,
+     "n_frozen": 149
+    },
+    "pure_posthoc": {
+     "d": -0.1851,
+     "ci90": [
+      -0.218,
+      -0.1502
+     ],
+     "wins": 30,
+     "losses": 175,
+     "top1_w": 10,
+     "top1_l": 36,
+     "n_frozen": 149
+    }
+   }
+  }
+ },
+ "pass": false,
+ "per_seed_pass": [
+  false,
+  false,
+  false
+ ],
+ "n_dbdrop_mean_d": -0.0337
+}
