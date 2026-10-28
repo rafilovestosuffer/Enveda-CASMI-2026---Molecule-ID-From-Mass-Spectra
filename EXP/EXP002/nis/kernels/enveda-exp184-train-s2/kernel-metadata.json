@@ -17,7 +17,7 @@
   ],
   "kernel_sources": [
     "shahedtheboss/enveda-exp184-s0-build",
-    "shahedtheboss/enveda-exp184-s1-pilot"
+    "shahedtheboss/enveda-exp184-s1-cpu"
   ],
   "model_sources": [],
   "machine_shape": "NvidiaTeslaT4"

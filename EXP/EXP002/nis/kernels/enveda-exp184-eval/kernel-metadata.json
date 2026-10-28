@@ -20,7 +20,7 @@
     "shahedtheboss/enveda-exp184-train-s0",
     "shahedtheboss/enveda-exp184-train-s1",
     "shahedtheboss/enveda-exp184-train-s2",
-    "shahedtheboss/enveda-exp184-s1-pilot"
+    "shahedtheboss/enveda-exp184-s1-cpu"
   ],
   "model_sources": [],
   "machine_shape": "NvidiaTeslaT4"

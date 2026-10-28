@@ -114,6 +114,28 @@ shutil.rmtree('/kaggle/working/root', ignore_errors=True)
 print(open('/kaggle/working/eval/eval_expA184.json').read())
 ''',
 }
+BODY['enveda-exp184-s1-cpu'] = r'''S0 = find('nis_s0/S0_DONE'); assert S0, 'K1 output not attached'
+# D-2026-10-29-03: S1 on the TPU-VM host CPU (no GPU free), 16 torchrun ranks x 12 threads, gradients averaged per batch of 32
+log('cpus', os.cpu_count())
+env = dict(os.environ, NIS_THREADS='12', OMP_NUM_THREADS='12', MKL_NUM_THREADS='12', NUMBA_NUM_THREADS='1',
+           TORCH_DEVICE_BACKEND_AUTOLOAD='0', PYTHONUNBUFFERED='1')
+for k in [k for k in env if k.startswith('TPU_') or k.startswith('XLA_') or k == 'PJRT_DEVICE']:
+    env.pop(k)
+def trun(*args):
+    log('torchrun', *args)
+    r = subprocess.run([sys.executable, '-m', 'torch.distributed.run', '--standalone', '--nproc_per_node', '16',
+                        f'{ROOT}/EXP/EXP002/nis/train_fragx.py', *map(str, args)], env=env)
+    log('torchrun exit', r.returncode); assert r.returncode == 0
+R = find('fragx_s1/ckpt.pt')                                         # optional: resume an interrupted pilot
+if not R:   # mechanics check (not a gate reading): 1 epoch on 640 queries = 20 steps, outputs in a separate folder
+    trun('--s0', S0 + '/nis_s0', '--out', '/kaggle/working/dist_check', '--stage', 's1', '--seed', 0, '--epochs', 1,
+         '--limit', 640, '--max-hours', 8.0, '--workers', 2)
+    print(open('/kaggle/working/dist_check/verdict.json').read())
+trun('--s0', S0 + '/nis_s0', '--out', '/kaggle/working/fragx_s1', '--stage', 's1', '--seed', 0, '--epochs', 2,
+     '--max-hours', 8.0, '--workers', 2, *(['--resume-dir', R + '/fragx_s1'] if R else []))
+shutil.rmtree('/kaggle/working/root', ignore_errors=True)
+print(open('/kaggle/working/fragx_s1/verdict.json').read())
+'''
 for k in (0, 1, 2):
     BODY[f'enveda-exp184-train-s{k}'] = (r'''S0 = find('nis_s0/S0_DONE'); assert S0, 'K1 output not attached'
 P = find('fragx_s1/verdict.json'); assert P, 'S1 pilot output (enveda-exp184-s1-pilot) not attached'   # S1 must PASS
@@ -126,12 +148,15 @@ print(open('/kaggle/working/fragx/verdict.json').read())
 ''').replace('SEED', str(k))
 
 GPU = {'enveda-exp184-s1-pilot', 'enveda-exp184-train-s0', 'enveda-exp184-train-s1', 'enveda-exp184-train-s2', 'enveda-exp184-eval'}
+TPU = {'enveda-exp184-s1-cpu'}
+PILOT = 'enveda-exp184-s1-cpu'                      # D-2026-10-29-03: the S1 verdict the S2 / eval kernels attach                    # TPU VM only for its 224-core host; the trainer runs on CPU
 SOURCES = {'enveda-exp184-s0-build': [], 'enveda-exp184-cpusmoke': ['enveda-exp184-s0-build'],
+           'enveda-exp184-s1-cpu': ['enveda-exp184-s0-build'],
            'enveda-exp184-s1-pilot': ['enveda-exp184-s0-build'],
            'enveda-exp184-eval': ['enveda-exp184-s0-build', 'enveda-exp184-train-s0', 'enveda-exp184-train-s1',
-                                  'enveda-exp184-train-s2', 'enveda-exp184-s1-pilot']}
+                                  'enveda-exp184-train-s2', PILOT]}
 for k in (0, 1, 2):
-    SOURCES[f'enveda-exp184-train-s{k}'] = ['enveda-exp184-s0-build', 'enveda-exp184-s1-pilot']
+    SOURCES[f'enveda-exp184-train-s{k}'] = ['enveda-exp184-s0-build', PILOT]
 
 
 def stage_dataset():
@@ -160,7 +185,7 @@ def write_kernels(line_gpu_hours=None):
                      "assert LINE_GPU_H is not None, 'regenerate with build_kernels.py --line-gpu-hours H'\n")
         (d / code).write_text(head + BOOT + body, encoding='utf-8')
         meta = dict(id=f'{OWNER}/{slug}', title=slug.replace('-', ' '), code_file=code, language='python',
-                    kernel_type='script', is_private=True, enable_gpu=slug in GPU, enable_tpu=False, enable_internet=False,
+                    kernel_type='script', is_private=True, enable_gpu=slug in GPU, enable_tpu=slug in TPU, enable_internet=False,
                     dataset_sources=[DATASET, 'metric/rdkit-2026-3-3-wheel'], competition_sources=[COMP],
                     kernel_sources=[f'{OWNER}/{s}' for s in SOURCES[slug]], model_sources=[])
         if slug in GPU:

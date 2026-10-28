@@ -25,6 +25,11 @@ Outputs in --out: model.pt (best dev), metrics.json, verdict.json, freeze.json, 
 decoys_eNN.npy, manifest_sha256.json (sha256 of all of these + S0 s0_counts.json).
     python EXP/EXP002/nis/train_fragx.py --s0 DIR --out DIR --stage s1|s2|smoke --seed 0 [--epochs 12] [--max-hours 3]
         [--pilot S1_OUT_DIR (required for s2)]
+CPU data parallel (D-2026-10-29-03, no GPU free on 29 Oct): under torchrun (WORLD_SIZE > 1, gloo) every global batch of
+--batch is split across the ranks (the last partial batch of an epoch is dropped so every rank gets the same count), the
+summed gradients are averaged, i.e. the same global-batch mean loss; dev scoring is sharded and gathered; only rank 0
+logs and writes. Single-process runs are unchanged.
+    torchrun --nproc_per_node 16 EXP/EXP002/nis/train_fragx.py ...      (NIS_THREADS = torch threads per rank)
 """
 import argparse
 import hashlib
@@ -58,10 +63,28 @@ GATE_S1, GATE_S2 = 0.02, 0.06
 FREEZE_SD, FREEZE_MIN_N, PROV_SD = 0.15, 500, 0.20
 T0 = time.time()
 T_SESSION = float(os.environ.get('NIS_T0', T0))     # kernel start (BOOT) when run from a kernel
+W = int(os.environ.get('WORLD_SIZE', 1)); R = int(os.environ.get('RANK', 0))   # torchrun ranks (CPU data parallel)
+DIST = W > 1
 
 
 def log(*a):
-    print(f'[{time.time() - T0:7.0f}s]', *a, flush=True)
+    if R == 0:
+        print(f'[{time.time() - T0:7.0f}s]', *a, flush=True)
+
+
+def allreduce_mean(t):
+    if DIST:
+        torch.distributed.all_reduce(t); t /= W
+    return t
+
+
+def allreduce_grads(model):
+    """Average the gradients over the ranks (one flat buffer; parameters without a gradient count as zero)."""
+    ps = list(model.parameters())
+    flat = allreduce_mean(torch.cat([(p.grad if p.grad is not None else torch.zeros_like(p)).reshape(-1) for p in ps]))
+    o = 0
+    for p in ps:
+        n = p.numel(); p.grad = flat[o:o + n].view_as(p).clone(); o += n
 
 
 def sha256(p):
@@ -95,8 +118,9 @@ def check_pilot(d, s0dir):
 
 def dev_pass_hours(model, s0, items, dev, nb=20, bs=16):
     """Measured hours of one full dev scoring pass: 2 untimed warm-up batches, nb timed batches, extrapolated."""
-    score_lists(model, s0, items[:2 * bs], dev, bs)
-    k = min(len(items), nb * bs); t = time.time(); score_lists(model, s0, items[:k], dev, bs)
+    nb, k0 = nb * W, 2 * bs * W                        # under torchrun every rank scores its share of the probe
+    score_all(model, s0, items[:k0], dev, bs)
+    k = min(len(items), nb * bs); t = time.time(); score_all(model, s0, items[:k], dev, bs)
     return (time.time() - t) / 3600 * len(items) / max(k, 1)
 
 
@@ -161,6 +185,19 @@ def score_lists(model, s0, items, dev, bs=16):
     return np.concatenate(out) if out else np.zeros((0, 0))
 
 
+def score_all(model, s0, items, dev, bs=16):
+    """score_lists over all items; under torchrun each rank scores items[R::W] and the rows are gathered in order."""
+    if not DIST:
+        return score_lists(model, s0, items, dev, bs)
+    parts = [None] * W
+    torch.distributed.all_gather_object(parts, score_lists(model, s0, items[R::W], dev, bs))
+    S = np.zeros((len(items), items[0][1].shape[0]), np.float32)
+    for r, p in enumerate(parts):
+        if len(p):
+            S[r::W] = p
+    return S
+
+
 def dev_items(s0):
     return [(np.arange(s0.qoff[q], s0.qoff[q + 1]), s0.dev_list[i]) for i, q in enumerate(s0.dev_qid)]
 
@@ -210,13 +247,20 @@ def main():
     a = ap.parse_args()
     pilot = check_pilot(a.pilot, a.s0) if a.stage == 's2' else None     # before any GPU work
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    if DIST:
+        assert a.stage != 'smoke' and a.batch % W == 0, (a.stage, a.batch, W)
+        torch.distributed.init_process_group('gloo'); torch.set_num_threads(int(os.environ.get('NIS_THREADS', 1)))
     torch.manual_seed(a.seed); np.random.seed(a.seed)
     dev = torch.device('cuda' if torch.cuda.is_available() and a.stage != 'smoke' else 'cpu')
     s0 = S0(a.s0)
     qids = s0.train_qid if not a.limit else s0.train_qid[:a.limit]
     model = MF.FragX().to(dev)
+    if DIST:                                            # same init on every rank (same seed), then rank-specific dropout
+        for p in model.parameters():
+            torch.distributed.broadcast(p.data, 0)
+        torch.manual_seed(a.seed * 1000 + R + 1)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr)
-    spe = math.ceil(len(qids) / a.batch)
+    spe = len(qids) // a.batch if DIST else math.ceil(len(qids) / a.batch)
     total = a.steps if a.stage == 'smoke' else a.epochs * spe
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda t: 0.5 * (1 + math.cos(math.pi * min(t, total) / total)))
     scaler = torch.amp.GradScaler('cuda', enabled=dev.type == 'cuda')
@@ -251,18 +295,23 @@ def main():
 
     def save_ckpt():
         st['hours'] = hrs()
+        if R:
+            return
         torch.save(dict(model=model.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), scaler=scaler.state_dict(),
                         state=st), str(ck) + '.tmp')
         Path(str(ck) + '.tmp').replace(ck)
 
     def evaluate(tag):
-        t = time.time(); S = score_lists(model, s0, items_dev, dev); v = top1(S, s0.dev_list)
+        t = time.time(); S = score_all(model, s0, items_dev, dev); v = top1(S, s0.dev_list)
         nonlocal eval_reserve
         eval_reserve = max(eval_reserve, 2 * (time.time() - t) / 3600 + 2 / 60)
         st['hist'].append(dict(tag=tag, dev_top1=round(v, 4), hours=round(hrs(), 3), step=st['step']))
         if v > st['best']:
             st['best'], st['best_epoch'], st['bad'] = v, tag, 0
-            torch.save(dict(state_dict=model.state_dict(), tag=tag), out / 'best.pt')
+            if R == 0:
+                torch.save(dict(state_dict=model.state_dict(), tag=tag), out / 'best.pt')
+            if DIST:
+                torch.distributed.barrier()
         else:
             st['bad'] += 1
         log('dev', tag, round(v, 4), 'best', round(st['best'], 4), f'{hrs():.2f} h')
@@ -273,9 +322,13 @@ def main():
         e = st['epoch']
         dp = out / f'decoys_e{e:02d}.npy'
         dec = np.load(dp) if dp.exists() else s0.decoys(qids, a.seed, e)
-        np.save(dp, dec)
+        if R == 0:
+            np.save(dp, dec)
         order = np.random.default_rng([a.seed, e, 7]).permutation(len(qids))
-        batches = [order[i:i + a.batch] for i in range(0, len(order), a.batch)][st['step']:]
+        batches = [order[i:i + a.batch] for i in range(0, len(order), a.batch)]
+        if DIST:                                        # full batches only; this rank's share of each
+            batches = [bt[R::W] for bt in batches if len(bt) == a.batch]
+        batches = batches[st['step']:]
         dl = torch.utils.data.DataLoader(Items(s0, qids, dec, a.seed, e, a.n_spec), batch_sampler=batches,
                                          collate_fn=collate, num_workers=a.workers, pin_memory=dev.type == 'cuda',
                                          prefetch_factor=4 if a.workers else None, persistent_workers=False)
@@ -287,17 +340,22 @@ def main():
             loss = listwise_loss(S.float(), model.tau())
             opt.zero_grad(set_to_none=True)
             scaler.scale(loss).backward(); scaler.unscale_(opt)
+            if DIST:
+                allreduce_grads(model)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             scaler.step(opt); scaler.update(); sched.step()
-            st['step'] += 1; run.append(loss.item())
+            # global mean loss, checkpoint-due and cap flags agreed by all ranks (each rank's clock differs slightly)
+            sync = allreduce_mean(torch.tensor([loss.item(), float(time.time() - last_ck > a.ckpt_min * 60),
+                                                float(hrs() > a.max_hours - eval_reserve)], dtype=torch.float64))
+            st['step'] += 1; run.append(float(sync[0]))
             st['train_secs'] += time.time() - t_step; st['n_timed'] += 1; t_step = time.time()   # wall s/step incl. loading
             if not np.isfinite(run[-1]):
                 raise SystemExit('non-finite loss: STOP')
             if st['step'] % 200 == 0:
                 log(f'epoch {e} step {st["step"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')
-            if time.time() - last_ck > a.ckpt_min * 60:
+            if sync[1] > 0:
                 save_ckpt(); last_ck = time.time()
-            if hrs() > a.max_hours - eval_reserve:
+            if sync[2] > 0:
                 capped = True; break
         if capped:
             log('GPU-hour cap reached in epoch', e)
@@ -313,7 +371,9 @@ def main():
 
 def finish(a, s0, model, st, out, dev, capped, hrs, info):
     model.load_state_dict(torch.load(out / 'best.pt', map_location=dev, weights_only=False)['state_dict'])
-    S = score_lists(model, s0, dev_items(s0), dev)
+    S = score_all(model, s0, dev_items(s0), dev)
+    if R:                                               # rank 0 writes every output
+        return
     t_model, t_mfl = top1(S, s0.dev_list), top1(s0.dev_mfl, s0.dev_list)
     train_pos = s0.sidx[s0.train_qid]
     sampled = np.unique(np.concatenate([np.load(p).ravel() for p in sorted(out.glob('decoys_e*.npy'))]))
@@ -334,7 +394,7 @@ def finish(a, s0, model, st, out, dev, capped, hrs, info):
     steps_done = st['epoch'] * info['steps_per_epoch'] + st['step']
     V = dict(rule='D-2026-10-28-05', stage=a.stage, seed=a.seed, dev_top1=round(t_model, 4), dev_mfl_top1=round(t_mfl, 4),
              gate=gate, gate_applies=bool(a.stage == 's1' or a.seed == 0), kills=kills, verdict='KILL' if kills else 'PASS',
-             capped=capped, best=st['best_epoch'], n_dev=len(s0.dev_qid),
+             capped=capped, best=st['best_epoch'], n_dev=len(s0.dev_qid), world=W,
              provenance=dict(shift=pv['shift'], defined=pv['defined'], n_train_identity=pv['n_train_identity'],
                              n_nontrain=pv['n_nontrain']),
              steps_done=int(steps_done), steps_planned=int(info['steps_planned']), steps_per_epoch=int(info['steps_per_epoch']),
