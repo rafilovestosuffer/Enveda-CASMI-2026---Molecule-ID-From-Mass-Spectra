@@ -17,6 +17,8 @@ for d in map(Path, sys.argv[1:]):
     if ASSETS not in ds:
         ds.append(ASSETS)
     ks = [k for k in m.get('kernel_sources') or [] if k != 'rafiurrahman01/enveda-exp002-dfp-v2-r2b']
+    if 'rafiurrahman01/enveda-exp002-ms2ds-export' in ks:   # 28 Oct: same ms2ds_plain/ files as a dataset (found by glob)
+        ks.remove('rafiurrahman01/enveda-exp002-ms2ds-export'); ds.append('rhrhrhrhrh/enveda-ms2ds-plain')
     m.update(id=f'rhrhrhrhrh/{slug}', dataset_sources=ds, kernel_sources=ks)
     left = [x for x in ds + ks if x.startswith('rafiurrahman01/')]
     assert not left, (d, left)

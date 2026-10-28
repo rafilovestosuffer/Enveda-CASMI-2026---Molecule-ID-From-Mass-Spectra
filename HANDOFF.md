@@ -10,6 +10,40 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 28 Oct ~21:30 Dhaka (15:30 UTC) — Claude Code: 28 Oct probes read; expA184 STOP; child-076 R2 + child-078b-c wait for the GPU reset
+
+### Probe readings
+- **V0 / V2: 0.015 / 0.027.** Read under D-2026-10-24-29 (logged in D-2026-10-28-06): b - a = +1.5 molecules, so lab v12's ranker R2 enters child-076. GOLD_PLAN's P4 was never logged, so it is not binding.
+- **Rank-map probes:** SWAP12 0.264, R2 0.031, R3P 0.016 (D-2026-10-28-08).
+  - Truth at rank 1 for ~55 of 127, at rank 2 for ~4; ranks 3-25 add about 2 molecules of RR. About half of the molecules have no truth in the top 25.
+  - The three probes agree.
+  - The arbiter is closed. Re-orders of ranks 2-25 stay open by a small margin (4.0 > 3).
+  - **expA184 STOPS** at its own probe-gate clause. S0 PASS and the code stay for the record.
+- **The ceiling is recall, not ordering.** Gold needs about +1.3 public molecules. Ordering the existing lists can add at most ~4 even if done perfectly, and in practice far less.
+
+### expA184 fixes made before it stopped (D-2026-10-28-07)
+- NaN tau gradient on padded lists: K2 v1 FAIL, v2 / v3 PASS.
+- tau was stuck at 1 (clamp at its bound): changed to a sigmoid bound.
+
+### Both GPU quotas are used up (resets ~31 Oct)
+Rafi has used 38 of 30 h, and rhrh's push was refused with "Maximum weekly GPU quota". Two children are built and wait for the reset:
+- **child-078b-c**, `EXP/EXP002/kernels/c078bc_c064b_nrr` (rhrh):
+  - Recipe: rank 1 = RRF 0.25 offset 3, ranks 2-25 = RRF 0.75 offset 3 (alexchilton's 0.472 recipe, public-tuned).
+  - The notebook diff vs c078b-a is the recipe line only.
+  - Rule D-2026-10-28-08: it can only become the slot-2 candidate.
+- **child-076 R2**, `EXP/EXP002/kernels/c076_c064b_r2_r3` (rhrh) plus its test `t_c076_c064b_r2_r3`. The MS2DeepScore export is now the rhrh dataset `rhrhrhrhrh/enveda-ms2ds-plain`, via `to_rhrh.py`. Rule D-2026-10-28-06.
+
+### k4 dry runs (never submitted)
+- `children/to_k4.py` makes `*_k4` copies that use `shahedtheboss/enveda-c064b-assets-k4` (r2b checkpoint, swaplib, ms2ds_plain; SHA-256 checked).
+- Copies: `c078bc_c064b_nrr_k4`, `t_c076_c064b_r2_r3_k4`.
+- Asset uploads started at 15:25 UTC. Push both copies once the datasets are ready.
+
+### After the reset
+For each child:
+1. Push it on rhrh.
+2. Run `scripts/smoke_check.sh` with markers `RERUN False|C3_INSERT_APPLIED|N78_NEURAL_APPLIED` for c078b-c, and the C76 markers for c076.
+3. Queue it.
+
 ## Live 28 Oct ~16:45 Dhaka (10:45 UTC) — Claude Code: expA184 code committed; S0 build running on k4 CPU
 
 - **Code.** expA184 FRAGX-PB code is in `EXP/EXP002/nis/` (commit ec2499b). It was written by an agent and checked by two adversarial reviewers. All 8 of their findings were confirmed and fixed. The fixes were:

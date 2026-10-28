@@ -144,9 +144,11 @@ def build():
     return out, CELL
 
 
-RECIPES = {'a': (0.25, 1.0, None), 'b': (0.25, 1.0, 0.5)}   # D-2026-10-26-04: (a) public 0.467, (b) romanrozen 0.468 consensus
+RECIPES = {'a': (0.25, 1.0, None), 'b': (0.25, 1.0, 0.5),   # D-2026-10-26-04: (a) public 0.467, (b) romanrozen 0.468 consensus
+           'c': (0.25, 3.0, 0.75)}                       # D-2026-10-28-08: alexchilton leader-safe w_mid 0.75 (public-tuned, post-hoc)
 MSG_B = {'a': "exp002 child-078b-a = child-064b r3 (public 0.465) + sanpier's neural rerank, RRF weight 0.25 offset 1 (the public 0.467 recipe); D-2026-10-26-04 / expA177",
-         'b': "exp002 child-078b-b = child-064b r3 (public 0.465) + sanpier's neural rerank, leader-safe consensus: rank 1 from RRF 0.25 offset 1, ranks 2-25 from RRF 0.50 offset 1 (romanrozen 0.468 recipe); D-2026-10-26-04 / expA177"}
+         'b': "exp002 child-078b-b = child-064b r3 (public 0.465) + sanpier's neural rerank, leader-safe consensus: rank 1 from RRF 0.25 offset 1, ranks 2-25 from RRF 0.50 offset 1 (romanrozen 0.468 recipe); D-2026-10-26-04 / expA177",
+         'c': "exp002 child-078b-c = child-064b r3 (public 0.465) + sanpier's neural rerank, leader-safe: rank 1 from RRF 0.25 offset 3, ranks 2-25 from RRF 0.75 offset 3 (alexchilton 0.472 recipe; public-tuned, post-hoc); D-2026-10-28-08"}
 
 
 def build_b(r):
