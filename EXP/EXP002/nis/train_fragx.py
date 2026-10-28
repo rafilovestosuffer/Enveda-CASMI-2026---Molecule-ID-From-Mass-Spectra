@@ -145,7 +145,8 @@ class Collate:
 
 
 def listwise_loss(scores, tau):
-    lg = scores / tau
+    fin = torch.isfinite(scores)                # padded slots are -inf: keep them out of the division, else
+    lg = (torch.where(fin, scores, torch.zeros_like(scores)) / tau).masked_fill(~fin, float('-inf'))  # d/dtau = 0*inf = NaN
     return torch.nn.functional.cross_entropy(lg, torch.zeros(len(lg), dtype=torch.long, device=lg.device))
 
 
