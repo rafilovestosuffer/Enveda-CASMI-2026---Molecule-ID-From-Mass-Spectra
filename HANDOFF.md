@@ -10,6 +10,32 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## Live 28 Oct ~16:45 Dhaka (10:45 UTC) — Claude Code: expA184 code committed; S0 build running on k4 CPU
+
+- **Code.** expA184 FRAGX-PB code is in `EXP/EXP002/nis/` (commit ec2499b). It was written by an agent and checked by two adversarial reviewers. All 8 of their findings were confirmed and fixed. The fixes were:
+  - The S1 pilot must PASS, verified against its sha256, before s2 training or eval.
+  - Gates read unrounded d.
+  - An undefined provenance shift counts as STOP.
+  - The 12 GPU-h STOP now takes `--gpu-hours` from session accounting.
+  - The test-adduct assert is now hard.
+  - Tar archives unpack into the correct folders.
+  - The dev-read reserve is measured, not fixed.
+  - The GPU clock starts at kernel boot.
+- **Local tests (tiny only).**
+  - Fragment parity with frag_v7c: 300/300 SMILES.
+  - The eval selftest reproduces eval_mfl exactly.
+  - CPU forward and backward pass passes.
+  - The refusal unit checks pass.
+- **Dataset.** Kaggle dataset `shahedtheboss/enveda-nis-inputs` (127 MB, uploaded with tar dir-mode) is ready.
+- **Kaggle runs.**
+  - K1 `shahedtheboss/enveda-exp184-s0-build` was pushed at 10:40 UTC as a CPU kernel with a 10.5 h budget. It is RUNNING.
+  - K2 cpusmoke waits for K1's output.
+- **GPU (S1 pilot) is not pushed.** It waits for the 28 Oct probe reading under the R gate (D-2026-10-27-02). The 5 probes were still PENDING at 10:45 UTC.
+- **Open.**
+  - Pool licence not checked (plan risk 5).
+  - The eval kernel needs `build_kernels.py --line-gpu-hours H` before it is pushed.
+  - Stale numba cache in `EXP/EXP002/mfl/__pycache__`. It breaks a second process that loads frag_v7c by path. Not deleted.
+
 ## Live 28 Oct ~14:45 Dhaka (08:45 UTC) — Claude Code: expA181 FAIL; class mix not identifiable; PC_N1 dropped
 
 - **expA181 FAIL (D-2026-10-28-03):** hand fragment features ~0 on HOLD-180, -0.034 N_dbdrop. Do not retry hand fragment features.
