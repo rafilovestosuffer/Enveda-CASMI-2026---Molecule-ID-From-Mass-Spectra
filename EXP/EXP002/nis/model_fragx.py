@@ -346,10 +346,10 @@ class FragX(nn.Module):
         self.x_norm = nn.LayerNorm(d); self.imp = nn.Linear(d, 1)
         self.head = nn.Sequential(nn.Linear(2 * d + g + 1, 256), nn.GELU(), nn.Dropout(drop), nn.Linear(256, 1))
         self.w_mfl = nn.Parameter(torch.zeros(1))
-        self.log_tau = nn.Parameter(torch.zeros(1))
+        self.tau_raw = nn.Parameter(torch.zeros(1))      # tau = 0.05 + 0.95 sigmoid(raw): a hard clamp at the init bound froze tau at 1
 
     def tau(self):
-        return self.log_tau.clamp(math.log(0.05), 0.0).exp()
+        return 0.05 + 0.95 * torch.sigmoid(self.tau_raw)
 
     def encode_spectra(self, b):
         mz, it, npk = b['sp_mz'], b['sp_it'], b['sp_npk']
