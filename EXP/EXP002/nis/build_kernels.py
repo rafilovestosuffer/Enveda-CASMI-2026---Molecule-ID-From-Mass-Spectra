@@ -20,6 +20,7 @@ Nothing is uploaded or pushed here. Upload / push (by Rafi or a later step):
 """
 import argparse
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -149,7 +150,8 @@ print(open('/kaggle/working/fragx/verdict.json').read())
 
 GPU = {'enveda-exp184-s1-pilot', 'enveda-exp184-train-s0', 'enveda-exp184-train-s1', 'enveda-exp184-train-s2', 'enveda-exp184-eval'}
 TPU = {'enveda-exp184-s1-cpu'}
-PILOT = 'enveda-exp184-s1-cpu'                      # D-2026-10-29-03: the S1 verdict the S2 / eval kernels attach                    # TPU VM only for its 224-core host; the trainer runs on CPU
+PILOT = os.environ.get('NIS_PILOT', 'enveda-exp184-s1-cpu')   # D-2026-10-29-03: the S1 kernel S2 / eval attach
+# (enveda-exp184-s1-pilot when the S1 pilot ran on GPU after the reset instead of the TPU host)                    # TPU VM only for its 224-core host; the trainer runs on CPU
 SOURCES = {'enveda-exp184-s0-build': [], 'enveda-exp184-cpusmoke': ['enveda-exp184-s0-build'],
            'enveda-exp184-s1-cpu': ['enveda-exp184-s0-build'],
            'enveda-exp184-s1-pilot': ['enveda-exp184-s0-build'],
