@@ -10,6 +10,21 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 29 Oct ~23:50 Dhaka — Claude Code: expA182 PASS -> child-082 armed for the reset; three chains wait for GPU
+
+- **expA182 PC_N1 (D-2026-10-29-06 / -07 / -08): PASS, arm A1** (PubChem pass-2 shortlist 5,000 -> 15,000).
+  - The v1 N shards failed Gate 0 (target-mass parity 0.983); the v2 rerun took the reference targets.
+  - Final-slot dMRR: NP panel +0.0076 [+0.0051, +0.0105], rank-1 +25 / -0; HOLD-180 +0.0215 [+0.0177, +0.0255].
+  - Runtime gate passed: PubChem stage ~5,100-6,400 s <= 7,200 s.
+- **child-082** = child-078b-a + PC_N1 15,000, nothing else changed (`EXP/EXP002/kernels/c082_c078ba_pcn15k`, rhrh).
+  - Chain `c082` pushes it after the 31 Oct reset, smokes it vs c078b-a (markers incl. C82_PC_N1) and queues it.
+  - Per the rule, the public reading does not decide adoption: child-082 becomes the base candidate unless the hidden run fails.
+- **Chains waiting for the 31 Oct 00:00 UTC GPU reset** (all under the supervisor):
+  - `c076c078bc`: rhrh, c078b-c + t-c076 -> c076.
+  - `c082`: rhrh, takes a session slot when one frees.
+  - `nis`: k4, the expA184 S1 GPU pilot unless the TPU-host pilot started first; then S2 seeds.
+- **Next after child-082 is scored:** build later children (e.g. a c076 or expA184 overlay) on child-082 rather than c078b-a, if child-082 runs clean.
+
 ## 29 Oct ~12:45 Dhaka — Claude Code: expA184 reopened (Rafi) with S1 queued on k4 TPU host; expA187 provenance demotion FAIL
 
 - **expA184 reopened by Rafi (D-2026-10-29-03).** Only the probe gate is removed; S1-S3 rules are unchanged.
