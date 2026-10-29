@@ -1,0 +1,1 @@
+exp002 child-082 = child-078b-a (public 0.466) with the PubChem-only channel's pass-2 shortlist PC_N1 5,000 -> 15,000 (expA182 arm A1 PASS: NP panel +0.0076 [+0.0051, +0.0105], HOLD-180 +0.0215); D-2026-10-29-08
