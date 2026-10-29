@@ -1,0 +1,36 @@
+expA182 (PROPOSED, not logged): PC_N1 recall test for the PubChem-only channel. Fix this text in DECISION_LOG before any push.
+
+Question. Does scoring more of the +-10 ppm PubChem window in pass 2 (PC_N1 5,000 -> 15,000, or the whole window) put more
+dbdrop truths into the PubChem proposals that c078b-a actually merges (channel ranks 1-5 -> slots 2-10 / 4-20, or rank 1
+when promoted), without new rank-1 decoys?
+
+Kernels. 4 Kaggle CPU script kernels, internet off, 0 GPU-h (tmp/classmix/kernel_pcn1/k_H0, k_H1, k_N0, k_N1; built by
+build_pcn1.py from EXP/EXP002/pc_ranker/pc_dump.py, same datasets, same fold-safe fpnet_fold0 z, same spectra selection
+SEED 0 / MAX_SPEC 6, truth key dropped from the pool = dbdrop). Estimated 3-3.5 h wall per kernel (about 24 worker-h per panel).
+Accounts: rafiurrahman01 / rhrh only (ROOT_CAUSE section 3 item 1).
+
+Panels. H = HOLD-180, the 1,200 molecules of reports/val/enveda-exp002-fwd-hold-h180/mols.parquet (non-NP, leak-free).
+N = NP hold panel = pc_dump_all population (fold 'hold' structures in an NP catalogue, minus the 244 fold0_np validation
+keys), 2,818 molecules; only the 1,383 with n_window > 5,000 are run, the other 1,435 cannot change and count as delta 0.
+
+Arms (one full-window pass 2 per molecule, every arm is a subset of it):
+  A0  = production: top 5,000 by partial ECFP4 f.z U top 200 by production popularity; zf over the shortlist.
+  A1  = N1 15,000, zf over its own shortlist.      A2  = whole window, zf over the window.
+  A1c = N1 15,000, zf with A0's mean/std.          A2c = whole window, zf with A0's mean/std.
+  Scoring per arm = c078b-a V17_PATCH: sc = zf + 0.15 * pop (ls + lp + 0.5 src + 1.0 np + 0.5 lotus + 0.5 syn), pool keys
+  skipped, top 25; gate quantities fz_top, S, top_pop per arm. Preference order A1c > A2c > A1 > A2. No other arms.
+
+Metric. Final-slot proxy RR per molecule (eval_pcn1.py final_rr): channel rank r <= 5 -> position SLOTS_AGG[r] if
+rel = fz_top - best_pool_fz > 600 else SLOTS_GENTLE[r]; position 1 if promoted ((S > 6 and top_pop >= 5) or rel > 150) and
+r = 1; lib_max < 0.9 assumed. Delta vs A0 per molecule; mean over the full panel (H 1,200 / N 2,818); paired bootstrap
+10,000 resamples, seed 0, 95% percentile CI.
+
+Gate 0 (validity, else NO READING): on both panels A0's dump-union shortlist membership equals the stored truth_in_short
+on >= 99% of molecules, truth_in_window parity >= 99%, and >= 98% of panel molecules returned.
+Early close: fewer than 10 N-panel truths newly in channel top-5 under A2 -> CLOSE.
+PASS for an arm (all of): N delta >= +0.002 and CI lower > 0; H delta > 0 and CI lower > -0.001; on each panel new
+promotions whose channel rank 1 is not the truth <= 0.5% of the panel, and rank-1 losses <= rank-1 gains.
+Then a runtime gate: projected PubChem stage = 2,715 s x (arm work / A0 work, from the kernels' per-molecule seconds) must be
+<= 7,200 s (half the 4 h subprocess timeout in c078b-a cell 33), and total kernel <= 20,000 s.
+PASS -> one child = c078b-a + that arm (production z), smoke + one slot; the public reading is below the 3-molecule noise
+floor and does not decide adoption. FAIL -> PC_N1 closed: no other N1 values, no retuning, no rerun.
