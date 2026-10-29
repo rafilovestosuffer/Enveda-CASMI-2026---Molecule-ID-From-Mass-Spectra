@@ -1,0 +1,102 @@
+{
+ "n_public_ik14": 95157,
+ "H": {
+  "share_public_cands": 0.0,
+  "share_public_rank1": 0.0,
+  "truth_public": 0,
+  "P2": {
+   "n": 1200,
+   "base": 0.5809,
+   "d": 0.0,
+   "ci90": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "top1_wins": 0,
+   "top1_losses": 0
+  },
+  "ALL_posthoc": {
+   "n": 1200,
+   "base": 0.5809,
+   "d": 0.0,
+   "ci90": [
+    0.0,
+    0.0
+   ],
+   "wins": 0,
+   "losses": 0,
+   "top1_wins": 0,
+   "top1_losses": 0
+  }
+ },
+ "N_lib": {
+  "share_public_cands": 0.1553,
+  "share_public_rank1": 0.988,
+  "truth_public": 248,
+  "P2": {
+   "n": 250,
+   "base": 0.9624,
+   "d": -0.0158,
+   "ci90": [
+    -0.0242,
+    -0.0082
+   ],
+   "wins": 0,
+   "losses": 14,
+   "top1_wins": 0,
+   "top1_losses": 0
+  },
+  "ALL_posthoc": {
+   "n": 250,
+   "base": 0.9624,
+   "d": -0.9078,
+   "ci90": [
+    -0.9256,
+    -0.8882
+   ],
+   "wins": 0,
+   "losses": 248,
+   "top1_wins": 0,
+   "top1_losses": 234
+  }
+ },
+ "N_dbdrop": {
+  "share_public_cands": 0.1646,
+  "share_public_rank1": 0.56,
+  "truth_public": 232,
+  "P2": {
+   "n": 250,
+   "base": 0.4235,
+   "d": -0.1926,
+   "ci90": [
+    -0.21,
+    -0.1751
+   ],
+   "wins": 0,
+   "losses": 183,
+   "top1_wins": 0,
+   "top1_losses": 0
+  },
+  "ALL_posthoc": {
+   "n": 250,
+   "base": 0.4235,
+   "d": -0.3798,
+   "ci90": [
+    -0.4134,
+    -0.3474
+   ],
+   "wins": 0,
+   "losses": 232,
+   "top1_wins": 0,
+   "top1_losses": 49
+  }
+ },
+ "verdict": {
+  "H": false,
+  "N_lib": false,
+  "N_dbdrop": false,
+  "BUILD_CHILD": false
+ }
+}
