@@ -10,6 +10,21 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 29 Oct ~12:45 Dhaka — Claude Code: expA184 reopened (Rafi) with S1 queued on k4 TPU host; expA187 provenance demotion FAIL
+
+- **expA184 reopened by Rafi (D-2026-10-29-03).** Only the probe gate is removed; S1-S3 rules are unchanged.
+  - Compute amendment: S1 runs on a k4 TPU-VM host CPU (224 vCPU) as torchrun data parallel, 16 ranks x 12 threads, global batch 32, gradients averaged. 2 epochs, 8 h wall cap.
+  - `train_fragx.py` gained the CPU data-parallel path; single-process runs are unchanged.
+  - New kernel `shahedtheboss/enveda-exp184-s1-cpu` runs a 20-step mechanics check (`dist_check/`, not a gate reading) before the real pilot (`fragx_s1/`).
+  - Dataset `shahedtheboss/enveda-nis-inputs` was re-versioned with the new trainer.
+  - S2 / eval kernel metadata now attach `enveda-exp184-s1-cpu` as the pilot. S2 runs on GPU after the 31 Oct reset, under the original 3 GPU-h per seed and 12 GPU-h line caps.
+  - **Pushed 29 Oct ~05:00 Dhaka and still QUEUED at 12:40** (TPU capacity). A TPU queue probe `rafiurrahman01/enveda-tpu-queue-probe` was pushed at 12:45 to tell a stuck k4 slot from no capacity.
+- **expA187 (D-2026-10-29-04 / -05) FAIL:** provenance demotion (public-spectra candidates below the rest, rank 1 kept).
+  - N_dbdrop -0.193 [-0.210, -0.175], N_lib -0.016. H cannot see public candidates (0 %).
+  - ROOT_CAUSE action 4 is closed.
+- **Colab T4:** "Service Unavailable" on all 3 accounts again at 12:40. All Kaggle GPU is out until 31 Oct 00:00 UTC, including IN SHA ALLAH001 (-7 h); abrarbangladesh's key is rejected.
+  - TPU hours left: Rafi 18.3, rhrh 16.6, k4 16.5, IN SHA ALLAH001 20.0.
+
 ## 29 Oct ~04:45 Dhaka — Claude Code: expA185 FIORA-OS shadow eval FAIL; Colab compute route working
 
 - **GPU state 29 Oct 03:00-04:40:** Kaggle GPU out on all accounts until 31 Oct 00:00 UTC (rafiurrahman01 38 / 30 h; 18.3 TPU-h left). **Colab T4: none free on any of the 3 accounts** (acct 1 "Service Unavailable", acct 2 / 3 "precondition failed"; acct 3 gave one T4 at 03:05 that was reclaimed while idle). **Colab TPU v5e1 runtimes were free on acct 2 and 3**: 24 vCPU / 47 GB host, but a CPU quota of about 4 cores in practice.
