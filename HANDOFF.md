@@ -10,6 +10,25 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 31 Oct ~01:20 Dhaka — Claude Code: child-083 (public 0.477 fork) armed; child-082 displacement check running
+
+- **child-083 (D-2026-10-31-04).**
+  - What it is: an unchanged, credited fork of busyaprime's public 0.477 notebook (variant m1), on rafiurrahman01, in `EXP/EXP002/kernels/c083_pub477_m1`. The builder `EXP/EXP002/children/child-083/build.py` asserts that every code cell is byte-identical to the pulled source in `source/`.
+  - Chain: c083 (`scripts/c083_after.sh`) runs under the supervisor. Its push was refused on quota at 19:12 UTC; it retries every 30 min, pushes after 00:00 UTC, smokes the run (markers, plus MERGE applied) and queues it.
+  - Reading rule: 0.472 or higher makes it Pick B's base. Below 0.472 it is not adopted, and the gap to busyaprime's 0.477 must be explained first.
+  - Why a fork and not the port onto child-078b-c: our pipeline does not write the evidence parquets the fragment check reads, and the lineage difference is worth about +0.001.
+- **Displacement check (D-2026-10-31-03).**
+  - Two gpu-tool CPU runs on rafiurrahman01: `pcn1-disp-n0of2-1031-0103-s0` and `pcn1-disp-n1of2-1031-0104-s0`. Results go to `E:\runs\enveda\`, about 3-3.5 h each.
+  - When both finish, run `/c/Users/Rafi/tools/gpu.cmd pull`, then:
+    `python tmp/classmix/kernel_pcn1/eval_pcn1_disp.py E:/runs/enveda/pcn1-disp-n0of2-1031-0103-s0/outputs E:/runs/enveda/pcn1-disp-n1of2-1031-0104-s0/outputs`
+  - It passes if there are at most 14 new displacements. Log the reading in DECISION_LOG.
+- **After the reset, by hand:**
+  - child-078b-c: read its Gate B count from the smoke log (D-2026-10-31-02).
+  - S1: before treating "S1 KILL" as real, check `epochs_done` >= 2.0 in verdict.json (D-2026-10-31-01).
+  - S3: its eval kernel is pushed by hand after S2; the nis chain log says when.
+  - child-082: it becomes the base only after both conditions in D-2026-10-31-03 clear.
+- **GPU rule (Rafi, 31 Oct).** No GPU on vain or basic work. When a line passes its gate, scale it up: bigger model, more seeds, every account with quota.
+
 ## 31 Oct ~01:15 Dhaka — Claude Code: GPU-reset plan approved; pre-reset rules logged (D-2026-10-31-01..03)
 
 - **Plan.** `reports/Enveda score levers after GPU reset.md`, with notes in `research_notes/Enveda score levers after GPU reset/`. Rafi approved it on 31 Oct ("Good ... Do good work and use GPU hour") and set the GPU rule: no GPU on vain or basic work; once a line passes its gate, scale it big.
