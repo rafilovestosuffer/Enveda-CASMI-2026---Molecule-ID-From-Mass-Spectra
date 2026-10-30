@@ -40,3 +40,7 @@ c078b|scripts/c078b_after.sh
 c080|scripts/c080_after.sh
 swap12|scripts/swap12_after.sh
 rankmap|scripts/rankmap_after.sh
+c076c078bc|scripts/c076_c078bc_after.sh
+nis|scripts/nis_s1_after.sh
+c082|scripts/c082_after.sh
+c083|scripts/c083_after.sh
