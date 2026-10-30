@@ -1,0 +1,698 @@
+=== NOW 30 Oct 09:23 UTC: rows=4367 ranked=4366 unranked(rank<=0)=1
+  rank1: score 0.517 team='Oleksandr Parfionov'
+  rank10: score 0.484 team='deoxy'
+  gold(rank 18): score 0.482 team='Dunyuan Zha'
+  rank 19: score 0.482 team='Tristan Zhang'
+  silver(rank 218): score 0.477 team='Henrique Euclides'
+  rank 219: score 0.477 team='Sergei Martynov'
+  bronze(rank 436): score 0.477 team='Aphrodite'
+  rank 437: score 0.477 team='Kim Jinseo'
+  OUR TEAM: rank 808 score 0.466 subs 79 last 2026-10-28 07:48:06 members=['rafiurrahman01', 'rhrhrhrhrh']
+  clumps (score: n teams, rank range):
+    0.517:    1  ranks 1-1
+    0.513:    1  ranks 2-2
+    0.501:    1  ranks 3-3
+    0.499:    1  ranks 4-4
+    0.495:    1  ranks 5-5
+    0.490:    2  ranks 6-7
+    0.489:    1  ranks 8-8
+    0.486:    1  ranks 9-9
+    0.484:    4  ranks 10-13
+    0.483:    3  ranks 14-16
+    0.482:    3  ranks 17-19
+    0.481:    3  ranks 20-22
+    0.480:    6  ranks 23-28
+    0.479:    9  ranks 29-37
+    0.478:   10  ranks 38-47
+    0.477:  414  ranks 48-461
+    0.476:    6  ranks 462-467
+    0.475:    8  ranks 468-475
+    0.474:    7  ranks 476-482
+    0.473:   13  ranks 483-495
+    0.472:  119  ranks 496-614
+    0.471:    6  ranks 615-620
+    0.470:   13  ranks 621-633
+    0.469:    9  ranks 634-642
+    0.468:   97  ranks 643-739
+    0.467:   66  ranks 740-805
+    0.466:   52  ranks 806-857
+    0.465:  119  ranks 858-976
+    0.464:  150  ranks 977-1126
+  teams >= 0.500: 3
+  teams >= 0.490: 7
+  teams >= 0.483: 16
+  teams >= 0.480: 28
+  teams >= 0.476: 467
+  teams >= 0.472: 614
+  teams >= 0.470: 633
+  teams >= 0.466: 857
+=== 28 Oct 17:17 UTC: rows=4256 ranked=4255 unranked(rank<=0)=1
+  rank1: score 0.513 team='Savko'
+  rank10: score 0.484 team='democatXamer'
+  gold(rank 18): score 0.479 team='Sugan'
+  rank 19: score 0.478 team='us x uet'
+  silver(rank 212): score 0.472 team='NoLongerHuman'
+  rank 213: score 0.472 team='Rento Yabuki'
+  bronze(rank 425): score 0.469 team='한 밭 대 학 교 컴 퓨 터 공 학 과'
+  rank 426: score 0.469 team='Yarra Vivek'
+  OUR TEAM: rank 636 score 0.466 subs 79 last 2026-10-28 07:48:06 members=['rafiurrahman01', 'rhrhrhrhrh']
+  clumps (score: n teams, rank range):
+    0.513:    1  ranks 1-1
+    0.510:    1  ranks 2-2
+    0.499:    1  ranks 3-3
+    0.495:    2  ranks 4-5
+    0.490:    1  ranks 6-6
+    0.489:    1  ranks 7-7
+    0.484:    4  ranks 8-11
+    0.483:    2  ranks 12-13
+    0.482:    2  ranks 14-15
+    0.481:    1  ranks 16-16
+    0.480:    1  ranks 17-17
+    0.479:    1  ranks 18-18
+    0.478:    1  ranks 19-19
+    0.477:   72  ranks 20-91
+    0.476:    3  ranks 92-94
+    0.475:    5  ranks 95-99
+    0.474:    7  ranks 100-106
+    0.473:   17  ranks 107-123
+    0.472:  251  ranks 124-374
+    0.471:   17  ranks 375-391
+    0.470:   21  ranks 392-412
+    0.469:   15  ranks 413-427
+    0.468:  123  ranks 428-550
+    0.467:   83  ranks 551-633
+    0.466:   67  ranks 634-700
+    0.465:  130  ranks 701-830
+    0.464:  168  ranks 831-998
+  teams >= 0.500: 2
+  teams >= 0.490: 6
+  teams >= 0.483: 13
+  teams >= 0.480: 17
+  teams >= 0.476: 94
+  teams >= 0.472: 374
+  teams >= 0.470: 412
+  teams >= 0.466: 700
+=== 27 Oct 18:21 UTC: rows=4184 ranked=4183 unranked(rank<=0)=1
+  rank1: score 0.513 team='Savko'
+  rank10: score 0.484 team='MarvinTMB'
+  gold(rank 18): score 0.476 team='rekhasri'
+  rank 19: score 0.475 team='Qx_qingxi'
+  silver(rank 209): score 0.468 team='Tanuki_boosting'
+  rank 210: score 0.468 team='剑锋所指！'
+  bronze(rank 418): score 0.467 team='Clivin John'
+  rank 419: score 0.467 team='MIT Enterprise'
+  OUR TEAM: rank 487 score 0.466 subs 74 last 2026-10-27 00:07:54 members=['rafiurrahman01', 'rhrhrhrhrh']
+  clumps (score: n teams, rank range):
+    0.513:    1  ranks 1-1
+    0.509:    1  ranks 2-2
+    0.499:    1  ranks 3-3
+    0.495:    2  ranks 4-5
+    0.490:    1  ranks 6-6
+    0.489:    1  ranks 7-7
+    0.484:    3  ranks 8-10
+    0.483:    2  ranks 11-12
+    0.482:    1  ranks 13-13
+    0.481:    1  ranks 14-14
+    0.480:    1  ranks 15-15
+    0.477:    2  ranks 16-17
+    0.476:    1  ranks 18-18
+    0.475:    3  ranks 19-21
+    0.474:    5  ranks 22-26
+    0.473:    7  ranks 27-33
+    0.472:   90  ranks 34-123
+    0.471:   12  ranks 124-135
+    0.470:   30  ranks 136-165
+    0.469:   21  ranks 166-186
+    0.468:  181  ranks 187-367
+    0.467:  115  ranks 368-482
+    0.466:   76  ranks 483-558
+    0.465:  143  ranks 559-701
+    0.464:  192  ranks 702-893
+  teams >= 0.500: 2
+  teams >= 0.490: 6
+  teams >= 0.483: 12
+  teams >= 0.480: 15
+  teams >= 0.476: 18
+  teams >= 0.472: 123
+  teams >= 0.470: 165
+  teams >= 0.466: 558
+
+=== TOP 60 NOW vs 28 Oct 17:17 and 27 Oct 18:21 (score, rank, subs; NEW = not on board then)
+  r  1 0.517 subs  81 last 2026-10-30 00:05:08 | 28Oct 0.510/r2/s73       | 27Oct 0.509/r2/s69       | 'Oleksandr Parfionov' [parfyon]
+  r  2 0.513 subs 188 last 2026-10-29 23:40:57 | 28Oct 0.513/r1/s181      | 27Oct 0.513/r1/s177      | 'Savko' [savchenko]
+  r  3 0.501 subs 182 last 2026-10-30 02:00:47 | 28Oct 0.495/r4/s173      | 27Oct 0.495/r4/s169      | 'Shehab Alshehabi' [shehabalshehabi]
+  r  4 0.499 subs 149 last 2026-10-29 17:32:57 | 28Oct 0.499/r3/s142      | 27Oct 0.499/r3/s137      | 'pikachu' [jzhpfn]
+  r  5 0.495 subs  92 last 2026-10-29 10:17:34 | 28Oct 0.495/r5/s91       | 27Oct 0.495/r5/s87       | 'CHU1PC' [lowasitgoes,tadashikato]
+  r  6 0.490 subs  53 last 2026-10-30 01:33:20 | 28Oct 0.484/r9/s44       | 27Oct 0.477/r17/s42      | 'team051' [team051]
+  r  7 0.490 subs  55 last 2026-10-27 16:22:07 | 28Oct 0.490/r6/s55       | 27Oct 0.490/r6/s55       | 'Paweł Biernat' [pawebiernatingenix]
+  r  8 0.489 subs 120 last 2026-10-29 13:10:54 | 28Oct 0.489/r7/s114      | 27Oct 0.489/r7/s106      | 'JJ' [aypyaypy,jjinho,ttyn4519]
+  r  9 0.486 subs  26 last 2026-10-29 20:18:15 | 28Oct 0.483/r13/s21      | 27Oct 0.483/r12/s13      | 'Day: chem. Night: Say my name.' [heliosli]
+  r 10 0.484 subs  43 last 2026-10-28 00:47:00 | 28Oct 0.484/r8/s43       | 27Oct 0.484/r8/s40       | 'deoxy' [linshokaku]
+  r 11 0.484 subs  66 last 2026-10-29 10:01:45 | 28Oct 0.484/r10/s64      | 27Oct 0.484/r9/s61       | 'democatXamer' [w1326627677]
+  r 12 0.484 subs  16 last 2026-10-08 20:48:40 | 28Oct 0.484/r11/s16      | 27Oct 0.484/r10/s16      | 'MarvinTMB' [marvintmb]
+  r 13 0.484 subs  49 last 2026-10-30 00:50:09 | 28Oct 0.472/r259/s38     | 27Oct 0.472/r96/s34      | 'Igor (Yehuda) Itkin' [yehudaitkin]
+  r 14 0.483 subs 149 last 2026-10-28 14:05:44 | 28Oct 0.483/r12/s147     | 27Oct 0.483/r11/s147     | 'Oliver Ford' [oliness]
+  r 15 0.483 subs  30 last 2026-10-29 09:24:28 | 28Oct 0.346/r2387/s27    | 27Oct 0.346/r2325/s27    | '青葉 涼風' [suzukaze]
+  r 16 0.483 subs 159 last 2026-10-30 00:05:05 | 28Oct 0.471/r375/s149    | 27Oct 0.471/r124/s144    | 'HMC_Stevelee' [stevelee2531]
+  r 17 0.482 subs   5 last 2026-10-27 16:04:05 | 28Oct 0.482/r14/s5       | 27Oct 0.468/r315/s4      | 'Isabe11aM00re' [isabe11am00re]
+  r 18 0.482 subs  95 last 2026-10-28 00:35:23 | 28Oct 0.482/r15/s95      | 27Oct 0.482/r13/s91      | 'Dunyuan Zha' [dunyuanzha]
+  r 19 0.482 subs  73 last 2026-10-30 04:09:46 | 28Oct 0.455/r1200/s65    | 27Oct 0.455/r1113/s65    | 'Tristan Zhang' [tristanzhang32]
+  r 20 0.481 subs  46 last 2026-10-30 00:02:56 | 28Oct 0.475/r96/s36      | 27Oct 0.472/r80/s31      | 'AibePC' [xsmaxpc]
+  r 21 0.481 subs  47 last 2026-10-29 17:27:37 | 28Oct 0.481/r16/s43      | 27Oct 0.481/r14/s41      | 'Nealdarkdarkdark' [wklyb1]
+  r 22 0.481 subs  28 last 2026-10-29 21:07:59 | 28Oct 0.477/r47/s22      | 27Oct 0.470/r138/s17     | 'elxosh&ati' [atillam,elxanaakiiyev]
+  r 23 0.480 subs  64 last 2026-10-30 00:07:09 | 28Oct 0.477/r22/s54      | 27Oct 0.469/r172/s49     | 'amitrajan' [amitrajan012]
+  r 24 0.480 subs 130 last 2026-10-30 00:14:23 | 28Oct 0.480/r17/s120     | 27Oct 0.480/r15/s120     | 'Shuta TAKANO' [shutatakano]
+  r 25 0.480 subs  34 last 2026-10-29 21:59:43 | 28Oct 0.475/r99/s29      | 27Oct 0.475/r21/s27      | 'Faaiz Hussain' [faaizhussain]
+  r 26 0.480 subs  71 last 2026-10-29 17:08:24 | 28Oct 0.473/r111/s64     | 27Oct 0.472/r79/s58      | 'Musa Tur Farazi' [musaturfarazi]
+  r 27 0.480 subs  84 last 2026-10-30 02:14:44 | 28Oct 0.467/r627/s73     | 27Oct 0.436/r1618/s71    | 'maekeso' [maekeso]
+  r 28 0.480 subs  93 last 2026-10-30 03:17:38 | 28Oct 0.472/r165/s86     | 27Oct 0.468/r355/s80     | 'HowardLeeTW' [howardleetw]
+  r 29 0.479 subs  33 last 2026-10-29 16:56:23 | 28Oct 0.472/r290/s30     | 27Oct 0.446/r1292/s21    | 'jrbenito' [jrbenito]
+  r 30 0.479 subs 169 last 2026-10-30 00:05:05 | 28Oct 0.472/r312/s160    | 27Oct 0.468/r299/s155    | 'STIVEN020' [stiven020]
+  r 31 0.479 subs 118 last 2026-10-29 11:08:33 | 28Oct 0.476/r94/s113     | 27Oct 0.471/r127/s109    | 'Antriksh Arya' [antriksharya,devgautam007]
+  r 32 0.479 subs  31 last 2026-10-29 19:37:51 | 28Oct 0.479/r18/s28      | 27Oct 0.462/r921/s24     | 'Sugan' [nsugan]
+  r 33 0.479 subs 126 last 2026-10-29 01:25:19 | 28Oct 0.477/r63/s123     | 27Oct 0.468/r187/s116    | 'mROOTo' [mrooto]
+  r 34 0.479 subs  34 last 2026-10-30 01:36:20 | 28Oct 0.465/r777/s30     | 27Oct 0.465/r640/s30     | '親イオンの顔が見てみたい' [uki706]
+  r 35 0.479 subs 154 last 2026-10-30 04:04:35 | 28Oct 0.472/r320/s145    | 27Oct 0.466/r488/s140    | 'wqsh' [xhhuang]
+  r 36 0.479 subs  96 last 2026-10-30 00:01:22 | 28Oct 0.472/r365/s90     | 27Oct 0.472/r123/s85     | 'Sigma' [jeanlpf,kawanduarte]
+  r 37 0.479 subs  24 last 2026-10-30 01:47:23 | 28Oct 0.473/r122/s17     | 27Oct 0.473/r33/s13      | 'Kouya Watanabe' [kouyawatanabe,yamamototomiya]
+  r 38 0.478 subs  42 last 2026-10-29 15:06:21 | 28Oct 0.478/r19/s35      | 27Oct 0.473/r27/s34      | 'us x uet' [envyy23120093,kingkong153]
+  r 39 0.478 subs 109 last 2026-10-30 00:03:55 | 28Oct 0.469/r420/s97     | 27Oct 0.469/r175/s96     | 'ispromashka' [ispromashka]
+  r 40 0.478 subs 138 last 2026-10-29 11:59:14 | 28Oct 0.471/r384/s131    | 27Oct 0.471/r129/s128    | 'victorriposati' [victorriposati]
+  r 41 0.478 subs  68 last 2026-10-29 15:31:20 | 28Oct 0.468/r432/s67     | 27Oct 0.468/r192/s66     | 'Subramanya N' [subramanya1997]
+  r 42 0.478 subs  78 last 2026-10-30 00:08:22 | 28Oct 0.476/r92/s70      | 27Oct 0.474/r23/s65      | 'S@i' [sigmatango]
+  r 43 0.478 subs 118 last 2026-10-30 01:21:09 | 28Oct 0.473/r115/s108    | 27Oct 0.470/r153/s103    | 'Mitsuhiro Iizuka' [mitsuhiroiizuka]
+  r 44 0.478 subs  98 last 2026-10-29 10:30:29 | 28Oct 0.474/r103/s93     | 27Oct 0.469/r167/s88     | 'KhatMal Gang' [aadithire,mitanshkanani]
+  r 45 0.478 subs  94 last 2026-10-30 01:47:30 | 28Oct 0.472/r142/s86     | 27Oct 0.472/r53/s81      | 'glc02' [masatoshitaniguchi]
+  r 46 0.478 subs  23 last 2026-10-30 03:37:55 | 28Oct 0.471/r385/s16     | 27Oct 0.468/r303/s12     | 'Abdel Darwish' [abdeldarwish27]
+  r 47 0.478 subs  27 last 2026-10-30 04:09:20 | 28Oct 0.472/r351/s16     | 27Oct 0.467/r391/s10     | 'Team Visualize' [coderhqxg50]
+  r 48 0.477 subs  38 last 2026-10-29 18:05:17 | 28Oct 0.471/r383/s33     | 27Oct 0.471/r128/s33     | 'Cengizhan Tümer' [cengizhantmer]
+  r 49 0.477 subs 133 last 2026-10-30 04:10:47 | 28Oct 0.477/r20/s125     | 27Oct 0.477/r16/s121     | 'Parth & Ayaan' [ayaanm786,parthtalsania,sulakshpatnaik4020]
+  r 50 0.477 subs 106 last 2026-10-30 01:47:25 | 28Oct 0.476/r93/s98      | 27Oct 0.476/r18/s95      | 'r2srini' [rekhasri]
+  r 51 0.477 subs  22 last 2026-10-28 16:46:57 | 28Oct 0.477/r83/s20      | 27Oct 0.468/r194/s16     | 'rode1234' [rode1234]
+  r 52 0.477 subs  78 last 2026-10-30 04:05:57 | 28Oct 0.477/r21/s73      | 27Oct 0.465/r563/s70     | 'Arda Barış Özten' [abozten]
+  r 53 0.477 subs  88 last 2026-10-29 15:52:02 | 28Oct 0.472/r369/s81     | 27Oct 0.468/r285/s76     | 'Ahmed Berat Özer' [ahmedberatozer]
+  r 54 0.477 subs  89 last 2026-10-29 08:54:03 | 28Oct 0.477/r75/s84      | 27Oct 0.472/r90/s81      | 'Akito Maruo' [akitomaruo]
+  r 55 0.477 subs   7 last 2026-10-29 21:34:05 | 28Oct 0.465/r715/s4      | 27Oct NEW                | 'Nikita Vasiliev' [jestpunk]
+  r 56 0.477 subs  41 last 2026-10-30 00:00:56 | 28Oct 0.472/r318/s33     | 27Oct 0.467/r433/s28     | 'T.T.' [timothyzero]
+  r 57 0.477 subs  84 last 2026-10-30 02:56:09 | 28Oct 0.472/r373/s76     | 27Oct 0.467/r370/s73     | 'Yukai Liu' [yukailiu]
+  r 58 0.477 subs  35 last 2026-10-30 00:04:50 | 28Oct 0.468/r430/s25     | 27Oct 0.468/r189/s20     | 'handsomeyangz' [handsomeyangz]
+  r 59 0.477 subs  24 last 2026-10-29 05:49:43 | 28Oct 0.477/r37/s20      | 27Oct 0.466/r514/s17     | 'yuuuuuub' [yuuuuuub]
+  r 60 0.477 subs  15 last 2026-10-30 04:27:55 | 28Oct 0.472/r372/s12     | 27Oct 0.469/r177/s11     | 'zh shzjayz' [zhshzjayz]
+
+  top-50 now not in top-50 at 28 Oct 17:17: 28; not in top-50 at 27 Oct 18:21: 28
+  top-50 at 28 Oct dropped out now: 28
+  teams new on board since 28 Oct 17:17: 115; since 27 Oct 18:21: 187
+
+=== Score jumps (now >= 0.476) vs 28 Oct 17:17
+  r  1 0.517 d=+0.007 dsubs=8 'Oleksandr Parfionov' ['parfyon']
+  r  2 0.513 d=+0.000 dsubs=7 'Savko' ['savchenko']
+  r  3 0.501 d=+0.006 dsubs=9 'Shehab Alshehabi' ['shehabalshehabi']
+  r  4 0.499 d=+0.000 dsubs=7 'pikachu' ['jzhpfn']
+  r  5 0.495 d=+0.000 dsubs=1 'CHU1PC' ['lowasitgoes', 'tadashikato']
+  r  6 0.490 d=+0.006 dsubs=9 'team051' ['team051']
+  r  7 0.490 d=+0.000 dsubs=0 'Paweł Biernat' ['pawebiernatingenix']
+  r  8 0.489 d=+0.000 dsubs=6 'JJ' ['aypyaypy', 'jjinho', 'ttyn4519']
+  r  9 0.486 d=+0.003 dsubs=5 'Day: chem. Night: Say my name.' ['heliosli']
+  r 10 0.484 d=+0.000 dsubs=0 'deoxy' ['linshokaku']
+  r 11 0.484 d=+0.000 dsubs=2 'democatXamer' ['w1326627677']
+  r 12 0.484 d=+0.000 dsubs=0 'MarvinTMB' ['marvintmb']
+  r 13 0.484 d=+0.012 dsubs=11 'Igor (Yehuda) Itkin' ['yehudaitkin']
+  r 14 0.483 d=+0.000 dsubs=2 'Oliver Ford' ['oliness']
+  r 15 0.483 d=+0.137 dsubs=3 '青葉 涼風' ['suzukaze']
+  r 16 0.483 d=+0.012 dsubs=10 'HMC_Stevelee' ['stevelee2531']
+  r 17 0.482 d=+0.000 dsubs=0 'Isabe11aM00re' ['isabe11am00re']
+  r 18 0.482 d=+0.000 dsubs=0 'Dunyuan Zha' ['dunyuanzha']
+  r 19 0.482 d=+0.027 dsubs=8 'Tristan Zhang' ['tristanzhang32']
+  r 20 0.481 d=+0.006 dsubs=10 'AibePC' ['xsmaxpc']
+  r 21 0.481 d=+0.000 dsubs=4 'Nealdarkdarkdark' ['wklyb1']
+  r 22 0.481 d=+0.004 dsubs=6 'elxosh&ati' ['atillam', 'elxanaakiiyev']
+  r 23 0.480 d=+0.003 dsubs=10 'amitrajan' ['amitrajan012']
+  r 24 0.480 d=+0.000 dsubs=10 'Shuta TAKANO' ['shutatakano']
+  r 25 0.480 d=+0.005 dsubs=5 'Faaiz Hussain' ['faaizhussain']
+  r 26 0.480 d=+0.007 dsubs=7 'Musa Tur Farazi' ['musaturfarazi']
+  r 27 0.480 d=+0.013 dsubs=11 'maekeso' ['maekeso']
+  r 28 0.480 d=+0.008 dsubs=7 'HowardLeeTW' ['howardleetw']
+  r 29 0.479 d=+0.007 dsubs=3 'jrbenito' ['jrbenito']
+  r 30 0.479 d=+0.007 dsubs=9 'STIVEN020' ['stiven020']
+  r 31 0.479 d=+0.003 dsubs=5 'Antriksh Arya' ['antriksharya', 'devgautam007']
+  r 32 0.479 d=+0.000 dsubs=3 'Sugan' ['nsugan']
+  r 33 0.479 d=+0.002 dsubs=3 'mROOTo' ['mrooto']
+  r 34 0.479 d=+0.014 dsubs=4 '親イオンの顔が見てみたい' ['uki706']
+  r 35 0.479 d=+0.007 dsubs=9 'wqsh' ['xhhuang']
+  r 36 0.479 d=+0.007 dsubs=6 'Sigma' ['jeanlpf', 'kawanduarte']
+  r 37 0.479 d=+0.006 dsubs=7 'Kouya Watanabe' ['kouyawatanabe', 'yamamototomiya']
+  r 38 0.478 d=+0.000 dsubs=7 'us x uet' ['envyy23120093', 'kingkong153']
+  r 39 0.478 d=+0.009 dsubs=12 'ispromashka' ['ispromashka']
+  r 40 0.478 d=+0.007 dsubs=7 'victorriposati' ['victorriposati']
+  r 41 0.478 d=+0.010 dsubs=1 'Subramanya N' ['subramanya1997']
+  r 42 0.478 d=+0.002 dsubs=8 'S@i' ['sigmatango']
+  r 43 0.478 d=+0.005 dsubs=10 'Mitsuhiro Iizuka' ['mitsuhiroiizuka']
+  r 44 0.478 d=+0.004 dsubs=5 'KhatMal Gang' ['aadithire', 'mitanshkanani']
+  r 45 0.478 d=+0.006 dsubs=8 'glc02' ['masatoshitaniguchi']
+  r 46 0.478 d=+0.007 dsubs=7 'Abdel Darwish' ['abdeldarwish27']
+  r 47 0.478 d=+0.006 dsubs=11 'Team Visualize' ['coderhqxg50']
+  r 48 0.477 d=+0.006 dsubs=5 'Cengizhan Tümer' ['cengizhantmer']
+  r 49 0.477 d=+0.000 dsubs=8 'Parth & Ayaan' ['ayaanm786', 'parthtalsania', 'sulakshpatnaik4020']
+  r 50 0.477 d=+0.001 dsubs=8 'r2srini' ['rekhasri']
+  r 51 0.477 d=+0.000 dsubs=2 'rode1234' ['rode1234']
+  r 52 0.477 d=+0.000 dsubs=5 'Arda Barış Özten' ['abozten']
+  r 53 0.477 d=+0.005 dsubs=7 'Ahmed Berat Özer' ['ahmedberatozer']
+  r 54 0.477 d=+0.000 dsubs=5 'Akito Maruo' ['akitomaruo']
+  r 55 0.477 d=+0.012 dsubs=3 'Nikita Vasiliev' ['jestpunk']
+  r 56 0.477 d=+0.005 dsubs=8 'T.T.' ['timothyzero']
+  r 57 0.477 d=+0.005 dsubs=8 'Yukai Liu' ['yukailiu']
+  r 58 0.477 d=+0.009 dsubs=10 'handsomeyangz' ['handsomeyangz']
+  r 59 0.477 d=+0.000 dsubs=4 'yuuuuuub' ['yuuuuuub']
+  r 60 0.477 d=+0.005 dsubs=3 'zh shzjayz' ['zhshzjayz']
+  r 61 0.477 d=+0.005 dsubs=3 'Grzegorz Bałanda' ['twistplot']
+  r 62 0.477 d=+0.005 dsubs=10 'yasu' ['yasutakababa']
+  r 63 0.477 d=+0.009 dsubs=10 'tyz123456' ['tyz123456']
+  r 64 0.477 d=+0.013 dsubs=3 'Good things take time babe' ['hcngnga']
+  r 65 0.477 d=+0.005 dsubs=5 'tokuda yujiro' ['tokudayujiro']
+  r 66 0.477 d=+0.002 dsubs=7 'Yuuki Aikawa' ['yuukiaikawa']
+  r 67 0.477 d=+0.003 dsubs=7 '樊dong' ['chenyuchuan1', 'chippoyang', 'vand17']
+  r 68 0.477 d=+0.054 dsubs=2 'Vibhanshu Singh' ['vibhanshus']
+  r 69 0.477 d=+0.036 dsubs=6 'Zhao Liying' ['yeohzhonghanervin']
+  r 70 0.477 d=+0.005 dsubs=7 'Bull＆Quack' ['rikutokuwayama', 'welshonionman']
+  r 71 0.477 d=+0.000 dsubs=2 'Matrix' ['amandeva123', 'khushimalik51126']
+  r 72 0.477 d=+0.005 dsubs=8 'Ege Hüseyinca' ['egehseyinca']
+  r 73 0.477 d=+0.005 dsubs=10 'Khushwant Singh' ['khushwantsingh']
+  r 74 0.477 d=+0.000 dsubs=8 'Busya PRIME' ['busyaprime']
+  r 75 0.477 d=+0.000 dsubs=2 'Spektra' ['dircepineda']
+  r 76 0.477 d=+0.000 dsubs=5 '桂棹兮兰桨' ['hdhsjdjd']
+  r 77 0.477 d=+0.000 dsubs=1 'Aaarat Chadda' ['aaaratchadda']
+  r 78 0.477 d=+0.000 dsubs=2 'Roman Tamrazov' ['romantamrazov']
+  r 79 0.477 d=+0.000 dsubs=0 'Vitali Hisko' ['vitalihisko']
+  r 80 0.477 d=+0.000 dsubs=0 'muqsithanif' ['meguminksdj']
+  r 81 0.477 d=+0.000 dsubs=0 'Kodidasu Viveka Siva Surya Tej' ['kvssuryateja']
+  r 82 0.477 d=+0.000 dsubs=5 'fake conquerors' ['himnishlalchandani', 'samanyu1808']
+  r 83 0.477 d=+0.000 dsubs=1 'Saner Turhaner' ['sanpier']
+  r 84 0.477 d=+0.000 dsubs=1 'ACoder' ['july7p']
+  r 85 0.477 d=+0.000 dsubs=0 'Lelouch' ['chiyanlelouch']
+  r 86 0.477 d=+0.000 dsubs=7 'MY' ['mikhailyurasov']
+  r 87 0.477 d=+0.000 dsubs=1 'Shyam Shetty' ['shyamshetty']
+  r 88 0.477 d=+0.000 dsubs=2 'Hikari_30' ['hikari30']
+  r 89 0.477 d=+0.000 dsubs=8 'sissoko cheick' ['sissokocheick']
+  r 90 0.477 d=+0.000 dsubs=7 'sheng1207x' ['sheng1207x']
+  r 91 0.477 d=+0.000 dsubs=0 'Emanuele Polizzotto' ['emanuelepolizzotto']
+  r 92 0.477 d=+0.000 dsubs=7 "The Schrödinger's effect" ['aadigupta7686', 'aastikny']
+  r 93 0.477 d=+0.000 dsubs=3 '3정훈' ['az05192000gmailcom']
+  r 94 0.477 d=+0.000 dsubs=9 'Huifeng Li' ['stevenli1']
+  r 95 0.477 d=+0.000 dsubs=0 'SpeedSci' ['caoyupeng']
+  r 96 0.477 d=+0.005 dsubs=10 'Nicolas Krusche' ['nicolaskrusche']
+  r 97 0.477 d=+0.000 dsubs=0 'Zhqng' ['zhqngqigong']
+  r 98 0.477 d=+0.000 dsubs=1 'zentropy' ['jessky']
+  r 99 0.477 d=+0.000 dsubs=0 'WqJeiiko_79' ['wqjeiiko79']
+  r100 0.477 d=+0.000 dsubs=10 'Raja Rajak' ['rajrajak99']
+  r101 0.477 d=+0.000 dsubs=0 'Hiroyuki Yamamoto' ['hiroyukiyamamoto']
+  r102 0.477 d=+0.000 dsubs=0 'Kurokawa' ['mkurokawa']
+  r103 0.477 d=+0.000 dsubs=0 '有田' ['halsky']
+  r104 0.477 d=+0.000 dsubs=0 'axardion' ['axardion', 'kabachok69']
+  r105 0.477 d=+0.000 dsubs=0 'Gold Mastermind' ['goldmastermind']
+  r106 0.477 d=+0.000 dsubs=1 'Neglected Turtle' ['pleaselike']
+  r107 0.477 d=+0.000 dsubs=0 'Ogurtsov' ['ogurtsov']
+  r108 0.477 d=+0.000 dsubs=1 'Borrun' ['borrun']
+  r109 0.477 d=+0.000 dsubs=4 'AllenCheng329' ['allencheng329']
+  r110 0.477 d=+0.000 dsubs=0 'Hu Xingyu' ['huxingyu']
+  r111 0.477 d=+0.000 dsubs=5 'sundaylaundry' ['sundaylaundry']
+  r112 0.477 d=+0.000 dsubs=0 'BTT' ['adonis122', 'heon29', 'mtaunn1812']
+  r113 0.477 d=+0.000 dsubs=6 'pjmathematician' ['pjmathematician']
+  r114 0.477 d=+0.000 dsubs=7 'Moran Zavdi' ['moranzavdi']
+  r115 0.477 d=+0.000 dsubs=0 'Ángel Jacinto Sánchez Ruiz' ['sacuscreed']
+  r116 0.477 d=+0.000 dsubs=1 'Abiram Bharathi S.A' ['abirambharathisa']
+  r117 0.477 d=+0.000 dsubs=2 'Kunal Desale' ['kunaldesale2408']
+  r118 0.477 d=+0.000 dsubs=1 'Akhil nath reddy' ['akhilnathreddy']
+  r119 0.477 d=+0.000 dsubs=0 'today' ['today55']
+  r120 0.477 d=+0.000 dsubs=8 'Sangram Patil' ['sangrampatil5150']
+  r121 0.477 d=+0.000 dsubs=1 'YiWang' ['jone520']
+  r122 0.477 d=+0.000 dsubs=0 'Wildata' ['wildata']
+  r123 0.477 d=+0.000 dsubs=6 'RASHID M' ['rashidmstar']
+  r124 0.477 d=+0.000 dsubs=2 'yangxiao1999' ['yangxiao1999']
+  r125 0.477 d=+0.000 dsubs=0 'FANTASY0312' ['fantasy0312']
+  r126 0.477 d=+0.000 dsubs=0 'Harshit Kumar' ['harshitsama']
+  r127 0.477 d=+0.000 dsubs=0 'Aryan Awasthi' ['aryanawasthiteykik', 'kinolutor']
+  r128 0.477 d=+0.000 dsubs=0 'Meenu Thakur' ['smtbhd32', 'thakurmeenukumari']
+  r129 0.477 d=+0.000 dsubs=8 'Albert Wang' ['diamayer', 'mianwang1024']
+  r130 0.477 d=+0.000 dsubs=7 'cz huang' ['czhuangsjtu']
+  r131 0.477 d=+0.000 dsubs=8 'Samtham' ['prathamaditya', 'sameergoyal125']
+  r132 0.477 d=+0.000 dsubs=3 'Andrey Atanov' ['harlenka']
+  r133 0.477 d=+0.000 dsubs=1 'Kamal Kadakara' ['kamalkadakara']
+  r134 0.477 d=+0.000 dsubs=0 'James Y' ['redoctopusk']
+  r135 0.477 d=+0.000 dsubs=5 'Mehul Mathodia' ['mehulmathodia']
+  r136 0.477 d=+0.005 dsubs=3 'aks05410' ['aks05410']
+  r137 0.477 d=+0.005 dsubs=6 'Milkomeda' ['milkomeda74583']
+  r138 0.477 d=+0.000 dsubs=2 'Trandict Ellegus' ['trandictellegus']
+  r139 0.477 d=+0.000 dsubs=5 'omallo' ['omallo']
+  r140 0.477 d=+0.009 dsubs=1 'Neko' ['ootake']
+  r141 0.477 d=+0.021 dsubs=1 'Takahiro Saito' ['takahiro3110']
+  r142 0.477 d=+0.009 dsubs=7 'Beaachcities' ['beaachcities']
+  r143 0.477 d=+0.009 dsubs=5 'Xue NanBin' ['xuenanbin']
+  r144 0.477 d=+0.005 dsubs=2 'Eduardo Totti Thomé' ['eduardotottithom']
+  r145 0.477 d=+0.005 dsubs=2 'youyouwou' ['youyouwou']
+  r146 0.477 d=+0.013 dsubs=1 'MorS' ['mors1337']
+  r147 0.477 d=+0.005 dsubs=1 'MKhlystun' ['mkhlystun']
+  r148 0.477 d=+0.005 dsubs=2 'Shardul Narkhede' ['shardulnarkhede']
+  r149 0.477 d=+0.005 dsubs=2 'FM-CHEM' ['ivanloyui', 'xdzzyq']
+  r150 0.477 d=+0.005 dsubs=6 'Chen Ching Long' ['chenchinglong']
+  r151 0.477 d=+0.009 dsubs=7 'TOSS' ['toshikawa80']
+  r152 0.477 d=NEW dsubs=NEW 'x' ['xinjunc']
+  r153 0.477 d=+0.010 dsubs=2 'Korokke3' ['korokke3']
+  r154 0.477 d=+0.005 dsubs=1 'Kasa chu' ['chukai']
+  r155 0.477 d=+0.005 dsubs=2 'F. Hernan Ledesma' ['fhernanledesma', 'maramercedesfiora']
+  r156 0.477 d=+0.005 dsubs=12 'DeeperNet' ['deepernet']
+  r157 0.477 d=+0.009 dsubs=1 'Atakan Aldemir' ['atakanaldemir']
+  r158 0.477 d=+0.005 dsubs=1 'lingyu07' ['lingyu07']
+  r159 0.477 d=+0.007 dsubs=7 'Arief Ibrahim Wuller' ['ariefibrahimwuller']
+  r160 0.477 d=+0.005 dsubs=11 'OzanM.' ['analyticaobscura']
+  r161 0.477 d=+0.009 dsubs=2 'rikkiio' ['epiphy', 'rikkiio', 'sparks001']
+  r162 0.477 d=+0.005 dsubs=2 'HongchenDai' ['hongchendai']
+  r163 0.477 d=+0.005 dsubs=1 'Ifeoluwa Adewumi' ['ifeadewumi']
+  r164 0.477 d=+0.005 dsubs=8 'zoro9292' ['mlndiaye0', 'mouhamadoudioufcisse', 'zoro9292']
+  r165 0.477 d=+0.009 dsubs=3 'rannnnnnnnnnnnnnn' ['rannnnnnnnnnnnnnn']
+  r166 0.477 d=NEW dsubs=NEW 'Jacques Zhelin Zhang' ['jacqueszhelinzhang']
+  r167 0.477 d=+0.005 dsubs=7 'Mr.Liang' ['jnliang']
+  r168 0.477 d=+0.009 dsubs=2 'Patrick Chan' ['drpatrickchan']
+  r169 0.477 d=+0.005 dsubs=4 'qtx202' ['bossnw1', 'mallycj', 'xianhan']
+  r170 0.477 d=+0.009 dsubs=2 'Jules' ['julesvanligtenberg']
+  r171 0.477 d=+0.005 dsubs=1 'mass-hysteria' ['michaelsemenoff']
+  r172 0.477 d=+0.009 dsubs=11 'kglctf' ['kglctf']
+  r173 0.477 d=+0.005 dsubs=3 'dalgacik' ['dalgacik']
+  r174 0.477 d=+0.005 dsubs=1 'ZHAOGUIBIN' ['zhaoguibin']
+  r175 0.477 d=+0.039 dsubs=1 'SeshuRaju 🧘\u200d♂️' ['seshurajup']
+  r176 0.477 d=+0.013 dsubs=8 'MPerni' ['mperni']
+  r177 0.477 d=+0.002 dsubs=6 'Abadboy' ['yongqiangtian']
+  r178 0.477 d=+0.011 dsubs=1 'Link Them UP 🧩' ['zejunfool']
+  r179 0.477 d=+0.005 dsubs=2 'InferX' ['avishisharma15', 'ncorp14']
+  r180 0.477 d=+0.005 dsubs=1 'Table Feng' ['tablefeng']
+  r181 0.477 d=+0.005 dsubs=1 'HsuanKaiWeng' ['abcd805580', 'hsuankaiweng']
+  r182 0.477 d=NEW dsubs=NEW 'yuehao zhang' ['zhangyuehaohao']
+  r183 0.477 d=+0.009 dsubs=5 'Siu Beom' ['siubeom']
+  r184 0.477 d=+0.010 dsubs=3 'mgiy' ['yypark']
+  r185 0.477 d=+0.003 dsubs=6 'yuki0731' ['yuki0731']
+  r186 0.477 d=+0.005 dsubs=8 'Nikita Bakutov' ['bitmann0', 'nikitabakutov']
+  r187 0.477 d=+0.005 dsubs=1 'Abd-alrhman' ['abdalrhman2212']
+  r188 0.477 d=+0.005 dsubs=3 'SleepyMegaCat' ['sleepymegacat']
+  r189 0.477 d=+0.005 dsubs=1 'AbhiniveshSharma5354' ['abhiniveshsharma5354']
+  r190 0.477 d=+0.006 dsubs=4 'parkera' ['parkera']
+  r191 0.477 d=+0.005 dsubs=4 'lichardliu' ['lichardliu007']
+  r192 0.477 d=+0.005 dsubs=5 'DragonDu' ['dragondu']
+  r193 0.477 d=+0.005 dsubs=10 'Gustavo Mota' ['gugacloud']
+  r194 0.477 d=+0.013 dsubs=8 'Md Arafat' ['arafat362']
+  r195 0.477 d=+0.007 dsubs=2 'Carolina Gomes de Souza' ['carolinagomesdesouza']
+  r196 0.477 d=+0.005 dsubs=4 'Công Nguyễn Hữu' ['cngnguynhuuz']
+  r197 0.477 d=+0.013 dsubs=3 'James R. Okofu' ['jamesazokofu']
+  r198 0.477 d=+0.005 dsubs=3 'Jotaro' ['jotaro']
+  r199 0.477 d=+0.005 dsubs=2 'Rohan Shankar' ['rohanshankar10']
+  r200 0.477 d=+0.021 dsubs=1 'Grady10086' ['grady10086']
+  r201 0.477 d=+0.005 dsubs=3 'Tony Li' ['tonylica']
+  r202 0.477 d=+0.009 dsubs=1 'kaseng wong' ['heeheehaha45']
+  r203 0.477 d=+0.005 dsubs=8 '金田まる' ['takashibeginer']
+  r204 0.477 d=+0.012 dsubs=1 'Piyush Mishra 1800' ['piyushmishra1800']
+  r205 0.477 d=NEW dsubs=NEW 'Taeyang' ['taeyangg4']
+  r206 0.477 d=+0.005 dsubs=2 'Kabeer' ['kabeer2501']
+  r207 0.477 d=+0.005 dsubs=6 'AlexMoura2023' ['alexmoura2023']
+  r208 0.477 d=+0.005 dsubs=1 'lin xiang sun1145' ['linxiangsun1145']
+  r209 0.477 d=+0.005 dsubs=6 'Arsokan' ['huseyinemreaksoy', 'ilkeryasin8', 'omerfarukmerey', 'samiberkanakkaya', 'yldzelf']
+  r210 0.477 d=+0.005 dsubs=2 'Efthimios' ['efthimiosfousekis']
+  r211 0.477 d=+0.005 dsubs=1 'kundan bhaskar' ['kundan007']
+  r212 0.477 d=+0.007 dsubs=1 'SC' ['ryosketchbook2007']
+  r213 0.477 d=+0.005 dsubs=2 'SynthReaper' ['synthreaper']
+  r214 0.477 d=+0.005 dsubs=3 'ADITYA RAJ' ['adityaraj0612']
+  r215 0.477 d=+0.026 dsubs=7 'C1tr3s' ['c1tr3s']
+  r216 0.477 d=+0.005 dsubs=1 'spbforce' ['spbforce']
+  r217 0.477 d=+0.005 dsubs=5 'Aaryan Pawar' ['aaryanpawar16']
+  r218 0.477 d=+0.006 dsubs=2 'Henrique Euclides' ['henriqueeuclides']
+  r219 0.477 d=NEW dsubs=NEW 'Sergei Martynov' ['sergeimartynov']
+  r220 0.477 d=+0.005 dsubs=14 'TalhaBacak' ['talhabacak']
+  r221 0.477 d=+0.377 dsubs=2 'Parth Mehta' ['parth126']
+  r222 0.477 d=+0.006 dsubs=9 'Filinov Dmitry' ['d1ffic00lt']
+  r223 0.477 d=+0.005 dsubs=2 'yjsshisfsf' ['yjsshisfsf']
+  r224 0.477 d=+0.009 dsubs=2 'IDEA' ['kerberizer', 'n10705013', 'nikolaykochev', 'vedrinjeliazkov']
+  r225 0.477 d=NEW dsubs=NEW 'zz3t3rn41' ['zz3t3rn41']
+  r226 0.477 d=+0.005 dsubs=1 'gmobaz' ['gmobaz']
+  r227 0.477 d=+0.007 dsubs=5 'huytngo' ['huytngo']
+  r228 0.477 d=NEW dsubs=NEW 'slnin' ['slnin888']
+  r229 0.477 d=+0.009 dsubs=6 'Ravi Singh' ['ravisinghiitbhu']
+  r230 0.477 d=+0.005 dsubs=1 'CQUPT_Team' ['kujouriu', 'lil00000', 'lvfulin', 'xiaoxums', 'yuxuano']
+  r231 0.477 d=+0.005 dsubs=6 'Heads or Tails' ['headsortails']
+  r232 0.477 d=+0.005 dsubs=10 'Pai' ['rajathrpai']
+  r233 0.477 d=+0.011 dsubs=1 'Hamachi' ['hamatz']
+  r234 0.477 d=+0.005 dsubs=5 'Jatin pal' ['gilanff']
+  r235 0.477 d=+0.139 dsubs=10 'Clark Kitchen' ['clarkkitchen']
+  r236 0.477 d=+0.005 dsubs=1 'hissikly' ['hissie']
+  r237 0.477 d=+0.005 dsubs=1 'SamarthPD-21' ['samarthpd21']
+  r238 0.477 d=NEW dsubs=NEW 'Cihan Atak' ['cihanatak']
+  r239 0.477 d=+0.042 dsubs=1 'Khaled Yousef' ['recochet96']
+  r240 0.477 d=+0.297 dsubs=1 'Tippel' ['lufried']
+  r241 0.477 d=+0.005 dsubs=1 'uninhibited-scholar' ['uninhibitedscholar']
+  r242 0.477 d=+0.005 dsubs=1 'Anvith Pothula' ['anvithpothula']
+  r243 0.477 d=+0.015 dsubs=1 'Jaret Arnold' ['mjarnold']
+  r244 0.477 d=+0.010 dsubs=8 'noname' ['nagendraadisesha']
+  r245 0.477 d=+0.010 dsubs=2 'leaven021' ['leaven021']
+  r246 0.477 d=+0.005 dsubs=4 'GLP-O' ['hastingsriver', 'likithpraveenreddy', 'omarkkamal']
+  r247 0.477 d=+0.005 dsubs=3 'Ganesha' ['naveenjv12', 'ramjv6']
+  r248 0.477 d=+0.007 dsubs=3 'yukiZ' ['hideyukizushi']
+  r249 0.477 d=+0.015 dsubs=6 'lingxiaojun' ['lingxiaojun']
+  r250 0.477 d=+0.009 dsubs=6 'Yi Yu' ['yy5652']
+  r251 0.477 d=+0.005 dsubs=1 'Marlubie' ['kchuang']
+  r252 0.477 d=+0.010 dsubs=2 'RFeng12' ['jjannotta', 'rfeng12']
+  r253 0.477 d=+0.026 dsubs=3 'BSam79' ['bsam79']
+  r254 0.477 d=+0.005 dsubs=4 'Matespect 🇹🇷' ['abozturk', 'rdvansu', 'trnntr']
+  r255 0.477 d=+0.004 dsubs=10 'Guillermo Perez G' ['guillermoperezg']
+  r256 0.477 d=+0.005 dsubs=9 'hjyact' ['hjyact']
+  r257 0.477 d=+0.005 dsubs=10 'wang penghua' ['wangpenghua']
+  r258 0.477 d=+0.005 dsubs=3 'thoughtspan' ['egotts']
+  r259 0.477 d=+0.005 dsubs=5 'Anh-Vu Mai-Nguyen' ['mainguyenanhvu']
+  r260 0.477 d=+0.005 dsubs=6 'Youdian1s' ['youdian1s']
+  r261 0.477 d=+0.104 dsubs=3 'KK_nut' ['k0k0nut']
+  r262 0.477 d=+0.005 dsubs=8 'alex chilton' ['alexchilton']
+  r263 0.477 d=NEW dsubs=NEW 'Moegi' ['mooegi']
+  r264 0.477 d=+0.010 dsubs=3 'wuyan-nox' ['wuyannox']
+  r265 0.477 d=+0.013 dsubs=10 'La Ode Aman' ['laodeaman2024']
+  r266 0.477 d=+0.005 dsubs=10 'winwinwin team' ['bgunshui', 'dgg2004', 'lionalmedong', 'ubotsai']
+  r267 0.477 d=+0.005 dsubs=1 'Doxa' ['zblhero']
+  r268 0.477 d=+0.007 dsubs=10 'kinakomochi' ['kinakomochi', 'nekokaeru']
+  r269 0.477 d=NEW dsubs=NEW 'Mark' ['markstammler']
+  r270 0.477 d=+0.005 dsubs=3 'Daniel Scheider' ['danielscheider']
+  r271 0.477 d=+0.015 dsubs=6 'ts' ['takehirosano']
+  r272 0.477 d=+0.005 dsubs=6 'dan mx' ['hailonglv']
+  r273 0.477 d=+0.005 dsubs=2 'Ishraq Tanvir' ['ishraqtanvir']
+  r274 0.477 d=+0.005 dsubs=2 'vv82cinkaggle' ['vv82cinkaggle']
+  r275 0.477 d=NEW dsubs=NEW 'tomo11111' ['tomo11111']
+  r276 0.477 d=+0.011 dsubs=1 'm.ohki7' ['mohki7']
+  r277 0.477 d=+0.309 dsubs=9 'Omkar Pattanaik' ['omkarpattanaik123', 'satyajit319']
+  r278 0.477 d=+0.005 dsubs=1 'SHENGHUI SONG' ['shenghuisong']
+  r279 0.477 d=+0.005 dsubs=3 'srcupt' ['srcupt']
+  r280 0.477 d=+0.012 dsubs=5 'Shichao Yang' ['yangsscc']
+  r281 0.477 d=+0.008 dsubs=3 'cxbmarshal' ['cxbmarshal']
+  r282 0.477 d=+0.010 dsubs=1 'RONGHAO HOU' ['ronghaohou000']
+  r283 0.477 d=NEW dsubs=NEW 'Mike Mordetsky' ['mikemordetsky']
+  r284 0.477 d=+0.005 dsubs=1 'herens' ['herens']
+  r285 0.477 d=+0.005 dsubs=8 'Santiago Maniches' ['santmani']
+  r286 0.477 d=+0.009 dsubs=1 'gogogo' ['huzech']
+  r287 0.477 d=+0.005 dsubs=4 'Bin.Han' ['binhan0514']
+  r288 0.477 d=+0.014 dsubs=8 'Kehan Yu' ['wakawayi']
+  r289 0.477 d=+0.005 dsubs=5 'xiling77' ['xiling77']
+  r290 0.477 d=+0.013 dsubs=7 'wenbodai' ['wenbodai']
+  r291 0.477 d=+0.245 dsubs=5 'Gabriel Pernell' ['gabrielpernell']
+  r292 0.477 d=+0.005 dsubs=1 'd46ak88' ['d46ak88']
+  r293 0.477 d=+0.005 dsubs=2 'Maman Salto' ['saddamaditya']
+  r294 0.477 d=+0.009 dsubs=2 'Rogers Johnson' ['rogersjohnson']
+  r295 0.477 d=+0.124 dsubs=6 'Leo #3' ['huangkx666']
+  r296 0.477 d=+0.011 dsubs=2 'HananFish' ['hananfish']
+  r297 0.477 d=+0.005 dsubs=1 'Tamim Muhammad Rayeed' ['tamimmuhammadrayeed']
+  r298 0.477 d=+0.008 dsubs=3 'Huangdu university' ['alexandzhang', 'chenhaojing', 'cristinaxie', 'wallychuan']
+  r299 0.477 d=+0.009 dsubs=6 'ABHISHEK KUMAR' ['abhishek6545']
+  r300 0.477 d=+0.005 dsubs=4 'greySnow' ['shlomoron']
+  r301 0.477 d=+0.146 dsubs=3 'Azkiradam' ['azkiradam']
+  r302 0.477 d=+0.012 dsubs=1 'Prajwal Pratap Yadav' ['nickstarzayswal']
+  r303 0.477 d=NEW dsubs=NEW 'FIT-HCMUS 24122005' ['leogiakhanh']
+  r304 0.477 d=+0.005 dsubs=5 'lehau007' ['lehau007']
+  r305 0.477 d=+0.005 dsubs=5 'NoLongerHuman' ['nolongerhuman']
+  r306 0.477 d=+0.005 dsubs=5 'RyuseiT' ['ryuseit', 'teshimaryo']
+  r307 0.477 d=+0.007 dsubs=1 'raramof' ['raramof']
+  r308 0.477 d=+0.005 dsubs=5 'ABHIRUP DAS' ['abhirupdas10']
+  r309 0.477 d=+0.005 dsubs=1 'Auriga0211' ['auriga0211']
+  r310 0.477 d=+0.005 dsubs=5 'Chris Steel45' ['chrissteel45']
+  r311 0.477 d=+0.005 dsubs=1 'siero' ['siero5335']
+  r312 0.477 d=+0.005 dsubs=8 'Wasuthan' ['wasuthan']
+  r313 0.477 d=+0.005 dsubs=1 'Hansteph' ['hansteph', 'jinpfu']
+  r314 0.477 d=+0.005 dsubs=1 'Arunodhayan' ['arunodhayan']
+  r315 0.477 d=+0.004 dsubs=2 'Yuan800' ['yuan800']
+  r316 0.477 d=+0.179 dsubs=10 'FengLei Dou' ['dfenglei']
+  r317 0.477 d=+0.010 dsubs=1 'eryue shisi' ['eryueshisi']
+  r318 0.477 d=NEW dsubs=NEW 'Pavel Sulimov' ['crocode']
+  r319 0.477 d=+0.005 dsubs=5 ' Dennis6886' ['dennis6886']
+  r320 0.477 d=+0.009 dsubs=5 'Mycelis' ['johnmoncel', 'neronrx']
+  r321 0.477 d=+0.005 dsubs=2 'Kyohei15' ['kyohei15']
+  r322 0.477 d=+0.009 dsubs=1 'UHI' ['leegongman', 'minjaechoics']
+  r323 0.477 d=+0.005 dsubs=2 'Team Rocket' ['bhavinmepani', 'dhruvinbhudia11', 'eeshanvaghjiani2004']
+  r324 0.477 d=+0.009 dsubs=1 'Mathurin Ache' ['mathurinache']
+  r325 0.477 d=NEW dsubs=NEW 'y.k.' ['yuki0416ui']
+  r326 0.477 d=+0.005 dsubs=2 'Belinda Shu' ['belindashu']
+  r327 0.477 d=+0.005 dsubs=7 'William' ['wguesdon']
+  r328 0.477 d=+0.005 dsubs=2 'LH-and-FPGA' ['lhandfpga']
+  r329 0.477 d=+0.015 dsubs=2 'Malyshev Danil' ['malyshevdanil']
+  r330 0.477 d=NEW dsubs=NEW 'Sundaresh Karthic Ganesan' ['sundareshkarthicg']
+  r331 0.477 d=+0.021 dsubs=1 'Ahmed_Sherif382' ['ahmedsherif382']
+  r332 0.477 d=+0.005 dsubs=5 'Ndaedzo Austin Mukhuba' ['ndaedzomukhuba']
+  r333 0.477 d=+0.009 dsubs=6 'Ezra' ['ezberch']
+  r334 0.477 d=+0.330 dsubs=2 'Juejie Zeng' ['juejiezeng']
+  r335 0.477 d=+0.021 dsubs=5 'sixk_tagged' ['tagged7']
+  r336 0.477 d=+0.009 dsubs=10 'Sasha Turutin' ['alturutin']
+  r337 0.477 d=+0.004 dsubs=4 'NP' ['nikolce']
+  r338 0.477 d=+0.005 dsubs=4 'krikimaru' ['kentarorikimaru']
+  r339 0.477 d=+0.009 dsubs=4 'Lizard Wizard Gizzard' ['polomoshnov']
+  r340 0.477 d=+0.037 dsubs=5 'Elazar fuchs' ['elazarfuchs']
+  r341 0.477 d=+0.008 dsubs=4 'alijs' ['alijs1']
+  r342 0.477 d=+0.021 dsubs=3 'tourist' ['rubik1906']
+  r343 0.477 d=+0.011 dsubs=1 'Vaibhav' ['aashka', 'shilpaamitpatel', 'vaibhavpatel']
+  r344 0.477 d=+0.250 dsubs=2 'omoch1' ['agecom']
+  r345 0.477 d=+0.004 dsubs=7 'S. Aoki' ['soyaoki']
+  r346 0.477 d=+0.325 dsubs=1 'Abdullah Zunorain' ['zunorain']
+  r347 0.477 d=NEW dsubs=NEW 'Aishwarya Amonkar' ['aishwaryaa1']
+  r348 0.477 d=NEW dsubs=NEW 'Daniil Krasnoproshin' ['daniilkrasnoproshin']
+  r349 0.477 d=+0.018 dsubs=4 'hikahika' ['naganohikaru']
+  r350 0.477 d=+0.037 dsubs=2 'Zaid Wali' ['zaid216']
+  r351 0.477 d=+0.013 dsubs=3 'unibody' ['cxcxcxcx']
+  r352 0.477 d=+0.010 dsubs=1 'Sghaier Mouhanned' ['sghaiermouhanned']
+  r353 0.477 d=+0.005 dsubs=1 'khj1222' ['khj1222']
+  r354 0.477 d=+0.014 dsubs=2 'guerai' ['guerai']
+  r355 0.477 d=+0.026 dsubs=1 'Thien Nguyen' ['ntthientn']
+  r356 0.477 d=+0.005 dsubs=3 'Yermak Petro' ['yermakpetro']
+  r357 0.477 d=+0.005 dsubs=3 'taopy2' ['taopy2']
+  r358 0.477 d=+0.058 dsubs=1 'cg' ['chaitanyagarg2']
+  r359 0.477 d=+0.010 dsubs=8 'ernesto rafael perez' ['ernestorafaelperez']
+  r360 0.477 d=+0.011 dsubs=5 'nofreewill42' ['nofreewill']
+  r361 0.477 d=+0.088 dsubs=8 'kkunizaw' ['kkunizaw']
+  r362 0.477 d=+0.005 dsubs=5 'chuanyu chang bio' ['chuanyuchangbio']
+  r363 0.477 d=+0.104 dsubs=5 'Houliw' ['houliw']
+  r364 0.477 d=+0.005 dsubs=2 'Haily_mary' ['hailymary']
+  r365 0.477 d=+0.005 dsubs=2 'Murat Kolic' ['muratkolic']
+  r366 0.477 d=+0.005 dsubs=1 'Alaricer' ['alaricer']
+  r367 0.477 d=+0.144 dsubs=1 'digimagi' ['digimagi']
+  r368 0.477 d=+0.005 dsubs=3 'saiswaitwaitme' ['saiswaitwaitme']
+  r369 0.477 d=NEW dsubs=NEW 'levihe23' ['levihe23']
+  r370 0.477 d=+0.005 dsubs=1 'Mathieu W' ['mathieuw']
+  r371 0.477 d=+0.004 dsubs=3 'Tra Crew' ['tracrew']
+  r372 0.477 d=+0.006 dsubs=6 'Menua Bedrosian' ['menoobedrosian']
+  r373 0.477 d=+0.005 dsubs=2 'Baidalin Adilzhan [dsmlkz]' ['baidalinadilzhan', 'kozykappa']
+  r374 0.477 d=+0.018 dsubs=5 'Anubisyy' ['anubisyy']
+  r375 0.477 d=+0.011 dsubs=1 'Ravi Ramakrishnan' ['ravi20076']
+  r376 0.477 d=+0.012 dsubs=4 'k2011yi' ['yutaroito']
+  r377 0.477 d=+0.010 dsubs=5 'Abdelkader Djebloun' ['abdelkaderdjebloun']
+  r378 0.477 d=+0.009 dsubs=1 'Zelpuz' ['zelpuz']
+  r379 0.477 d=NEW dsubs=NEW 'Jason Poitras' ['jasonpoitras']
+  r380 0.477 d=+0.021 dsubs=7 'Satyajeet Rai' ['satyajeetrai']
+  r381 0.477 d=+0.005 dsubs=1 'Jenil Langaliya' ['jenillangaliya']
+  r382 0.477 d=+0.012 dsubs=3 'Nkwabyte' ['nkwabyte']
+  r383 0.477 d=NEW dsubs=NEW 'Kun Yu' ['yukun20060818']
+  r384 0.477 d=NEW dsubs=NEW 'Jacob Liu' ['jacobliu0520']
+  r385 0.477 d=+0.013 dsubs=4 'Kalyan' ['kalyankkr']
+  r386 0.477 d=+0.005 dsubs=10 'MOHAMMADJAFAR ZAMANI' ['mohammadjafarzamani']
+  r387 0.477 d=+0.011 dsubs=3 'Kudo 🏆' ['nguyenchicuong']
+  r388 0.477 d=+0.012 dsubs=1 'WinsYan' ['winsyan']
+  r389 0.477 d=+0.025 dsubs=7 'Victor alexandre ' ['victor120956']
+  r390 0.477 d=+0.112 dsubs=3 'Auric Lee' ['auriclee']
+  r391 0.477 d=+0.036 dsubs=3 'Семён Давшиц' ['antifess77', 'seme4k0']
+  r392 0.477 d=+0.005 dsubs=4 'Mishmay' ['mishmay']
+  r393 0.477 d=+0.010 dsubs=1 'milos' ['milosg']
+  r394 0.477 d=+0.022 dsubs=1 'selam ya' ['selamya']
+  r395 0.477 d=+0.011 dsubs=1 'Mansur Nurmukhambetov' ['mononom']
+  r396 0.477 d=+0.011 dsubs=4 'Jack' ['jackg12345']
+  r397 0.477 d=+0.012 dsubs=1 'MaxRogers5' ['maxrogers5']
+  r398 0.477 d=+0.254 dsubs=4 'Dante' ['tawaragiyuhei']
+  r399 0.477 d=+0.029 dsubs=3 'Asuka0131_LFG' ['whisperss']
+  r400 0.477 d=+0.022 dsubs=5 'Anto Antony Selvaraj' ['antoantonyselvaraj']
+  r401 0.477 d=+0.012 dsubs=2 'YahiaZakaria20' ['yahiazakaria20']
+  r402 0.477 d=+0.128 dsubs=1 'Nils Schlatter' ['nilsschlatter']
+  r403 0.477 d=+0.011 dsubs=1 'Fourge' ['bushrasolangi', 'mahnoorsolangi']
+  r404 0.477 d=+0.005 dsubs=5 'yangjinglei' ['yangjinglei']
+  r405 0.477 d=+0.005 dsubs=2 'liviasimoes' ['liviasimoes']
+  r406 0.477 d=+0.009 dsubs=2 'Igor Krashenyi' ['igorkrashenyi']
+  r407 0.477 d=+0.013 dsubs=5 'Rohan Jangam' ['lostdecimal27']
+  r408 0.477 d=+0.005 dsubs=1 'voires' ['voires']
+  r409 0.477 d=NEW dsubs=NEW 'Passive User' ['passiveuser']
+  r410 0.477 d=NEW dsubs=NEW 'Arteom Bugrov ' ['bugor40']
+  r411 0.477 d=+0.021 dsubs=5 'kavaua ' ['kavaua']
+  r412 0.477 d=+0.427 dsubs=1 'Pablo Diego Pereira' ['pablodiegoo']
+  r413 0.477 d=+0.012 dsubs=1 'parthenos' ['nihilisticneuralnet']
+  r414 0.477 d=+0.477 dsubs=3 'grazzini' ['grazzini']
+  r415 0.477 d=+0.011 dsubs=2 'blaise yonga' ['blaiseyonga']
+  r416 0.477 d=NEW dsubs=NEW 'Elias T.-H. Shieh' ['b05204047elias']
+  r417 0.477 d=+0.021 dsubs=1 'ZYC9910' ['zyc9910']
+  r418 0.477 d=+0.192 dsubs=3 'Sunstone North Lab' ['burtonlancaster']
+  r419 0.477 d=+0.005 dsubs=7 'Kilupy' ['kilupy']
+  r420 0.477 d=+0.004 dsubs=11 'muse' ['eijixxx', 'gaopengren']
+  r421 0.477 d=+0.008 dsubs=10 'A Failed Batman' ['gwey1025', 'koushikrudra']
+  r422 0.477 d=+0.009 dsubs=8 'ooos' ['gychen08', 'louie0806']
+  r423 0.477 d=+0.009 dsubs=10 'Umesh Arampath' ['uarampath']
+  r424 0.477 d=+0.010 dsubs=6 'Bharath Varma' ['bharath111l']
+  r425 0.477 d=+0.037 dsubs=7 'yun2026' ['yuny88']
+  r426 0.477 d=+0.005 dsubs=2 'Ronit Agarwal' ['ronitagarwal1', 'shauryasahdev2']
+  r427 0.477 d=+0.013 dsubs=8 'Ali Haydar Özdağ' ['ahoirg']
+  r428 0.477 d=+0.058 dsubs=1 'harsh raj' ['harshraj2789']
+  r429 0.477 d=+0.007 dsubs=10 'Hongbin Gu' ['guhongbin']
+  r430 0.477 d=+0.005 dsubs=2 'yutoAb' ['yutoab']
+  r431 0.477 d=NEW dsubs=NEW 'Ike Simmons' ['ikesimmons']
+  r432 0.477 d=+0.005 dsubs=1 'Paing' ['painghtetsw']
+  r433 0.477 d=+0.012 dsubs=8 'Ilkham Y.' ['ilkhamy']
+  r434 0.477 d=+0.007 dsubs=3 'yayuyosakana' ['yayuyosakana']
+  r435 0.477 d=+0.009 dsubs=5 'Eggs' ['wyy817', 'yijunbao03']
+  r436 0.477 d=+0.005 dsubs=5 'Aphrodite' ['aphrodite874']
+  r437 0.477 d=+0.365 dsubs=1 'Kim Jinseo' ['kimjinseo1']
+  r438 0.477 d=+0.022 dsubs=4 'chocolat' ['chocolatnya999']
+  r439 0.477 d=+0.053 dsubs=2 'fog flower' ['fogflower']
+  r440 0.477 d=+0.013 dsubs=3 'sindaehyeok' ['chanhosin', 'dongsushin123', 'sindaehyeok']
+  r441 0.477 d=NEW dsubs=NEW 'Kohei Minami' ['koheiminami']
+  r442 0.477 d=+0.005 dsubs=1 'lost' ['fluorescencexe']
+  r443 0.477 d=+0.005 dsubs=5 'なかけん' ['nakaken2525']
+  r444 0.477 d=+0.013 dsubs=2 'Leslie' ['ctfxiao']
+  r445 0.477 d=+0.013 dsubs=4 'Duy Trí' ['trinhd1009']
+  r446 0.477 d=+0.066 dsubs=1 'thisArmin' ['thisarmin']
+  r447 0.477 d=+0.044 dsubs=1 'Sharrrrink' ['huojinxu', 'regret19a', 'sharrrrink']
+  r448 0.477 d=+0.012 dsubs=4 'hirayuki' ['hirayukis']
+  r449 0.477 d=NEW dsubs=NEW 'mahiro' ['mahiroyoshie']
+  r450 0.477 d=+0.259 dsubs=4 'dbvz sbsbs' ['dbvzsbsbs']
+  r451 0.477 d=+0.005 dsubs=2 'ander huang' ['anderhuang']
+  r452 0.477 d=NEW dsubs=NEW 'JiYou Luo' ['logus4704']
+  r453 0.477 d=+0.199 dsubs=3 'tetsu2131' ['tetsutani']
+  r454 0.477 d=NEW dsubs=NEW 'ysd1110' ['ysd1110']
+  r455 0.477 d=+0.007 dsubs=6 '増田幹太' ['masukan']
+  r456 0.477 d=+0.008 dsubs=6 '한 밭 대 학 교 컴 퓨 터 공 학 과' ['kkubuck', 'woominyo']
+  r457 0.477 d=+0.005 dsubs=5 'Volodymyr Borysenko' ['volodymyrborysenko']
+  r458 0.477 d=+0.005 dsubs=2 'Alexander Li' ['alexanderli']
+  r459 0.477 d=+0.002 dsubs=5 'Alex #2' ['alexferechin']
+  r460 0.477 d=+0.006 dsubs=2 'btk1' ['rakibilly']
+  r461 0.477 d=+0.009 dsubs=2 'Saif Ali77' ['saifali77']
+  r462 0.476 d=+0.004 dsubs=15 'Oleh RCL' ['olehrcl']
+  r463 0.476 d=+0.003 dsubs=8 'Jiman Kwon' ['jimankwon']
+  r464 0.476 d=+0.005 dsubs=5 'l1aF' ['hhhoang']
+  r465 0.476 d=+0.007 dsubs=4 'Yarra Vivek' ['honeythota', 'maximus7777', 'musketeersindia', 'ragiprakash44', 'yarravivek']
+  r466 0.476 d=+0.004 dsubs=4 'bill123987' ['bill123987']
+  r467 0.476 d=+0.006 dsubs=4 'Emre Cirak' ['biohack44']
+
+=== Watch list
+  heliosli: now r9 0.486 subs 26 last 2026-10-29 20:18:15 | 28Oct 0.483 | 27Oct 0.483 | team 'Day: chem. Night: Say my name.' members ['heliosli']
+  cngnguynhuuz: now r196 0.477 subs 43 last 2026-10-30 03:17:40 | 28Oct 0.472 | 27Oct 0.472 | team 'Công Nguyễn Hữu' members ['cngnguynhuuz']
+  pikachu: now r4 0.499 subs 149 last 2026-10-29 17:32:57 | 28Oct 0.499 | 27Oct 0.499 | team 'pikachu' members ['jzhpfn']
+  marvintmb: now r12 0.484 subs 16 last 2026-10-08 20:48:40 | 28Oct 0.484 | 27Oct 0.484 | team 'MarvinTMB' members ['marvintmb']
+  savko: now r2 0.513 subs 188 last 2026-10-29 23:40:57 | 28Oct 0.513 | 27Oct 0.513 | team 'Savko' members ['savchenko']
+  savchenko: now r2 0.513 subs 188 last 2026-10-29 23:40:57 | 28Oct 0.513 | 27Oct 0.513 | team 'Savko' members ['savchenko']
+  savchenko: now r3796 0.140 subs 3 last 2026-10-29 21:45:41 | 28Oct NEW | 27Oct NEW | team 'ne Artem Savchenko' members ['neartemsavchenko']
+  alexchilton: now r262 0.477 subs 132 last 2026-10-30 04:01:42 | 28Oct 0.472 | 27Oct 0.472 | team 'alex chilton' members ['alexchilton']
+  romanrozen: now r527 0.472 subs 12 last 2026-10-27 20:20:33 | 28Oct 0.472 | 27Oct 0.468 | team 'RR & MM' members ['innerf1re', 'romanrozen']
+  sanpier: now r83 0.477 subs 49 last 2026-10-29 15:12:33 | 28Oct 0.477 | 27Oct 0.472 | team 'Saner Turhaner' members ['sanpier']
+  gluzdov: now r498 0.472 subs 130 last 2026-10-28 17:00:49 | 28Oct 0.465 | 27Oct 0.465 | team 'Dmitrii Gluzdov' members ['dmitriigluzdov']
+  romantamrazov: now r78 0.477 subs 27 last 2026-10-28 14:56:25 | 28Oct 0.477 | 27Oct 0.472 | team 'Roman Tamrazov' members ['romantamrazov']
+  ahmedberatozer: now r53 0.477 subs 88 last 2026-10-29 15:52:02 | 28Oct 0.472 | 27Oct 0.468 | team 'Ahmed Berat Özer' members ['ahmedberatozer']
+  parfyon: now r1 0.517 subs 81 last 2026-10-30 00:05:08 | 28Oct 0.51 | 27Oct 0.509 | team 'Oleksandr Parfionov' members ['parfyon']
+  dariushafshar: now r921 0.465 subs 28 last 2026-10-23 20:07:11 | 28Oct 0.465 | 27Oct 0.465 | team 'Dariush Afshar' members ['dariushafshar']
+  prvsiyan: now r1245 0.456 subs 39 last 2026-10-27 09:45:00 | 28Oct 0.456 | 27Oct 0.456 | team 'prvsiyan' members ['prvsiyan']
+  mayankraaz: now r1462 0.448 subs 1 last 2026-10-17 19:08:11 | 28Oct 0.448 | 27Oct 0.448 | team 'MAYANK RAJ' members ['mayankraaz']
+  guhongbin: now r429 0.477 subs 98 last 2026-10-30 01:16:38 | 28Oct 0.47 | 27Oct 0.468 | team 'Hongbin Gu' members ['guhongbin']
+  younggraham: now r595 0.472 subs 48 last 2026-10-29 09:59:55 | 28Oct 0.472 | 27Oct 0.467 | team 'wolfwalker7' members ['wolfwalker7', 'younggraham']
+  rajrajak99: now r100 0.477 subs 141 last 2026-10-30 04:11:45 | 28Oct 0.477 | 27Oct 0.467 | team 'Raja Rajak' members ['rajrajak99']
+  dennis6886: now r319 0.477 subs 38 last 2026-10-29 06:38:52 | 28Oct 0.472 | 27Oct 0.468 | team ' Dennis6886' members ['dennis6886']
+  kozykappa: now r373 0.477 subs 50 last 2026-10-29 14:47:17 | 28Oct 0.472 | 27Oct 0.468 | team 'Baidalin Adilzhan [dsmlkz]' members ['baidalinadilzhan', 'kozykappa']
+  wolfwalker7: now r595 0.472 subs 48 last 2026-10-29 09:59:55 | 28Oct 0.472 | 27Oct 0.467 | team 'wolfwalker7' members ['wolfwalker7', 'younggraham']
