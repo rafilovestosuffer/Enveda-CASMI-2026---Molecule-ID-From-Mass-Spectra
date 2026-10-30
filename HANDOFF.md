@@ -10,6 +10,21 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 30 Oct ~07:50 Dhaka — Claude Code: S1 waits for the Kaggle reset; supervisor restarted from the session
+
+- **expA184 S1 status (D-2026-10-30-01).**
+  - The k4 TPU-host pilot started at 18:28 UTC. Its 16-rank mechanics check passed (it ran end to end).
+  - The real S1 then ran at 6.4 s/step, about 13 h for 2 epochs. Kaggle cancelled the session at 5,596 s, before any gate read. **No S1 reading exists.**
+  - Colab account 2 gave a T4 at ~06:15. The 444 MB S0 + code upload took 70 min (22 failed parts), and the session was reclaimed before launch.
+  - On this connection, Colab is not viable for S0-sized inputs. Helpers kept in `EXP/EXP002/nis/colab/`.
+  - Chain `nis` was re-armed (old log `tmp/chains/nis.log.1029`). It pushes the GPU pilot `enveda-exp184-s1-pilot` on k4 at the 31 Oct 00:00 UTC reset (0.5 GPU-h cap, gate unchanged), then S2.
+- **Supervisor incident.**
+  - The supervisor started by the previous session died with it, and a Task Scheduler-launched supervisor (EnvedaWatchdog) hangs right after logging "started" (heartbeat never refreshed).
+  - Running `scripts/watchdog.sh` by hand started chain tasks whose processes died. Those EnvedaCh_* tasks were ended.
+  - The supervisor now runs as a background task of the 30 Oct Claude session (pid 15704, beating). Each chain has one copy: c076c078bc, c082, nis.
+  - **If the session ends, start `bash scripts/supervisor.sh` from a new session.** Delete a stale `tmp/chains/supervisor.beat` first, and check for duplicate chains with `ps -ef | grep _after.sh`.
+- **Not changed:** child-082, c078b-c, child-076 and the submit queue.
+
 ## 29 Oct ~23:50 Dhaka — Claude Code: expA182 PASS -> child-082 armed for the reset; three chains wait for GPU
 
 - **expA182 PC_N1 (D-2026-10-29-06 / -07 / -08): PASS, arm A1** (PubChem pass-2 shortlist 5,000 -> 15,000).
