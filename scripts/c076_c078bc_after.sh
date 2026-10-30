@@ -39,6 +39,8 @@ SMOKE_WAIT_MIN=420 bash scripts/smoke_check.sh rhrhrhrhrh "$ST" "$B" "RERUN Fals
 GEN=$(grep -o 'C76_GEN_APPLIED {[^}]*}' reports/val/$ST/*.log | head -1); INS=$(grep -o 'C3_INSERT_APPLIED {[^}]*}' reports/val/$ST/*.log | head -1)
 say "t-c076: $GEN | $INS"
 echo "$GEN" | grep -q '"with_cands": [1-9]' && echo "$INS" | grep -q '"inserted": [1-9]'   || { say "t-c076 generated or inserted nothing: child-076 not pushed"; exit 1; }
+echo "$INS" | grep -q '"from_c76": [1-9]' || { say "t-c076 inserted no child-076 candidates (fallback is not a code-path pass): child-076 not pushed"; exit 1; }
+grep -q 'V pool error' reports/val/$ST/*.log && { say "t-c076 worker collector error: child-076 not pushed"; exit 1; }
 push EXP/EXP002/kernels/c076_c064b_r2_r3 || exit 1
 SMOKE_WAIT_MIN=420 bash scripts/smoke_check.sh rhrhrhrhrh "$S2" "$B" "RERUN False|C3_INSERT_APPLIED|C76_GEN_APPLIED" \
   "exp002 child-076 R2 = child-064b r3 with the gated rank-3 class-3 insert from lab v12's generator (spectral u MS2DeepScore parents, per-parent derive + SWAP) ordered by lab v12's ranker R2; D-2026-10-28-06" \

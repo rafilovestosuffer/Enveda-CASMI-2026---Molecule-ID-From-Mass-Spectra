@@ -35,6 +35,11 @@ old_an = ("        analogs = E.analogs(sq, target)\n"
           "        spec = [int(a[0]) for a in analogs if a[1] >= E.cfg.gen_min_sim][:E.cfg.gen_n_analog]\n")
 assert loop.count(old_an) == 1
 loop = loop.replace("    mid, target, sq, z, ms2 = task\n", "    mid, target, sq, z, ms2, spec = task\n").replace(old_an, "")
+# _VN belongs to the standalone probe and is not defined in this notebook.
+# Keep diagnostics local to this child; otherwise a NameError abandons results
+# inside the copied pool-retry handler after the first completed future.
+assert loop.count('if _VN or ') == 1
+loop = loop.replace('if _VN or ', 'if C76_ALL or ')
 CELL = ("# ---- child-076: lab v12's class-3 generator for GATED molecules (prepared 25 Oct; see build.py). r2b = child-064's _SWB.\n"
         "_RB = _SWB\n" + f"C76_ALL = {TEST}\n" + MS2_SETUP + HELPERS + f"V_RANK = '{RANK}'\n" + r'''import concurrent.futures as _vcf, multiprocessing as _vmp, signal as _vsig, resource as _vres
 _c76t0 = time.time()
@@ -88,6 +93,14 @@ bl = [i for i, c in enumerate(cells) if c['cell_type'] == 'code' and src(c).star
 ins = [i for i, c in enumerate(cells) if c['cell_type'] == 'code' and src(c).startswith('# ---- child-063 (D-2026-10-22-03, = child-059')]
 assert len(bl) == 1 and len(ins) == 1 and bl[0] < ins[0]
 s = src(cells[ins[0]])
+old_gate = '        if _raw is not None and _lm is not None and _raw < C3_TOP_TH and _lm < C3_LIB_TH:\n'
+assert s.count(old_gate) == 1
+s = s.replace(old_gate, '        if C76_ALL or (_raw is not None and _lm is not None and _raw < C3_TOP_TH and _lm < C3_LIB_TH):\n')
+# The code-path smoke must exercise insertion as well as generation. Production
+# keeps C76_ALL=False and therefore retains the original eligibility predicate.
+s = s.replace('_c3rows, _c3g, _c3i = [], 0, 0', '_c3rows, _c3g, _c3i, _c76i = [], 0, 0, 0')
+s = s.replace("                _c3i += 1\n", "                _c3i += 1\n                _c76i += int(bool(C76_BY_MID.get(str(_cm))))\n")
+s = s.replace('dict(gated=_c3g, inserted=_c3i, molecules=', 'dict(gated=_c3g, inserted=_c3i, from_c76=_c76i, molecules=')
 old_src = ("            if USE_SWAP and str(_cm) in _c3tg:\n"
            "                _kk = _c3tg[str(_cm)]\n"
            "                _cc += list(zip(SW_BY_TARGET.get(_kk, []), SW_FZ_BY_TARGET.get(_kk, [])))\n")

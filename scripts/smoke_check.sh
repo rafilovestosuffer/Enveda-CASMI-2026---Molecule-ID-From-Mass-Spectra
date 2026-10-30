@@ -30,6 +30,12 @@ IFS='|' read -r -a ms <<< "$MARKS"
 for m in "${ms[@]}"; do grep -q -- "$m" "$L" || { say "$S marker '$m' missing"; exit 5; }; done
 grep -q "PubChemLite CC0 skipped" "$L" && { say "$S PubChemLite block SKIPPED"; exit 5; }
 grep -q "Traceback" "$L" && { say "$S Traceback in log"; exit 6; }
+# The supervisor may already be running an older chain script. Enforce this
+# source-specific check here too, when the smoke script is invoked after reset.
+case "$S" in *t-c076-c064b-*)
+  grep 'C3_INSERT_APPLIED' "$L" | grep -q '"from_c76": [1-9]' || { say "$S no confirmed child-076 insertion"; exit 6; }
+  grep -q 'V pool error' "$L" && { say "$S worker collector error"; exit 6; }
+  ;; esac
 chk=$(.venv/Scripts/python.exe -c "
 import pandas as pd
 s = pd.read_csv('$D/submission.csv', dtype=str, keep_default_na=False)
