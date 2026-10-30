@@ -34,6 +34,6 @@ def run(script, *args):
 S0 = find('nis_s0/S0_DONE'); assert S0, 'K1 output not attached'
 R = find('fragx_s1/ckpt.pt')                                         # optional: resume an interrupted pilot
 run('train_fragx.py', '--s0', S0 + '/nis_s0', '--out', '/kaggle/working/fragx_s1', '--stage', 's1', '--seed', 0, '--epochs', 2,
-    '--max-hours', 0.5, '--workers', 3, *(['--resume-dir', R + '/fragx_s1'] if R else []))
+    '--max-hours', 2.0, '--workers', 3, *(['--resume-dir', R + '/fragx_s1'] if R else []))
 shutil.rmtree('/kaggle/working/root', ignore_errors=True)
 print(open('/kaggle/working/fragx_s1/verdict.json').read())

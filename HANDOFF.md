@@ -10,6 +10,24 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 31 Oct ~01:15 Dhaka — Claude Code: GPU-reset plan approved; pre-reset rules logged (D-2026-10-31-01..03)
+
+- **Plan.** `reports/Enveda score levers after GPU reset.md`, with notes in `research_notes/Enveda score levers after GPU reset/`. Rafi approved it on 31 Oct ("Good ... Do good work and use GPU hour") and set the GPU rule: no GPU on vain or basic work; once a line passes its gate, scale it big.
+- **Logged before the reset:**
+  - D-2026-10-31-01: the S1 pilot cap goes from 0.5 to 2.0 GPU-h (`--max-hours` in build_kernels.py and the generated pilot script). A capped run with `epochs_done` < 2.0 in verdict.json is not a reading. nis_s1_after.sh will still log "S1 KILL" for it, so check `epochs_done` before declaring the line dead.
+  - D-2026-10-31-02: child-078b-c's reading decides nothing. Read its Gate B count by hand from the smoke log before the port is built on its code.
+  - D-2026-10-31-03: child-082 becomes the base only if both hold:
+    - its public reading is above 0.456;
+    - the CPU displacement check passes: with the truth kept in the pool, at most 14 of 2,818 molecules get a new A1 promotion.
+- **Committed.** Codex's child-076 fixes, unchanged. The notebook sha256 values match `reports/codex_position_20261028/c076_build_receipts.json`.
+- **Live state at 30 Oct 18:55 UTC.**
+  - Supervisor pid 1332, restarted 16:13 UTC. Earlier pid notes are stale.
+  - Chains c076c078bc, c082 and nis run one copy each, all refused on quota until the reset.
+  - The queue is empty.
+- **Next.**
+  - Push the child-082 displacement-check CPU kernels on rafiurrahman01.
+  - Build the 0.477 port child (busyaprime m1 on child-078b-c) for a rhrh smoke after the reset.
+
 ## 30 Oct ~07:50 Dhaka — Claude Code: S1 waits for the Kaggle reset; supervisor restarted from the session
 
 - **expA184 S1 status (D-2026-10-30-01).**
