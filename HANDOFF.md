@@ -10,6 +10,30 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 31 Oct ~14:40 Dhaka (08:40 UTC) - Claude Code: readings after the reset; child-084 (m1 + PC_N1) armed; t-c076 glob fix
+
+- **Readings.**
+  - child-082 public **0.466** (= child-078b-a). Displacement check **PASS, 0 / 2,818** (D-2026-10-31-05): child-082 is Pick A's base.
+  - expA184 S1 **PASS** (dev top-1 0.8395 vs MFL 0.6531), capped at 0.917 epochs, which stands under D-2026-10-31-01 (D-2026-10-31-06). Its dev **provenance shift is +0.89 SD**, against S2(iii)'s 0.20 kill line. S2 train-s0 / s1 run on k4 (pushed 07:42 UTC). If seed 0 KILLs on (iii) alone, the line stops as registered, and any lift is Rafi's call. Note for that decision: at deployment, FREEZE pins the seen-as-positive class (most train structures on test lists), so the bias would touch only never-seen train identities.
+  - Submitted today: child-082 (01:04 UTC, 0.466), child-078b-c (07:40 UTC, pending), child-083 (08:04 UTC, pending). 2 slots are left today.
+- **LB 31 Oct 07:46 UTC.** 4,425 teams. Gold rank 18 is 0.482, silver rank 221 and bronze rank 442 are both 0.477. **472 teams sit at exactly 0.477** and 107 above it. We are rank 890 at 0.466.
+  - Public chain since 30 Oct: busyaprime m1 0.477, then kunaldesale2408 "MID" (team 0.478), then baidalinadilzhan "midx" (team 0.479). Both add a popularity prior on ranks 2-25 (public-tuned) plus InChIKey14 dedup and fill.
+  - Our full-size outputs have **0 InChIKey14 duplicates** and 3-4 short lists in 250, so dedup is a no-op and fill is negligible.
+  - The top public notebook (heliosli, team 0.486) is a learned same-formula reranker overlay whose datasets are private (403). It is the design expA184 copies.
+- **Strategy (D-2026-10-31-07).** Kaggle breaks ties by the earlier submission. A plain m1 fork ties the ~470-team block on private too, about rank 580, with no medal. Pick B must carry own levers. **child-084 = child-083 + PC_N1 15,000** inside m1's embedded pipeline. It is the same literal, with the same fold0 z and the same promotion gate as the expA182 harness. The builder asserts a one-literal diff and updates the SHA pin.
+  - Chain `c084` (scripts/c084_after.sh): commit smoke on rafiurrahman01 (pushed 08:13 UTC), then a **k4 full-size timing dry run** (`c084_m1_pcn15k_k4full`, rerun forced, 400 molecules). The k4 run was refused while S2 holds both k4 sessions, and it retries every 30 min.
+  - Gate: `scripts/c084_timing.py` requires <= 27,000 s, the fragment check run, MERGE applied, and no PubChem fallback. Only then is child-084 queued.
+- **Fixes this session.**
+  - `scripts/smoke_check.sh` and `scripts/c083_after.sh` now read `<slug>.log`, not the first `*.log` by name. child-083's first smoke read `bootstrap.log` and failed falsely; it then passed and was submitted.
+  - **t-c076 v1 and v2 ERROR**: `ms2ds_plain export not attached`. The rhrh dataset `enveda-ms2ds-plain` has `encoder_plain.pt` at its root, and the glob wanted `**/ms2ds_plain/encoder_plain.pt`. The glob is now `**/encoder_plain.pt` in t-c076 and child-076, one line each; the dataset has no other match. New notebook hashes are in the commit. Chain `c076fix` (scripts/c076_after_fix.sh) re-runs t-c076, then child-076, under D-2026-10-28-06 unchanged.
+  - A restarted c076c078bc re-queued child-078b-c after the hourly submitter had already sent it. The duplicate line was removed (backup `submit_queue.txt.bak_20261031T0750_dedupe`). Chain scripts check only the queue, not past submissions, when they queue; the submitter's SKIP-by-message check is the guard.
+- **Supervisor.** The EnvedaWatchdog-launched supervisor hung again (07:37 UTC, no chains started). It was killed, and `bash scripts/supervisor.sh` now runs as a background task of this session (pid 989). Chains: nis (S2), c084, c076fix.
+- **Next.**
+  1. Read child-078b-c and child-083 public, about 4-5 h after submit.
+  2. Read S2 seed 0 (by ~10:45 UTC).
+  3. Apply the c084 timing gate.
+  4. Port child-076's insert to the m1 base only if its own reading is not <= -0.010.
+
 ## 31 Oct ~01:20 Dhaka — Claude Code: child-083 (public 0.477 fork) armed; child-082 displacement check running
 
 - **child-083 (D-2026-10-31-04).**

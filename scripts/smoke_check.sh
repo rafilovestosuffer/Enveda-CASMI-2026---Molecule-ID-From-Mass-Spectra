@@ -24,7 +24,8 @@ for try in 1 2 3; do   # 24 Oct: a transient download failure failed two healthy
   [ -s "$D/submission.csv" ] && ls "$D"/*.log >/dev/null 2>&1 && break
   sleep 60
 done
-L=$(ls "$D"/*.log 2>/dev/null | head -1)
+# 31 Oct: prefer the kernel's own log; c083 also writes bootstrap.log etc., and the first *.log by name was bootstrap.log
+L="$D/$S.log"; [ -s "$L" ] || L=$(ls "$D"/*.log 2>/dev/null | head -1)
 [ -s "$D/submission.csv" ] && [ -n "$L" ] || { say "$S missing csv/log"; exit 4; }
 IFS='|' read -r -a ms <<< "$MARKS"
 for m in "${ms[@]}"; do grep -q -- "$m" "$L" || { say "$S marker '$m' missing"; exit 5; }; done

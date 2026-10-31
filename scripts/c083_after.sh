@@ -20,7 +20,7 @@ if needs_push_dir kaggle "$KD"; then
 else say "restart guard: $KD already pushed"; fi
 SMOKE_WAIT_MIN=420 bash scripts/smoke_check.sh rafiurrahman01 "$S" "$B" "Exact V2 control|SUBMISSION READY|MERGE" \
   "$(cat $KD/message.txt)" || { say "$S smoke failed: not queued"; exit 1; }
-L=$(ls reports/val/$S/*.log | head -1)
+L=reports/val/$S/$S.log; [ -s "$L" ] || L=$(ls reports/val/$S/*.log | head -1)   # 31 Oct: not bootstrap.log
 grep -o 'MERGE.\{0,40\}' "$L" | grep -q 'applied' || { say "$S merge cell not applied: not queued"; exit 1; }
 grep -q 'restored_custom_after_error\|physical_overlay_failed' "$L" && { say "$S fragment check or merge failed: not queued"; exit 1; }
 QL=reports/val/$S/queue_line.txt; ID=$(cut -d'|' -f1 "$QL")
