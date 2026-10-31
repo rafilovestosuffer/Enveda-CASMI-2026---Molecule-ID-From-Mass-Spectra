@@ -10,6 +10,18 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 31 Oct ~16:40 Dhaka (10:40 UTC) - Claude Code: expA184 S2 KILL (provenance only); child-076 moved to rafiurrahman01
+
+- **expA184 S2: KILL on S2(iii) only, both seeds (D-2026-10-31-10).** Provenance shift +0.86 / +0.88 SD (line 0.20). Dev top-1 0.849 / 0.840 is far above the 0.713 gate. The line stops as registered. Seed 2 and S3 were not run.
+  - **Waiting on Rafi: lift S2(iii) or not.** If lifted, seed 2 (<= 3 k4 GPU-h) and S3 (~0.5) still fit the 12 GPU-h line cap (about 5.5 used).
+  - Caveat: S3's H panel would be inflated by the same bias, because H truths are held-out enveda-180 molecules and its candidates are non-train pool structures.
+- **t-c076 v3 ERROR (rhrh):** the dataset `rhrhrhrhrh/enveda-ms2ds-plain` lacks `rep_idx.npy`, `rep_sid.npy` and `rep_emb.npy`. The 28 Oct download of rep_emb was 0 bytes, and the other two were never fetched.
+  - Instead of a ~0.9 GB re-upload, t-c076 and child-076 are back on **rafiurrahman01** with their original metadata (324eb17: kernel sources `enveda-exp002-ms2ds-export` and `enveda-exp002-dfp-v2-r2b`, dataset `enveda-swaplib`). The glob fix stays.
+  - Chain `c076fix` re-armed: t-c076 pushed 10:24 UTC on rafiurrahman01. The old rhrh error logs are in `reports/val/enveda-exp002-t-c076-c064b-r2-r3.rhrh_err/`.
+  - **Do not use the rhrh ms2ds dataset** until it holds all five files.
+- **Supervisor.** The laptop slept about 08:37-10:18 UTC, and the session supervisor died with the session. The EnvedaWatchdog supervisor (pid 1525) started at 10:18 and **did start the chains** this time.
+- **child-084:** smoke COMPLETE; its full-size timing run is RUNNING on rafiurrahman01 (pushed 08:23 UTC). child-078b-c and child-083 are still PENDING scoring at 10:30 UTC.
+
 ## 31 Oct ~14:40 Dhaka (08:40 UTC) - Claude Code: readings after the reset; child-084 (m1 + PC_N1) armed; t-c076 glob fix
 
 - **Readings.**
