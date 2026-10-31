@@ -28,6 +28,7 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
   - **t-c076 v1 and v2 ERROR**: `ms2ds_plain export not attached`. The rhrh dataset `enveda-ms2ds-plain` has `encoder_plain.pt` at its root, and the glob wanted `**/ms2ds_plain/encoder_plain.pt`. The glob is now `**/encoder_plain.pt` in t-c076 and child-076, one line each; the dataset has no other match. New notebook hashes are in the commit. Chain `c076fix` (scripts/c076_after_fix.sh) re-runs t-c076, then child-076, under D-2026-10-28-06 unchanged.
   - A restarted c076c078bc re-queued child-078b-c after the hourly submitter had already sent it. The duplicate line was removed (backup `submit_queue.txt.bak_20261031T0750_dedupe`). Chain scripts check only the queue, not past submissions, when they queue; the submitter's SKIP-by-message check is the guard.
 - **Supervisor.** The EnvedaWatchdog-launched supervisor hung again (07:37 UTC, no chains started). It was killed, and `bash scripts/supervisor.sh` now runs as a background task of this session (pid 989). Chains: nis (S2), c084, c076fix.
+- **child-083 reproduction.** Its smoke submission equals busyaprime's own commit output for all 400 rows (12 ranked lists), read via `kaggle kernels output`.
 - **Next.**
   1. Read child-078b-c and child-083 public, about 4-5 h after submit.
   2. Read S2 seed 0 (by ~10:45 UTC).
