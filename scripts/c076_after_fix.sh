@@ -29,8 +29,8 @@ SMOKE_WAIT_MIN=420 bash scripts/smoke_check.sh rafiurrahman01 "$ST" "$B" "RERUN 
   || { say "$ST smoke failed: child-076 not pushed"; exit 1; }
 GEN=$(grep -o 'C76_GEN_APPLIED {[^}]*}' reports/val/$ST/$ST.log | head -1); INS=$(grep -o 'C3_INSERT_APPLIED {[^}]*}' reports/val/$ST/$ST.log | head -1)
 say "t-c076: $GEN | $INS"
-echo "$GEN" | grep -q '"with_cands": [1-9]' && echo "$INS" | grep -q '"inserted": [1-9]'   || { say "t-c076 generated or inserted nothing: child-076 not pushed"; exit 1; }
-echo "$INS" | grep -q '"from_c76": [1-9]' || { say "t-c076 inserted no child-076 candidates (fallback is not a code-path pass): child-076 not pushed"; exit 1; }
+echo "$GEN" | grep -qE '"with_cands[\]?": [1-9]' && echo "$INS" | grep -qE '"inserted[\]?": [1-9]'   || { say "t-c076 generated or inserted nothing: child-076 not pushed"; exit 1; }
+echo "$INS" | grep -qE '"from_c76[\]?": [1-9]' || { say "t-c076 inserted no child-076 candidates (fallback is not a code-path pass): child-076 not pushed"; exit 1; }
 grep -q 'V pool error' reports/val/$ST/$ST.log && { say "t-c076 worker collector error: child-076 not pushed"; exit 1; }
 push EXP/EXP002/kernels/c076_c064b_r2_r3 || exit 1
 SMOKE_WAIT_MIN=420 bash scripts/smoke_check.sh rafiurrahman01 "$S2" "$B" "RERUN False|C3_INSERT_APPLIED|C76_GEN_APPLIED" \

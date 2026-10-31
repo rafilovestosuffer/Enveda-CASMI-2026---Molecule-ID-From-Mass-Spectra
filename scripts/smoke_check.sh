@@ -34,7 +34,7 @@ grep -q "Traceback" "$L" && { say "$S Traceback in log"; exit 6; }
 # The supervisor may already be running an older chain script. Enforce this
 # source-specific check here too, when the smoke script is invoked after reset.
 case "$S" in *t-c076-c064b-*)
-  grep 'C3_INSERT_APPLIED' "$L" | grep -q '"from_c76": [1-9]' || { say "$S no confirmed child-076 insertion"; exit 6; }
+  grep 'C3_INSERT_APPLIED' "$L" | grep -qE '"from_c76[\]?": [1-9]'   # 31 Oct: Kaggle's JSON log escapes the quotes (\"from_c76\") || { say "$S no confirmed child-076 insertion"; exit 6; }
   grep -q 'V pool error' "$L" && { say "$S worker collector error"; exit 6; }
   ;; esac
 chk=$(.venv/Scripts/python.exe -c "
