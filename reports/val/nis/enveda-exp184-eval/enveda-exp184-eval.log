@@ -1,0 +1,26 @@
+[{"stream_name":"stdout","time":33.479121401,"data":"[     32s] run eval_nis.py --s0 /kaggle/input/notebooks/shahedtheboss/enveda-exp184-s0-build/nis_s0 --runs /kaggle/input/notebooks/shahedtheboss/enveda-exp184-train-s0/fragx,/kaggle/input/notebooks/shahedtheboss/enveda-exp184-train-s1/fragx,/kaggle/input/notebooks/shahedtheboss/enveda-exp184-train-s2/fragx --out /kaggle/working/eval --pilot /kaggle/input/notebooks/shahedtheboss/enveda-exp184-s1-pilot/fragx_s1 --gpu-hours 12.78 --lift-s2iii\n"}
+,{"stream_name":"stdout","time":58.733044361,"data":"12.80 GPU-h \u003e= 12.0 before the 3-seed reading: STOP\n"}
+,{"stream_name":"stdout","time":65.608523125,"data":"[     64s] eval_nis.py exit 0\n"}
+,{"stream_name":"stdout","time":65.618812068,"data":"{\n"}
+,{"stream_name":"stdout","time":65.618829222,"data":" \"rule\": \"D-2026-10-28-05\",\n"}
+,{"stream_name":"stdout","time":65.618834989,"data":" \"gpu_hours_kaggle_arg\": 12.78,\n"}
+,{"stream_name":"stdout","time":65.618839832,"data":" \"gpu_hours_recorded\": 7.752,\n"}
+,{"stream_name":"stdout","time":65.618844035,"data":" \"gpu_hours\": 12.796,\n"}
+,{"stream_name":"stdout","time":65.618848353,"data":" \"pilot\": {\n"}
+,{"stream_name":"stdout","time":65.618852843,"data":"  \"dir\": \"/kaggle/input/notebooks/shahedtheboss/enveda-exp184-s1-pilot/fragx_s1\",\n"}
+,{"stream_name":"stdout","time":65.618862848,"data":"  \"dev_top1\": 0.8395,\n"}
+,{"stream_name":"stdout","time":65.618866003,"data":"  \"dev_mfl_top1\": 0.6531,\n"}
+,{"stream_name":"stdout","time":65.618868846,"data":"  \"verdict\": \"PASS\"\n"}
+,{"stream_name":"stdout","time":65.618871756,"data":" },\n"}
+,{"stream_name":"stdout","time":65.61887458,"data":" \"n_seeds\": 3,\n"}
+,{"stream_name":"stdout","time":65.618877382,"data":" \"seeds\": {},\n"}
+,{"stream_name":"stdout","time":65.6188804,"data":" \"stop\": \"12.80 GPU-h \u003e= 12.0 before the 3-seed reading: STOP\",\n"}
+,{"stream_name":"stdout","time":65.618883866,"data":" \"pass\": false\n"}
+,{"stream_name":"stdout","time":65.618886676,"data":"}\n"}
+,{"stream_name":"stderr","time":68.194405531,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":68.194430406,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":68.66964174,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":68.669684772,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":69.680117415,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":71.134488985,"data":"[NbConvertApp] Writing 290328 bytes to __results__.html\n"}
+]

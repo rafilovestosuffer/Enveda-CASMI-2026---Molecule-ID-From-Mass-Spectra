@@ -1,0 +1,16 @@
+{
+ "rule": "D-2026-10-28-05",
+ "gpu_hours_kaggle_arg": 12.78,
+ "gpu_hours_recorded": 7.752,
+ "gpu_hours": 12.796,
+ "pilot": {
+  "dir": "/kaggle/input/notebooks/shahedtheboss/enveda-exp184-s1-pilot/fragx_s1",
+  "dev_top1": 0.8395,
+  "dev_mfl_top1": 0.6531,
+  "verdict": "PASS"
+ },
+ "n_seeds": 3,
+ "seeds": {},
+ "stop": "12.80 GPU-h >= 12.0 before the 3-seed reading: STOP",
+ "pass": false
+}
