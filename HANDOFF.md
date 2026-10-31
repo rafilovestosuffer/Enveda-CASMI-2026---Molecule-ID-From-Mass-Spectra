@@ -1408,3 +1408,9 @@ Confirm `userHasEntered` for `enveda-CASMI26-molecule-id-mass-spectra` before do
 - Public: child-083 (m1 fork) 0.477 = m1 base adopted; child-078b-c 0.471 replaces c078b-a (D-2026-10-31-14). child-076 submitted 13:04 UTC, score pending.
 - child-084: the 10:24 smoke "failure" was false (smoke read bootstrap.log; the kernel log had not downloaded). Re-checked by hand: smoke OK vs c083 (0 visible lists differ), full-size timing gate PASS (12,873 s, 400 molecules). Queued.
 - expA184: cap lifted to 13.5 GPU-h (D-2026-10-31-13); chain nis_s3b_after.sh waits for a k4 GPU slot (BLP jobs hold them).
+
+## 1 Nov ~10:50 Dhaka (Claude)
+- expA184 S3 FAIL, line closed (D-2026-10-31-15). Post-hoc B-on-N test not run (D-2026-11-01-01).
+- child-084 0.477 (= child-083) is Pick B; child-076 0.462 (noise vs 0.465), not a pick; Pick A = child-078b-c 0.471 (D-2026-11-01-02).
+- Research pass: reports/RESEARCH_2026-11-01.md: no public or literature mechanism we have not already read. Top 5 teams (0.50-0.52) have no public code.
+- Queue empty. No own lever with transferable evidence remains open.
