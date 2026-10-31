@@ -1,0 +1,1 @@
+enveda-exp002-c076-c064b-r2-r3|1|reports/val/enveda-exp002-c076-c064b-r2-r3/submission.csv|exp002 child-076 R2 = child-064b r3 with the gated rank-3 class-3 insert from lab v12's generator (spectral u MS2DeepScore parents, per-parent derive + SWAP) ordered by lab v12's ranker R2; D-2026-10-28-06
