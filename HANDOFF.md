@@ -1403,3 +1403,8 @@ kaggle competitions list -s CASMI -v
 ```
 
 Confirm `userHasEntered` for `enveda-CASMI26-molecule-id-mass-spectra` before download or leaderboard.
+
+## 31 Oct ~21:45 Dhaka (Claude)
+- Public: child-083 (m1 fork) 0.477 = m1 base adopted; child-078b-c 0.471 replaces c078b-a (D-2026-10-31-14). child-076 submitted 13:04 UTC, score pending.
+- child-084: the 10:24 smoke "failure" was false (smoke read bootstrap.log; the kernel log had not downloaded). Re-checked by hand: smoke OK vs c083 (0 visible lists differ), full-size timing gate PASS (12,873 s, 400 molecules). Queued.
+- expA184: cap lifted to 13.5 GPU-h (D-2026-10-31-13); chain nis_s3b_after.sh waits for a k4 GPU slot (BLP jobs hold them).

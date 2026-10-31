@@ -1,0 +1,1 @@
+enveda-exp002-c084-m1-pcn15k|1|reports/val/enveda-exp002-c084-m1-pcn15k/submission.csv|exp002 child-084 = child-083 (busyaprime m1 fork) + PubChem-only channel pass-2 shortlist PC_N1 5,000 -> 15,000 in the embedded 0.465 pipeline (expA182 arm A1 PASS; displacement check 0 / 2,818); Pick B base; D-2026-10-31-07
