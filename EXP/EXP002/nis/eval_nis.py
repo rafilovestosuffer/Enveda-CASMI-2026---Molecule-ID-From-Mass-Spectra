@@ -34,6 +34,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
+LIFT_S2III = False   # D-2026-10-31-11 (Rafi lifted S2(iii)); set by --lift-s2iii, which also makes (C) strict
 
 
 def _load(name, rel):
@@ -97,7 +98,8 @@ def load_run(d):
         if man.get(f) != sha256(d / f):
             raise SystemExit(f'REFUSED: sha256 of {d / f} differs from the training manifest')
     V = json.loads((d / 'verdict.json').read_text()); Z = json.loads((d / 'freeze.json').read_text())
-    if V['stage'] != 's2' or V['verdict'] != 'PASS':
+    lifted = LIFT_S2III and V['verdict'] == 'KILL' and V['kills'] and all(k.startswith('provenance shift') for k in V['kills'])
+    if V['stage'] != 's2' or (V['verdict'] != 'PASS' and not lifted):   # D-2026-10-31-11: --lift-s2iii admits a provenance-only KILL
         raise SystemExit(f'REFUSED: {d} is not a passed s2 run ({V["stage"]} {V["verdict"]} {V["kills"]})')
     sp, sd = pd.read_parquet(d / 'seen_pos.parquet'), pd.read_parquet(d / 'seen_dec.parquet')
     keys = lambda t: set(t.key.dropna()) | set(t.ik14.dropna())
@@ -281,10 +283,14 @@ def evaluate(a):
     per = {s: a_pass(res['seeds'][s]['H']['blend']) for s in res['seeds']}
     nd = float(np.mean([res['seeds'][s]['N_dbdrop']['blend']['d_raw'] for s in res['seeds']]))
     okB = res['B']['d_raw'] >= 0.015 and res['B']['ci90'][0] > 0
-    res.update(A_per_seed=per, B_pass=bool(okB), C_n_dbdrop_mean_d=round(nd, 4), C_n_dbdrop_mean_d_raw=nd, C_pass=bool(nd >= -0.002))
+    # D-2026-10-31-11: with S2(iii) lifted, (C) becomes the provenance-free check: N truths share no ik14 with enveda-180,
+    # so the train-identity bias cannot lift them. Seed-mean N_dbdrop d > 0 and every seed's N_dbdrop d >= -0.002.
+    okC = (nd > 0 and all(res['seeds'][s]['N_dbdrop']['blend']['d_raw'] >= -0.002 for s in res['seeds'])) if LIFT_S2III else nd >= -0.002
+    res.update(A_per_seed=per, B_pass=bool(okB), C_n_dbdrop_mean_d=round(nd, 4), C_n_dbdrop_mean_d_raw=nd, C_pass=bool(okC),
+               lift_s2iii=LIFT_S2III)
     g = line_gpu(a.gpu_hours, rec, t0); res['gpu_hours'] = round(g, 3)
     res['stop'] = gpu_stop(g, len(runs) == 3)
-    res['pass'] = bool(len(runs) == 3 and all(per.values()) and okB and nd >= -0.002 and not res['stop'])
+    res['pass'] = bool(len(runs) == 3 and all(per.values()) and okB and okC and not res['stop'])
     write(); print('PASS' if res['pass'] else 'FAIL', per, okB, round(nd, 4), res['stop'], flush=True)
     return res
 
@@ -320,7 +326,10 @@ def main():
     ap.add_argument('--gpu-hours', type=float, default=None, help='line GPU-h so far from Kaggle session accounting (required)')
     ap.add_argument('--hold-feats', default=str(ROOT / 'reports/val/mfl/hold_feats.parquet'))
     ap.add_argument('--selftest', action='store_true')
+    ap.add_argument('--lift-s2iii', action='store_true', help='D-2026-10-31-11: admit provenance-only S2 KILLs; strict (C)')
     a = ap.parse_args()
+    global LIFT_S2III
+    LIFT_S2III = a.lift_s2iii
     selftest() if a.selftest else evaluate(a)
 
 

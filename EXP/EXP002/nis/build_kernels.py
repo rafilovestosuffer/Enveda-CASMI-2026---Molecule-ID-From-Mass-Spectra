@@ -110,7 +110,7 @@ for p in glob.glob('/kaggle/input/**/fragx/verdict.json', recursive=True):
         runs[v['seed']] = os.path.dirname(p)
 seeds = sorted(runs); assert seeds == list(range(len(seeds))) and seeds, runs    # seed 0 first; 1-2 when present
 run('eval_nis.py', '--s0', S0 + '/nis_s0', '--runs', ','.join(runs[s] for s in seeds), '--out', '/kaggle/working/eval',
-    '--pilot', P + '/fragx_s1', '--gpu-hours', LINE_GPU_H)
+    '--pilot', P + '/fragx_s1', '--gpu-hours', LINE_GPU_H, '--lift-s2iii')   # D-2026-10-31-11
 shutil.rmtree('/kaggle/working/root', ignore_errors=True)
 print(open('/kaggle/working/eval/eval_expA184.json').read())
 ''',
