@@ -51,7 +51,7 @@ MFL = RRF.MFL                                                  # z, rr
 EV = MFL.EV                                                    # ci
 np, pd = EV.np, EV.pd
 B_BOOT, SEED_BOOT = 10000, 184
-GPU_CAP = 12.0
+GPU_CAP = 13.5   # D-2026-10-31-13 (Rafi lifted the 12 GPU-h line cap for the S3 reading only)
 SEEDS = (0, 1, 2)
 
 
