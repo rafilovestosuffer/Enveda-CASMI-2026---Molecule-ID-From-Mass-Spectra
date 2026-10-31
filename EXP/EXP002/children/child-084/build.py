@@ -3,14 +3,14 @@ public 0.465 pipeline (the PubChem-only channel's pass-2 shortlist; expA182 arm 
 
     python EXP/EXP002/children/child-084/build.py
       -> EXP/EXP002/kernels/c084_m1_pcn15k        (rafiurrahman01, commit smoke; queued only after the k4 timing gate)
-      -> EXP/EXP002/kernels/c084_m1_pcn15k_k4full (shahedtheboss dry run: KAGGLE_IS_COMPETITION_RERUN forced, all 400
-                                                   visible molecules, runtime gate <= 27,000 s; never submitted)
+      -> EXP/EXP002/kernels/c084_m1_pcn15k_full   (rafiurrahman01 timing dry run, D-2026-10-31-08: KAGGLE_IS_COMPETITION_RERUN
+                                                   forced, all 400 visible molecules, runtime gate <= 27,000 s; never submitted)
 
 Changes against child-083, all asserted:
   1. FROZEN_B64 (cell with the pinned sources): the decoded pipeline notebook differs only in the one literal
      'PC_N1 = 5000' -> 'PC_N1 = 15000' (it occurs once); FROZEN_SHA256 is the new notebook's hash.
   2. The NOTICE markdown cell names child-084.
-  3. k4 copy only: one first code cell sets KAGGLE_IS_COMPETITION_RERUN=1 and prints C84_K4FULL.
+  3. timing copy only: one first code cell sets KAGGLE_IS_COMPETITION_RERUN=1 and prints C84_FULL.
 Every other code cell is byte-identical to child-083.
 """
 import base64
@@ -24,9 +24,9 @@ ROOT = HERE.parents[3]
 SRC = ROOT / 'EXP/EXP002/kernels/c083_pub477_m1'
 SRC_NB = SRC / 'enveda-exp002-c083-pub477-m1.ipynb'
 OUT = ROOT / 'EXP/EXP002/kernels/c084_m1_pcn15k'
-OUT_K4 = ROOT / 'EXP/EXP002/kernels/c084_m1_pcn15k_k4full'
+OUT_K4 = ROOT / 'EXP/EXP002/kernels/c084_m1_pcn15k_full'
 SLUG = 'enveda-exp002-c084-m1-pcn15k'
-SLUG_K4 = 'enveda-exp002-c084-m1-pcn15k-k4full'
+SLUG_K4 = 'enveda-exp002-c084-m1-pcn15k-full'
 OLD, NEW = b'PC_N1 = 5000', b'PC_N1 = 15000'
 NOTICE = """> **child-084 (D-2026-10-31-07), team CUET_AL_Masaar.** A fork of busyaprime's public notebook
 > [LB 0.477 · Two 0.472 Fixes, Merged the Right Way](https://www.kaggle.com/code/busyaprime/lb-0-477-two-0-472-fixes-merged-the-right-way)
@@ -38,9 +38,9 @@ NOTICE = """> **child-084 (D-2026-10-31-07), team CUET_AL_Masaar.** A fork of bu
 """
 MSG = ('exp002 child-084 = child-083 (busyaprime m1 fork) + PubChem-only channel pass-2 shortlist PC_N1 5,000 -> 15,000 '
        'in the embedded 0.465 pipeline (expA182 arm A1 PASS; displacement check 0 / 2,818); Pick B base; D-2026-10-31-07')
-K4_CELL = ("# child-084 k4 full-size timing dry run (D-2026-10-31-07): run every stage on all 400 visible molecules, as the\n"
+K4_CELL = ("# child-084 full-size timing dry run (D-2026-10-31-07 / -08): run every stage on all 400 visible molecules, as the\n"
            "# scoring rerun would. Never submitted.\n"
-           "import os\nos.environ['KAGGLE_IS_COMPETITION_RERUN'] = '1'\nprint('C84_K4FULL rerun forced', flush=True)\n")
+           "import os\nos.environ['KAGGLE_IS_COMPETITION_RERUN'] = '1'\nprint('C84_FULL rerun forced', flush=True)\n")
 
 
 def patch_sources(cell):
@@ -91,7 +91,7 @@ def main():
     (OUT / 'message.txt').write_text(MSG + '\n', encoding='utf-8')
     k4 = json.loads(json.dumps(nb))
     k4['cells'].insert(1, dict(cell_type='code', execution_count=None, metadata={}, outputs=[], source=K4_CELL.splitlines(True)))
-    write(OUT_K4, SLUG_K4, 'shahedtheboss', k4, src_meta)
+    write(OUT_K4, SLUG_K4, 'rafiurrahman01', k4, src_meta)
     print('built', OUT.name, 'and', OUT_K4.name, '| pinned-sources cell', k, '| embedded notebook cell', fcell,
           '| FROZEN_SHA256', old_sha[:12], '->', new_sha[:12], '| datasets', len(meta['dataset_sources']), meta['machine_shape'])
 

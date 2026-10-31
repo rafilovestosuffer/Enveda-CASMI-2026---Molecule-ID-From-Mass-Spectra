@@ -1,6 +1,6 @@
-"""child-084 k4 full-size timing gate (D-2026-10-31-07), read on the laptop:
-    python scripts/c084_timing.py reports/val/enveda-exp002-c084-m1-pcn15k-k4full
-PASS (exit 0) iff the kernel log shows the forced rerun (C84_K4FULL), all 400 molecules through the pipeline
+"""child-084 full-size timing gate (D-2026-10-31-07), read on the laptop:
+    python scripts/c084_timing.py reports/val/enveda-exp002-c084-m1-pcn15k-full
+PASS (exit 0) iff the kernel log shows the forced rerun (C84_FULL), all 400 molecules through the pipeline
 (processed_molecules 400) with no PubChem-channel fallback, the fragment check run (PARALLAX REPORT, not skipped on
 runtime budget), MERGE applied, SUBMISSION READY, and the last log time <= 27,000 s. Prints every reading."""
 import json
@@ -21,7 +21,7 @@ def main(d):
     both = text + '\n' + pipe
     m = re.search(r'"processed_molecules": (\d+)', both)
     checks = {
-        'forced rerun marker': 'C84_K4FULL rerun forced' in text,
+        'forced rerun marker': 'C84_FULL rerun forced' in text,
         'processed_molecules 400': bool(m) and m.group(1) == '400',
         'no PubChem fallback': 'PUBCHEM CHANNEL FAILED' not in both,
         'fragment check ran': 'PARALLAX REPORT' in text and 'skipped_due_to_runtime_budget' not in text,
