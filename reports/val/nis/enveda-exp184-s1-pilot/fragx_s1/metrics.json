@@ -1,0 +1,50 @@
+{
+ "hist": [
+  {
+   "tag": "cap_e0",
+   "dev_top1": 0.8399,
+   "hours": 1.05,
+   "step": 3437
+  }
+ ],
+ "shifts": {
+  "n_never": 7142,
+  "seen_pos": {
+   "n": 66625,
+   "shift": -0.3967,
+   "frozen": true
+  },
+  "seen_dec": {
+   "n": 62214,
+   "shift": -0.7069,
+   "frozen": true
+  },
+  "provenance": {
+   "n_train_identity": 6536,
+   "n_nontrain": 606,
+   "shift": 0.8928,
+   "kill": true,
+   "defined": true
+  }
+ },
+ "n_params": 3013736,
+ "n_train": 119978,
+ "args": {
+  "s0": "/kaggle/input/enveda-exp184-s0-build/nis_s0",
+  "out": "/kaggle/working/fragx_s1",
+  "stage": "s1",
+  "seed": 0,
+  "epochs": 2,
+  "patience": 2,
+  "max_hours": 2.0,
+  "batch": 32,
+  "n_spec": 2,
+  "lr": 0.0003,
+  "workers": 3,
+  "ckpt_min": 20.0,
+  "resume_dir": "",
+  "limit": 0,
+  "steps": 0,
+  "pilot": ""
+ }
+}

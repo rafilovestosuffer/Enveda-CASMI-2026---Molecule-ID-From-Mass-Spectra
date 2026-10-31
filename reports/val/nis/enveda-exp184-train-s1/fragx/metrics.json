@@ -1,0 +1,50 @@
+{
+ "hist": [
+  {
+   "tag": "e0",
+   "dev_top1": 0.8399,
+   "hours": 1.157,
+   "step": 0
+  }
+ ],
+ "shifts": {
+  "n_never": 6957,
+  "seen_pos": {
+   "n": 66625,
+   "shift": -0.4205,
+   "frozen": true
+  },
+  "seen_dec": {
+   "n": 62399,
+   "shift": -0.7382,
+   "frozen": true
+  },
+  "provenance": {
+   "n_train_identity": 6524,
+   "n_nontrain": 433,
+   "shift": 0.8844,
+   "kill": true,
+   "defined": true
+  }
+ },
+ "n_params": 3013736,
+ "n_train": 119978,
+ "args": {
+  "s0": "/kaggle/input/notebooks/shahedtheboss/enveda-exp184-s0-build/nis_s0",
+  "out": "/kaggle/working/fragx",
+  "stage": "s2",
+  "seed": 1,
+  "epochs": 12,
+  "patience": 2,
+  "max_hours": 3.0,
+  "batch": 32,
+  "n_spec": 2,
+  "lr": 0.0003,
+  "workers": 3,
+  "ckpt_min": 20.0,
+  "resume_dir": "",
+  "limit": 0,
+  "steps": 0,
+  "pilot": "/kaggle/input/notebooks/shahedtheboss/enveda-exp184-s1-pilot/fragx_s1"
+ }
+}

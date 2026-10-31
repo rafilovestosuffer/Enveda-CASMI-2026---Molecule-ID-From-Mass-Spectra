@@ -1,0 +1,11 @@
+{
+ "model.pt": "22079c69249289cad8cb76675f5b1f97fcaa02c4eda070d1aab34e9919262f40",
+ "verdict.json": "0a223b581883b1d144f84ec141211f5a052d8b47db0da17ad392c8920d87df26",
+ "metrics.json": "35c4d68671049bee3ffc20f95624c340c500894ef9800543e16aa8dfde1f3f28",
+ "seen_pos.parquet": "9fc9fab01b4aaef974c6d14b31de662d19786bd373d73d684ff742843e27435e",
+ "seen_dec.parquet": "170eceb2665c1202ffe728a2f81dba06e9cfec0a97fb7e3f29e2d770257534aa",
+ "freeze.json": "d0968fe02bd70d289892263ed9976b474a4bb41e4a2685faf406b8c9ff09f27d",
+ "decoys_e00.npy": "e8cca821617c6ef0739d7b1b3d75e8e54a047ed744ea59e8d28146aa0fc2fd34",
+ "decoys_e01.npy": "d182fcf24aab6a8d2f13bd46c8f7389d0a023ad32ba43edfd28b430b59ed283d",
+ "s0_counts.json": "e0cecffcbd22fd1a5fa5d8855226c6a7fbe72c25a41572d6fd57a70b25b5d979"
+}

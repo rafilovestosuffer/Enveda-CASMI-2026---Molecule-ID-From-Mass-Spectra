@@ -1,0 +1,85 @@
+[{"stream_name":"stdout","time":17.477370632,"data":"[     17s] run train_fragx.py --s0 /kaggle/input/notebooks/shahedtheboss/enveda-exp184-s0-build/nis_s0 --out /kaggle/working/fragx --stage s2 --seed 2 --epochs 12 --patience 2 --max-hours 3.0 --workers 3 --pilot /kaggle/input/notebooks/shahedtheboss/enveda-exp184-s1-pilot/fragx_s1\n"}
+,{"stream_name":"stdout","time":38.33940333,"data":"[     11s] stage s2 seed 2 device cuda params 3013736 train queries 119978 dev lists 6351 steps/epoch 3750\n"}
+,{"stream_name":"stdout","time":130.789457043,"data":"[    103s] dev pass ~23.4 min (20-batch probe); reserve 48.7 min; clock 0.036 h\n"}
+,{"stream_name":"stderr","time":423.618881853,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":423.618934473,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":423.618941221,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+,{"stream_name":"stdout","time":423.618911811,"data":"[    396s] epoch 0 step 200/3750 loss 1.1540 tau 0.522 0.12 h\n"}
+,{"stream_name":"stdout","time":623.561572853,"data":"[    596s] epoch 0 step 400/3750 loss 0.7880 tau 0.520 0.17 h\n"}
+,{"stream_name":"stdout","time":824.018585396,"data":"[    797s] epoch 0 step 600/3750 loss 0.7323 tau 0.519 0.23 h\n"}
+,{"stream_name":"stdout","time":1024.257406002,"data":"[    997s] epoch 0 step 800/3750 loss 0.7283 tau 0.519 0.28 h\n"}
+,{"stream_name":"stdout","time":1224.690760195,"data":"[   1197s] epoch 0 step 1000/3750 loss 0.6713 tau 0.519 0.34 h\n"}
+,{"stream_name":"stdout","time":1425.292723225,"data":"[   1398s] epoch 0 step 1200/3750 loss 0.6329 tau 0.519 0.40 h\n"}
+,{"stream_name":"stdout","time":1625.144342904,"data":"[   1598s] epoch 0 step 1400/3750 loss 0.6236 tau 0.519 0.45 h\n"}
+,{"stream_name":"stdout","time":1825.292287814,"data":"[   1798s] epoch 0 step 1600/3750 loss 0.5888 tau 0.519 0.51 h\n"}
+,{"stream_name":"stdout","time":2025.559317636,"data":"[   1998s] epoch 0 step 1800/3750 loss 0.5781 tau 0.519 0.56 h\n"}
+,{"stream_name":"stdout","time":2225.344414681,"data":"[   2198s] epoch 0 step 2000/3750 loss 0.5645 tau 0.519 0.62 h\n"}
+,{"stream_name":"stdout","time":2424.691436784,"data":"[   2397s] epoch 0 step 2200/3750 loss 0.5697 tau 0.519 0.67 h\n"}
+,{"stream_name":"stdout","time":2625.035762694,"data":"[   2598s] epoch 0 step 2400/3750 loss 0.5572 tau 0.520 0.73 h\n"}
+,{"stream_name":"stdout","time":2824.947823921,"data":"[   2798s] epoch 0 step 2600/3750 loss 0.5523 tau 0.520 0.78 h\n"}
+,{"stream_name":"stdout","time":3024.073977084,"data":"[   2997s] epoch 0 step 2800/3750 loss 0.5275 tau 0.521 0.84 h\n"}
+,{"stream_name":"stdout","time":3223.446755477,"data":"[   3196s] epoch 0 step 3000/3750 loss 0.5256 tau 0.521 0.90 h\n"}
+,{"stream_name":"stdout","time":3423.53825705,"data":"[   3396s] epoch 0 step 3200/3750 loss 0.5294 tau 0.521 0.95 h\n"}
+,{"stream_name":"stdout","time":3623.59193297,"data":"[   3596s] epoch 0 step 3400/3750 loss 0.5402 tau 0.521 1.01 h\n"}
+,{"stream_name":"stdout","time":3824.169835152,"data":"[   3797s] epoch 0 step 3600/3750 loss 0.5179 tau 0.521 1.06 h\n"}
+,{"stream_name":"stdout","time":4157.102210351,"data":"[   4130s] dev e0 0.8306 best 0.8306 1.15 h\n"}
+,{"stream_name":"stdout","time":4383.518261141,"data":"[   4356s] epoch 1 step 200/3750 loss 0.4965 tau 0.521 1.22 h\n"}
+,{"stream_name":"stdout","time":4583.843502659,"data":"[   4556s] epoch 1 step 400/3750 loss 0.5065 tau 0.522 1.27 h\n"}
+,{"stream_name":"stdout","time":4784.705957348,"data":"[   4757s] epoch 1 step 600/3750 loss 0.5166 tau 0.522 1.33 h\n"}
+,{"stream_name":"stdout","time":4985.463511369,"data":"[   4958s] epoch 1 step 800/3750 loss 0.5172 tau 0.522 1.38 h\n"}
+,{"stream_name":"stdout","time":5187.013849897,"data":"[   5160s] epoch 1 step 1000/3750 loss 0.4889 tau 0.522 1.44 h\n"}
+,{"stream_name":"stdout","time":5387.012869784,"data":"[   5360s] epoch 1 step 1200/3750 loss 0.4951 tau 0.523 1.50 h\n"}
+,{"stream_name":"stdout","time":5587.623190721,"data":"[   5560s] epoch 1 step 1400/3750 loss 0.5103 tau 0.523 1.55 h\n"}
+,{"stream_name":"stdout","time":5787.592651504,"data":"[   5760s] epoch 1 step 1600/3750 loss 0.4777 tau 0.523 1.61 h\n"}
+,{"stream_name":"stdout","time":5988.529091919,"data":"[   5961s] epoch 1 step 1800/3750 loss 0.4936 tau 0.524 1.66 h\n"}
+,{"stream_name":"stdout","time":6189.406500357,"data":"[   6162s] epoch 1 step 2000/3750 loss 0.4806 tau 0.524 1.72 h\n"}
+,{"stream_name":"stdout","time":6389.126170137,"data":"[   6362s] epoch 1 step 2200/3750 loss 0.4781 tau 0.525 1.77 h\n"}
+,{"stream_name":"stdout","time":6589.816297878,"data":"[   6562s] epoch 1 step 2400/3750 loss 0.4868 tau 0.525 1.83 h\n"}
+,{"stream_name":"stdout","time":6790.668959057,"data":"[   6763s] epoch 1 step 2600/3750 loss 0.4860 tau 0.525 1.89 h\n"}
+,{"stream_name":"stdout","time":6989.374542125,"data":"[   6962s] epoch 1 step 2800/3750 loss 0.4885 tau 0.525 1.94 h\n"}
+,{"stream_name":"stdout","time":7189.570899338,"data":"[   7162s] epoch 1 step 3000/3750 loss 0.4827 tau 0.526 2.00 h\n"}
+,{"stream_name":"stdout","time":7389.183098119,"data":"[   7362s] epoch 1 step 3200/3750 loss 0.4809 tau 0.526 2.05 h\n"}
+,{"stream_name":"stdout","time":7588.257075768,"data":"[   7561s] epoch 1 step 3400/3750 loss 0.4960 tau 0.526 2.11 h\n"}
+,{"stream_name":"stdout","time":7788.74462731,"data":"[   7761s] epoch 1 step 3600/3750 loss 0.4636 tau 0.526 2.16 h\n"}
+,{"stream_name":"stdout","time":7878.910958918,"data":"[   7851s] GPU-hour cap reached in epoch 1\n"}
+,{"stream_name":"stdout","time":8068.502366044,"data":"[   8041s] VERDICT {\"rule\": \"D-2026-10-28-05\", \"stage\": \"s2\", \"seed\": 2, \"dev_top1\": 0.8306, \"dev_mfl_top1\": 0.6531, \"gate\": 0.06, \"gate_applies\": false, \"kills\": [\"provenance shift 0.8483 \u003e 0.2 SD\"], \"verdict\": \"KILL\", \"capped\": true, \"best\": \"e0\", \"n_dev\": 6351, \"world\": 1, \"provenance\": {\"shift\": 0.8483, \"defined\": true, \"n_train_identity\": 6524, \"n_nontrain\": 430}, \"steps_done\": 7441, \"steps_planned\": 45000, \"steps_per_epoch\": 3750, \"epochs_done\": 1.984, \"secs_per_step\": 1.01, \"pilot_verdict\": \"PASS\", \"pilot_gpu_hours\": 1.101, \"gpu_hours\": 2.241}\n"}
+,{"stream_name":"stdout","time":8068.502412214,"data":"[   8041s] shifts {\"n_never\": 6954, \"seen_pos\": {\"n\": 66625, \"shift\": -0.4103, \"frozen\": true}, \"seen_dec\": {\"n\": 62402, \"shift\": -0.7297, \"frozen\": true}, \"provenance\": {\"n_train_identity\": 6524, \"n_nontrain\": 430, \"shift\": 0.8483, \"kill\": true, \"defined\": true}}\n"}
+,{"stream_name":"stdout","time":8072.564103277,"data":"[   8072s] train_fragx.py exit 0\n"}
+,{"stream_name":"stdout","time":8072.575875895,"data":"{\n"}
+,{"stream_name":"stdout","time":8072.57589725,"data":" \"rule\": \"D-2026-10-28-05\",\n"}
+,{"stream_name":"stdout","time":8072.575902849,"data":" \"stage\": \"s2\",\n"}
+,{"stream_name":"stdout","time":8072.575908168,"data":" \"seed\": 2,\n"}
+,{"stream_name":"stdout","time":8072.575913204,"data":" \"dev_top1\": 0.8306,\n"}
+,{"stream_name":"stdout","time":8072.575918038,"data":" \"dev_mfl_top1\": 0.6531,\n"}
+,{"stream_name":"stdout","time":8072.575922848,"data":" \"gate\": 0.06,\n"}
+,{"stream_name":"stdout","time":8072.575927005,"data":" \"gate_applies\": false,\n"}
+,{"stream_name":"stdout","time":8072.575931189,"data":" \"kills\": [\n"}
+,{"stream_name":"stdout","time":8072.575953396,"data":"  \"provenance shift 0.8483 \u003e 0.2 SD\"\n"}
+,{"stream_name":"stdout","time":8072.575956832,"data":" ],\n"}
+,{"stream_name":"stdout","time":8072.575959003,"data":" \"verdict\": \"KILL\",\n"}
+,{"stream_name":"stdout","time":8072.575961277,"data":" \"capped\": true,\n"}
+,{"stream_name":"stdout","time":8072.575963653,"data":" \"best\": \"e0\",\n"}
+,{"stream_name":"stdout","time":8072.575965878,"data":" \"n_dev\": 6351,\n"}
+,{"stream_name":"stdout","time":8072.575968066,"data":" \"world\": 1,\n"}
+,{"stream_name":"stdout","time":8072.5759703,"data":" \"provenance\": {\n"}
+,{"stream_name":"stdout","time":8072.575972619,"data":"  \"shift\": 0.8483,\n"}
+,{"stream_name":"stdout","time":8072.575974878,"data":"  \"defined\": true,\n"}
+,{"stream_name":"stdout","time":8072.575977108,"data":"  \"n_train_identity\": 6524,\n"}
+,{"stream_name":"stdout","time":8072.575979337,"data":"  \"n_nontrain\": 430\n"}
+,{"stream_name":"stdout","time":8072.575981653,"data":" },\n"}
+,{"stream_name":"stdout","time":8072.575983805,"data":" \"steps_done\": 7441,\n"}
+,{"stream_name":"stdout","time":8072.575986064,"data":" \"steps_planned\": 45000,\n"}
+,{"stream_name":"stdout","time":8072.575988324,"data":" \"steps_per_epoch\": 3750,\n"}
+,{"stream_name":"stdout","time":8072.575990601,"data":" \"epochs_done\": 1.984,\n"}
+,{"stream_name":"stdout","time":8072.575992813,"data":" \"secs_per_step\": 1.01,\n"}
+,{"stream_name":"stdout","time":8072.575995,"data":" \"pilot_verdict\": \"PASS\",\n"}
+,{"stream_name":"stdout","time":8072.575997255,"data":" \"pilot_gpu_hours\": 1.101,\n"}
+,{"stream_name":"stdout","time":8072.575999612,"data":" \"gpu_hours\": 2.241\n"}
+,{"stream_name":"stdout","time":8072.576001834,"data":"}\n"}
+,{"stream_name":"stderr","time":8074.772633878,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8074.772663842,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8075.091523403,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8075.091553221,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8076.007871296,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8077.027645702,"data":"[NbConvertApp] Writing 289158 bytes to __results__.html\n"}
+]

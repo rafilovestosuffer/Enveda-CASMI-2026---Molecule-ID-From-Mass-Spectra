@@ -1,0 +1,31 @@
+{
+ "rule": "D-2026-10-28-05",
+ "stage": "s2",
+ "seed": 1,
+ "dev_top1": 0.8399,
+ "dev_mfl_top1": 0.6531,
+ "gate": 0.06,
+ "gate_applies": false,
+ "kills": [
+  "provenance shift 0.8844 > 0.2 SD"
+ ],
+ "verdict": "KILL",
+ "capped": true,
+ "best": "e0",
+ "n_dev": 6351,
+ "world": 1,
+ "provenance": {
+  "shift": 0.8844,
+  "defined": true,
+  "n_train_identity": 6524,
+  "n_nontrain": 433
+ },
+ "steps_done": 7145,
+ "steps_planned": 45000,
+ "steps_per_epoch": 3750,
+ "epochs_done": 1.905,
+ "secs_per_step": 0.999,
+ "pilot_verdict": "PASS",
+ "pilot_gpu_hours": 1.101,
+ "gpu_hours": 2.147
+}

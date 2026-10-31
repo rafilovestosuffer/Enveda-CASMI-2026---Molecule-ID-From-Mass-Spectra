@@ -1,0 +1,29 @@
+{
+ "rule": "D-2026-10-28-05",
+ "seed": 1,
+ "frozen_classes": [
+  "seen_pos",
+  "seen_dec"
+ ],
+ "tests": {
+  "n_never": 6957,
+  "seen_pos": {
+   "n": 66625,
+   "shift": -0.4205,
+   "frozen": true
+  },
+  "seen_dec": {
+   "n": 62399,
+   "shift": -0.7382,
+   "frozen": true
+  },
+  "provenance": {
+   "n_train_identity": 6524,
+   "n_nontrain": 433,
+   "shift": 0.8844,
+   "kill": true,
+   "defined": true
+  }
+ },
+ "written_utc": "2026-10-31T09:51:11Z"
+}

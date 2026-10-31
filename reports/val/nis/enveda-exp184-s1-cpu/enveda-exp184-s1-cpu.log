@@ -1,0 +1,125 @@
+[{"stream_name":"stderr","time":15.553846015,"data":"WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n"}
+,{"stream_name":"stdout","time":37.007607853,"data":"[     35s] cpus 224\n"}
+,{"stream_name":"stdout","time":39.417845878,"data":"[     38s] torchrun --s0 /kaggle/input/notebooks/shahedtheboss/enveda-exp184-s0-build/nis_s0 --out /kaggle/working/dist_check --stage s1 --seed 0 --epochs 1 --limit 640 --max-hours 8.0 --workers 2\n"}
+,{"stream_name":"stdout","time":85.056328207,"data":"[Gloo] Rank [Gloo] Rank 01 is connected to  is connected to 1515 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 1515\n"}
+,{"stream_name":"stdout","time":85.056369318,"data":"\n"}
+,{"stream_name":"stdout","time":85.056567498,"data":"[Gloo] Rank 2 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":85.056851607,"data":"[Gloo] Rank 3 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":85.057037027,"data":"[Gloo] Rank 4 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15[Gloo] Rank \n"}
+,{"stream_name":"stdout","time":85.057056557,"data":"5 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":85.057262217,"data":"[Gloo] Rank 6 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":85.057671727,"data":"[Gloo] Rank 7 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":85.057716957,"data":"[Gloo] Rank 10 is connected to 15 peer ranks. [Gloo] Rank Expected number of connected peer ranks is : 158\n"}
+,{"stream_name":"stdout","time":85.057723247,"data":" is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":85.057738437,"data":"[Gloo] Rank 13 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":85.057743437,"data":"[Gloo] Rank 9 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":85.057953997,"data":"[Gloo] Rank 15 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":85.058035137,"data":"[Gloo] Rank 11 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":85.058234637,"data":"[Gloo] Rank 12 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":85.058246277,"data":"[Gloo] Rank 14 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":109.808597176,"data":"[     25s] stage s1 seed 0 device cpu params 3013736 train queries 640 dev lists 6351 steps/epoch 20\n"}
+,{"stream_name":"stdout","time":686.248589004,"data":"[    601s] dev pass ~10.5 min (20-batch probe); reserve 23.0 min; clock 0.190 h\n"}
+,{"stream_name":"stdout","time":1557.901588592,"data":"[   1473s] dev e0 0.4617 best 0.4617 0.43 h\n"}
+,{"stream_name":"stdout","time":2154.663366161,"data":"[   2070s] VERDICT {\"rule\": \"D-2026-10-28-05\", \"stage\": \"s1\", \"seed\": 0, \"dev_top1\": 0.4617, \"dev_mfl_top1\": 0.6531, \"gate\": 0.02, \"gate_applies\": true, \"kills\": [\"dev top-1 0.4617 \u003c MFL 0.6531 + 0.02\"], \"verdict\": \"KILL\", \"capped\": false, \"best\": \"e0\", \"n_dev\": 6351, \"world\": 16, \"provenance\": {\"shift\": 0.3637, \"defined\": true, \"n_train_identity\": 28667, \"n_nontrain\": 31955}, \"steps_done\": 20, \"steps_planned\": 20, \"steps_per_epoch\": 20, \"epochs_done\": 1.0, \"secs_per_step\": 14.284, \"pilot_verdict\": null, \"pilot_gpu_hours\": null, \"gpu_hours\": 0.598}\n"}
+,{"stream_name":"stdout","time":2154.663416241,"data":"[   2070s] shifts {\"n_never\": 60622, \"seen_pos\": {\"n\": 66625, \"shift\": 0.2288, \"frozen\": true}, \"seen_dec\": {\"n\": 8734, \"shift\": -0.1381, \"frozen\": false}, \"provenance\": {\"n_train_identity\": 28667, \"n_nontrain\": 31955, \"shift\": 0.3637, \"kill\": true, \"defined\": true}}\n"}
+,{"stream_name":"stdout","time":2155.769433859,"data":"[   2154s] torchrun exit 0\n"}
+,{"stream_name":"stdout","time":2155.769515429,"data":"{\n"}
+,{"stream_name":"stdout","time":2155.769531439,"data":" \"rule\": \"D-2026-10-28-05\",\n"}
+,{"stream_name":"stdout","time":2155.769536339,"data":" \"stage\": \"s1\",\n"}
+,{"stream_name":"stdout","time":2155.769540089,"data":" \"seed\": 0,\n"}
+,{"stream_name":"stdout","time":2155.769543359,"data":" \"dev_top1\": 0.4617,\n"}
+,{"stream_name":"stdout","time":2155.769546949,"data":" \"dev_mfl_top1\": 0.6531,\n"}
+,{"stream_name":"stdout","time":2155.769550269,"data":" \"gate\": 0.02,\n"}
+,{"stream_name":"stdout","time":2155.769553469,"data":" \"gate_applies\": true,\n"}
+,{"stream_name":"stdout","time":2155.769556609,"data":" \"kills\": [\n"}
+,{"stream_name":"stdout","time":2155.769560099,"data":"  \"dev top-1 0.4617 \u003c MFL 0.6531 + 0.02\"\n"}
+,{"stream_name":"stdout","time":2155.769564139,"data":" ],\n"}
+,{"stream_name":"stdout","time":2155.769567379,"data":" \"verdict\": \"KILL\",\n"}
+,{"stream_name":"stdout","time":2155.769570739,"data":" \"capped\": false,\n"}
+,{"stream_name":"stdout","time":2155.769574159,"data":" \"best\": \"e0\",\n"}
+,{"stream_name":"stdout","time":2155.769578109,"data":" \"n_dev\": 6351,\n"}
+,{"stream_name":"stdout","time":2155.769581659,"data":" \"world\": 16,\n"}
+,{"stream_name":"stdout","time":2155.769584789,"data":" \"provenance\": {\n"}
+,{"stream_name":"stdout","time":2155.769587999,"data":"  \"shift\": 0.3637,\n"}
+,{"stream_name":"stdout","time":2155.769591209,"data":"  \"defined\": true,\n"}
+,{"stream_name":"stdout","time":2155.769594689,"data":"  \"n_train_identity\": 28667,\n"}
+,{"stream_name":"stdout","time":2155.769597959,"data":"  \"n_nontrain\": 31955\n"}
+,{"stream_name":"stdout","time":2155.769601869,"data":" },\n"}
+,{"stream_name":"stdout","time":2155.769604959,"data":" \"steps_done\": 20,\n"}
+,{"stream_name":"stdout","time":2155.769608129,"data":" \"steps_planned\": 20,\n"}
+,{"stream_name":"stdout","time":2155.769611279,"data":" \"steps_per_epoch\": 20,\n"}
+,{"stream_name":"stdout","time":2155.769614409,"data":" \"epochs_done\": 1.0,\n"}
+,{"stream_name":"stdout","time":2155.769617569,"data":" \"secs_per_step\": 14.284,\n"}
+,{"stream_name":"stdout","time":2155.769620749,"data":" \"pilot_verdict\": null,\n"}
+,{"stream_name":"stdout","time":2155.769623919,"data":" \"pilot_gpu_hours\": null,\n"}
+,{"stream_name":"stdout","time":2155.769627139,"data":" \"gpu_hours\": 0.598\n"}
+,{"stream_name":"stdout","time":2155.769630809,"data":"}\n"}
+,{"stream_name":"stdout","time":2155.769633989,"data":"[   2154s] torchrun --s0 /kaggle/input/notebooks/shahedtheboss/enveda-exp184-s0-build/nis_s0 --out /kaggle/working/fragx_s1 --stage s1 --seed 0 --epochs 2 --max-hours 8.0 --workers 2\n"}
+,{"stream_name":"stdout","time":2158.925958078,"data":"[Gloo] Rank 0 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":2158.926065588,"data":"[Gloo] Rank 2 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":2158.926244358,"data":"[Gloo] Rank 1 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":2158.926569568,"data":"[Gloo] Rank 3 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":2158.927294358,"data":"[Gloo] Rank 4 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":2158.927359318,"data":"[Gloo] Rank 12 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":2158.927365228,"data":"[Gloo] Rank 5 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":2158.927680648,"data":"[Gloo] Rank 6 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":2158.927713128,"data":"[Gloo] Rank 7 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":2158.928010568,"data":"[Gloo] Rank 8 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":2158.928432347,"data":"[Gloo] Rank [Gloo] Rank 1110 is connected to  is connected to 1515 peer ranks.  peer ranks. Expected number of connected peer ranks is : Expected number of connected peer ranks is : 1515\n"}
+,{"stream_name":"stdout","time":2158.928441367,"data":"\n"}
+,{"stream_name":"stdout","time":2158.931114317,"data":"[Gloo] Rank 9 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":2158.932393517,"data":"[Gloo] Rank 15 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":2158.935111667,"data":"[Gloo] Rank 14 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":2158.940111126,"data":"[Gloo] Rank 13 is connected to 15 peer ranks. Expected number of connected peer ranks is : 15\n"}
+,{"stream_name":"stdout","time":2160.073882002,"data":"[      1s] stage s1 seed 0 device cpu params 3013736 train queries 119978 dev lists 6351 steps/epoch 3749\n"}
+,{"stream_name":"stdout","time":2718.363878561,"data":"[    559s] dev pass ~10.4 min (20-batch probe); reserve 22.8 min; clock 0.755 h\n"}
+,{"stream_name":"stderr","time":5596.160134091,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":5596.160166601,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n"}
+,{"stream_name":"stderr","time":5596.160172681,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+,{"stream_name":"stderr","time":5596.160178131,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":5596.160182931,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n"}
+,{"stream_name":"stderr","time":5596.160187701,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+,{"stream_name":"stderr","time":5596.160278161,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":5596.160325891,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n"}
+,{"stream_name":"stderr","time":5596.160330721,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+,{"stream_name":"stderr","time":5596.160334851,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":5596.160339621,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n"}
+,{"stream_name":"stderr","time":5596.160343451,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+,{"stream_name":"stderr","time":5596.160633581,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":5596.160662681,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n"}
+,{"stream_name":"stderr","time":5596.160667351,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+,{"stream_name":"stderr","time":5596.160671301,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":5596.160674761,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n"}
+,{"stream_name":"stderr","time":5596.160678101,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+,{"stream_name":"stderr","time":5596.160681701,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":5596.160684981,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n"}
+,{"stream_name":"stderr","time":5596.160688141,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+,{"stream_name":"stderr","time":5596.160691241,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":5596.160694611,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n"}
+,{"stream_name":"stderr","time":5596.160698011,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+,{"stream_name":"stdout","time":5596.160702041,"data":"[   3437s] epoch 0 step 200/3749 loss 1.1248 tau 0.522 1.55 h\n"}
+,{"stream_name":"stderr","time":5596.160710951,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":5596.160727791,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n"}
+,{"stream_name":"stderr","time":5596.160739401,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+,{"stream_name":"stderr","time":5596.160955951,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":5596.161012101,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n"}
+,{"stream_name":"stderr","time":5596.161017261,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+,{"stream_name":"stderr","time":5596.161022641,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":5596.161027591,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n"}
+,{"stream_name":"stderr","time":5596.161031821,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+,{"stream_name":"stderr","time":5596.161043391,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":5596.161047821,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n"}
+,{"stream_name":"stderr","time":5596.161052091,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+,{"stream_name":"stderr","time":5596.161326931,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":5596.161372591,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n"}
+,{"stream_name":"stderr","time":5596.161377951,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+,{"stream_name":"stderr","time":5596.161382201,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":5596.161386681,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n"}
+,{"stream_name":"stderr","time":5596.161390921,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+,{"stream_name":"stderr","time":5596.161395291,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":5596.161399731,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n"}
+,{"stream_name":"stderr","time":5596.161403881,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+,{"stream_name":"stderr","time":5596.161569751,"data":"/kaggle/working/root/EXP/EXP002/nis/train_fragx.py:355: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":5596.161596531,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:835.)\n"}
+,{"stream_name":"stderr","time":5596.161602511,"data":"  log(f'epoch {e} step {st[\"step\"]}/{spe} loss {np.mean(run[-200:]):.4f} tau {float(model.tau()):.3f} {hrs():.2f} h')\n"}
+]

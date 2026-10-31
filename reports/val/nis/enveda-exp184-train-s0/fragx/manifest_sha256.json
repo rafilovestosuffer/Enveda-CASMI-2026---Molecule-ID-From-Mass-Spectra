@@ -1,0 +1,12 @@
+{
+ "model.pt": "c2f28cf2dd846573dba74cb4ec4c918eab47d5f6c9aad3dace1da31f5a7eec46",
+ "verdict.json": "f6ff41e00810529e0e5c8e4cbd2598e9a4d663eab407404d5afd419838447eca",
+ "metrics.json": "f7f0f0c15ef6a04194c85f65af1a08af96f0d88f8607f383b9111e8f6aa4bf60",
+ "seen_pos.parquet": "9fc9fab01b4aaef974c6d14b31de662d19786bd373d73d684ff742843e27435e",
+ "seen_dec.parquet": "e2e9d8927fc2de7c4656603c84f3a61cfa947ce083781154162aa35f15b150bc",
+ "freeze.json": "b83f3d22ab4632e84a01b55e5c334ee42c1c8b4d88a9a28d1538a5a81a7fe6fc",
+ "decoys_e00.npy": "f545afdbdaade0b3c12d87f9a85698798c88fa68bd27c8ca983f9059b6c19e32",
+ "decoys_e01.npy": "8000ac10108e055d20bc55fc90e5d8c84eae7820dc5898ad103304d56dc4a117",
+ "decoys_e02.npy": "d7e5901a7441f08208fbe2a3a972aa8561ed86b77edba9d4664c67c692138fbe",
+ "s0_counts.json": "e0cecffcbd22fd1a5fa5d8855226c6a7fbe72c25a41572d6fd57a70b25b5d979"
+}
