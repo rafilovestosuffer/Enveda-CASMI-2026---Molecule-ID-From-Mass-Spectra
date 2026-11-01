@@ -1,0 +1,11 @@
+project: enveda-simfp
+name: s01-smoke
+entry: s01_simulate.py
+args: "--n 200 --device cpu --budget 2400"
+code: .
+exclude: [job.yaml, job_smoke.yaml, __pycache__]
+gpu: false
+hours: 1
+internet: false
+kaggle_datasets: [rafiurrahman01/enveda-glacier-ft, ahmedberatozer/casmi26-iceberg, ahmedberatozer/casmi26-training-code, ahmedberatozer/casmi26-spec-cache, ahmedberatozer/casmi26-v2-pool]
+download: [summary.json, sim_meta.parquet, sim_structs.parquet]

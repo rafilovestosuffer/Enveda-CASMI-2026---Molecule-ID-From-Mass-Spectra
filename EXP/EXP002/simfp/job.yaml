@@ -1,0 +1,11 @@
+project: enveda-simfp
+name: s01-full
+entry: s01_simulate.py
+args: "--n 60000 --device cuda --budget 9000"
+code: .
+exclude: [job.yaml, job_smoke.yaml, __pycache__]
+gpu: true
+hours: 1.5
+internet: false
+kaggle_datasets: [rafiurrahman01/enveda-glacier-ft, ahmedberatozer/casmi26-iceberg, ahmedberatozer/casmi26-training-code, ahmedberatozer/casmi26-spec-cache, ahmedberatozer/casmi26-v2-pool]
+download: [summary.json, sim_structs.parquet]

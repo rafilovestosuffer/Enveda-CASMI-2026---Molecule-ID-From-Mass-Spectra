@@ -1,0 +1,24 @@
+[
+ {
+  "name": "pcwin_r2b_ref",
+  "entry": "dfp_pcwin_eval.py",
+  "device": "cpu",
+  "workers": 4,
+  "panel": "__DIR__casmi26-natural-product-panel-benchmark/pubchem_candidates.parquet",
+  "pctier": "__DIR__pc_smiles.npy",
+  "v3mod": "__DIR__casmi26-v3-models/fpnet_0.pt",
+  "ckpt": "__FIND__dfp_v2_r2b_s18000.pt",
+  "out_dir": "/kaggle/working/dfp_out/r2b"
+ },
+ {
+  "name": "pcwin_simfp",
+  "entry": "dfp_pcwin_eval.py",
+  "device": "cpu",
+  "workers": 4,
+  "panel": "__DIR__casmi26-natural-product-panel-benchmark/pubchem_candidates.parquet",
+  "pctier": "__DIR__pc_smiles.npy",
+  "v3mod": "__DIR__casmi26-v3-models/fpnet_0.pt",
+  "ckpt": "__FIND__dfp_v2_simfp_s18000.pt",
+  "out_dir": "/kaggle/working/dfp_out/simfp"
+ }
+]
