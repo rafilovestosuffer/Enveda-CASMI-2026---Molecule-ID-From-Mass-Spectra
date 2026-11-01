@@ -136,7 +136,25 @@ spec = importlib.util.spec_from_file_location('gl_runner', os.path.join(GL, 'gl_
 gl = importlib.util.module_from_spec(spec); sys.modules['gl_runner'] = gl; spec.loader.exec_module(gl)
 assert gl.COV_ALL and all(a in gl.ADDUCT_MAP for a in ('[M+H]+', '[M-H]-', '[M+Na]+'))
 glog = gl.Log()
-summary['rdkit'] = gl.setup_env(types.SimpleNamespace(pkg=GL, site='/tmp/ice_site', wheels=None, any_rdkit=False), glog)
+# wheel set = casmi26-iceberg's; on a non-3.12 Python its cp312 RDKit 2025.3.6 wheel is replaced by the same release's
+# wheel for this Python (dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/rdkit-wheels), as the public
+# pipeline's ICE / GLACIER runner does in our scoring kernels (child-084 log: 'substituted ... cp312 -> ... cp313')
+WH = '/tmp/e1_wheels'; os.makedirs(WH, exist_ok=True)
+src_wh = gl.find_wheels(GL); assert src_wh, 'casmi26-iceberg wheels not found'
+tag = f'cp{sys.version_info[0]}{sys.version_info[1]}'
+subst = []
+for w in sorted(glob.glob(os.path.join(src_wh, '*.whl.ice')) + glob.glob(os.path.join(src_wh, '*.whl'))):
+    b_ = os.path.basename(w)
+    if b_.startswith('rdkit-') and f'-{tag}-' not in b_:
+        rep = glob.glob(f'/kaggle/input/**/rdkit-wheels/rdkit-2025.3.6-{tag}-{tag}-*.whl', recursive=True)
+        assert rep, f'no rdkit 2025.3.6 wheel for {tag}'
+        shutil.copyfile(rep[0], os.path.join(WH, os.path.basename(rep[0]))); subst.append([b_, os.path.basename(rep[0])])
+    else:
+        shutil.copyfile(w, os.path.join(WH, b_))
+summary['python'] = sys.version.split()[0]; summary['wheel_subst'] = subst
+log('python', summary['python'], '| wheel substitutions', subst)
+summary['rdkit'] = gl.setup_env(types.SimpleNamespace(pkg=GL, site='/tmp/ice_site', wheels=WH, any_rdkit=False), glog)
+log('E1 environment rdkit', summary['rdkit'])
 sel, n_bad = [], 0
 smi = pool.smiles.values
 for p in keep:

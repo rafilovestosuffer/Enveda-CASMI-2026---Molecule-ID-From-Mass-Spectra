@@ -13,7 +13,8 @@
     "ahmedberatozer/casmi26-iceberg",
     "ahmedberatozer/casmi26-training-code",
     "ahmedberatozer/casmi26-spec-cache",
-    "ahmedberatozer/casmi26-v2-pool"
+    "ahmedberatozer/casmi26-v2-pool",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets"
   ],
   "competition_sources": [],
   "kernel_sources": [],
