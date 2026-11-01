@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# expA188 SIM-FP chain (D-2026-11-01-05 / -06 / -07): S1 (gpu-tool run on rafiurrahman01) -> S2 TPU training kernel
-# (rafiurrahman01, the S1 kernel output attached) -> R1 CPU replay kernel -> simfp/rule.py. Restart-safe: every stage is
-# skipped when its output is already here, and every push sits behind lib_restart.sh's guard. Never submits.
-#   bash scripts/simfp_after.sh <S1 run name, e.g. s01-full-1101-1800-s0>
+# expA188 SIM-FP chain (D-2026-11-01-05 / -06 / -07): S1 kernel (rafiurrahman01, T4, image pinned to the scoring
+# kernels') -> S2 TPU training kernel (S1 output attached) -> R1 CPU replay kernel -> simfp/rule.py. Restart-safe: every
+# stage is skipped when its output is already here, and every push sits behind lib_restart.sh's guard. Never submits.
+#   bash scripts/simfp_after.sh
 set -u
 cd /c/Users/Rafi/Desktop/ENVEDA-CASMI || exit 1
 source scripts/lib_restart.sh
@@ -10,7 +10,6 @@ LOG=reports/simfp_after.log
 say() { echo "$(date -u +%FT%TZ) simfp: $*" | tee -a "$LOG"; }
 export PATH="/c/Users/Rafi/AppData/Local/hermes/hermes-agent/venv/Scripts:/usr/bin:$PATH"
 PY=.venv/Scripts/python.exe
-RUN="$1"; RD="E:/runs/enveda-simfp/$RUN"
 V2=reports/val/dfp-v2-simfp; V1=reports/val/dfp-pcwin-simfp
 jget() { $PY -c "import json,sys; d=json.load(open(sys.argv[1])); print(d.get(sys.argv[2], ''))" "$1" "$2" 2>/dev/null; }
 
@@ -38,17 +37,14 @@ follow() {   # follow <owner/slug> <out dir> <file regex>
 }
 
 # --- S1 --------------------------------------------------------------------------------------------------------------
-while true; do
-  /c/Users/Rafi/tools/gpu.cmd pull > /dev/null 2>&1
-  st=$(jget "$RD/run.json" status)
-  case "$st" in complete|failed|error|cancelled|lost) break ;; esac
-  sleep 600
-done
-SUM=$(ls "$RD"/outputs/summary.json "$RD"/outputs/*/summary.json 2>/dev/null | head -1)
-s1=$(jget "$SUM" status)
-say "S1 $RUN: run $st, store status '$s1', cover $(jget "$SUM" cover), spectra $(jget "$SUM" n_spectra)"
+V0=reports/val/simfp-s01; K1=rafiurrahman01/enveda-exp002-simfp-s01
+if [ ! -s "$V0/simfp/summary.json" ]; then
+  push EXP/EXP002/simfp/kernels/enveda-exp002-simfp-s01 || exit 1
+  follow "$K1" "$V0" '.*\.(log|json|txt)$' || say "S1 kernel did not complete"
+fi
+SUM="$V0/simfp/summary.json"; s1=$(jget "$SUM" status)
+say "S1: store status '$s1', cover $(jget "$SUM" cover), spectra $(jget "$SUM" n_spectra), jobs $(jget "$SUM" n_jobs), t_pred $(jget "$SUM" t_pred) s"
 [ "$s1" = OK ] || { say "S1 not OK: stop (D-2026-11-01-05 abort rule; not a reading)"; exit 1; }
-K1=$(jget "$RD/run.json" kernel)
 
 # --- S2 --------------------------------------------------------------------------------------------------------------
 KD2=EXP/EXP002/dreamsfp/kernels/enveda-exp002-dfp-v2-simfp

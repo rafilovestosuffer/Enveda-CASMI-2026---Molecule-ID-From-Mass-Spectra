@@ -2,8 +2,8 @@
 simulate their MS/MS spectra with E1 (GLACIER fine-tuned on enveda-180 timsTOF, rafiurrahman01/enveda-glacier-ft).
 
 S0 selection (seed 188):
-  eligible = pool src 2 (COCONUT-only), no training spectra (key not in train_structs), not a holdout-fold key,
-             monoisotopic mass 150-1000 Da
+  eligible = pool src 2 (COCONUT-only), no training spectra (key not in train_structs), not a holdout-fold, NPX,
+             frozen-CV novel-holdout or enveda-180 key, monoisotopic mass 150-1000 Da
   shuffled; the first N_DRAW are screened: Tanimoto >= 0.7 (10,226-bit pool fingerprint) to any np- or nplib-fold
   structure -> excluded; then gl_runner.smiles_ok (E1's canonicalisation) in order until N_STRUCT pass.
   Asserted: no selected key is an NPX truth, a holdout-fold key, a frozen-CV novel-holdout key or an enveda-180 key.
@@ -25,7 +25,7 @@ T0 = time.time()
 def log(*a):
     print(f'[{time.time() - T0:7.1f}s]', *a, flush=True)
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else os.getcwd()
 OUT = os.environ.get('OUT_DIR', '/kaggle/working/outputs'); os.makedirs(OUT, exist_ok=True)
 SEED = 188
 _ARGS = dict(zip(sys.argv[1::2], sys.argv[2::2]))     # optional: --n N --device cpu --budget S (smoke runs)
@@ -75,9 +75,13 @@ st_keys = set(pd.read_parquet(os.path.join(PL, 'train_structs.parquet'), columns
 split = pd.read_parquet(os.path.join(SC, 'split.parquet'), columns=['key', 'fold'])
 meta = pd.read_parquet(os.path.join(SC, 'spec_meta.parquet'), columns=['sid', 'adduct', 'lib', 'ce_mean'])
 st_all = pd.read_parquet(os.path.join(PL, 'train_structs.parquet'), columns=['sid', 'key'])
-npx = set(json.load(open(os.path.join(HERE, 'npx_keys.json'))))
-novel = set(json.load(open(os.path.join(HERE, 'novel_keys.json'))))
-e180 = set(st_all.key.values[np.unique(meta.sid.values[meta.lib.values == 0])])
+if 'NPX_KEYS' in globals():                           # Kaggle script kernel: key lists embedded by s01_build.py
+    import base64, zlib
+    npx = set(NPX_KEYS); novel = set(json.loads(zlib.decompress(base64.b64decode(NOVEL_Z))))
+else:
+    npx = set(json.load(open(os.path.join(HERE, 'npx_keys.json'))))
+    novel = set(json.load(open(os.path.join(HERE, 'novel_keys.json'))))
+_s0 = np.unique(meta.sid.values[meta.lib.values == 0]); e180 = set(st_all.key.values[_s0[_s0 >= 0]])
 hold = set(split.key.values[split.fold.isin(HOLD_FOLDS)])
 summary.update(n_pool=len(pool), n_train_structs=len(st_keys), n_hold_keys=len(hold), n_npx=len(npx),
                npx_in_np_fold=len(npx & set(split.key.values[split.fold == 'np'])), n_e180_keys=len(e180))
@@ -86,7 +90,7 @@ log('pool', len(pool), '| train structs', len(st_keys), '| holdout keys', len(ho
 
 # ------------------------------------------------------------------------------------------------ S0 --------------
 k = pool.key.values
-elig = ((pool.src.values == 2) & ~np.isin(k, list(st_keys)) & ~np.isin(k, list(hold))
+elig = ((pool.src.values == 2) & ~pool.key.isin(st_keys | hold | novel | npx | e180).values
         & (pool.mass.values >= MASS_LO) & (pool.mass.values <= MASS_HI))
 summary['n_eligible'] = int(elig.sum()); log('eligible', summary['n_eligible'])
 rng = np.random.default_rng(SEED)

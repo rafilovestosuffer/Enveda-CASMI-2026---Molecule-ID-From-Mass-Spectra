@@ -1414,3 +1414,9 @@ Confirm `userHasEntered` for `enveda-CASMI26-molecule-id-mass-spectra` before do
 - child-084 0.477 (= child-083) is Pick B; child-076 0.462 (noise vs 0.465), not a pick; Pick A = child-078b-c 0.471 (D-2026-11-01-02).
 - Research pass: reports/RESEARCH_2026-11-01.md: no public or literature mechanism we have not already read. Top 5 teams (0.50-0.52) have no public code.
 - Queue empty. No own lever with transferable evidence remains open.
+
+## 1 Nov ~18:30 Dhaka (Claude)
+- child-085 (child-084 + MIDX final layer, D-2026-11-01-04) smoked OK, submitted 09:04 UTC (ref 57866698), still PENDING. Rule: >= 0.478 -> Pick B; 0.477 -> child-084 stays; <= 0.476 -> dropped.
+- Deep research (reports/Isomer ranking methods for CASMI26.md) -> expA188 SIM-FP pre-registered (D-2026-11-01-05), amended before any run (D-2026-11-01-06: E1 covers negative mode, so [M+H]+ and [M-H]- for all 60k structures, [M+Na]+ for 20 %; analog exclusion widened to np + nplib folds) and reading fixed in code (D-2026-11-01-07, EXP/EXP002/simfp/rule.py, self-tested).
+- Code: EXP/EXP002/simfp/ (s01_simulate.py = S0 + S1 in one kernel; s2_build.py = r2b TPU kernel, trainer byte-identical, E1 store appended after the real rows; r1_build.py = r2b + SIM PubChem-window replay in one CPU kernel; rule.py). Chain scripts/simfp_after.sh <S1 run name> runs S1 -> S2 -> R1 -> rule.
+- S1 CPU smoke (200 structures) on rafiurrahman01 via the gpu tool: E:\runs\enveda-simfp\s01-smoke-1101-1711-s0. Full S1 (60k, T4, ~1 GPU-h of rafiurrahman01's 4.3 h left) goes after the smoke passes.
