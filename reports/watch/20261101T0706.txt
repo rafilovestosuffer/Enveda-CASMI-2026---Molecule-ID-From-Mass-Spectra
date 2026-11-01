@@ -1,0 +1,112 @@
+# watch 20261101T0706 (since 2026-10-31)
+adityaraj0612/casmi26-ice-tims-aditya,casmi26-ice-tims-aditya,ADITYA RAJ,2026-10-31 18:34:12.450000,1
+adityaraj0612/casmi26-midx-prior-dedup-fill-arm-a,CASMI26 MIDX prior dedup fill arm A,ADITYA RAJ,2026-10-31 20:31:37.317000,0
+adityaraj0612/casmi26-wpv1-aditya,casmi26-wpv1-aditya,ADITYA RAJ,2026-10-31 08:38:14.133000,0
+alexchilton/casmi26-lb-0-479-midx-exact-dedup-fill,CASMI26 LB 0.479 | MIDX Exact Dedup Fill,alex chilton,2026-10-31 12:28:05.073000,80
+andrewoscar/casmi26-borrow1500,casmi26 borrow1500,Andrew Oscar,2026-10-31 09:32:05.540000,1
+andrewoscar/casmi26-borrow1640,casmi26 borrow1640,Andrew Oscar,2026-11-01 00:39:57.507000,0
+andrewoscar/casmi26-borrow477,casmi26 borrow477,Andrew Oscar,2026-10-31 03:22:26.160000,0
+andrewoscar/casmi26-borrow480,casmi26 borrow480,Andrew Oscar,2026-10-31 23:29:10.933000,0
+andrewoscar/casmi26-borrow516,casmi26 borrow516,Andrew Oscar,2026-10-31 11:15:58.303000,0
+andrewoscar/casmi26-borrow518,casmi26 borrow518,Andrew Oscar,2026-10-31 04:21:35.637000,0
+arunkaarthikeyan/public-0477-hard400-1500-spectra-622b43,Public 0477 Hard400 1500 Spectra 622b43,Arun Kaarthikeyan,2026-10-31 05:43:42,0
+ayodejiibrahimlateef/casmi26-midx-elite-borda20-r2-v1,CASMI26 MIDX Elite Borda20 R2 V1,Ayodeji,2026-10-31 11:28:23.683000,2
+ayodejiibrahimlateef/casmi26-midx-moderate-tail-v1,CASMI26 MIDX Moderate Tail V1,Ayodeji,2026-10-31 11:20:59.870000,0
+busyaprime/lb-0-477-two-0-472-fixes-merged-the-right-way,"LB 0.477 · Two 0.472 Fixes, Merged the Right Way",Akmal Xodarev (Busya PRIME),2026-10-29 06:05:32.040000,90
+caoban203/notebook187e39cd3c,notebook187e39cd3c,Caoban203,2026-10-31 17:30:26.803000,0
+chyibo/enveda-casmi-rescue-v2,Enveda CASMI Rescue V2,chen yibo,2026-10-31 05:42:39.817000,0
+chyibo/enveda-casmi-v3-wmid125,Enveda CASMI V3 Wmid125,chen yibo,2026-11-01 04:12:00.740000,0
+cngnguynhuuz/casmi26-fork-479fch,casmi26 fork 479fch,Công Nguyễn Hữu,2026-10-31 17:47:50.250000,1
+cngnguynhuuz/casmi26-fork-fch,casmi26 fork fch,Công Nguyễn Hữu,2026-10-31 09:12:04.973000,0
+cngnguynhuuz/casmi26-fork-glf,casmi26 fork glf,Công Nguyễn Hữu,2026-10-31 19:53:53.910000,0
+cngnguynhuuz/casmi26-fork-glfsmoke,casmi26 fork glfsmoke,Công Nguyễn Hữu,2026-10-31 19:53:44.730000,0
+cngnguynhuuz/casmi26-fork-prior,casmi26 fork prior,Công Nguyễn Hữu,2026-10-31 11:57:20.950000,0
+cngnguynhuuz/casmi26-fork-rescue,casmi26 fork rescue,Công Nguyễn Hữu,2026-11-01 02:29:31.553000,0
+cngnguynhuuz/casmi26-fork-wt010,casmi26 fork wt010,Công Nguyễn Hữu,2026-10-31 09:52:28.483000,0
+d1m4official/casmi26-flexon-v4-base,CASMI26 flexon v4 base,d1m4_official,2026-10-31 20:01:23.007000,0
+d1m4official/casmi26-flexon-v4-deep,CASMI26 flexon v4 deep,d1m4_official,2026-10-31 20:29:53.570000,0
+d1m4official/casmi26-flexon-v4-tail3,CASMI26 flexon v4 tail3,d1m4_official,2026-10-31 20:06:39.607000,0
+d1m4official/casmi26-midx-0479-base,CASMI26 midx 0479 base,d1m4_official,2026-10-31 19:34:47.200000,2
+d1m4official/casmi26-midx-phys10,CASMI26 midx phys10,d1m4_official,2026-10-31 19:34:52.187000,0
+d1m4official/casmi26-midx-top3-prior,CASMI26 midx top3 prior,d1m4_official,2026-10-31 13:00:36.847000,0
+d1m4official/casmi26-v123-gate80-top3,CASMI26 v123 gate80 top3,d1m4_official,2026-10-31 13:22:08.950000,0
+d1m4official/casmi26-v123-noprior,CASMI26 v123 noprior,d1m4_official,2026-10-31 13:53:56.347000,0
+d1m4official/casmi26-v123-phys10,CASMI26 v123 phys10,d1m4_official,2026-10-31 14:30:19.837000,0
+d1m4official/casmi26-v123-pop15-prior,CASMI26 v123 pop15 prior,d1m4_official,2026-10-31 13:33:11.107000,0
+d1m4official/casmi26-v123-top3-prior,CASMI26 v123 top3 prior,d1m4_official,2026-10-31 13:00:40.787000,0
+denpugovkin/casmi-2026-protected-tail-explained-peaks,"CASMI 2026 | Protected Tail, Explained Peaks",Den Pugovkin,2026-10-31 09:33:20.587000,42
+eeshanvaghjiani2004/casmi26-libonly-pp0-15,casmi26 libonly pp0.15,Eeshan Vaghjiani,2026-10-31 04:11:29.120000,0
+eeshanvaghjiani2004/casmi26-libonly-pp0-15-fz2,casmi26 libonly pp0.15 fz2,Eeshan Vaghjiani,2026-10-31 04:11:23.583000,0
+eeshanvaghjiani2004/casmi26-pub477-nopoolpop-full,casmi26 pub477 nopoolpop full,Eeshan Vaghjiani,2026-10-31 04:53:47.053000,0
+flexonafft/casmi26-closing-the-evidence-gap,CASMI26: Closing the Evidence Gap,Igor Zharov,2026-10-31 10:26:10.997000,118
+guhongbin/casmi26-v545-frag-rescue3,casmi26-v545-frag-rescue3,Hongbin Gu,2026-10-31 00:48:35.570000,0
+guhongbin/casmi26-v546-frag-wmid070,casmi26-v546-frag-wmid070,Hongbin Gu,2026-10-31 00:48:46.100000,3
+guhongbin/casmi26-v549-frag-adjswap,casmi26-v549-frag-adjswap,Hongbin Gu,2026-10-31 01:16:00.237000,0
+guhongbin/casmi26-v551-frag-wmid0775,casmi26-v551-frag-wmid0775,Hongbin Gu,2026-10-31 05:36:14.043000,0
+guhongbin/casmi26-v552-frag-min10pool,casmi26-v552-frag-min10pool,Hongbin Gu,2026-10-31 08:04:50.123000,1
+guhongbin/casmi26-v553-frag-min15pool,casmi26-v553-frag-min15pool,Hongbin Gu,2026-11-01 00:46:12.290000,0
+guhongbin/casmi26-v554-frag-min20pool,casmi26-v554-frag-min20pool,Hongbin Gu,2026-11-01 00:46:21.047000,0
+guhongbin/casmi26-v555-frag-min4pool,casmi26-v555-frag-min4pool,Hongbin Gu,2026-11-01 01:16:28.863000,0
+guhongbin/casmi26-v556-midx479-clone,casmi26 v556 midx479 clone,Hongbin Gu,2026-11-01 05:37:13.057000,0
+guhongbin/casmi26-v557-midx-priornone,casmi26 v557 midx priornone,Hongbin Gu,2026-11-01 05:37:22.217000,0
+hailonglv/casmi26-v479-midx-dedup-fill,casmi26 v479 midx dedup fill,dan mx,2026-10-31 14:36:10.783000,1
+heliosli/happy-to-make-the-dataset-public-if-it-helps,Happy to make the dataset public if it helps!⭐⭐⭐,Heliosli,2026-10-31 14:29:02.387000,89
+jianyicai/casmi26-apex-v122-pub479-repro-gpu,casmi26 apex v122 pub479 repro gpu,Gronk,2026-10-31 07:12:46.603000,15
+jianyicai/casmi26-apex-v123-pub479-clean-preprocess-gpu,casmi26-apex-v123-pub479-clean-preprocess-gpu,Gronk,2026-10-31 08:21:39.640000,0
+jianyicai/casmi26-apex-v124-pub479-libgate80-gpu,casmi26-apex-v124-pub479-libgate80-gpu,Gronk,2026-10-31 08:46:24.140000,0
+jianyicai/casmi26-apex-v125-np-prior-gpu,casmi26 apex v125 np prior gpu,Gronk,2026-11-01 05:40:45.630000,0
+jianyicai/casmi26-apex-v127-libgate82-pure479-gpu,casmi26 apex v127 libgate82 pure479 gpu,Gronk,2026-11-01 06:42:16.750000,0
+kunaldesale2408/enveda-casmi-2026-mid,Enveda CASMI 2026 - MID,Kunal Desale,2026-10-31 15:58:15.863000,100
+liuzewen123/casmi26-gate-fork,casmi26-gate-fork,liuzewen123,2026-10-31 07:18:53.860000,0
+prvsiyan/casmi-clean-lineage-grouped-cv-mrr-25-0-653,CASMI Clean Lineage: Grouped CV MRR@25 0.653,prvsiyan,2026-11-01 04:36:48.897000,0
+rajrajak99/casmi26-apex-v1600-grandmaster,CASMI26 Apex v1600 Grandmaster,Raja Rajak,2026-10-31 15:45:42.810000,0
+rajrajak99/casmi26-apex-v1700-true-fusion,CASMI26 Apex v1700 True Fusion,Raja Rajak,2026-11-01 04:49:52.227000,0
+rajrajak99/casmi26-apex-v1800-bayesian-residual,CASMI26 Apex v1800 Bayesian Residual,Raja Rajak,2026-11-01 06:37:54.590000,0
+romantamrazov/casmi-2026-spectral-parallax,CASMI 2026 | Spectral Parallax,Roman Tamrazov,2026-10-31 09:02:06.970000,115
+rushikeshpundkar/notebook9ef1cf0c62,notebook9ef1cf0c62,Rushikesh Pundkar,2026-10-31 23:26:28.787000,0
+shalukumari456/casmi26-ice-tims-shalu,casmi26-ice-tims-shalu,SHALU KUMARI,2026-10-31 12:08:45.220000,0
+shalukumari456/casmi26-midx-dedup-fill-prior-off-arm-b,"CASMI26 MIDX dedup+fill, prior OFF | arm B",SHALU KUMARI,2026-10-31 20:31:05.263000,0
+shalukumari456/casmi26-probe-mount,casmi26-probe-mount,SHALU KUMARI,2026-10-31 11:50:52.667000,0
+shalukumari456/casmi26-rank88-shalu,casmi26-rank88-shalu,SHALU KUMARI,2026-10-31 08:36:49.103000,0
+shawncsx/casmi26-v56m-myneural,casmi26 v56m myneural,shawncsx,2026-11-01 05:38:38.290000,0
+synthreaper/casmi26-v52-sovereign-gold-apex,CASMI26 V52 Sovereign Gold Apex,Aditya Goyal,2026-10-31 08:22:10.953000,1
+synthreaper/casmi26-v53-sovereign-gold-apex,CASMI26 V53 Sovereign Gold Apex,Aditya Goyal,2026-10-31 14:59:46.343000,0
+synthreaper/casmi26-v54-sovereign-gold-apex,CASMI26 V54 Sovereign Gold Apex,Aditya Goyal,2026-10-31 21:24:52.143000,0
+takumuhata/casmi26-codex-sp477m1,casmi26-codex-sp477m1,Takumu Hata,2026-10-31 03:03:29.087000,2
+takumuhata/casmi26-codex-sp477mid,casmi26-codex-sp477mid,Takumu Hata,2026-10-31 11:33:15.573000,0
+takumuhata/casmi26-codex-sp477midx,casmi26-codex-sp477midx,Takumu Hata,2026-10-31 22:02:00.767000,0
+takumuhata/casmi26-codex-sp478gap,casmi26-codex-sp478gap,Takumu Hata,2026-11-01 03:08:20.680000,0
+tusharkumar2304/public-0477-hard400-1500-spectra,Public 0477 Hard400 1500 Spectra,Tushar,2026-10-31 05:41:20.257000,3
+victorzhong0110/candidate-budget-engineering-for-mrr-ranking,Candidate Budget Engineering for MRR Ranking,Victor Zhong,2026-10-31 02:46:36.087000,0
+victorzhong0110/pricing-your-change-offline-to-leaderboard,Pricing Your Change - Offline to Leaderboard,Victor Zhong,2026-10-31 02:18:14.117000,3
+youyouwou/casmi26-fpproto,casmi26-fpproto,youyouwou,2026-11-01 05:09:26.337000,0
+youyouwou/casmi26-v131diag400,casmi26-v131diag400,youyouwou,2026-10-31 02:49:27.710000,0
+youyouwou/casmi26-v132negproxy,casmi26-v132negproxy,youyouwou,2026-10-31 11:31:01.887000,0
+youyouwou/casmi26-v133polarsplit,casmi26-v133polarsplit,youyouwou,2026-10-31 04:02:15.940000,0
+youyouwou/casmi26-v135bench400,casmi26-v135bench400,youyouwou,2026-10-31 06:08:37.190000,0
+youyouwou/casmi26-v138off10,casmi26-v138off10,youyouwou,2026-10-31 12:44:50.577000,0
+youyouwou/casmi26-v93gl2,casmi26-v93gl2,youyouwou,2026-11-01 06:24:41.517000,0
+youyouwou/casmi26-v95gl10,casmi26-v95gl10,youyouwou,2026-11-01 05:06:06.600000,0
+yunlong/casmi26-v23c-c3-conditional-pubchem-promotion,casmi26 v23c C3 conditional PubChem promotion,Yunlong,2026-10-31 04:52:41.950000,0
+yunlong/casmi26-v24-public-midx-rebase,casmi26 v24 public midx rebase,Yunlong,2026-11-01 05:11:46.163000,0
+# leaderboard
+16937168  Savko                           2026-10-31 16:58:13.613000  0.521  
+17063194  Oleksandr Parfionov             2026-10-31 18:23:21.606000  0.519  
+16971738  democatXamer                    2026-10-31 12:49:45.330000  0.512  
+16893685  pikachu                         2026-10-31 11:30:22.206000  0.504  
+16926646  Shehab Alshehabi                2026-10-31 20:44:10.800000  0.502  
+17010563  CHU1PC                          2026-10-29 10:17:34.400000  0.495  
+17103156  team051                         2026-10-30 01:33:20.603000  0.490  
+17088109  Paweł Biernat                   2026-10-31 20:20:03.696000  0.490  
+16961619  JJ                              2026-10-31 23:05:16.073000  0.489  
+17158307  Day: chem. Night: Say my name.  2026-10-31 15:00:36.563000  0.486  
+17034055  deoxy                           2026-10-31 02:46:12.790000  0.484  
+17016393  MarvinTMB                       2026-10-08 20:48:40.643000  0.484  
+17010829  l1aF                            2026-10-31 17:17:32.926000  0.484  
+16941183  Igor (Yehuda) Itkin             2026-11-01 01:49:56.976000  0.484  
+16951697  Oliver Ford                     2026-10-28 14:05:44.196000  0.483  
+16948233  青葉 涼風                           2026-10-29 09:24:28.673000  0.483  
+16974619  HMC_Stevelee                    2026-11-01 00:05:07.960000  0.483  
+17140308  Rento Yabuki                    2026-10-31 13:28:32.726000  0.482  
+16971890  MY                              2026-11-01 00:04:31.353000  0.482  
+17211566  什么叫你的化学老师是贩冰冰                   2026-10-27 16:04:05.723000  0.482  

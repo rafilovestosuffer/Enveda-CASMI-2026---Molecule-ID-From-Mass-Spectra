@@ -44,3 +44,7 @@ c076c078bc|scripts/c076_c078bc_after.sh
 nis|scripts/nis_s1_after.sh
 c082|scripts/c082_after.sh
 c083|scripts/c083_after.sh
+c084|scripts/c084_after.sh
+c076fix|scripts/c076_after_fix.sh
+nis3|scripts/nis_s3_after.sh
+watch|scripts/watch_public.sh
