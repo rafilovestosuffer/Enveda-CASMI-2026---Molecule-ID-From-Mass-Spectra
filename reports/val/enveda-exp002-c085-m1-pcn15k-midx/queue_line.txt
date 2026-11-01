@@ -1,0 +1,1 @@
+enveda-exp002-c085-m1-pcn15k-midx|1|reports/val/enveda-exp002-c085-m1-pcn15k-midx/submission.csv|exp002 child-085 = child-084 (m1 fork + PC_N1 15,000) + baidalinadilzhan MIDX final layer on ranks 2-25 (doc prior 0.10/0.05/0.02, leader pin, k14 dedup + outsider fill), copied unchanged; public-tuned, post-hoc, Pick B clump parity; D-2026-11-01-04
