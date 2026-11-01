@@ -1,0 +1,47 @@
+[{"stream_name":"stdout","time":63.23275046,"data":"[   50.7s] training code /kaggle/input/datasets/ahmedberatozer/casmi26-training-code | spec cache /kaggle/input/datasets/ahmedberatozer/casmi26-spec-cache/cache | pool /kaggle/input/datasets/ahmedberatozer/casmi26-v2-pool | E1 /kaggle/input/datasets/rafiurrahman01/enveda-glacier-ft\n"}
+,{"stream_name":"stdout","time":67.132808402,"data":"[   54.6s] E1 checkpoint md5 bbef7782fc3ce042f0416308538ac302\n"}
+,{"stream_name":"stdout","time":76.353200487,"data":"[   63.8s] pool 710701 | train structs 274186 | holdout keys 5347 | NPX in np fold 250 / 250\n"}
+,{"stream_name":"stdout","time":76.743665254,"data":"[   64.2s] eligible 408171\n"}
+,{"stream_name":"stdout","time":77.071165739,"data":"[   64.5s] analog reference structures 3247 in pool 3247\n"}
+,{"stream_name":"stdout","time":941.52358281,"data":"[  929.0s] drawn 80100 | analogs excluded 12521 | max-Tanimoto q50/90/99 [0.4937862306833267, 0.7891306281089784, 0.9379847872257231]\n"}
+,{"stream_name":"stdout","time":966.203354583,"data":"[  953.6s] python 3.13.15 | wheel substitutions [['rdkit-2025.3.6-cp312-cp312-manylinux_2_28_x86_64.whl.ice', 'rdkit-2025.3.6-cp313-cp313-manylinux_2_28_x86_64.whl']]\n"}
+,{"stream_name":"stderr","time":966.277405766,"data":"[gl    24.4s] installing wheels /tmp/e1_wheels -\u003e /tmp/ice_site\n"}
+,{"stream_name":"stderr","time":968.852511015,"data":"[gl    27.0s] stubbed (absent) modules: ['pygmtools']\n"}
+,{"stream_name":"stdout","time":968.865813449,"data":"[  956.3s] E1 environment rdkit 2025.03.6\n"}
+,{"stream_name":"stdout","time":1051.43557848,"data":"[ 1038.9s] selected 60000 | E1-rejected SMILES 19\n"}
+,{"stream_name":"stdout","time":1051.6349551,"data":"[ 1039.1s] enveda-180 CE per adduct {'[M+H]+': 588507, '[M-H]-': 184747, '[M+Na]+': 15957} {'[M+H]+': [20.0, 40.0, 60.0], '[M-H]-': [20.0, 40.0, 60.0], '[M+Na]+': [20.0, 40.0, 60.0]}\n"}
+,{"stream_name":"stdout","time":1053.965363347,"data":"[ 1041.4s] jobs 131924 {'[M+H]+': 60000, '[M-H]-': 60000, '[M+Na]+': 11924}\n"}
+,{"stream_name":"stderr","time":1058.41107393,"data":"[gl   116.6s] GLACIER loaded: 15,108,154 params \n"}
+,{"stream_name":"stderr","time":1059.684723654,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/transformer.py:531: UserWarning: The PyTorch API of nested tensors is in prototype stage and will change in the near future. We recommend specifying layout=torch.jagged when constructing a nested tensor, as this layout receives active development, has better operator coverage, and works with torch.compile. (Triggered internally at /pytorch/aten/src/ATen/NestedTensorImpl.cpp:178.)\n"}
+,{"stream_name":"stderr","time":1059.684758114,"data":"  output = torch._nested_tensor_from_mask(\n"}
+,{"stream_name":"stdout","time":1224.342563296,"data":"[ 1211.8s] predicted 6000/131924 jobs | fails 0 | 36.2 pred/s\n"}
+,{"stream_name":"stdout","time":1388.324250543,"data":"[ 1375.8s] predicted 12000/131924 jobs | fails 0 | 36.4 pred/s\n"}
+,{"stream_name":"stdout","time":1554.268821022,"data":"[ 1541.7s] predicted 18000/131924 jobs | fails 0 | 36.3 pred/s\n"}
+,{"stream_name":"stdout","time":1729.010424355,"data":"[ 1716.4s] predicted 24000/131924 jobs | fails 0 | 35.8 pred/s\n"}
+,{"stream_name":"stdout","time":1899.848305143,"data":"[ 1887.3s] predicted 30000/131924 jobs | fails 0 | 35.7 pred/s\n"}
+,{"stream_name":"stdout","time":2073.022392925,"data":"[ 2060.5s] predicted 36000/131924 jobs | fails 0 | 35.5 pred/s\n"}
+,{"stream_name":"stdout","time":2240.998507887,"data":"[ 2228.4s] predicted 42000/131924 jobs | fails 0 | 35.5 pred/s\n"}
+,{"stream_name":"stdout","time":2409.152645686,"data":"[ 2396.6s] predicted 48000/131924 jobs | fails 0 | 35.5 pred/s\n"}
+,{"stream_name":"stdout","time":2580.17881665,"data":"[ 2567.6s] predicted 54000/131924 jobs | fails 0 | 35.5 pred/s\n"}
+,{"stream_name":"stdout","time":2750.417588757,"data":"[ 2737.9s] predicted 60000/131924 jobs | fails 0 | 35.5 pred/s\n"}
+,{"stream_name":"stdout","time":2918.761679343,"data":"[ 2906.2s] predicted 66000/131924 jobs | fails 0 | 35.5 pred/s\n"}
+,{"stream_name":"stdout","time":3094.663027226,"data":"[ 3082.1s] predicted 72000/131924 jobs | fails 0 | 35.4 pred/s\n"}
+,{"stream_name":"stdout","time":3263.92586387,"data":"[ 3251.4s] predicted 78000/131924 jobs | fails 0 | 35.4 pred/s\n"}
+,{"stream_name":"stdout","time":3433.30957453,"data":"[ 3420.7s] predicted 84000/131924 jobs | fails 0 | 35.4 pred/s\n"}
+,{"stream_name":"stdout","time":3605.58283559,"data":"[ 3593.0s] predicted 90000/131924 jobs | fails 0 | 35.3 pred/s\n"}
+,{"stream_name":"stdout","time":3781.286345891,"data":"[ 3768.7s] predicted 96000/131924 jobs | fails 0 | 35.3 pred/s\n"}
+,{"stream_name":"stdout","time":3954.192625603,"data":"[ 3941.6s] predicted 102000/131924 jobs | fails 0 | 35.2 pred/s\n"}
+,{"stream_name":"stdout","time":4120.147250132,"data":"[ 4107.6s] predicted 108000/131924 jobs | fails 0 | 35.3 pred/s\n"}
+,{"stream_name":"stdout","time":4291.04934969,"data":"[ 4278.5s] predicted 114000/131924 jobs | fails 0 | 35.3 pred/s\n"}
+,{"stream_name":"stdout","time":4460.125675308,"data":"[ 4447.6s] predicted 120000/131924 jobs | fails 0 | 35.3 pred/s\n"}
+,{"stream_name":"stdout","time":4630.019163349,"data":"[ 4617.5s] predicted 126000/131924 jobs | fails 0 | 35.3 pred/s\n"}
+,{"stream_name":"stdout","time":4803.096652872,"data":"[ 4790.5s] predicted 131924/131924 jobs | fails 0 | 35.2 pred/s\n"}
+,{"stream_name":"stdout","time":4810.840482368,"data":"[ 4798.3s] spectra 131924 | empty after cleaning 0 | structures covered 60000 (1.000)\n"}
+,{"stream_name":"stdout","time":4811.551555785,"data":"[ 4799.0s] S0+S1 done {\"n_spectra\": 131924, \"n_peaks\": 12369680, \"cover\": 1.0, \"n_pred_fail\": 0}\n"}
+,{"stream_name":"stderr","time":4819.656309371,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4819.656358347,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4819.916836562,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4819.916863034,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4820.744767801,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4821.905317816,"data":"[NbConvertApp] Writing 889992 bytes to __results__.html\n"}
+]

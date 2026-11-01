@@ -1420,3 +1420,8 @@ Confirm `userHasEntered` for `enveda-CASMI26-molecule-id-mass-spectra` before do
 - Deep research (reports/Isomer ranking methods for CASMI26.md) -> expA188 SIM-FP pre-registered (D-2026-11-01-05), amended before any run (D-2026-11-01-06: E1 covers negative mode, so [M+H]+ and [M-H]- for all 60k structures, [M+Na]+ for 20 %; analog exclusion widened to np + nplib folds) and reading fixed in code (D-2026-11-01-07, EXP/EXP002/simfp/rule.py, self-tested).
 - Code: EXP/EXP002/simfp/ (s01_simulate.py = S0 + S1 in one kernel; s2_build.py = r2b TPU kernel, trainer byte-identical, E1 store appended after the real rows; r1_build.py = r2b + SIM PubChem-window replay in one CPU kernel; rule.py). Chain scripts/simfp_after.sh <S1 run name> runs S1 -> S2 -> R1 -> rule.
 - S1 CPU smoke (200 structures) on rafiurrahman01 via the gpu tool: E:\runs\enveda-simfp\s01-smoke-1101-1711-s0. Full S1 (60k, T4, ~1 GPU-h of rafiurrahman01's 4.3 h left) goes after the smoke passes.
+
+## 1 Nov ~20:00 Dhaka (Claude)
+- child-085 public **0.479** -> Pick B (D-2026-11-01-08). Picks: A = child-078b-c 0.471, B = child-085 0.479.
+- expA188 S1 COMPLETE: 60,000 structures, 131,924 E1 spectra, cover 1.0, t_pred 3,745 s on T4; exclusions asserted (npx, holdout, novel, enveda180, train); 12,521 analogs (Tanimoto >= 0.7) excluded. Output reports/val/simfp-s01/simfp/summary.json.
+- S2 TPU kernel rafiurrahman01/enveda-exp002-dfp-v2-simfp pushed 13:47 UTC, QUEUED. The supervised chain `simfp` (scripts/simfp_after.sh) runs R1 and rule.py after it.

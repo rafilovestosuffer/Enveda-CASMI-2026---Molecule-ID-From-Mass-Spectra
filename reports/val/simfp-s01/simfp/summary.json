@@ -1,0 +1,87 @@
+{
+ "stage": "S0+S1",
+ "seed": 188,
+ "n_struct_target": 60000,
+ "device": "cuda",
+ "e1_md5": "bbef7782fc3ce042f0416308538ac302",
+ "n_pool": 710701,
+ "n_train_structs": 274186,
+ "n_hold_keys": 5347,
+ "n_npx": 250,
+ "npx_in_np_fold": 250,
+ "n_e180_keys": 182941,
+ "n_eligible": 408171,
+ "n_analog_ref": 3247,
+ "n_analog_ref_in_pool": 3247,
+ "n_drawn": 80100,
+ "n_analog_excluded": 12521,
+ "max_t_quantiles": [
+  0.4937862306833267,
+  0.7891306281089784,
+  0.9379847872257231
+ ],
+ "python": "3.13.15",
+ "wheel_subst": [
+  [
+   "rdkit-2025.3.6-cp312-cp312-manylinux_2_28_x86_64.whl.ice",
+   "rdkit-2025.3.6-cp313-cp313-manylinux_2_28_x86_64.whl"
+  ]
+ ],
+ "rdkit": "2025.03.6",
+ "n_smiles_rejected": 19,
+ "n_selected": 60000,
+ "exclusions_asserted": [
+  "npx",
+  "holdout",
+  "novel",
+  "enveda180",
+  "train"
+ ],
+ "ce_source_n": {
+  "[M+H]+": 588507,
+  "[M-H]-": 184747,
+  "[M+Na]+": 15957
+ },
+ "ce_source_q": {
+  "[M+H]+": [
+   20.0,
+   40.0,
+   60.0
+  ],
+  "[M-H]-": [
+   20.0,
+   40.0,
+   60.0
+  ],
+  "[M+Na]+": [
+   20.0,
+   40.0,
+   60.0
+  ]
+ },
+ "n_jobs": 131924,
+ "n_jobs_per_adduct": {
+  "[M+H]+": 60000,
+  "[M-H]-": 60000,
+  "[M+Na]+": 11924
+ },
+ "seconds": 4799.0,
+ "finished": true,
+ "n_pred": 131924,
+ "n_pred_fail": 0,
+ "n_feat_fail": 0,
+ "t_pred": 3744.7,
+ "max_mem_gb": 1.05,
+ "n_spectra_predicted": 131924,
+ "n_spectra_empty_after_clean": 0,
+ "n_struct_covered": 60000,
+ "cover": 1.0,
+ "status": "OK",
+ "n_spectra": 131924,
+ "n_peaks": 12369680,
+ "peaks_per_spectrum": 93.8,
+ "spectra_per_mode": {
+  "pos": 71924,
+  "neg": 60000
+ }
+}
