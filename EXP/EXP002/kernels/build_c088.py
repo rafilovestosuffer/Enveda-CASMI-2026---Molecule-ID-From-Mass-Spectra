@@ -4,19 +4,22 @@ bgunshui's retrain, exactly as in child-086. Only cell 'BUNDLE = materialise_sou
 returns bgunshui's bundle (its search now skips our dataset's path), and a third bundle is read from
 rafiurrahman01/enveda-exp189-simscorer.
     python EXP/EXP002/kernels/build_c088.py"""
-import json, os
+import json, os, sys
+DS = sys.argv[1] if len(sys.argv) > 1 else 'enveda-exp189-simscorer'      # third member's dataset (rafiurrahman01/DS)
+TAG = sys.argv[2] if len(sys.argv) > 2 else 'c088-m1-midx-nens3'
+CH = TAG.split('-')[0]
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-SRC = R + '/EXP/EXP002/kernels/c086_m1_pcn15k_midx_nens'; OUT = R + '/EXP/EXP002/kernels/c088_m1_midx_nens3'
-s86 = 'enveda-exp002-c086-m1-pcn15k-midx-nens'; slug = 'enveda-exp002-c088-m1-midx-nens3'
+SRC = R + '/EXP/EXP002/kernels/c086_m1_pcn15k_midx_nens'; OUT = R + '/EXP/EXP002/kernels/' + TAG.replace('-', '_')
+s86 = 'enveda-exp002-c086-m1-pcn15k-midx-nens'; slug = 'enveda-exp002-' + TAG
 nb = json.load(open(f'{SRC}/{s86}.ipynb', encoding='utf-8'))
 cells = [c for c in nb['cells'] if c['cell_type'] == 'code' and ''.join(c['source']).startswith('BUNDLE = materialise_sources()')]
 assert len(cells) == 1
 c = cells[0]; s = ''.join(c['source'])
 REP = [
  ("        if 'casmi-spectrum-model-v1' in str(_p) or 'kit_staged' in str(_p):\n",
-  "        if 'casmi-spectrum-model-v1' in str(_p) or 'kit_staged' in str(_p) or 'enveda-exp189-simscorer' in str(_p):\n"),
+  "        if 'casmi-spectrum-model-v1' in str(_p) or 'kit_staged' in str(_p) or '" + DS + "' in str(_p):\n"),
  ("BUNDLE = OURS_BUNDLE\nPIPELINE_DONE",
-  "SIM_HITS = [p for p in _BP3('/kaggle/input').rglob('final_model.pt') if 'enveda-exp189-simscorer' in str(p)]\n"
+  "SIM_HITS = [p for p in _BP3('/kaggle/input').rglob('final_model.pt') if '" + DS + "' in str(p)]\n"
   "assert len(SIM_HITS) == 1, SIM_HITS\n"
   "SIM_BUNDLE = _P3('/kaggle/working/sim_bundle'); SIM_BUNDLE.mkdir(parents=True, exist_ok=True)\n"
   "for _n in ('model.py', 'features.py', 'config.json'):\n"
@@ -58,8 +61,8 @@ os.makedirs(OUT, exist_ok=True)
 json.dump(nb, open(f'{OUT}/{slug}.ipynb', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 m = json.load(open(f'{SRC}/kernel-metadata.json'))
 m.update(id='rafiurrahman01/' + slug, title=slug.replace('-', ' '), code_file=slug + '.ipynb',
-         dataset_sources=m['dataset_sources'] + ['rafiurrahman01/enveda-exp189-simscorer'])
+         dataset_sources=m['dataset_sources'] + ['rafiurrahman01/' + DS])
 json.dump(m, open(f'{OUT}/kernel-metadata.json', 'w'), indent=2)
-open(f'{OUT}/message.txt', 'w').write('exp002 child-088 = child-086 with a three-model final-list neural blend (z public Saner v1 + '
-    'z bgunshui retrain + z our expA189 SIM-SCORER, 1/3 each); outsiders as child-086; D-2026-11-02-05')
+open(f'{OUT}/message.txt', 'w').write(f'exp002 child-{CH[1:]} = child-086 with a three-model final-list neural blend (z public Saner v1 + '
+    f'z bgunshui retrain + z own retrain from {DS}, 1/3 each); outsiders as child-086; D-2026-11-02-05/-09')
 compile(s, 'cell', 'exec'); print('built', OUT)
