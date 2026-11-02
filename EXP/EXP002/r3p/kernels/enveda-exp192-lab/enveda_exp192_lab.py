@@ -12,7 +12,13 @@ def _hb():
     while True:
         time.sleep(60); log('HEARTBEAT', round(time.time() - T0))
 threading.Thread(target=_hb, daemon=True).start()
+import subprocess
 import numpy as np, pandas as pd, numba, pyarrow.parquet as pq, torch
+try:
+    from rdkit import rdBase
+except ImportError:
+    _wh = sorted(Path('/kaggle/input').rglob('rdkit-*.whl')); assert _wh, 'rdkit wheel dataset not attached'
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-index', '--find-links', str(_wh[0].parent), 'rdkit==2026.03.3'], check=True)
 from rdkit import Chem, RDLogger
 from rdkit.Chem import AllChem, Descriptors
 RDLogger.DisableLog('rdApp.*')
