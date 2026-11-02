@@ -5,7 +5,10 @@ built in the kernel from the competition's train.parquet (as the expA192 lab did
 evidence site_score (the lab's best ranker) instead of his private LightGBM site model. The cell runs after child-086's
 final layer, on submission.csv; any failure leaves submission.csv unchanged.
     python EXP/EXP002/kernels/build_c089.py"""
-import json, os, textwrap
+import json, os, sys, textwrap
+# optional: python build_c089.py c090 CH2,CH2O  -> child-090, edits restricted to those kinds (D-2026-11-03-02)
+CHILD = sys.argv[1] if len(sys.argv) > 1 else 'c089'
+KEEP = sys.argv[2].split(',') if len(sys.argv) > 2 else None
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 src = open(R + '/tmp/pub_1102/h481/code.py', encoding='utf-8').read()
 R3P0 = src.index('def _r3p_overlay(')
@@ -70,7 +73,10 @@ PT = Chem.GetPeriodicTable()
     for g in range(len(GR)):
         rows = np.flatnonzero(LG == g); o = np.argsort(LP[rows], kind="stable"); groups[g] = (rows[o], LP[rows[o]])
     targets = [(k, v[0], "add") for k, v in R3P_MODS.items()] + [(k, -v[0], "remove") for k, v in R3P_MODS.items()]
-    print('[r3p-ours] library %d spectra, %.0f s' % (n, time.monotonic() - t0), flush=True)
+    KEEP_KINDS = __KEEP__
+    if KEEP_KINDS:
+        targets = [t for t in targets if t[0] in KEEP_KINDS]
+    print('[r3p-ours] kinds %d, library %d spectra, %.0f s' % (len(targets), n, time.monotonic() - t0), flush=True)
     paths = {k: os.path.join(work, f) for k, f in (("ev", "frozen_candidate_evidence.parquet"), ("pc", "pc_lists.json"), ("eng", "eng_lists.json"))}
 ''' + textwrap.indent(qblock, '    ') + '''    ev_key = {}
     if os.path.exists(paths["ev"]):
@@ -157,9 +163,10 @@ except Exception:
     traceback.print_exc()
     print("[r3p-ours] overlay failed; the submission is unchanged")
 '''
+SRC_CELL = SRC_CELL.replace('__KEEP__', repr(set(KEEP)) if KEEP else 'None')
 compile(SRC_CELL, 'cell', 'exec')
-SRC = R + '/EXP/EXP002/kernels/c086_m1_pcn15k_midx_nens'; OUT = R + '/EXP/EXP002/kernels/c089_m1_midx_nens_r3p'
-s86 = 'enveda-exp002-c086-m1-pcn15k-midx-nens'; slug = 'enveda-exp002-c089-m1-midx-nens-r3p'
+SRC = R + '/EXP/EXP002/kernels/c086_m1_pcn15k_midx_nens'; OUT = R + f'/EXP/EXP002/kernels/{CHILD}_m1_midx_nens_r3p' + ('k' if KEEP else '')
+s86 = 'enveda-exp002-c086-m1-pcn15k-midx-nens'; slug = f'enveda-exp002-{CHILD}-m1-midx-nens-r3p' + ('k' if KEEP else '')
 nb = json.load(open(f'{SRC}/{s86}.ipynb', encoding='utf-8'))
 pos = [i for i, c in enumerate(nb['cells']) if c['cell_type'] == 'code' and ''.join(c['source']).startswith('LIB_MAX = {}')]
 assert len(pos) == 1
@@ -173,6 +180,7 @@ json.dump(nb, open(f'{OUT}/{slug}.ipynb', 'w', encoding='utf-8'), indent=1, ensu
 m = json.load(open(f'{SRC}/kernel-metadata.json'))
 m.update(id='rafiurrahman01/' + slug, title=slug.replace('-', ' '), code_file=slug + '.ipynb')
 json.dump(m, open(f'{OUT}/kernel-metadata.json', 'w'), indent=2)
-open(f'{OUT}/message.txt', 'w').write('exp002 child-089 = child-086 + our r3p library-analog edit at rank 2 (heliosli 0.481 mechanics, '
+open(f'{OUT}/message.txt', 'w').write((f'exp002 child-{CHILD[1:]} = child-086 + our r3p library-analog edit at rank 2 (heliosli 0.481 mechanics, '
     'library from train.parquet, site by evidence score); post-hoc (lab precision 0.13 failed the 0.25 rule), judged by public; D-2026-11-02-11')
+    + (f'; kinds restricted to {",".join(KEEP)} (expA192 lab, D-2026-11-03-02)' if KEEP else ''))
 print('built', OUT, 'cell after index', pos[0])
