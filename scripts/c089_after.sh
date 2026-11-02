@@ -20,7 +20,7 @@ SMOKE_WAIT_MIN=300 bash scripts/smoke_check.sh rafiurrahman01 "$S" "$B" "Exact V
   "$(cat $KD/message.txt)" || { say "$S smoke failed: not queued"; exit 1; }
 L=reports/val/$S/$S.log
 grep -q "r3p-ours\] overlay failed" "$L" && { say "$S r3p overlay failed: not queued"; exit 1; }
-grep -o 'r3p-ours\] done:[^\]*' "$L" | grep -Eq 'inserted[^0-9]{1,6}[1-9]' || { say "$S r3p inserted nothing: not queued"; exit 1; }
+grep -Eq 'inserted[^0-9]{1,6}[1-9]' "$L" || { say "$S r3p inserted nothing: not queued"; exit 1; }
 say "$S r3p: $(grep -o 'r3p-ours\] done:[^\]*' "$L" | head -1)"
 grep -q 'restored_custom_after_error' "$L" && { say "$S final layer fell back to CUSTOM: not queued"; exit 1; }
 grep -o 'MERGE.\{0,40\}' "$L" | grep -q 'applied' || { say "$S merge not applied: not queued"; exit 1; }

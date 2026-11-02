@@ -1333,3 +1333,317 @@ rhrhrhrhrh/enveda-exp002-probe-r3p-c064b
 2026-10-27T05:46:51Z 2026-10-27 scores: 5/5 scored; running read_1023.py -> read_1027
 2026-10-27T05:47:19Z read_1027: {"scores": {"allrm": 0.019, "allr": 0.022, "g1ud": 0.0, "f1ud": 0.007, "c068": 0.431, "g1g": 0.007, "f1g": 0.188, "lean_dswapr": 0.022, "lean_netsw": 0.001, "lean_net": 0.001, "c066": 0.414, "c064b_r3": 0.465, "c065": 0.464, "c062b": 0.463, "c060b": 0.464, "pcdeep_fp": 0.042, "pcdeep_pop": 0.039, "c059s": 0.448}, "pcdeep": {"m_pop": 4.95, "m_fp": 5.33, "pcsub": 5.5, "readings": ["(c) missing molecules mostly class 3: generation"]}, "c060": {"a": null, "b": 0.464, "best": "b", "v17_parents_effect": null, "reading": "new base = child-060b"}, "c062b": {"delta": -0.001, "reading": "Pick B"}, "c064b_r3": {"delta": 0.001, "reading": "Pick B"}, "c066": {"delta": -0.05, "reading": "drop"}, "c065": {"delta": 0.0, "reading": "Pick B", "vs_better_parent": {"delta": -0.001, "reading": "keep as Pick B"}}, "c068": {"delta": -0.033, "reading": "drop", "vs_c066": {"delta": 0.017, "reading": "gating stay
 2026-10-27T05:47:32Z chain day1027 finished rc=0
+2026-10-28T06:52:43Z supervisor: started (pid 722)
+2026-10-28T16:10:23Z enveda-exp002-c078bc-c064b-nrr-k4 FAILED: shahedtheboss/enveda-exp002-c078bc-c064b-nrr-k4 has status "KernelWorkerStatus.ERROR"
+2026-10-28T16:12:39Z enveda-exp002-t-c076-c064b-r2-r3-k4 FAILED: shahedtheboss/enveda-exp002-t-c076-c064b-r2-r3-k4 has status "KernelWorkerStatus.ERROR"
+2026-10-28T16:15:44Z supervisor: started c076c078bc (pid 37208)
+2026-10-28T16:15:44Z chain c076c078bc started: scripts/c076_c078bc_after.sh
+2026-10-28T16:16:05Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-28T19:21:06Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-28T22:24:45Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-29T01:25:30Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-29T04:26:12Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-29T07:40:00Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-29T09:53:15Z supervisor: started nis (pid 177954)
+2026-10-29T09:53:15Z chain nis started: scripts/nis_s1_after.sh
+2026-10-29T10:40:42Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-29T13:41:30Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-29T16:42:21Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-29T17:30:19Z supervisor: started c082 (pid 239330)
+2026-10-29T17:30:20Z chain c082 started: scripts/c082_after.sh
+2026-10-29T17:30:31Z c082: push refused (EXP/EXP002/kernels/c082_c078ba_pcn15k): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-29T18:28:07Z nis: following S1 pilot enveda-exp184-s1-cpu
+2026-10-29T19:43:00Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-29T20:09:08Z nis: S1 enveda-exp184-s1-cpu: KernelWorkerStatus.CANCEL_ACKNOWLEDGED; verdict missing
+2026-10-29T20:09:08Z nis: S1 has no verdict.json: line stopped (check the log by hand)
+2026-10-29T20:09:09Z chain nis finished rc=1
+2026-10-29T20:31:11Z c082: push refused (EXP/EXP002/kernels/c082_c078ba_pcn15k): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-29T22:52:46Z supervisor: started (pid 834)
+2026-10-29T22:53:28Z supervisor: started c076c078bc (pid 1152)
+2026-10-29T22:53:29Z chain c076c078bc started: scripts/c076_c078bc_after.sh
+2026-10-29T22:53:44Z supervisor: started c082 (pid 1180)
+2026-10-29T22:53:44Z chain c082 started: scripts/c082_after.sh
+2026-10-29T22:53:57Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-29T22:53:59Z c082: push refused (EXP/EXP002/kernels/c082_c078ba_pcn15k): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T01:25:35Z watchdog: started c076c078bc (task EnvedaCh_c076c078bc, was Ready)
+2026-10-30T01:25:43Z watchdog: started nis (task EnvedaCh_nis, was Ready)
+2026-10-30T01:25:50Z watchdog: started c082 (task EnvedaCh_c082, was Ready)
+2026-10-30T01:32:23Z supervisor: started (pid 14891)
+2026-10-30T01:36:45Z supervisor: started (pid 15121)
+2026-10-30T01:37:16Z supervisor: started c076c078bc (pid 15417)
+2026-10-30T01:37:17Z chain c076c078bc started: scripts/c076_c078bc_after.sh
+2026-10-30T01:37:20Z supervisor: started nis (pid 15440)
+2026-10-30T01:37:20Z chain nis started: scripts/nis_s1_after.sh
+2026-10-30T01:37:23Z supervisor: started c082 (pid 15460)
+2026-10-30T01:37:23Z chain c082 started: scripts/c082_after.sh
+2026-10-30T01:37:35Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T01:37:36Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T01:37:41Z c082: push refused (EXP/EXP002/kernels/c082_c078ba_pcn15k): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T01:37:42Z supervisor: another instance is alive (pid 15121), exiting
+2026-10-30T01:39:02Z supervisor: another instance is alive (pid 15121), exiting
+2026-10-30T01:40:46Z supervisor: started (pid 15704)
+2026-10-30T01:52:58Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T01:58:50Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T02:07:47Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T02:08:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T02:18:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T02:28:50Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T02:37:56Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T02:38:50Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T02:48:50Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T02:58:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T03:08:07Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T03:08:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T03:18:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T03:28:50Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T03:38:16Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T03:38:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T03:48:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T03:58:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T04:08:26Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T04:08:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T04:18:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T04:28:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T04:38:11Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T04:38:18Z c082: push refused (EXP/EXP002/kernels/c082_c078ba_pcn15k): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T04:38:34Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T04:38:50Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T04:48:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T04:58:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T05:08:43Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T05:08:52Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T05:18:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T05:28:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T05:38:52Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T05:38:52Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T05:48:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T05:58:50Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T06:08:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T06:09:00Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T06:18:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T06:28:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T06:38:51Z supervisor: another instance is alive (pid 15704), exiting
+2026-10-30T06:39:08Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T08:08:58Z supervisor: started (pid 1066)
+2026-10-30T08:10:17Z supervisor: started c076c078bc (pid 1344)
+2026-10-30T08:10:17Z chain c076c078bc started: scripts/c076_c078bc_after.sh
+2026-10-30T08:10:20Z supervisor: started nis (pid 1366)
+2026-10-30T08:10:20Z chain nis started: scripts/nis_s1_after.sh
+2026-10-30T08:10:23Z supervisor: started c082 (pid 1386)
+2026-10-30T08:10:23Z chain c082 started: scripts/c082_after.sh
+2026-10-30T08:10:31Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T08:10:33Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T08:10:35Z c082: push refused (EXP/EXP002/kernels/c082_c078ba_pcn15k): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T08:40:48Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T09:11:05Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T09:41:14Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T10:12:27Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T10:42:52Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T11:12:22Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T11:12:25Z c082: push refused (EXP/EXP002/kernels/c082_c078ba_pcn15k): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T11:13:01Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T11:43:10Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T12:13:20Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T12:43:28Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T13:13:45Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T16:13:46Z supervisor: started (pid 1332)
+2026-10-30T16:15:27Z supervisor: started c076c078bc (pid 1624)
+2026-10-30T16:15:27Z chain c076c078bc started: scripts/c076_c078bc_after.sh
+2026-10-30T16:15:30Z supervisor: started nis (pid 1646)
+2026-10-30T16:15:30Z chain nis started: scripts/nis_s1_after.sh
+2026-10-30T16:15:32Z supervisor: started c082 (pid 1666)
+2026-10-30T16:15:32Z chain c082 started: scripts/c082_after.sh
+2026-10-30T16:15:41Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T16:15:42Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T16:15:44Z c082: push refused (EXP/EXP002/kernels/c082_c078ba_pcn15k): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T16:46:10Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T17:16:22Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T17:46:40Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T18:17:08Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T18:47:18Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T19:12:12Z supervisor: started c083 (pid 24543)
+2026-10-30T19:12:13Z chain c083 started: scripts/c083_after.sh
+2026-10-30T19:12:24Z c083: push refused (EXP/EXP002/kernels/c083_pub477_m1): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T19:17:04Z c082: push refused (EXP/EXP002/kernels/c082_c078ba_pcn15k): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T19:17:07Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T19:17:27Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T20:18:00Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T20:48:20Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T21:18:34Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T21:48:46Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T22:14:07Z c083: push refused (EXP/EXP002/kernels/c083_pub477_m1): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T22:21:01Z c082: push refused (EXP/EXP002/kernels/c082_c078ba_pcn15k): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T22:21:02Z c076c078bc: push refused (EXP/EXP002/kernels/c078bc_c064b_nrr): Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T22:21:39Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T22:51:48Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T23:21:57Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-30T23:52:09Z nis: TPU pilot KernelWorkerStatus.CANCEL_ACKNOWLEDGED; GPU push refused: Kernel push error: Maximum weekly GPU quota of 30.00 hours reached.
+2026-10-31T00:15:08Z c083: pushed EXP/EXP002/kernels/c083_pub477_m1
+2026-10-31T00:21:40Z c076c078bc: pushed EXP/EXP002/kernels/c078bc_c064b_nrr
+2026-10-31T00:21:40Z c082: pushed EXP/EXP002/kernels/c082_c078ba_pcn15k
+2026-10-31T00:21:53Z c076c078bc: push refused (EXP/EXP002/kernels/t_c076_c064b_r2_r3): Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-31T00:22:22Z nis: GPU pilot pushed on k4 (TPU pilot was: KernelWorkerStatus.CANCEL_ACKNOWLEDGED)
+2026-10-31T00:22:23Z nis: following S1 pilot enveda-exp184-s1-pilot
+2026-10-31T00:55:49Z enveda-exp002-c083-pub477-m1 marker 'Exact V2 control' missing
+2026-10-31T00:55:49Z c083: enveda-exp002-c083-pub477-m1 smoke failed: not queued
+2026-10-31T00:55:50Z chain c083 finished rc=1
+2026-10-31T00:56:01Z enveda-exp002-c082-c078ba-pcn15k v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c078ba-c064b-nrr smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-31T00:56:02Z c082: queued enveda-exp002-c082-c078ba-pcn15k
+2026-10-31T00:56:02Z chain c082 finished rc=0
+2026-10-31T01:22:04Z c076c078bc: pushed EXP/EXP002/kernels/t_c076_c064b_r2_r3
+2026-10-31T01:23:57Z enveda-exp002-c078bc-c064b-nrr v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c064b-c3sr3-r2b smoke: 12 lists / 1 top-1 differ (queue line written, NOT queued)
+2026-10-31T01:23:57Z c076c078bc: queued enveda-exp002-c078bc-c064b-nrr
+rhrhrhrhrh/enveda-exp002-c078bc-c064b-nrr
+2026-10-31T07:37:18Z supervisor: started (pid 728)
+2026-10-31T07:40:36Z supervisor: started (pid 989)
+2026-10-31T07:40:57Z supervisor: started c076c078bc (pid 1256)
+2026-10-31T07:40:58Z chain c076c078bc started: scripts/c076_c078bc_after.sh
+2026-10-31T07:41:00Z supervisor: started nis (pid 1278)
+2026-10-31T07:41:01Z chain nis started: scripts/nis_s1_after.sh
+2026-10-31T07:41:01Z nis: following S1 pilot enveda-exp184-s1-pilot
+2026-10-31T07:41:06Z supervisor: started c083 (pid 1314)
+2026-10-31T07:41:08Z chain c083 started: scripts/c083_after.sh
+2026-10-31T07:41:10Z c076c078bc: restart guard: EXP/EXP002/kernels/c078bc_c064b_nrr already pushed
+2026-10-31T07:41:26Z c083: restart guard: EXP/EXP002/kernels/c083_pub477_m1 already pushed
+2026-10-31T07:41:32Z nis: S1 enveda-exp184-s1-pilot: KernelWorkerStatus.COMPLETE; verdict reports/val/nis/enveda-exp184-s1-pilot/fragx_s1/verdict.json
+2026-10-31T07:41:33Z nis: S1 PASS: "dev_top1": 0.8395 "dev_mfl_top1": 0.6531 
+2026-10-31T07:41:36Z c076c078bc: pushed EXP/EXP002/kernels/t_c076_c064b_r2_r3
+2026-10-31T07:41:58Z nis: pushed enveda-exp184-train-s0
+2026-10-31T07:42:18Z nis: pushed enveda-exp184-train-s1
+2026-10-31T07:44:01Z enveda-exp002-c083-pub477-m1 v1 smoke OK () vs c078ba-c064b-nrr smoke: 12 lists / 1 top-1 differ (queue line written, NOT queued)
+2026-10-31T07:44:03Z c083: queued enveda-exp002-c083-pub477-m1
+2026-10-31T07:44:03Z chain c083 finished rc=0
+2026-10-31T07:44:21Z enveda-exp002-c078bc-c064b-nrr v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c064b-c3sr3-r2b smoke: 12 lists / 1 top-1 differ (queue line written, NOT queued)
+2026-10-31T07:44:23Z c076c078bc: queued enveda-exp002-c078bc-c064b-nrr
+enveda-exp002-c083-pub477-m1
+rhrhrhrhrh/enveda-exp002-c078bc-c064b-nrr
+2026-10-31T07:59:31Z supervisor: another instance is alive (pid 989), exiting
+2026-10-31T08:02:57Z enveda-exp002-t-c076-c064b-r2-r3 FAILED: rhrhrhrhrh/enveda-exp002-t-c076-c064b-r2-r3 has status "KernelWorkerStatus.ERROR"
+2026-10-31T08:02:57Z c076c078bc: enveda-exp002-t-c076-c064b-r2-r3 smoke failed: child-076 not pushed
+2026-10-31T08:02:58Z chain c076c078bc finished rc=1
+2026-10-31T08:08:53Z supervisor: another instance is alive (pid 989), exiting
+2026-10-31T08:13:44Z supervisor: started c084 (pid 6142)
+2026-10-31T08:13:45Z chain c084 started: scripts/c084_after.sh
+2026-10-31T08:13:58Z c084: pushed EXP/EXP002/kernels/c084_m1_pcn15k
+2026-10-31T08:14:11Z c084: push refused (EXP/EXP002/kernels/c084_m1_pcn15k_k4full): Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-31T08:16:00Z supervisor: started c076fix (pid 6527)
+2026-10-31T08:16:00Z chain c076fix started: scripts/c076_after_fix.sh
+2026-10-31T08:16:16Z c076fix: pushed EXP/EXP002/kernels/t_c076_c064b_r2_r3
+2026-10-31T08:20:50Z chain c084 finished rc=143
+2026-10-31T08:21:57Z supervisor: another instance is alive (pid 989), exiting
+2026-10-31T08:23:09Z supervisor: started c084 (pid 7652)
+2026-10-31T08:23:09Z chain c084 started: scripts/c084_after.sh
+2026-10-31T08:23:17Z c084: restart guard: EXP/EXP002/kernels/c084_m1_pcn15k already pushed
+2026-10-31T08:23:35Z c084: pushed EXP/EXP002/kernels/c084_m1_pcn15k_full
+2026-10-31T08:28:53Z supervisor: another instance is alive (pid 989), exiting
+2026-10-31T08:35:05Z enveda-exp002-t-c076-c064b-r2-r3 FAILED: rhrhrhrhrh/enveda-exp002-t-c076-c064b-r2-r3 has status "KernelWorkerStatus.ERROR"
+2026-10-31T08:35:05Z c076fix: enveda-exp002-t-c076-c064b-r2-r3 smoke failed: child-076 not pushed
+2026-10-31T08:35:05Z chain c076fix finished rc=1
+2026-10-31T10:18:52Z supervisor: started (pid 1525)
+2026-10-31T10:19:33Z supervisor: started nis (pid 1821)
+2026-10-31T10:19:34Z chain nis started: scripts/nis_s1_after.sh
+2026-10-31T10:19:35Z nis: following S1 pilot enveda-exp184-s1-pilot
+2026-10-31T10:19:40Z supervisor: started c084 (pid 1858)
+2026-10-31T10:19:43Z chain c084 started: scripts/c084_after.sh
+2026-10-31T10:19:52Z c084: restart guard: EXP/EXP002/kernels/c084_m1_pcn15k already pushed
+2026-10-31T10:19:59Z nis: S1 enveda-exp184-s1-pilot: KernelWorkerStatus.COMPLETE; verdict reports/val/nis/enveda-exp184-s1-pilot/fragx_s1/verdict.json
+2026-10-31T10:20:02Z nis: S1 PASS: "dev_top1": 0.8395 "dev_mfl_top1": 0.6531 
+2026-10-31T10:20:49Z c084: restart guard: EXP/EXP002/kernels/c084_m1_pcn15k_full already pushed
+2026-10-31T10:22:07Z nis: enveda-exp184-train-s0 already KernelWorkerStatus.COMPLETE
+2026-10-31T10:22:28Z nis: enveda-exp184-train-s1 already KernelWorkerStatus.COMPLETE
+2026-10-31T10:23:26Z nis: S2 seed 0: KernelWorkerStatus.COMPLETE; "dev_top1": 0.8489 "kills": [  "provenance shift 0.8625 > 0.2 SD" ] "verdict": "KILL" 
+2026-10-31T10:23:31Z nis: S2 seed 0 not PASS: line stopped
+2026-10-31T10:23:31Z chain nis finished rc=0
+2026-10-31T10:23:35Z supervisor: started c076fix (pid 2437)
+2026-10-31T10:23:35Z chain c076fix started: scripts/c076_after_fix.sh
+2026-10-31T10:24:28Z enveda-exp002-c084-m1-pcn15k marker 'Exact V2 control' missing
+2026-10-31T10:24:29Z c084: enveda-exp002-c084-m1-pcn15k smoke failed: not queued
+2026-10-31T10:24:29Z chain c084 finished rc=1
+2026-10-31T10:24:34Z c076fix: pushed EXP/EXP002/kernels/t_c076_c064b_r2_r3
+2026-10-31T10:31:49Z supervisor: started nis3 (pid 3553)
+2026-10-31T10:31:50Z chain nis3 started: scripts/nis_s3_after.sh
+2026-10-31T10:52:52Z nis3: S2 seed 2: KernelWorkerStatus.CANCEL_ACKNOWLEDGED; 
+2026-10-31T10:52:52Z nis3: seed 2 has no verdict.json: stop
+2026-10-31T10:52:53Z chain nis3 finished rc=1
+2026-10-31T10:54:22Z nis3: seed 2 v1 cancelled at 1,048 s (during the nis-inputs dataset versioning); re-pushed
+2026-10-31T10:56:20Z supervisor: started nis3 (pid 6626)
+2026-10-31T10:56:20Z chain nis3 started: scripts/nis_s3_after.sh
+2026-10-31T10:57:52Z enveda-exp002-t-c076-c064b-r2-r3 no confirmed child-076 insertion
+2026-10-31T10:57:52Z c076fix: enveda-exp002-t-c076-c064b-r2-r3 smoke failed: child-076 not pushed
+2026-10-31T10:57:53Z chain c076fix finished rc=1
+2026-10-31T11:01:16Z supervisor: started c076fix (pid 7448)
+2026-10-31T11:01:16Z chain c076fix started: scripts/c076_after_fix.sh
+2026-10-31T11:01:20Z c076fix: restart guard: EXP/EXP002/kernels/t_c076_c064b_r2_r3 already pushed
+2026-10-31T11:02:57Z enveda-exp002-t-c076-c064b-r2-r3 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c064b-c3sr3-r2b smoke: 12 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-31T11:02:57Z c076fix: t-c076: C76_GEN_APPLIED {\"gated\": 12, \"tasks\": 12, \"with_cands\": 12, \"cands\": 1348, \"parents_spec\": 72, \"parents_ms2\": 53, \"logits_failed\": 0, \"crashed\": 0, \"timeouts\": 0} | C3_INSERT_APPLIED {\"gated\": 400, \"inserted\": 12, \"from_c76\": 12, \"molecules\": 400, \"swap\": true, \"iso\": false, \"raw_top1_median\": 3.971405380782961}
+2026-10-31T11:03:08Z c076fix: push refused (EXP/EXP002/kernels/c076_c064b_r2_r3): Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-31T12:03:24Z c076fix: pushed EXP/EXP002/kernels/c076_c064b_r2_r3
+2026-10-31T12:29:31Z enveda-exp002-c076-c064b-r2-r3 v1 smoke OK (+ PubChemLite CC0 356,820 new structures;pool 1,137,233 structures;) vs c064b-c3sr3-r2b smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-31T12:29:32Z c076fix: queued enveda-exp002-c076-c064b-r2-r3
+2026-10-31T12:29:32Z chain c076fix finished rc=0
+2026-10-31T13:17:37Z nis3: S2 seed 2: KernelWorkerStatus.COMPLETE; "dev_top1": 0.8306 "kills": [  "provenance shift 0.8483 > 0.2 SD" ] "verdict": "KILL" 
+2026-10-31T13:17:53Z nis3: pushed enveda-exp184-eval (line GPU-h before eval 12.78)
+2026-10-31T13:28:13Z nis3: S3 eval: KernelWorkerStatus.COMPLETE; "stop": "12.80 GPU-h >= 12.0 before the 3-seed reading: STOP" "pass": false 
+2026-10-31T13:28:13Z chain nis3 finished rc=0
+2026-10-31T14:44:25Z nis3b: eval push refused: Kernel push error: Maximum batch GPU session count of 2 reached.
+2026-10-31T15:34:00Z enveda-exp002-c084-m1-pcn15k bad csv: 
+2026-10-31T15:37:14Z enveda-exp002-c084-m1-pcn15k v1 smoke OK () vs c083-pub477-m1 smoke: 0 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-10-31T15:37:50Z c084: by hand after the false smoke failure (bootstrap.log read; kernel log now downloaded): smoke OK vs c083 (0 visible lists differ), timing gate PASS 12,873 s, queued enveda-exp002-c084-m1-pcn15k
+2026-10-31T17:15:44Z nis3b: pushed eval v-next (line GPU-h 13.12, cap 13.5)
+2026-10-31T17:31:04Z nis3b: S3 eval: shahedtheboss/enveda-exp184-eval has status "KernelWorkerStatus.COMPLETE"; "stop": null "A_per_seed": {  "0": false,  "1": false,  "2": false } "B_pass": true "C_n_dbdrop_mean_d": -0.0059 "C_pass": false "pass": false 
+2026-10-31T21:30:40Z supervisor: started (pid 510)
+2026-11-01T07:05:58Z supervisor: started watch (pid 79930)
+2026-11-01T07:05:59Z chain watch started: scripts/watch_public.sh
+2026-11-01T07:16:33Z watch: 90 new public notebooks since 2026-10-31; top 0.521, gold line 0.482 (was 0.482) ok -> reports/watch/20261101T0706.txt
+2026-11-01T07:53:16Z supervisor: started c085 (pid 82765)
+2026-11-01T07:53:17Z chain c085 started: scripts/c085_after.sh
+2026-11-01T07:53:33Z c085: pushed EXP/EXP002/kernels/c085_m1_pcn15k_midx
+2026-11-01T08:22:58Z enveda-exp002-c085-m1-pcn15k-midx v1 smoke OK () vs c084-m1-pcn15k smoke: 12 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-11-01T08:23:05Z c085: enveda-exp002-c085-m1-pcn15k-midx: Final layer: outsider fills 0, old leader pinned 0, library-hit molecules 12, POP_W 0.1, NP_W 0.02 InChIKey14 Deduplication: reclaimed 0 redundant isomer slots! Documentation Prior: reordered secondary ranks in 12 / 400 rows. 
+2026-11-01T08:23:07Z c085: queued enveda-exp002-c085-m1-pcn15k-midx
+2026-11-01T08:23:07Z chain c085 finished rc=0
+2026-11-01T12:20:57Z supervisor: started simfp (pid 119332)
+2026-11-01T12:20:58Z chain simfp started: scripts/simfp_after.sh
+2026-11-01T18:47:27Z supervisor: started (pid 561)
+2026-11-01T18:47:54Z supervisor: started watch (pid 910)
+2026-11-01T18:47:54Z chain watch started: scripts/watch_public.sh
+2026-11-01T18:47:58Z supervisor: started simfp (pid 939)
+2026-11-01T18:47:58Z chain simfp started: scripts/simfp_after.sh
+2026-11-01T18:48:18Z watch: 45 new public notebooks since 2026-11-01; top 0.521, gold line 0.484 (was 0.482) ok -> reports/watch/20261101T1847.txt
+2026-11-02T07:41:20Z supervisor: started (pid 1079)
+2026-11-02T07:42:32Z supervisor: started watch (pid 1415)
+2026-11-02T07:42:32Z chain watch started: scripts/watch_public.sh
+2026-11-02T07:42:35Z supervisor: started simfp (pid 1444)
+2026-11-02T07:42:35Z chain simfp started: scripts/simfp_after.sh
+2026-11-02T07:43:11Z watch: 61 new public notebooks since 2026-11-01; top 0.521, gold line 0.484 (was 0.484) ok -> reports/watch/20261102T0742.txt
+2026-11-02T08:11:52Z supervisor: started simfp (pid 7140)
+2026-11-02T08:11:52Z chain simfp started: scripts/simfp_after.sh
+2026-11-02T08:16:42Z supervisor: started c086 (pid 8088)
+2026-11-02T08:16:43Z chain c086 started: scripts/c086_after.sh
+2026-11-02T08:16:59Z c086: pushed EXP/EXP002/kernels/c086_m1_pcn15k_midx_nens
+2026-11-02T08:49:26Z supervisor: started exp189 (pid 13184)
+2026-11-02T08:49:26Z chain exp189 started: scripts/exp189_after.sh
+2026-11-02T08:50:30Z enveda-exp002-c086-m1-pcn15k-midx-nens v1 smoke OK () vs c085-m1-pcn15k-midx smoke: 12 lists / 1 top-1 differ (queue line written, NOT queued)
+2026-11-02T08:50:32Z c086: enveda-exp002-c086-m1-pcn15k-midx-nens top-1 differs from child-085 on 1 lists (rank 1 must be unchanged): not queued
+2026-11-02T08:50:32Z chain c086 finished rc=1
+2026-11-02T12:52:20Z chain exp189 finished rc=1
+2026-11-02T13:14:04Z supervisor: started exp189 (pid 60458)
+2026-11-02T13:14:04Z chain exp189 started: scripts/exp189_after.sh
+2026-11-02T13:18:43Z supervisor: started c087 (pid 61258)
+2026-11-02T13:18:43Z chain c087 started: scripts/c087_after.sh
+2026-11-02T13:24:11Z supervisor: started c088 (pid 62255)
+2026-11-02T13:24:11Z chain c088 started: scripts/c088_after.sh
+2026-11-02T15:37:57Z chain exp189 finished rc=0
+2026-11-02T15:44:05Z supervisor: started exp191 (pid 83616)
+2026-11-02T15:44:05Z chain exp191 started: scripts/exp191_after.sh
+2026-11-02T17:05:13Z supervisor: started exp191 (pid 96660)
+2026-11-02T17:05:13Z chain exp191 started: scripts/exp191_after.sh
+2026-11-02T17:05:16Z supervisor: started c089 (pid 96680)
+2026-11-02T17:05:16Z chain c089 started: scripts/c089_after.sh
+2026-11-02T17:05:29Z c089: pushed EXP/EXP002/kernels/c089_m1_midx_nens_r3p
+2026-11-02T17:20:30Z exp191: K1: shahedtheboss/enveda-exp191-prep has status "KernelWorkerStatus.COMPLETE"
+2026-11-02T17:20:40Z exp191: pushed EXP/EXP002/simscorer/kernels/k4-enveda-exp191-train
+2026-11-02T17:32:59Z enveda-exp002-c089-m1-midx-nens-r3p v1 smoke OK () vs c086-m1-pcn15k-midx-nens smoke: 147 lists / 0 top-1 differ (queue line written, NOT queued)
+2026-11-02T17:32:59Z c089: enveda-exp002-c089-m1-midx-nens-r3p r3p inserted nothing: not queued
+2026-11-02T17:32:59Z chain c089 finished rc=1
+2026-11-02T17:57:17Z c089: chain's inserted-count grep missed the escaped log; checks re-run by hand (147 inserted, 0 failed, rank 1 unchanged, markers OK): queued enveda-exp002-c089-m1-midx-nens-r3p
