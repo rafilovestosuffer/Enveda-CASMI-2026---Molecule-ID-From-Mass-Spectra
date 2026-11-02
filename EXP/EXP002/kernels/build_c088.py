@@ -9,8 +9,9 @@ DS = sys.argv[1] if len(sys.argv) > 1 else 'enveda-exp189-simscorer'      # thir
 TAG = sys.argv[2] if len(sys.argv) > 2 else 'c088-m1-midx-nens3'
 CH = TAG.split('-')[0]
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
-SRC = R + '/EXP/EXP002/kernels/c086_m1_pcn15k_midx_nens'; OUT = R + '/EXP/EXP002/kernels/' + TAG.replace('-', '_')
-s86 = 'enveda-exp002-c086-m1-pcn15k-midx-nens'; slug = 'enveda-exp002-' + TAG
+SRC = R + '/EXP/EXP002/kernels/' + (sys.argv[3] if len(sys.argv) > 3 else 'c086_m1_pcn15k_midx_nens')   # base child dir
+OUT = R + '/EXP/EXP002/kernels/' + TAG.replace('-', '_')
+s86 = json.load(open(SRC + '/kernel-metadata.json'))['code_file'][:-6]; slug = 'enveda-exp002-' + TAG
 nb = json.load(open(f'{SRC}/{s86}.ipynb', encoding='utf-8'))
 cells = [c for c in nb['cells'] if c['cell_type'] == 'code' and ''.join(c['source']).startswith('BUNDLE = materialise_sources()')]
 assert len(cells) == 1
