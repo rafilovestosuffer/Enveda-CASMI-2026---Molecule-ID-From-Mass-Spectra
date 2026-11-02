@@ -1,0 +1,1 @@
+exp002 child-086 = child-085 + bgunshui 480 neural-ensemble layer (final lists 0.5 z(public Saner v1) + 0.5 z(bgunshui scorer-train-public retrain, competition train only); outsiders by the retrain), copied unchanged; public-tuned, post-hoc, Pick B clump parity; D-2026-11-02-01

@@ -1425,3 +1425,8 @@ Confirm `userHasEntered` for `enveda-CASMI26-molecule-id-mass-spectra` before do
 - child-085 public **0.479** -> Pick B (D-2026-11-01-08). Picks: A = child-078b-c 0.471, B = child-085 0.479.
 - expA188 S1 COMPLETE: 60,000 structures, 131,924 E1 spectra, cover 1.0, t_pred 3,745 s on T4; exclusions asserted (npx, holdout, novel, enveda180, train); 12,521 analogs (Tanimoto >= 0.7) excluded. Output reports/val/simfp-s01/simfp/summary.json.
 - S2 TPU kernel rafiurrahman01/enveda-exp002-dfp-v2-simfp pushed 13:47 UTC, QUEUED. The supervised chain `simfp` (scripts/simfp_after.sh) runs R1 and rule.py after it.
+
+## 2 Nov ~14:30 Dhaka (Claude)
+- SIM-FP S2 sat QUEUED 18 h on rafiurrahman01's TPU (20 TPU-h free). A byte-identical twin now also waits on rhrhrhrhrh: S1 store uploaded as private dataset rhrhrhrhrh/enveda-simfp-s01-store (md5s in tmp/simfp_store/md5.txt), r2b s18000 checkpoint as rhrhrhrhrh/enveda-dfp-v2-r2b-s18000 (md5 03a6a0ad...). s2_build.py / r1_build.py take --owner (and --store_ds / --r2b_ds); the chain `simfp` takes the first copy to COMPLETE and runs R1 on that account. The reading rule is unchanged.
+- Board 2 Nov: gold line 0.484, top 0.521; a new public block at 0.480 (bgunshui 480 neural ensemble = MIDX 0.479 + a second Saner-kit scorer retrained on competition train only, z-blended on the final lists).
+- child-086 = child-085 + that layer, copied unchanged (EXP/EXP002/kernels/build_c086.py, D-2026-11-02-01). Chain `c086` (scripts/c086_after.sh) pushes the smoke on rafiurrahman01, checks the markers and rank-1 parity with child-085, and queues it. Rule: >= 0.480 -> Pick B; 0.479 -> child-085 stays; <= 0.478 -> dropped.

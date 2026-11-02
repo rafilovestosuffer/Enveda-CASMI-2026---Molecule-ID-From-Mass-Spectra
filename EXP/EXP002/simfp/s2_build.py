@@ -6,6 +6,9 @@ cache and to train_structs. Real rows keep their indices (appended at the end), 
 
     python EXP/EXP002/simfp/s2_build.py --s1 rafiurrahman01/<S1 kernel slug>
     -> EXP/EXP002/dreamsfp/kernels/enveda-exp002-dfp-v2-simfp (rafiurrahman01, TPU, internet off)
+    python EXP/EXP002/simfp/s2_build.py --owner rhrhrhrhrh --store_ds rhrhrhrhrh/enveda-simfp-s01-store
+    -> EXP/EXP002/dreamsfp/kernels/rhrh-enveda-exp002-dfp-v2-simfp (same kernel on the team account; the S1 store
+       attached as a private dataset, the md5-checked DreaMS checkpoint from rhrh's own ssl-ckpt kernel)
 """
 import argparse, json, os, sys
 
@@ -61,7 +64,9 @@ del meta, m2, st, st2
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--s1', required=True, help='owner/slug of the finished S1 kernel (its output holds the store)')
+    ap.add_argument('--s1', default='', help='owner/slug of the finished S1 kernel (its output holds the store)')
+    ap.add_argument('--owner', default='rafiurrahman01')
+    ap.add_argument('--store_ds', default='', help='dataset holding the S1 store (instead of --s1)')
     a = ap.parse_args()
     assert BK.LAUNCHER.count(ANCHOR) == 1
     phases = json.load(open(os.path.join(DFP, 'phases_v2_r2b.json')))
@@ -74,11 +79,14 @@ def main():
     json.dump(phases2, open(pj, 'w'), indent=1)
     BK.LAUNCHER = BK.LAUNCHER.replace(ANCHOR, MERGE + ANCHOR)
     r2b = json.load(open(os.path.join(DFP, 'kernels', 'enveda-exp002-dfp-v2-r2b', 'kernel-metadata.json')))
-    sys.argv = ['build_kernel.py', '--slug', SLUG, '--owner', 'rafiurrahman01', '--phases', pj, '--no_internet',
-                '--extra_ds', 'ahmedberatozer/casmi26-v3-models',
-                '--kernel_sources', ','.join(r2b['kernel_sources'] + [a.s1])]
+    assert bool(a.s1) != bool(a.store_ds), 'give exactly one of --s1 / --store_ds'
+    ks = [k.replace('rafiurrahman01/', a.owner + '/') for k in r2b['kernel_sources']] + ([a.s1] if a.s1 else [])
+    pre = '' if a.owner == 'rafiurrahman01' else a.owner[:4] + '-'
+    out = os.path.join(DFP, 'kernels', pre + SLUG)
+    sys.argv = ['build_kernel.py', '--slug', SLUG, '--owner', a.owner, '--phases', pj, '--no_internet',
+                '--extra_ds', ','.join(['ahmedberatozer/casmi26-v3-models'] + ([a.store_ds] if a.store_ds else [])),
+                '--kernel_sources', ','.join(ks), '--out', out]
     BK.main()
-    out = os.path.join(DFP, 'kernels', SLUG)
     # trainer = the exact dfp_train.py source embedded in the r2b kernel (later edits there are opt-in, but exact is exact)
     import ast
     r2b_py = open(os.path.join(DFP, 'kernels', 'enveda-exp002-dfp-v2-r2b', 'enveda_exp002_dfp_v2_r2b.py'), encoding='utf-8').read()
@@ -92,9 +100,9 @@ def main():
     open(fn, 'w', encoding='utf-8').write(code)
     assert r2b_py.split('\n', 1)[0] == code.split('\n', 1)[0]
     meta = json.load(open(os.path.join(out, 'kernel-metadata.json')))
-    assert meta['dataset_sources'] == r2b['dataset_sources'], (meta['dataset_sources'], r2b['dataset_sources'])
+    assert meta['dataset_sources'] == r2b['dataset_sources'] + ([a.store_ds] if a.store_ds else []), meta['dataset_sources']
     assert meta['enable_tpu'] and not meta['enable_gpu'] and not meta['enable_internet']
-    print('S1 store from', a.s1)
+    print('S1 store from', a.s1 or a.store_ds, '->', out)
 
 
 if __name__ == '__main__':

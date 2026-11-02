@@ -48,3 +48,6 @@ c084|scripts/c084_after.sh
 c076fix|scripts/c076_after_fix.sh
 nis3|scripts/nis_s3_after.sh
 watch|scripts/watch_public.sh
+c085|scripts/c085_after.sh
+simfp|scripts/simfp_after.sh
+c086|scripts/c086_after.sh
