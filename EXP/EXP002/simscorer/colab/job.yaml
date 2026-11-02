@@ -1,0 +1,11 @@
+project: enveda-simscorer
+name: k2
+entry: enveda_exp189_train.py
+args: ""
+code: .
+exclude: [job.yaml, __pycache__]
+gpu: true
+hours: 3
+internet: false
+hf_datasets: [enveda-exp189-k2]
+download: [exp189_reading.json, exp189_per_molecule.csv, "casmi_spectrum_model_simscorer/*"]

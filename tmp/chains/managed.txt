@@ -51,3 +51,4 @@ watch|scripts/watch_public.sh
 c085|scripts/c085_after.sh
 simfp|scripts/simfp_after.sh
 c086|scripts/c086_after.sh
+exp189|scripts/exp189_after.sh
