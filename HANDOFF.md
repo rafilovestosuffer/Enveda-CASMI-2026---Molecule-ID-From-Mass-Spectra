@@ -1442,3 +1442,8 @@ Confirm `userHasEntered` for `enveda-CASMI26-molecule-id-mass-spectra` before do
 - expA189 K1 (rafiurrahman01 CPU) done in 13,830 s: 2,430,328 competition + 131,924 simulated spectra, 273,833 competition identities, 27,383 validation identities (= bgunshui), 60,000 external-only identities. The cache is being uploaded as private dataset inshaallah001/enveda-exp189-cache; chain `exp189` then pushes K2 (EXP/EXP002/simscorer/kernels/in-enveda-exp189-train) on account 3's T4 and writes reports/val/exp189/exp189_reading.json. A duplicate K1 on account 3 (inshaallah001/enveda-exp189-prep) is still running and is not used.
 - The gpu tool's HF push failed (installed huggingface_hub has no upload_large_folder); the Colab fallback in the chain needs that fixed before use.
 - SIM-FP twins still QUEUED on both TPUs.
+
+## 2 Nov ~21:45 Dhaka (Claude)
+- child-086 submitted 14:04 UTC (score pending; rule D-2026-11-02-01: >= 0.480 -> Pick B).
+- expA189 SIM-SCORER guard FAIL (D-2026-11-02-08): B - A -0.018 (timsTOF subset) / -0.030 (all) on bgunshui's validation sets, self-test 1.000. No child-087 / 088; seed members deleted; line closed.
+- Still running: SIM-FP S2 twins in the TPU queues (chain `simfp`).
