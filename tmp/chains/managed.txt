@@ -52,3 +52,4 @@ c085|scripts/c085_after.sh
 simfp|scripts/simfp_after.sh
 c086|scripts/c086_after.sh
 exp189|scripts/exp189_after.sh
+c087|scripts/c087_after.sh

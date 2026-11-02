@@ -1,0 +1,1 @@
+exp002 child-087 = child-086 with the retrained scorer replaced by our expA189 SIM-SCORER (public Saner kit, bgunshui config + 131,924 E1-simulated NP spectra as external_paths; offline PASS on bgunshui's validation sets), same 0.5 z + 0.5 z blend; D-2026-11-02-02
