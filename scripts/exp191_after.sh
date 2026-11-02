@@ -38,6 +38,8 @@ kaggle datasets status rafiurrahman01/enveda-exp191-real2 2>&1 | grep -q ready |
   until kaggle datasets status rafiurrahman01/enveda-exp191-real2 2>&1 | grep -q ready; do sleep 120; done; }
 $PY EXP/EXP002/kernels/build_c088.py enveda-exp191-real2 c087-m1-midx-nens3r
 KD=EXP/EXP002/kernels/c087_m1_midx_nens3r; S=enveda-exp002-c087-m1-midx-nens3r; Bs=enveda-exp002-c086-m1-pcn15k-midx-nens
+# D-2026-11-03-01: rafiurrahman01's last GPU-hours went to child-089; child-087 smokes after the 7 Nov 00:00 UTC reset
+until [ "$(date -u +%Y%m%d%H)" -ge 2026110700 ]; do sleep 1800; done
 pushk kaggle "$KD" || exit 1
 SMOKE_WAIT_MIN=300 bash scripts/smoke_check.sh rafiurrahman01 "$S" "$Bs" "Exact V2 control|SUBMISSION READY|Documentation Prior: loaded|OURS BUNDLE READY|SIM BUNDLE READY|ENSEMBLE3 neural" \
   "$(cat $KD/message.txt)" || { say "$S smoke failed: not queued"; exit 1; }

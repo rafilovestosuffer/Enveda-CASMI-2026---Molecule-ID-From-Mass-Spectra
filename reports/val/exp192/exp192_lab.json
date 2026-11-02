@@ -1,0 +1,30 @@
+{
+ "all": {
+  "n": 1518,
+  "fired": 779,
+  "fire_rate": 0.5131752305665349,
+  "truth_in": 119,
+  "rank_site_top1": 105,
+  "rank_neural_top1": 88,
+  "rank_sum_top1": 89
+ },
+ "enveda": {
+  "n": 1500,
+  "fired": 769,
+  "fire_rate": 0.5126666666666667,
+  "truth_in": 114,
+  "rank_site_top1": 101,
+  "rank_neural_top1": 86,
+  "rank_sum_top1": 87
+ },
+ "npx": {
+  "n": 18,
+  "fired": 10,
+  "fire_rate": 0.5555555555555556,
+  "truth_in": 5,
+  "rank_site_top1": 4,
+  "rank_neural_top1": 2,
+  "rank_sum_top1": 2
+ },
+ "seconds": 743
+}
