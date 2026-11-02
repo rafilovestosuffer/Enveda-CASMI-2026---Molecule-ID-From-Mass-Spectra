@@ -11,9 +11,10 @@ export PATH="/c/Users/Rafi/AppData/Local/hermes/hermes-agent/venv/Scripts:/usr/b
 PY=.venv/Scripts/python.exe; V=reports/val/exp189
 until [ -s "$V/exp189_reading.json" ] || [ -e tmp/chains/exp189.done ]; do sleep 600; done
 [ -s "$V/exp189_reading.json" ] || { say "expA189 gave no reading: nothing to build"; exit 0; }
-P=$($PY -c "import json;d=json.load(open('$V/exp189_reading.json'));print('PASS' if d['PASS'] else 'FAIL')")
-say "expA189 reading: $P"
-[ "$P" = PASS ] || { say "expA189 FAIL: no child (D-2026-11-02-02)"; exit 0; }
+# D-2026-11-02-04: the offline reading is a do-no-harm guard (self-test valid, both subset means >= -0.005)
+P=$($PY -c "import json;d=json.load(open('$V/exp189_reading.json'));print('PASS' if (not d['void'] and d['R1']['mean']>=-0.005 and d['R2']['mean']>=-0.005) else 'FAIL')")
+say "expA189 guard (D-2026-11-02-04): $P"
+[ "$P" = PASS ] || { say "expA189 guard FAIL: no child"; exit 0; }
 B=$(find "$V/k2in" -path '*casmi_spectrum_model_simscorer/final_model.pt' | head -1)
 [ -n "$B" ] || { say "B final_model.pt not downloaded"; exit 1; }
 DS=tmp/exp189_ds; mkdir -p "$DS/casmi_spectrum_model_simscorer"
