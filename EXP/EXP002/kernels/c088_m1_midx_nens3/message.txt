@@ -1,0 +1,1 @@
+exp002 child-088 = child-086 with a three-model final-list neural blend (z public Saner v1 + z bgunshui retrain + z our expA189 SIM-SCORER, 1/3 each); outsiders as child-086; D-2026-11-02-05
