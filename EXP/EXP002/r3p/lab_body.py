@@ -65,11 +65,39 @@ for nm in ('model.py', 'features.py', 'config.json', 'inference.py'):
     shutil.copy2(b_pub / nm, SA / nm)
 shutil.copy2(b_A / 'best_validation_model.pt', SA / 'best_validation_model.pt')
 scorers = [inference.Scorer(str(b_pub), 'best_validation_model.pt', 'cpu'), inference.Scorer(str(SA), 'best_validation_model.pt', 'cpu')]
+V2 = True; V2_KINDS = {'CH2', 'CH2O'}
+def v2_eval(k, qrows, cands):
+    """b1: best analog among the restricted kinds; b3: products of the top-3 analogs (distinct analog structures) pooled,
+    each product scored by its best site_score + 0.5 x its analog's modified cosine."""
+    res = {}
+    cs = sorted(cands, key=lambda x: -x[0]); seen = set(); top = []
+    for c in cs:
+        if LK[c[1]] in seen:
+            continue
+        seen.add(LK[c[1]]); top.append(c)
+        if len(top) == 3:
+            break
+    for v, use in (('b1', top[:1]), ('b3', top)):
+        pool = {}
+        for s, row, kind, direction, qr in use:
+            sp = site_edits(LS[row], kind, direction)
+            if not sp:
+                continue
+            m = Chem.MolFromSmiles(LS[row]); g, prec, nq, nl = int(LG[qr]), float(LP[qr]), int(LN[qr]), int(LN[row])
+            qm, qv = LM[qr, :nq].astype(np.float64), LI[qr, :nq].astype(np.float64)
+            lm, li = LM[row, :nl].astype(np.float64), LI[row, :nl].astype(np.float64)
+            pairs = align(qm, qv, lm, li, prec - float(LP[row])); ann = annotate(lm, frags(m), GRPS[g])
+            for kk, (psmi, sites) in sp.items():
+                sc = max(evid_feats(x, pairs, ann)['site_score'] for x in sites) + 0.5 * s
+                pool[kk] = max(pool.get(kk, -9), sc)
+        res[v + '_fired'] = bool(use); res[v + '_n'] = len(pool); res[v + '_truth_in'] = k in pool
+        res[v + '_rank'] = (1 + sum(1 for x in pool.values() if x > pool[k])) if k in pool else 0
+    return res
 modcos(np.zeros(1), np.zeros(1), 0, np.zeros(1), np.zeros(1), 0, 0.0, 0.01)
 out = []
 for qi_, k in enumerate(QK):
     qrows = rows_of[k][:4]
-    best = None
+    best = None; cands = []
     for qr in qrows:
         g, prec, nq = int(LG[qr]), float(LP[qr]), int(LN[qr])
         qm, qv = LM[qr, :nq].astype(np.float64), LI[qr, :nq].astype(np.float64)
@@ -84,7 +112,11 @@ for qi_, k in enumerate(QK):
                 s = modcos(qm, qv, nq, LM[row, :nl].astype(np.float64), LI[row, :nl].astype(np.float64), nl, float(prec - LP[row]), 0.01)
                 if best is None or s > best[0]:
                     best = (s, row, kind, direction, qr)
+                if V2 and s >= 0.85 and kind in V2_KINDS:
+                    cands.append((s, row, kind, direction, qr))
     rec = dict(key=k, npx=k in is_npx, best_modcos=best[0] if best else 0.0)
+    if V2:
+        rec.update(v2_eval(k, qrows, cands))
     if best is not None and best[0] >= 0.85:
         s, row, kind, direction, qr = best
         sp = site_edits(LS[row], kind, direction)
@@ -117,7 +149,11 @@ for qi_, k in enumerate(QK):
     out.append(rec)
     if qi_ % 100 == 0:
         log('Q', qi_, len(QK), round(time.time() - T0), 's')
-Rr = pd.DataFrame(out); Rr.to_csv(OUT / 'exp192_lab.csv', index=False)
+Rr = pd.DataFrame(out)
+if V2:
+    for v in ('b1', 'b3'):
+        f = Rr[Rr.get(v + '_fired', False) == True]
+        log('V2', v, 'fired', len(f), 'truth_in', int(f[v + '_truth_in'].sum()), 'top1', int((f[v + '_rank'] == 1).sum())); Rr.to_csv(OUT / 'exp192_lab.csv', index=False)
 def summ(D):
     f = D[D.best_modcos >= 0.85]
     o = dict(n=int(len(D)), fired=int(len(f)), fire_rate=float(len(f) / max(1, len(D))),

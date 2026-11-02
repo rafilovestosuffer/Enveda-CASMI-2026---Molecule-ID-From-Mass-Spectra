@@ -16,9 +16,9 @@ consts = ('rxn = {k: [AllChem.ReactionFromSmarts(f"{s}>>[*:1]{g}") for s, g in v
 code = (head + '\n# ---- verbatim from heliosli/casmi26-0-481 cell 24\n' + mods + '\n' + textwrap.dedent(src[f0:f1]) + '\n' + consts +
         textwrap.dedent(src[g0:g1]) + '# ---- end of verbatim block\n\n' + body)
 compile(code, 'lab', 'exec')
-OUT = R + '/EXP/EXP002/r3p/kernels/enveda-exp192-lab'; os.makedirs(OUT, exist_ok=True)
-open(OUT + '/enveda_exp192_lab.py', 'w', encoding='utf-8').write(code)
-meta = dict(id='rafiurrahman01/enveda-exp192-lab', title='enveda exp192 lab', code_file='enveda_exp192_lab.py', language='python',
+OUT = R + '/EXP/EXP002/r3p/kernels/enveda-exp193-lab'; os.makedirs(OUT, exist_ok=True)
+open(OUT + '/enveda_exp193_lab.py', 'w', encoding='utf-8').write(code)
+meta = dict(id='rafiurrahman01/enveda-exp193-lab', title='enveda exp193 lab', code_file='enveda_exp193_lab.py', language='python',
             kernel_type='script', is_private=True, enable_gpu=False, enable_tpu=False, enable_internet=False,
             dataset_sources=['sanpier/casmi-spectrum-model-v1', 'vedrinjeliazkov/casmi26-scorer-wheels-1028'], competition_sources=['enveda-CASMI26-molecule-id-mass-spectra'],
             kernel_sources=['rafiurrahman01/enveda-exp189-prep', 'bgunshui/casmi26-scorer-train-public'], model_sources=[],
