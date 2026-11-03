@@ -29,8 +29,9 @@ P=$($PY -c "import json;d=json.load(open('$V/exp191_reading.json'));print('PASS'
 say "guard (D-2026-11-02-09): $P"
 [ "$P" = PASS ] || { say "guard FAIL: no child"; exit 0; }
 B=$(find "$V/k2" -path '*casmi_spectrum_model_real2/final_model.pt' | head -1); [ -n "$B" ] || { say "member final_model.pt missing"; exit 1; }
-DS=tmp/exp191_ds; mkdir -p "$DS/casmi_spectrum_model_real2"; cp "$B" "$(dirname "$B")/config_used.json" "$DS/casmi_spectrum_model_real2/"
-md5sum "$DS"/casmi_spectrum_model_real2/* | tee -a "$LOG"
+# files at the dataset root: `datasets create -r skip` drops sub-folders ("Please upload at least one file", 2-3 Nov)
+DS=tmp/exp191_ds_flat; mkdir -p "$DS"; cp "$B" "$(dirname "$B")/config_used.json" "$DS/"
+md5sum "$DS"/final_model.pt "$DS"/config_used.json | tee -a "$LOG"
 echo '{"title": "enveda exp191 real2", "id": "rafiurrahman01/enveda-exp191-real2", "licenses": [{"name": "other"}]}' > "$DS/dataset-metadata.json"
 kaggle datasets status rafiurrahman01/enveda-exp191-real2 2>&1 | grep -q ready || {
   mkdir -p "/c/Users/Rafi/AppData/Local/Temp/.kaggle/uploads/C_/Users/Rafi/Desktop/ENVEDA-CASMI/tmp"

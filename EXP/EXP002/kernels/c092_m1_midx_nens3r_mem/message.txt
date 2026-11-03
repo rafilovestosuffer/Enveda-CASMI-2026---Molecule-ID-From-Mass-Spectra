@@ -1,0 +1,1 @@
+exp002 child-092 = child-087 with slot 3 = z-mean of 5 own real-data scorer members (expA191 + expA194 seeds that passed the guard, enveda-exp194-members); blend (z public v1 + z bgunshui + z slot 3) / 3; D-2026-11-03-07
