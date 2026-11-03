@@ -10,6 +10,17 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 3 Nov ~14:00 Dhaka (08:00 UTC) - Claude Code: child-089 0.474; child-090 / child-091 withdrawn; tautomer-dup check clean
+
+- **child-089 public 0.474** (child-086 - 0.006): not killed, **child-086 stays Pick B (0.480)**. Pick A unchanged (child-078b-c 0.471).
+- **D-2026-11-03-06:** child-090 and child-091 withdrawn before running. Both carry our r3p overlay, which read net negative. child-090 still fires 87 % of child-089's insertions in the expA193 lab. Chains c090 / c091 were killed and marked `.done`; nothing was pushed.
+- **7 Nov reset, what is still armed:** child-087 (child-086 + the three-model blend with the expA191 member) on rafiurrahman01 via the `exp191` chain. Rule: >= child-086 -> Pick B; <= child-086 - 0.008 -> killed; else child-086 stays.
+- **SIM-FP (expA188):** S2 done (snapshot 24000). The R1 replay `rafiurrahman01/enveda-exp002-dfp-pcwin-simfp` (CPU) was RUNNING at 07:35 UTC. The `simfp` chain writes `reports/val/simfp_rule.json`. Apply D-2026-11-01-05: PASS -> child on Pick B; FAIL -> own-model lines end.
+- **Checked and closed:** metric-identity duplicates (tautomer canonicalization + InChIKey14, rdkit 2026.03.3) in child-084's full-size 400 x 25 lists: **0 of 10,000 slots**, 0 short lists, 0 invalid SMILES. A tautomer-dedup layer would change nothing.
+- **Public notebooks read (tmp/pub_1103/):** denpugovkin "Protected Tail" (context-agreement tail swap, unscored), miaoyu PMD ensemble (PMD_FPNet in place of the second scorer, title 0.480, weights' training data unverified), prvsiyan clean lineage (local CV only, no board score), victorzhong (metric / budget explainer). None has a mechanism with a board score above our 0.480.
+- **Board 3 Nov 07:01 UTC:** top 0.525 (Shehab Alshehabi), gold line (rank 18) about 0.485. The top 5 (0.504-0.525) have no public notebooks.
+- **Compute:** Kaggle GPU is exhausted on all five accounts until 7 Nov 00:00 UTC. rafiurrahman01 has about 18 TPU-h left. Colab is free.
+
 ## 31 Oct ~16:40 Dhaka (10:40 UTC) - Claude Code: expA184 S2 KILL (provenance only); child-076 moved to rafiurrahman01
 
 - **expA184 S2: KILL on S2(iii) only, both seeds (D-2026-10-31-10).** Provenance shift +0.86 / +0.88 SD (line 0.20). Dev top-1 0.849 / 0.840 is far above the 0.713 gate. The line stops as registered. Seed 2 and S3 were not run.
