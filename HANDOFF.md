@@ -10,6 +10,12 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 3 Nov ~14:40 Dhaka (08:40 UTC) - Claude Code: child-087 upload bug fixed; expA194 members training on k4 TPU host
+
+- **Bug fixed: child-087 would never have run.** exp191's member dataset upload used `datasets create -r skip`, which skips the member's sub-folder. Every attempt (2-3 Nov) failed with "Please upload at least one file", and the chain sat in its wait-for-ready loop. `rafiurrahman01/enveda-exp191-real2` now exists with the files at the root (md5s = the guarded member). The chain restarted, rebuilt child-087, and waits for 7 Nov.
+- **expA194 (D-2026-11-03-07):** `shahedtheboss/enveda-exp194-members` (TPU v5e-8 host used as a CPU, 0 GPU-h) trains four more expA191-recipe members (seeds 20261025-28), then runs expA191's guard per member. It was QUEUED at 08:35 UTC. Chain `exp194` uploads the passing members flat as `rafiurrahman01/enveda-exp194-members`, builds child-092 (slot 3 = z-mean of all members), and smokes and queues it after the reset.
+- **Rafi, 3 Nov: no team merger, ever.** `reports/MERGER_SHORTLIST_2026-11-03.md` is obsolete.
+
 ## 3 Nov ~14:00 Dhaka (08:00 UTC) - Claude Code: child-089 0.474; child-090 / child-091 withdrawn; tautomer-dup check clean
 
 - **child-089 public 0.474** (child-086 - 0.006): not killed, **child-086 stays Pick B (0.480)**. Pick A unchanged (child-078b-c 0.471).
