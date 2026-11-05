@@ -63,7 +63,13 @@ json.dump(nb, open(f'{OUT}/{slug}.ipynb', 'w', encoding='utf-8'), indent=1, ensu
 m = json.load(open(f'{SRC}/kernel-metadata.json'))
 m.update(id='rafiurrahman01/' + slug, title=slug.replace('-', ' '), code_file=slug + '.ipynb',
          dataset_sources=m['dataset_sources'] + ['rafiurrahman01/' + DS])
+# bgunshui's kernel output can no longer be attached (5 Nov); the same retrain is published as a dataset (D-2026-11-06-03)
+KS_DEAD, DS_SLOT2 = 'bgunshui/casmi26-scorer-train-public', 'bgunshui/casmi26-scorer-v2-model'
+if KS_DEAD in m.get('kernel_sources', []):
+    m['kernel_sources'] = [k for k in m['kernel_sources'] if k != KS_DEAD]
+    m['dataset_sources'] = m['dataset_sources'] + [DS_SLOT2]
 json.dump(m, open(f'{OUT}/kernel-metadata.json', 'w'), indent=2)
 open(f'{OUT}/message.txt', 'w').write(f'exp002 child-{CH[1:]} = child-086 with a three-model final-list neural blend (z public Saner v1 + '
-    f'z bgunshui retrain + z own retrain from {DS}, 1/3 each); outsiders as child-086; D-2026-11-02-05/-09')
+    f'z bgunshui retrain + z own retrain from {DS}, 1/3 each); outsiders as child-086; D-2026-11-02-05/-09'
+    + ('; bgunshui retrain attached as dataset bgunshui/casmi26-scorer-v2-model (D-2026-11-06-03)' if DS_SLOT2 in m['dataset_sources'] else ''))
 compile(s, 'cell', 'exec'); print('built', OUT)

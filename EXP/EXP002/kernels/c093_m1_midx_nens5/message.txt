@@ -1,0 +1,1 @@
+exp002 child-093 = child-087 with bgunshui v4 + v5 refits as scorer members 4-5; final-list blend 0.5 z(public Saner v1) + 0.5 z(mean z of bgunshui v2, own expA191, v4, v5); outsiders as child-086; D-2026-11-06-05

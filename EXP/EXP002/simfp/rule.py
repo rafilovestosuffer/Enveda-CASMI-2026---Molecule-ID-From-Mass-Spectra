@@ -20,6 +20,7 @@ from select_snapshot import scores                     # noqa: E402
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 R2B = os.path.join(ROOT, 'reports/val/dfp-v2-r2b/dfp_out')
 COL = 'A+B+ours|fp_only'
+N_NPX = 250
 
 
 def main():
@@ -31,8 +32,11 @@ def main():
     # R1
     pr = pd.read_csv(os.path.join(a.r1, 'r2b', 'pcwin_per_molecule.csv'), index_col=0)
     ps = pd.read_csv(os.path.join(a.r1, 'simfp', 'pcwin_per_molecule.csv'), index_col=0)
-    assert len(pr) == len(ps) == 250 and set(pr.index) == set(ps.index), (len(pr), len(ps))
-    x = pr[COL].reindex(pr.index).fillna(0.0).values; y = ps[COL].reindex(pr.index).fillna(0.0).values
+    # The replay writes rows only for molecules with a PubChem window (231 of 250); the others count 0 in both arms.
+    assert len(pr) == len(ps) <= N_NPX and set(pr.index) == set(ps.index), (len(pr), len(ps))
+    pad = np.zeros(N_NPX - len(pr))
+    x = np.concatenate([pr[COL].fillna(0.0).values, pad])
+    y = np.concatenate([ps[COL].reindex(pr.index).fillna(0.0).values, pad])
     d = y - x
     rng = np.random.default_rng(188)
     bs = d[rng.integers(0, len(d), (10000, len(d)))].mean(1)
