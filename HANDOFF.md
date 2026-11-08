@@ -10,6 +10,11 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 8 Nov ~18:50 Dhaka (12:50 UTC) - Claude Code (worktree branch): Pick B = child-094; child-096 submitted
+
+- child-094 **0.481**, child-095 **0.481** (D-2026-11-08-06). Pick B = child-094 by the tie rule. child-096 (child-094 + PubChem M45 band) submitted ~12:50 UTC; 2 slots left on 8 Nov.
+- When child-096 reads: it becomes Pick B unless its public is below 0.473; otherwise child-094 stays Pick B. child-097 is not to be submitted.
+
 ## 8 Nov ~17:10 Dhaka (11:10 UTC) - Claude Code (worktree branch): expA195 PASS; band children ready, waiting for Pick B
 
 Read with DECISION_LOG D-2026-11-08-05.
