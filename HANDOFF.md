@@ -10,6 +10,20 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 8 Nov ~13:40 Dhaka (07:40 UTC) - Claude Code (worktree branch claude/deep-research-gold-0d691a): mass prior children; expA195 running
+
+Read with DECISION_LOG D-2026-11-08-00..04. A concurrent agent's uncommitted 7 Nov NB-FRAG entries sit in the main checkout's HANDOFF.md; this entry was written on the worktree branch and does not include them.
+
+- **Readings:** child-087 **0.467** (killed), child-093 **0.475** (not adopted). child-086 (0.480) is still Pick B until the 8 Nov pair reads. The scorer-member line is closed (D-2026-11-08-00).
+- **Board 8 Nov 06:18 UTC** (`tmp/lb_1108/` in main): 4,952 teams; gold rank 19 = **0.490**, silver rank 247 = 0.481, bronze rank 495 = 0.480. 345 teams at 0.481 (popwenman / romanrozen "Gold Apex V22 + mass prior") and 407 at 0.480. We are rank 516 at 0.480, below the bronze rank by submission time.
+- **New lever: timsTOF mass-accuracy prior** (romanrozen v8, public 0.481/0.482). Physics on competition train: on 179,693 enveda-180 molecules only 0.7 % of truths are > 3 ppm and 0.1 % > 5 ppm from -1.5 ppm. Isomers share the truth's mass, so it acts at formula level. Lab on labelled final lists (`reports/mass_lab/`): NPX dbdrop +0.0062 [+0.0008, +0.0142], rank-1 +2 / -0; library-visible panels 0.
+- **Submitted 8 Nov:** **child-095** = popwenman's Version 22 + mass prior notebook with our PC_N1 15,000 (fast commit v1, rafiurrahman01; D-2026-11-08-02). **child-094** = child-086 + the mass prior only (fast commit v1, rafiurrahman01; D-2026-11-08-01): submitted only after the k4 validation smoke `shahedtheboss/enveda-exp002-c094-m1-midx-nens-mass-smoke` passes (see the status line below).
+- **Pick B rule (D-2026-11-08-03):** a child at or below child-086 - 0.008 is killed; otherwise Pick B = the higher of child-094 / child-095 (tie -> child-094); child-086 stays only if both are killed.
+- **expA195 running (D-2026-11-08-04):** PubChem channel mass band on HOLD-180, Kaggle CPU kernels `rafiurrahman01/enveda-exp195-mband-h0of2` / `-h1of2` (pushed 07:00 UTC, ~3-3.5 h). When both COMPLETE: download each output to its own folder and run `python EXP/EXP002/pc_ranker/expA195/eval_mband.py <h0 dir> <h1 dir>`; apply the printed verdict exactly. PASS -> one child = Pick B + that band in the frozen PubChem channel (cell 24 window filter before the shortlist).
+- **Compute:** every Kaggle account is at or near 30 GPU-h until **14 Nov 00:00 UTC** (BLP, MMCQA, reteco and NB-FRAG runs used rafiurrahman01 / rhrh). Fast commits (popwenman's guards, now in child-094) cost minutes of GPU; the scoring rerun runs everything and does not need quota. Kaggle CPU kernels are free of GPU quota.
+- **Remote:** `git fetch origin` says the GitHub repository is not found (renamed, deleted or access lost). Nothing was pushed.
+- **Open for Rafi:** the multi-account compliance question (ROOT_CAUSE, 28 Oct) is still unanswered; the k4 smoke is compute-only on a non-team account.
+
 ## 6 Nov ~02:00 Dhaka (5 Nov 20:00 UTC) - Cursor agent: full state review; child-087 source fix; SIM-FP FAIL; expA194 no reading
 
 Full picture: `reports/STATE_2026-11-06.md`.

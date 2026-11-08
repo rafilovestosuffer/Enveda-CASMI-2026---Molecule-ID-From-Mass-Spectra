@@ -1,0 +1,150 @@
+[
+ {
+  "panel": "V:enveda-exp002-c084-m1-pcn15k-full",
+  "n": 400,
+  "base": 0.9876,
+  "truth_listed_far5": 0,
+  "leader_far5": 0,
+  "R1": {
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "lists_changed": 0,
+   "top1_gain": 0,
+   "top1_loss": 0
+  },
+  "S": {
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "lists_changed": 220,
+   "top1_gain": 0,
+   "top1_loss": 0
+  },
+  "H5": {
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "lists_changed": 202,
+   "top1_gain": 0,
+   "top1_loss": 0
+  }
+ },
+ {
+  "panel": "N:enveda-exp002-npx-lib-full",
+  "n": 250,
+  "base": 0.9564,
+  "truth_listed_far5": 2,
+  "leader_far5": 2,
+  "R1": {
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "lists_changed": 0,
+   "top1_gain": 0,
+   "top1_loss": 0
+  },
+  "S": {
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "lists_changed": 97,
+   "top1_gain": 0,
+   "top1_loss": 0
+  },
+  "H5": {
+   "delta": -0.002,
+   "ci95": [
+    -0.006,
+    0.0
+   ],
+   "lists_changed": 83,
+   "top1_gain": 0,
+   "top1_loss": 1
+  }
+ },
+ {
+  "panel": "N:enveda-exp002-npx-nospec",
+  "n": 10,
+  "base": 0.6833,
+  "truth_listed_far5": 0,
+  "leader_far5": 0,
+  "R1": {
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "lists_changed": 0,
+   "top1_gain": 0,
+   "top1_loss": 0
+  },
+  "S": {
+   "delta": -0.0167,
+   "ci95": [
+    -0.05,
+    0.0
+   ],
+   "lists_changed": 8,
+   "top1_gain": 0,
+   "top1_loss": 0
+  },
+  "H5": {
+   "delta": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "lists_changed": 6,
+   "top1_gain": 0,
+   "top1_loss": 0
+  }
+ },
+ {
+  "panel": "N:enveda-exp002-npx-dbdrop-full",
+  "n": 250,
+  "base": 0.4219,
+  "truth_listed_far5": 1,
+  "leader_far5": 4,
+  "R1": {
+   "delta": 0.0047,
+   "ci95": [
+    0.0,
+    0.0127
+   ],
+   "lists_changed": 2,
+   "top1_gain": 2,
+   "top1_loss": 0
+  },
+  "S": {
+   "delta": 0.0062,
+   "ci95": [
+    0.0008,
+    0.0142
+   ],
+   "lists_changed": 101,
+   "top1_gain": 2,
+   "top1_loss": 0
+  },
+  "H5": {
+   "delta": 0.0031,
+   "ci95": [
+    -0.0005,
+    0.0084
+   ],
+   "lists_changed": 84,
+   "top1_gain": 1,
+   "top1_loss": 0
+  }
+ }
+]

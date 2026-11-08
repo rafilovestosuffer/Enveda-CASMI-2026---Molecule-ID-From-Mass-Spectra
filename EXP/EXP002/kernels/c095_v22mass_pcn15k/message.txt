@@ -1,0 +1,1 @@
+exp002 child-095 = popwenman 0482 Gold Apex V22 (Version 22 + romanrozen v8 timsTOF mass prior, scorer v80) unchanged except the frozen pipeline's PubChem pass-2 shortlist PC_N1 5,000 -> 15,000 (expA182 A1, as in child-084..086); attributed fork; D-2026-11-08-02
