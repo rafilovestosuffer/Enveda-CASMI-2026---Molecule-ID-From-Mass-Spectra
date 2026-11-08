@@ -10,6 +10,11 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 9 Nov ~00:15 Dhaka (8 Nov 18:15 UTC) - Claude Code (worktree branch): Pick B = child-096
+
+- child-096 **0.481** (= child-094). Pick B = child-096 (D-2026-11-09-00). Kernel `rafiurrahman01/enveda-exp002-c096-m1-midx-nens-mass-mb45` v1.
+- Public frontier: our best 0.481; gold line was 0.490 on the 8 Nov board. GPU quota is used up on all accounts until 14 Nov 00:00 UTC; CPU kernels and TPU (20 h/account) remain.
+
 ## 8 Nov ~18:50 Dhaka (12:50 UTC) - Claude Code (worktree branch): Pick B = child-094; child-096 submitted
 
 - child-094 **0.481**, child-095 **0.481** (D-2026-11-08-06). Pick B = child-094 by the tie rule. child-096 (child-094 + PubChem M45 band) submitted ~12:50 UTC; 2 slots left on 8 Nov.
