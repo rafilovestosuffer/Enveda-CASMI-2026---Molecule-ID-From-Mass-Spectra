@@ -10,6 +10,15 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 8 Nov ~17:10 Dhaka (11:10 UTC) - Claude Code (worktree branch): expA195 PASS; band children ready, waiting for Pick B
+
+Read with DECISION_LOG D-2026-11-08-05.
+
+- **expA195 read:** M45 (PubChem window rows within 4.5 ppm of -1.5 ppm before the shortlist) vs production A1 on HOLD-180: **+0.0039 [+0.0023, +0.0055]**, rank-1 0 / 0, new wrong promotions 0. PASS.
+- **Built on both possible Pick B parents** (same frozen pipeline): **child-096** = child-094 + M45 (`rafiurrahman01/enveda-exp002-c096-m1-midx-nens-mass-mb45` v1, fast commit COMPLETE), **child-097** = child-095 + M45 (`rafiurrahman01/enveda-exp002-c097-v22mass-pcn15k-mb45` v1, fast commit COMPLETE). Builder `EXP/EXP002/kernels/build_c096_c097.py`.
+- **Runtime check PASS** (k4 smoke `shahedtheboss/enveda-exp002-c096-m1-midx-nens-mass-mb45-smoke`, `reports/mass_lab/check_mb_smoke.py`): listed PubChem candidates outside the band 50/300 -> 0/300, 11 of 12 PubChem lists changed, none emptied. Final lists equal child-094's on the 12 visible molecules (all library-strong, where the merge does not use PubChem). submit_gate.py PASS on both commits.
+- **Next:** when child-094 / child-095 public land, apply D-2026-11-08-03 to get Pick B, then submit only its band variant: `kaggle competitions submit -c enveda-CASMI26-molecule-id-mass-spectra -k rafiurrahman01/<c096 or c097 slug> -v 1 -f submission.csv -m <message.txt>`. If Pick B stays child-086, build child-086 + M45 with the same recipe. The band child replaces its parent as Pick B unless its public is > 0.008 below the parent's (D-2026-11-08-05).
+
 ## 8 Nov ~13:40 Dhaka (07:40 UTC) - Claude Code (worktree branch claude/deep-research-gold-0d691a): mass prior children; expA195 running
 
 Read with DECISION_LOG D-2026-11-08-00..04. A concurrent agent's uncommitted 7 Nov NB-FRAG entries sit in the main checkout's HANDOFF.md; this entry was written on the worktree branch and does not include them.
