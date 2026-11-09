@@ -1,0 +1,16 @@
+project: enveda-adduct211
+name: expA211-adduct-prior
+entry: lab.py
+args: ""
+code: .
+exclude: [outputs, __pycache__]
+gpu: false
+hours: 2
+internet: true
+pip: [rdkit]
+kaggle_datasets: []
+competitions:
+  - enveda-CASMI26-molecule-id-mass-spectra
+models: []
+hf_datasets: [enveda-holdpanel]
+download: [metrics.json]
