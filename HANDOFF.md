@@ -10,6 +10,13 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 10 Nov ~01:40 Dhaka — expA211 adduct-pattern prior FAIL
+
+Gold is not won. No submit. Queue not touched. 0 GPU-h. Best public still child-098 0.487; child-099 waits for 14 Nov 00:00 UTC on branch `claude/deep-research-gold-0d691a` (see the 9 Nov 23:50 entry).
+
+- **expA211 FAIL** (D-2026-11-10-20): a structure -> adduct-set model (which ions a molecule forms: [M-H]-, formate, Na, NH4) is strong (held-out AUC [M-H]- 0.954) but adds nothing on the HOLD-180 fwd_hold lists over fz + ICE + GL + E1: confirm +0.0008 [-0.0017, +0.0034]; permuted-label control 0. Closed. `reports/expA211_result_2026-11-10.md`.
+- Reusable: the HOLD-180 fwd_hold panels (both halves, ICE / GL / E1 jsons, `fwd_hold_eval.py`) are now in private HF `rafi-gpu-data/enveda-holdpanel`, so any CPU lab can use them through `gpu.cmd` (`hf_datasets: [enveda-holdpanel]`, `internet: true`, `pip: [rdkit]`). Template: `EXP/EXP002/adduct_prior/expA211/`.
+
 ## 9 Nov ~23:50 Dhaka — expA210 GNPS ExtLib fallback FAIL; where the live line is
 
 Gold is not won. No submit. Queue not touched. 0 GPU-h.
