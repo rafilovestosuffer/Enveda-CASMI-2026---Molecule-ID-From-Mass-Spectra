@@ -1,0 +1,1 @@
+exp002 child-099 = child-098 (child-096 + ExtLib rank-1 overlay TAU 0.80) + ExtLib rank-2 band 0.70 <= cos < 0.80; expA197 PASS: HOLD-180 band fires 4/1200 (0 with truth), NP precision 0.68, NPX dbdrop +0.009 [+0.003, +0.017]; D-2026-11-09-06
