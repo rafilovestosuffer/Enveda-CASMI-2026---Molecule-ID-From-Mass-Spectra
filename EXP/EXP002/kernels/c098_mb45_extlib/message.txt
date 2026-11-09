@@ -1,0 +1,1 @@
+exp002 child-098 = child-096 (child-086 + v8 mass prior + PubChem M45 band) + external-library rank-1 overlay (ozertuu/alexchilton ExtLib, TAU 0.80, K 4, library_max >= 0.9 protected; takumuhata extlib + MassBank harmonized); expA196 PASS: HOLD-180 false fires 0/1200, NP precision 0.929, NPX dbdrop +0.240 [+0.200, +0.280]; D-2026-11-09-02
