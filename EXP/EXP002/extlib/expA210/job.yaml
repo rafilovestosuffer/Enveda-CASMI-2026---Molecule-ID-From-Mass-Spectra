@@ -1,0 +1,19 @@
+project: enveda-extlib210
+name: expA210-gnps-fallback
+entry: lab.py
+args: ""
+code: .
+exclude: [outputs, __pycache__]
+gpu: false
+hours: 1
+internet: false
+pip: []
+kaggle_datasets:
+  - takumuhata/casmi26-extlib
+  - samartalwar/casmi-2026-spectral-library-massbankharmonized
+  - sergiomalv/casmi-open-msms-spectra
+competitions:
+  - enveda-CASMI26-molecule-id-mass-spectra
+models: []
+hf_datasets: []
+download: [metrics.json, extlib210_matches.parquet]
