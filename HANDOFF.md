@@ -10,6 +10,17 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 9 Nov ~14:20 Dhaka (08:20 UTC) - Claude Code (worktree branch): ExtLib overlay tested and submitted as child-098
+
+Read with DECISION_LOG D-2026-11-09-01..03.
+
+- **Board 9 Nov 07:12 UTC** (`tmp/lb_1109/` in main): 5,003 teams; gold rank 19 = **0.490**, silver rank 247 = 0.481; we are rank 405 at 0.481.
+- **New public frontier = Gold Apex V22 + ExtLib** (ozertuu / alexchilton): external spectral library (takumuhata extlib, MassBank harmonized) hit at cosine >= TAU with >= 4 peaks promoted to rank 1 unless library_max >= 0.9. Public evidence is noisy (TAU 0.85 = 0.478, TAU 0.80 = 0.484 on alexchilton's account). roshanrobinc v33/v34 add public-tuned tiers; not used.
+- **Coverage:** enveda-180 structures in either library 0.0 %; NP examples 30 % / 86 %. The overlay can only help known molecules.
+- **expA196 PASS (TAU 0.80):** HOLD-180 0 / 1,200 false fires (best cosine max 0.771); NP precision 0.929; NPX dbdrop +0.240 [+0.200, +0.280], rank-1 93 / 0. N effect size is fame-biased, not a test estimate.
+- **child-098** = child-096 + overlay (alexchilton cell verbatim, TAU 0.80), `rafiurrahman01/enveda-exp002-c098-mb45-extlib` v1 (smoke-mode commit), runtime check PASS, **submitted ~08:20 UTC**. It becomes Pick B unless public < 0.473.
+- GPU: rafiurrahman01 ~0.4 h, k4 ~0.06 h until 14 Nov 00:00 UTC.
+
 ## 9 Nov ~00:15 Dhaka (8 Nov 18:15 UTC) - Claude Code (worktree branch): Pick B = child-096
 
 - child-096 **0.481** (= child-094). Pick B = child-096 (D-2026-11-09-00). Kernel `rafiurrahman01/enveda-exp002-c096-m1-midx-nens-mass-mb45` v1.
