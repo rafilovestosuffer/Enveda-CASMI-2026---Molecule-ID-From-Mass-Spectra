@@ -10,6 +10,74 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 9 Nov ~23:50 Dhaka — expA210 GNPS ExtLib fallback FAIL; where the live line is
+
+Gold is not won. No submit. Queue not touched. 0 GPU-h.
+
+- **Live line is on branch `claude/deep-research-gold-0d691a`** (worktree `.claude/worktrees/deep-research-gold-0d691a`), not on main: D-2026-11-09-00..07, expA196 (ExtLib lab), child-098 (**public 0.487**, Pick B), expA197 PASS and **child-099** (ExtLib rank-2 band) built, waiting for the **14 Nov 00:00 UTC** GPU reset (push, `submit_gate.py`, submit). Merge that branch into main before the next agent works from main.
+- **Board** (official CLI 9 Nov 15:53 UTC, `reports/lb_20261109b/`): 5,022 teams; gold rank 20 = **0.491**; 19 teams >= 0.492. We are rank 39 at 0.487. A gold score needs **0.492** (+0.005). The newest public notebooks (Hongbin Gu v589 0.487 team, youyouwou 0.485) are cell-identical to alexchilton's 0.484 ExtLib notebook or older V-line forks: nothing beyond child-098/099.
+- **expA210 (this session): FAIL.** Source C `sergiomalv/casmi-open-msms-spectra` (GNPS2 + MultiMS2 + MassBank, 407k spectra) as a fallback behind child-098's overlay: HOLD-180 false fires **24 / 1,200** (limit 6), N precision 0.879, N dbdrop +0.127 [+0.093, +0.163]. Closed; no stricter-TAU retry. `reports/expA210_result_2026-11-09.md`, D-2026-11-09-20.
+- **GitHub push is failing**: `git push origin main` -> "Repository not found"; origin/main is still at bd032e4 (3 Nov). Rafi has to fix the remote or credentials.
+- Kaggle CPU kernels on accounts 1 and 4 sat QUEUED for over an hour tonight (other projects' runs too); account 3 started at once.
+
+## 9 Nov ~22:15 Dhaka — child-098 public 0.487
+
+Gold is not won. No submit. Queue unchanged. `splits/FROZEN` unchanged.
+
+- **Board.** Official CLI this pass. `python scripts/kaggle_ops.py own-submissions`: newest and best is child-098 ref 58157293, 9 Nov 08:19 UTC, public **0.487**. Nothing newer. child-096 remains 0.481. Fresh file `reports/lb_20261109/enveda-CASMI26-molecule-id-mass-spectra-publicleaderboard-2026-11-09T15_44_52.csv` (zip member timestamp `2026-11-09T15:44:52`). Rank 0 dropped: **5,022** teams. CUET_AL_Masaar rank **39** at **0.487** (31 teams strictly above, 8-way tie). Gold rank 20 score **0.491**. **19** teams are strictly above 0.491. The smallest score strictly above 0.491 is **0.492**. Gap from 0.487 is **0.005**.
+- **Source.** Pulled `rafiurrahman01/enveda-exp002-c098-mb45-extlib` to `tmp/c098_1109/enveda-exp002-c098-mb45-extlib.ipynb`. No scored submission CSV and no cached lists for that run. `D-2026-11-09-02` is not in `DECISION_LOG.md` (newest locked row is still `D-2026-11-06-05`). The submission text is the only local copy of the decision. It names no next knob. Both libraries and the `library_max >= 0.9` protection are already in the live notebook. No measurement, no new child. Detail: `reports/agent_c098_next_2026-11-09.md`.
+
+## 9 Nov ~19:40 Dhaka — constitutional-isomer fingerprint reorder KILL
+
+Gold is not won. No submit. Queue stays empty. Best own public is **0.481**. Gold rank 20 is **0.490**, and a later tie at 0.490 is rank 22. The gap is **0.009**. Re-read from `reports/lb_20261109/` and `reports/own_submissions_2026-11-09.txt`.
+
+No local submission CSV for child-094, child-095, or child-096, so those three lists were not differenced and not ensembled.
+
+On the child-020 NPX dbdrop final lists (the attack-15 parquet), truths already in the list and not at rank 1: **185**. Stereoisomers **0**. Constitutional isomers **178**, oracle **+0.49427950937950943** (96.4% of that pair oracle). Formula differs **7**, oracle **+0.0182**.
+
+expA04 final-list Tanimoto reorder (public library, no new candidates): MRR@25 **0.4235204906204906 → 0.4309241425241425**, **26** of the 48 correct heads demoted. **KILL.** Detail: `reports/agent_next_path_2026-11-09.md`.
+
+Kill reports already on disk and not all named in the 17:30 note: `reports/agent_finallist_drop_2026-11-09.md`, `reports/agent_retrieval_headroom_2026-11-09.md`. The 17:30 note still holds for NB-FRAG, SIM-FP / FIORA / extra DreaMS fingerprints, ICE / GL / E1 argmax, the mass band, CCS, and the public gold kernels.
+
+## 9 Nov ~17:30 Dhaka — public notebooks do not explain gold
+
+Gold is not won. No submit. Queue stays empty. Best own public is **0.481** (child-094/095/096). child-086 is 0.480. Gold rank 20 is **0.490**, and a later tie at 0.490 is rank 22. A gold-making score must be strictly above 0.490. Gap from 0.481 is **0.009**.
+
+Measured kills today, each closed:
+
+- NB-FRAG final-list agreement fell on the covered rows. `reports/agent_nbfrag_decision_2026-11-09.md`. The 50-molecule clock also kills the stage. `reports/gold_constraint_2026-11-09.md`.
+- SIM-FP, extra DreaMS fingerprints, and FIORA. `reports/agent_simfp_decision_2026-11-09.md`.
+- Unconditional ICE, GL, and E1 argmax on the attack-15 slice. `reports/agent_attack15_2026-11-09.md`.
+- Another mass band on the 0.481 tie. `reports/agent_c096_vs_c086_2026-11-09.md`.
+- CCS / ion mobility is absent from the files. `reports/agent_ccs_2026-11-09.md`.
+- Public kernels of teams at or above 0.490. Three notebooks pulled. `heliosli/casmi26-0-486` is the busyaprime 0.477 shell (`PC_N1 = 5000`) plus an rr3 overlay that returns because `rr3_config.json` is not attached. It is not the submission that scored 0.495. No legal untried difference against child-086/096 remains. `reports/agent_gold_kernels_2026-11-09.md`.
+
+## 9 Nov ~15:10 Dhaka (09:10 UTC) - NB-FRAG 50-molecule probe KILL on time; board re-read
+
+Gold is not won. No submit. Queue stays empty. `splits/FROZEN` was not touched.
+
+- **Position, official CLI today.** `python scripts/kaggle_ops.py leaderboard --download` wrote `reports/lb_20261109/enveda-CASMI26-molecule-id-mass-spectra-publicleaderboard-2026-11-09T07_42_14.csv` (zip also at `reports/enveda-CASMI26-molecule-id-mass-spectra.zip`). Rank 0 dropped: **5,004** teams. Gold rank = 10 + floor(0.002 × 5004) = **20**, score **0.490**. Rank 21 is also 0.490; rank 22 is 0.489. **21** teams score at least 0.490, so a later submission at 0.490 would land at rank 22, outside gold. Silver rank = ceil(0.05 × 5004) = **251** at **0.481**. Bronze rank = ceil(0.10 × 5004) = **501** at **0.481**. Own row: CUET_AL_Masaar rank **409**, score **0.481**, inside a **430**-team tie. **154** teams score strictly above 0.481.
+- **Own best.** `reports/own_submissions_2026-11-09.txt`. Best displayed public is **0.481**, not the 7 Nov figure 0.480. Three 8 Nov submits: child-095 ref 58118185 (06:54 UTC), child-094 ref 58118997 (07:23 UTC), child-096 ref 58128057 (12:45 UTC). child-086 remains 0.480 (ref 57910966). child-087 0.467 and child-093 0.475 are unchanged. Gap from 0.481 to the gold-line score 0.490 is **0.009**. The October pair 0.439 / 0.451 is historical. The 5 Nov gold line 0.486 is historical.
+- **Those 0.481 children are not in this checkout.** No `D-2026-11-08` row in `DECISION_LOG.md`, and no `child-094` / `expA195` source under `EXP/`. Official CLI finds the kernel `rafiurrahman01/enveda-exp002-c096-m1-midx-nens-mass-mb45` (last run 8 Nov 10:34 UTC). It was not pulled.
+- **NB-FRAG measurement.** The 7 Nov export `peaks50-1107-1513-s0` had finished (1,250 SMILES, 2,500 spectra, 420,336 peaks, E1 md5 `bbef7782…`, 136 s) but `peaks_mz.npy` / `peaks_it.npy` were not in the first download. Re-fetched with official `kernels output` into `E:\runs\enveda-nbfrag\peaks50-1107-1513-s0\outputs_full\outputs\`. Scored with `.venv\Scripts\python.exe EXP\EXP002\nb_frag\score_peaks50.py`. Result `reports/val/nb_frag/peaks50_2026-11-09.json`.
+  - Median within-list std of finite borrow scores: **0.04875** (floor 0.001). **1,039 / 1,200** candidate slots finite. **45 / 50** lists had a std. Separation clause does **not** fire.
+  - Attack ids inside this 50: `npx_0011` std 0.0358 (25/25 finite), `npx_0023` std 0.0561 (25/25), `npx_0026` **0 / 25 finite** (both `[M+H]+` and `[M-H]-` are on the query; still no borrowed spectrum with 3 peaks). Not a slice KEEP. The other 12 attack ids were not in this export.
+  - Clock: library fingerprints 389 s (182,941 enveda-180 structures), neighbor search 2,273 s, neighbor spectra 59 s, entropy 14 s. Projected on the 400-molecule test: **19,156 s (5.3 h)**. A follow-up clock separates the repeated InChI work from the scan: metric keys project **2,019 s** once (11.04 ms × 182,941), and one 25-candidate brute-force scan takes **32.11 s**, about **12,800 s** on 400 molecules. Precomputing keys does not get under 30 minutes. **KILL** on that clause. Do not retune K, 10 ppm, weight, or the 3-peak cutoff. Do not build a child. Do not spend the full-250 export.
+- **Not a final-list MRR.** This is the dbdrop PubChem reorder of child-020, 50 molecules. Nospec-full and a child-086 NPX list are still absent, so `npx_compare.py` cannot pass. A gain versus child-020 would not be a submit anyway.
+- **Next.** Leave NB-FRAG out of the notebook. The child-096 kernel is now local at `tmp/c096_1109/` (`rafiurrahman01/enveda-exp002-c096-m1-midx-nens-mass-mb45`, internet off, T4). Visible cells set `V8 = 'MASS'` with center −1.5 ppm, no penalty inside 3 ppm, full penalty 0.15 at 8 ppm, and a rank-1 move when the leader is beyond 5 ppm and library similarity is under 0.9. The frozen pipeline also contains the expA195 M45 band: PubChem window rows more than 4.5 ppm from −1.5 ppm leave the pass-1 shortlist. Diff that notebook against child-086 before any new child. Do not add a second mass band on a displayed tie at 0.481. Detail: `reports/gold_constraint_2026-11-09.md`.
+
+## 7 Nov ~15:25 Dhaka - NB-FRAG peaks not on disk; 50-molecule export queued
+
+No usable ICE/GL/E1 fragment-peak dump for the lib or dbdrop PubChem candidates (SIM-FP store 0/6150 on each mask). `pytest tests/test_nb_frag.py` in `.venv` is 11 passed. `gpu.cmd` run `peaks50-1107-1444-s0` (account 2) errored: the E1 checkpoint was not mounted. Retry `peaks50-1107-1513-s0` is queued on account 1, kernel `rafiurrahman01/g-enveda-nbfrag-peaks50-1107-1513-s0`, folder `E:\runs\enveda-nbfrag\peaks50-1107-1513-s0`. Smoke MRR: none. Not a KEEP, not a submit. Next: pull that run and score the 50. The slice gate still needs all 15 attack ids, all 223 PubChem-rank-1-correct ids, and a child-086 NPX final list, which is not on disk. Detail: `reports/nb_frag_smoke_2026-11-07.md`.
+
+## 7 Nov ~12:40 Dhaka (06:40 UTC) - NB-FRAG score implemented; no submit, no GPU
+
+- **Verified.** Official CLI `python scripts/kaggle_ops.py own-submissions` (7 Nov): best public is still **child-086 0.480** (ref 57910966, 2 Nov). Submitted after the reset: **child-087 0.467** (ref 58074652, 01:04 UTC) and **child-093 0.475** (ref 58075907, 02:04 UTC). child-087 is at or under child-086 − 0.008, so the registered kill applies. child-093 is below 0.480, so it does not become Pick B; it is above the 0.472 kill line. child-089 is 0.474. `reports/submit_queue.txt` is empty. The 13 Oct pair 0.439 / gold 0.451 is historical. The planning gold line is the 5 Nov CLI reading in `reports/STATE_2026-11-06.md`: rank 19 at **0.486**. The board was not re-downloaded today.
+- **Choice.** NB-FRAG, from `reports/explosive_path_2026-11-07.md`, checked against `reports/gold_gap_2026-11-07.md`. One training-free term: spectral entropy between the query and a spectrum whose m/z values are the candidate's existing predicted fragments and whose intensities are borrowed from five enveda-180 neighbors. Weight 1, no gate, added to the child-020 key, and the within-formula pass keeps the term. That is a final-list edit. A PubChem-window-only gain is a fail. Another scorer member is not the move: child-087 and child-093 just scored below child-086.
+- **Ran.** `python -m pytest tests/test_nb_frag.py -q` → **11 passed**. Code: `EXP/EXP002/harness/nb_frag.py`. The saved NPX stages store a float per SMILES, not peaks (`ice.json` on lib; `gl_out.json` on the nospec smoke, 921 internal predictions, scores only). Lib and dbdrop full stages exist (250 each). The full nospec stage does not; the 10-row nospec smoke is not the third mask.
+- **GPU.** Not started. The pre-registered 50-molecule timing probe needs those peaks, and they are not on disk. Do not hand-push a kernel.
+- **Next.** Export predicted fragment m/z for the PubChem candidates already in the lib and dbdrop stage caches, 50 molecules first, through `gpu.cmd`. Then score them with `nb_frag.py` on the final lists. No submit.
+
 ## 6 Nov ~02:00 Dhaka (5 Nov 20:00 UTC) - Cursor agent: full state review; child-087 source fix; SIM-FP FAIL; expA194 no reading
 
 Full picture: `reports/STATE_2026-11-06.md`.

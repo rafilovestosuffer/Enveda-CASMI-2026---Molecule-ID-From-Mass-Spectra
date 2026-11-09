@@ -1,0 +1,15 @@
+train /kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet
+query rows {'H': 7685, 'N': 1184} molecules {'H': 1200, 'N': 251}
+source A refs 200724 38s
+source B refs 124160 42s
+C file ['/kaggle/input/datasets/sergiomalv/casmi-open-msms-spectra/public_spectra.parquet']
+C rows 421671 sources {'gnps': 344179, 'massbank': 58948, 'multims2': 18544} modes {'positive': 278634, 'negative': 143037} adducts {'[M+H]+': 234300, '[M-H]-': 103860, '[M+CH2O2-H]-': 25521, '[M+Na]+': 20744, '[M+Cl]-': 13547, '[M-H2O+H]+': 11745, '[M+NH4]+': 8311, '[M+K]+': 1800, '[M-2H2O+H]+': 1734, '[M-H2O-H]-': 109}
+source C refs 407133 skipped 14538 59s
+molecules 200 / 1451 72s
+molecules 400 / 1451 85s
+molecules 600 / 1451 96s
+molecules 800 / 1451 109s
+molecules 1000 / 1451 121s
+molecules 1200 / 1451 135s
+molecules 1400 / 1451 149s
+{"refs": {"A": 200724, "B": 124160, "C": 407133}, "seconds": 151.7, "molecules": {"H": 1200, "N": 251}, "AB_fires_080": {"N": 142}, "C_fallback_fires_080": {"H": 24, "N": 58}, "truth_in_A": {"H": 0, "N": 76}, "truth_in_C": {"H": 0, "N": 237}}

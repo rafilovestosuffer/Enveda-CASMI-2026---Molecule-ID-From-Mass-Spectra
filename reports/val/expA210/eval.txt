@@ -1,0 +1,41 @@
+{
+ "H_molecules": 1200,
+ "N_molecules": 250,
+ "repro_AB_fires": {
+  "H": 0,
+  "N": 141
+ },
+ "H_C_fallback_fires": 24,
+ "H_C_fires_with_truth_key": 0,
+ "H_C_fires_by_source": {
+  "C:gnps": 24
+ },
+ "N_C_fallback_fires": 58,
+ "N_C_precision": 0.8793103448275862,
+ "N_C_fires_by_source": {
+  "C:gnps": 56,
+  "C:multims2": 2
+ },
+ "N_delta": 0.12660075287031808,
+ "N_ci": [
+  0.09279749058912103,
+  0.1633510893092415
+ ],
+ "N_wins": 42,
+ "N_losses": 1,
+ "N_rank1_gain": 42,
+ "N_rank1_loss": 0,
+ "coverage": {
+  "H_truth_in_A": 0,
+  "H_truth_in_C": 0,
+  "N_truth_in_A": 76,
+  "N_truth_in_C": 236
+ },
+ "reported_pooled_max_fires": {
+  "H": 24,
+  "N": 199
+ }
+}
+
+REPRODUCTION (AB fires H 0 / N 141): OK
+PRE-REGISTERED VERDICT (expA210): FAIL (H C fires 24, N C fires 58, precision 0.879, delta +0.1266 [+0.0928, +0.1634], W/L 42/1)
