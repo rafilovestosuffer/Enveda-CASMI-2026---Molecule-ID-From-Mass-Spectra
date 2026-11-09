@@ -10,6 +10,15 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 9 Nov ~20:25 Dhaka (14:25 UTC) - Claude Code (worktree branch): expA197 PASS; child-099 ready for 14 Nov
+
+Read with DECISION_LOG D-2026-11-09-05..07.
+
+- **expA197 (ExtLib rank-2 band 0.70 <= cos < 0.80) PASS:** HOLD-180 band fires 4 / 1,200 (0 with truth); NP precision 0.68; NPX dbdrop +0.009 [+0.003, +0.017], 9 W / 3 L.
+- **child-099** = child-098 + band (`EXP/EXP002/kernels/build_c099.py` -> `c099_mb45_extlib_band`, id `rafiurrahman01/enveda-exp002-c099-mb45-extlib-band`, COMMIT_MODE 'fast'). Band runtime check PASS on CPU (`rafiurrahman01/enveda-exp197-bandcheck`: refs 324,884, 0 fires on 400 visible molecules, lists unchanged).
+- **To do after 14 Nov 00:00 UTC** (rafiurrahman01 GPU is 30.22 / 30 h now; the commit must be a GPU kernel because the rerun keeps its accelerator): `kaggle kernels push -p EXP/EXP002/kernels/c099_mb45_extlib_band`, wait COMPLETE, `submit_gate.py` on its output, submit with `-k rafiurrahman01/enveda-exp002-c099-mb45-extlib-band -v 1 -f submission.csv -m "$(cat message.txt)"`. Pick B: child-099 replaces child-098 unless public < 0.479.
+- Public notebook scan 9 Nov 13:00 UTC: nothing new above 0.487 (heliosli "0.486" = their 0.482 notebook renamed; bgunshui v4/v5 scorers = our closed scorer-member line; MSnLib is already train's pluskal_ms2).
+
 ## 9 Nov ~19:10 Dhaka (13:10 UTC) - Claude Code (worktree branch): child-098 0.487 -> Pick B = child-098
 
 - child-098 (child-096 + ExtLib overlay TAU 0.80) public **0.487** (+0.006 vs child-096). Pick B = child-098 (D-2026-11-09-04). Pick A unchanged (child-078b-c 0.471).

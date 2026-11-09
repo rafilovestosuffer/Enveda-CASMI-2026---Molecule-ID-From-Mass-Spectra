@@ -1,0 +1,26 @@
+[{"stream_name":"stdout","time":24.624919845,"data":"base /kaggle/input/notebooks/rafiurrahman01/enveda-exp002-c098-mb45-extlib/submission.csv\n"}
+,{"stream_name":"stdout","time":80.157475354,"data":"[apex-extlib] Loading Takumu Hata extlib from /kaggle/input/datasets/takumuhata/casmi26-extlib/ext_meta.parquet...\n"}
+,{"stream_name":"stdout","time":106.888657198,"data":"[apex-extlib] Loaded 200724 reference spectra from Source A.\n"}
+,{"stream_name":"stdout","time":117.837779748,"data":"[apex-extlib] Loading MassBank harmonized from /kaggle/input/datasets/samartalwar/casmi-2026-spectral-library-massbankharmonized/spectra.parquet...\n"}
+,{"stream_name":"stdout","time":121.165331839,"data":"[apex-extlib] Total references after Source B: 324884 spectra.\n"}
+,{"stream_name":"stdout","time":126.959872286,"data":"[apex-extlib] SUCCESS: 0 library matches (TAU=0.8, K=4), 0 Rank-1 promotions applied in 102.2s; band 0 (0 moved to rank 2).\n"}
+,{"stream_name":"stdout","time":127.577508651,"data":"{\n"}
+,{"stream_name":"stdout","time":127.577581775,"data":" \"molecules\": 400,\n"}
+,{"stream_name":"stdout","time":127.577592913,"data":" \"hits\": 0,\n"}
+,{"stream_name":"stdout","time":127.577599442,"data":" \"promoted\": 0,\n"}
+,{"stream_name":"stdout","time":127.577605129,"data":" \"band\": 0,\n"}
+,{"stream_name":"stdout","time":127.577610582,"data":" \"band_moved\": 0,\n"}
+,{"stream_name":"stdout","time":127.577616942,"data":" \"band_lo\": 0.7,\n"}
+,{"stream_name":"stdout","time":127.577629335,"data":" \"elapsed_s\": 102.2,\n"}
+,{"stream_name":"stdout","time":127.577634627,"data":" \"changed_lists\": 0,\n"}
+,{"stream_name":"stdout","time":127.577638555,"data":" \"max_len\": 25,\n"}
+,{"stream_name":"stdout","time":127.577642462,"data":" \"rank1_changed\": 0,\n"}
+,{"stream_name":"stdout","time":127.577646474,"data":" \"same_set_or_one_added\": true\n"}
+,{"stream_name":"stdout","time":127.577650335,"data":"}\n"}
+,{"stream_name":"stderr","time":131.425186838,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":131.4252341,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":132.144237687,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":132.144298369,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":135.777132864,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":137.920659399,"data":"[NbConvertApp] Writing 304884 bytes to __results__.html\n"}
+]
