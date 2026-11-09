@@ -10,6 +10,12 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 9 Nov ~19:10 Dhaka (13:10 UTC) - Claude Code (worktree branch): child-098 0.487 -> Pick B = child-098
+
+- child-098 (child-096 + ExtLib overlay TAU 0.80) public **0.487** (+0.006 vs child-096). Pick B = child-098 (D-2026-11-09-04). Pick A unchanged (child-078b-c 0.471).
+- Board 13:06 UTC: 5,018 teams; gold line ~0.490-0.492 (rank 19-20); we are rank 36 at 0.487. Gap to gold ~0.004-0.005 public (under one molecule at N=127).
+- 4 submit slots were left on 9 Nov after child-098. GPU back 14 Nov 00:00 UTC; CPU kernels and TPU available.
+
 ## 9 Nov ~14:20 Dhaka (08:20 UTC) - Claude Code (worktree branch): ExtLib overlay tested and submitted as child-098
 
 Read with DECISION_LOG D-2026-11-09-01..03.
