@@ -10,6 +10,28 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 12 Nov 2026 — Codex: current line consolidated; expA212 FAIL
+
+Gold remains open. Official CLI 06:47:59 UTC: child-098 is still **0.487**, rank **633 / 5,165**;
+planning gold rank 20 is **0.497** (0.498 clears the displayed tie). `userHasEntered=True`.
+
+- **Continue from the consolidated worktree:** `C:\Users\Rafi\Desktop\ENVEDA-CASMI-gold-20261112`, branch
+  `codex/gold-research-20261112`. It merges main's expA210/211 records with the live
+  `claude/deep-research-gold-0d691a` child-094..099 line. Both histories are retained. The original
+  main checkout and Claude worktree were not reset; main has unrelated uncommitted work.
+- **expA212 FAIL:** fixed weighted-entropy fallback on the same A/B libraries, no source C / new weights.
+  Exact cosine parity on 1,451 raw groups; H false fires 0/1,200; NP one new correct reference but already
+  rank 1; delta **0** on NPX lib and dbdrop, also 0 over the pending band mechanism. 133 s CPU.
+  No retuning, no child. `reports/expA212_result_2026-11-12.md`.
+- **Validation:** eight tests pass; actual c098 and c099 overlay functions each pass ten synthetic
+  nonzero-hit cases. c099 rank-2 moves are now exercised (the old smoke had zero fires).
+- **Remaining gate:** complete current-pipeline NPX lib/nospec/dbdrop evidence. Existing full caches
+  are child-020 lineage; the c098 commit output is a 12-molecule smoke, not its scored hidden rerun.
+  Do not submit on these old-list discovery metrics alone.
+- The 9 Nov quota handoff schedules earliest c099 work for **14 Nov 06:00 Dhaka**; quota was not freshly
+  queried here. No new job or submit was scheduled. No submit, queue edit, or frozen-split change.
+  Full research/state report: `reports/RESEARCH_STATE_2026-11-12.md`.
+
 ## 10 Nov ~01:40 Dhaka — expA211 adduct-pattern prior FAIL
 
 Gold is not won. No submit. Queue not touched. 0 GPU-h. Best public still child-098 0.487; child-099 waits for 14 Nov 00:00 UTC on branch `claude/deep-research-gold-0d691a` (see the 9 Nov 23:50 entry).

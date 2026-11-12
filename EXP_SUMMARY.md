@@ -1,5 +1,12 @@
 # Experiment summary
 
+**12 Nov 2026 current state:** child-098 public **0.487**, rank 633/5,165; planning gold cutoff
+0.497. **expA212 entropy A/B fallback FAIL:** 0/1,200 HOLD false fires, one correct NP fallback
+already at rank 1; cached NPX lib/dbdrop delta 0. No child, no retuning. Eight unit tests and
+twenty synthetic cases against the actual c098/c099 overlay functions pass. Current source is
+consolidated on `codex/gold-research-20261112` in the sibling `ENVEDA-CASMI-gold-20261112` worktree.
+See `reports/RESEARCH_STATE_2026-11-12.md`; older numeric summaries below are historical.
+
 **9 Oct 2026 — strategy v2** (`docs/STRATEGY.md`). Two rules for reading this table:
 - The panel rows **expA17–A19 are leaky**: they use `fpnet-full1`, which was trained on the np-examples spectra. Do not keep or kill anything on them (D-2026-10-09-02).
 - New children go in `EXP/EXP002/children/child-NNN/`. Each is scored on all three classes plus the mix.

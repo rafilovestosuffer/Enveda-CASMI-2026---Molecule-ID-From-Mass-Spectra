@@ -1,0 +1,82 @@
+{
+  "verdict": "FAIL",
+  "gates": {
+    "baseline_parity": true,
+    "H_false_fires": true,
+    "N_precision": true,
+    "dbdrop_gain": false,
+    "lib_guard": true,
+    "runtime": true
+  },
+  "baseline_parity": {
+    "pass": true,
+    "max_score_difference": 0.0,
+    "different_references": 0,
+    "compared_raw_molecules": 1451
+  },
+  "H_fires": 0,
+  "H_correct": 0,
+  "H_false": 0,
+  "H_n": 1200,
+  "N_fires": 1,
+  "N_correct": 1,
+  "N_precision": 1.0,
+  "N_n": 250,
+  "metric": "official_stereo_stripped_tautomer_inchikey14",
+  "manifest_key_strings_changed": 0,
+  "baseline_AB_fires": {
+    "H": 0,
+    "N": 141
+  },
+  "dbdrop_c020_plus_AB": {
+    "n": 250,
+    "base_mrr25": 0.6524806637806637,
+    "arm_mrr25": 0.6524806637806637,
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "fires": 1,
+    "protected": 0,
+    "wins": 0,
+    "losses": 0,
+    "rank1_wins": 0,
+    "rank1_losses": 0
+  },
+  "lib_c020_plus_AB": {
+    "n": 250,
+    "base_mrr25": 0.9523676691729324,
+    "arm_mrr25": 0.9523676691729324,
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "fires": 1,
+    "protected": 0,
+    "wins": 0,
+    "losses": 0,
+    "rank1_wins": 0,
+    "rank1_losses": 0
+  },
+  "reported_dbdrop_c020_plus_AB_band": {
+    "n": 250,
+    "base_mrr25": 0.6616170274170274,
+    "arm_mrr25": 0.6616170274170274,
+    "delta": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "fires": 1,
+    "protected": 0,
+    "wins": 0,
+    "losses": 0,
+    "rank1_wins": 0,
+    "rank1_losses": 0
+  },
+  "seconds": 133.016,
+  "submit_eligible": false,
+  "limitation": "Cached child-020 lineage; no child-098 matched replay or full nospec. Not a public score."
+}

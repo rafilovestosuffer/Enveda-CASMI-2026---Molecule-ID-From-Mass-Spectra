@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "synthetic_cases": 10,
+  "overlay_sha256": "2ee1ffffe891c7813047ca262a0536747d3ec30445aa82f2c3bce3e2aabc1b33",
+  "notebook_sha256": "2077d319673dee5fc662124f4cf47d6a4fd3b6d961368cbec5c7deac3f311fce",
+  "audit": {
+    "molecules": 10,
+    "hits": 1,
+    "promoted": 1,
+    "elapsed_s": 0.1
+  },
+  "band_expected": false,
+  "scope": "Exact notebook function; synthetic runtime correctness only, not empirical MRR."
+}

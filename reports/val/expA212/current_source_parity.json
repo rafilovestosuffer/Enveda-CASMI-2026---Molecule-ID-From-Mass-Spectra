@@ -1,0 +1,15 @@
+{
+  "pulled_c098_matches_consolidated_source": true,
+  "code_cells_per_notebook": 16,
+  "c099_changed_code_cells": [
+    0,
+    14
+  ],
+  "change_roles": [
+    "commit-mode configuration",
+    "rank-2 band overlay"
+  ],
+  "compiled_cells": 32,
+  "c098_code_sha256": "5a18bd08be804d66957e5fb5d27e87043c44a28875529cfeab806ff56ca9de10",
+  "c099_code_sha256": "d6137b5a9848e63937372568a05465dbca475ffc940b27ccc6965350c0906ade"
+}

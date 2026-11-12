@@ -1,4 +1,18 @@
-# Current cycle — 17 Oct, independent confirmation alongside Claude
+# Current cycle — 12 Nov 2026, current-line validation and entropy retrieval
+
+Live public best: child-098 **0.487**. Official 12 Nov board planning gold cutoff: **0.497**.
+Continue source work from branch `codex/gold-research-20261112` in the sibling
+`ENVEDA-CASMI-gold-20261112` worktree; it consolidates main and the live Claude branch.
+
+| Path | Work done | Decision / remaining gate |
+| --- | --- | --- |
+| Solid | Reconciled child-094..099 with expA210/211; ran the actual c098/c099 overlay functions on ten synthetic cases each, including real rank-2 moves | Runtime checks pass. Full current-pipeline NPX lib/nospec/dbdrop and submit gate remain; old cached lists and a zero-fire smoke do not establish current MRR. |
+| Exploratory | expA212: fixed weighted-entropy fallback over the existing A/B spectral libraries, 1,200 HOLD + 250 NPX identities, local CPU | **FAIL:** one correct new reference already at rank 1; delta 0 on lib/dbdrop. No retune, no new child. |
+
+Details and primary research sources: `reports/RESEARCH_STATE_2026-11-12.md` and
+`reports/expA212_result_2026-11-12.md`. Gold remains open. No submission or new cloud job.
+
+# Previous cycle — 17 Oct, independent confirmation alongside Claude
 
 Latest decisions are in `HANDOFF.md` and `reports/CODEX_PROGRESS_2026-10-16_ADDUCT_CLASS3.md`. Best official score remains c026 0.450; gold is not won. Existing scheduled experiments and their gates retain priority.
 
