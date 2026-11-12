@@ -10,6 +10,28 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 13 Nov 2026 ~02:45 Dhaka — Claude Code: child-099 armed for the reset; Pick B compliance audit
+
+Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched. Branch `claude/deep-research-better-score-c8d947`
+(fast-forwarded to `codex/gold-research-20261112`, then this session's commits). Read D-2026-11-13-01 / -02.
+
+- **Board** (official CLI 12 Nov 19:50 UTC): top 0.541; gold rank 20 = 0.497 (0.498 clears the tie); child-098 0.487 sits in
+  the shared alexchilton/guhongbin 0.487 block. Own submissions: nothing since child-098 (9 Nov).
+- **GPU:** every Kaggle account is over quota until **14 Nov 00:00 UTC** (other projects used 3-6 too). Colab free.
+- **Armed (supervisor `tmp/chains/managed.txt` in the main checkout, scripts in this worktree):**
+  `c099` pushes child-099 on rafiurrahman01 from 00:02 UTC, checks the commit output files, queues it; `daily_submit.sh`
+  submits after `submit_gate.py`. `c099rt` pushes a full-pipeline runtime check on account 4 (never submitted): total
+  hours, Spectral Parallax's fixed 1,500 s cap, the 7.5 h tail-rescue guard. Results: `reports/post_reset_push.log`,
+  `reports/val/c099_runtime_check/runtime_check.json`. If parallax hit its cap or the guard tripped, raising the cap is
+  the next one-knob child; if not, close the runtime question.
+- **Host rulings (discussion tab):** 753662 now says intermediates and models must be reproducible from available code
+  or the solution "is open to being disqualified"; 757307 "MassSpecGym and MIST models are fine"; 757309 PubChem /
+  COCONUT-derived candidate indexes fine.
+- **Pick B exposure** (`reports/COMPLIANCE_PICKB_2026-11-13.md`): `takumuhata/casmi26-extlib` (the ExtLib overlay's main
+  library, the +0.006 of child-098) ships no code or description at all; bgunshui's v2 scorer lost its training kernel
+  but we can reproduce it (expA191). Remediation = child-100 (own ExtLib rebuild + own slot-2 scorer), not started.
+- **Public notebooks:** nothing legal above 0.487 (details in D-2026-11-13-01).
+
 ## 12 Nov 2026 — Codex: current line consolidated; expA212 FAIL
 
 Gold remains open. Official CLI 06:47:59 UTC: child-098 is still **0.487**, rank **633 / 5,165**;
