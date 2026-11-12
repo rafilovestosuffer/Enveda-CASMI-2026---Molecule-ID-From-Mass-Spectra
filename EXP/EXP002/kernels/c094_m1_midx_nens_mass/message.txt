@@ -1,0 +1,1 @@
+exp002 child-094 = child-086 + romanrozen v8 timsTOF mass prior (V8='MASS', copied from popwenman 0482 Gold Apex V22): ranks 2-25 penalty beyond 3 ppm of -1.5 ppm (max 0.15 at 8 ppm); leader > 5 ppm off with library < 0.9 gives way to the first of ranks 2-3 inside 3 ppm; lab dbdrop +0.0062 [+0.0008, +0.0142]; D-2026-11-08-01

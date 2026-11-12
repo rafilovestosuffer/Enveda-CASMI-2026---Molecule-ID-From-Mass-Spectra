@@ -1,0 +1,22 @@
+[{"stream_name":"stdout","time":19.942314406,"data":"query rows {'H': 7685, 'N': 1184} molecules {'H': 1200, 'N': 251}\n"}
+,{"stream_name":"stdout","time":21.693527838,"data":"takumu meta 200724 mz (200724, 128) mass (144924, ['inchikey14', 'normalized_smiles', 'mono_mass', 'formula'])\n"}
+,{"stream_name":"stdout","time":46.583186025,"data":"source A refs 200724 43s\n"}
+,{"stream_name":"stdout","time":49.909011625,"data":"source B refs 124160 46s\n"}
+,{"stream_name":"stdout","time":53.981013038,"data":"molecules 200 / 1451 50s\n"}
+,{"stream_name":"stdout","time":58.08167935,"data":"molecules 400 / 1451 54s\n"}
+,{"stream_name":"stdout","time":61.924338221,"data":"molecules 600 / 1451 58s\n"}
+,{"stream_name":"stdout","time":65.960688908,"data":"molecules 800 / 1451 62s\n"}
+,{"stream_name":"stdout","time":69.607880079,"data":"molecules 1000 / 1451 66s\n"}
+,{"stream_name":"stdout","time":73.943840007,"data":"molecules 1200 / 1451 70s\n"}
+,{"stream_name":"stdout","time":79.35119265,"data":"molecules 1400 / 1451 75s\n"}
+,{"stream_name":"stdout","time":80.564209019,"data":"done 1451 {'H': 1200, 'N': 251} 77s\n"}
+,{"stream_name":"stdout","time":80.568215028,"data":"TAU 0.8 fires {'N': 142}\n"}
+,{"stream_name":"stdout","time":80.569466866,"data":"TAU 0.85 fires {'N': 110}\n"}
+,{"stream_name":"stdout","time":80.570482907,"data":"TAU 0.9 fires {'N': 65}\n"}
+,{"stream_name":"stderr","time":84.740915567,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":84.740960351,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":85.29086869,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":85.290905491,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":87.887854236,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":89.572529511,"data":"[NbConvertApp] Writing 400228 bytes to __results__.html\n"}
+]

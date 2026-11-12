@@ -34,6 +34,15 @@ Gold is not won. No submit. Queue unchanged. `splits/FROZEN` unchanged.
 - **Board.** Official CLI this pass. `python scripts/kaggle_ops.py own-submissions`: newest and best is child-098 ref 58157293, 9 Nov 08:19 UTC, public **0.487**. Nothing newer. child-096 remains 0.481. Fresh file `reports/lb_20261109/enveda-CASMI26-molecule-id-mass-spectra-publicleaderboard-2026-11-09T15_44_52.csv` (zip member timestamp `2026-11-09T15:44:52`). Rank 0 dropped: **5,022** teams. CUET_AL_Masaar rank **39** at **0.487** (31 teams strictly above, 8-way tie). Gold rank 20 score **0.491**. **19** teams are strictly above 0.491. The smallest score strictly above 0.491 is **0.492**. Gap from 0.487 is **0.005**.
 - **Source.** Pulled `rafiurrahman01/enveda-exp002-c098-mb45-extlib` to `tmp/c098_1109/enveda-exp002-c098-mb45-extlib.ipynb`. No scored submission CSV and no cached lists for that run. `D-2026-11-09-02` is not in `DECISION_LOG.md` (newest locked row is still `D-2026-11-06-05`). The submission text is the only local copy of the decision. It names no next knob. Both libraries and the `library_max >= 0.9` protection are already in the live notebook. No measurement, no new child. Detail: `reports/agent_c098_next_2026-11-09.md`.
 
+## 9 Nov ~20:25 Dhaka (14:25 UTC) - Claude Code (worktree branch): expA197 PASS; child-099 ready for 14 Nov
+
+Read with DECISION_LOG D-2026-11-09-05..07.
+
+- **expA197 (ExtLib rank-2 band 0.70 <= cos < 0.80) PASS:** HOLD-180 band fires 4 / 1,200 (0 with truth); NP precision 0.68; NPX dbdrop +0.009 [+0.003, +0.017], 9 W / 3 L.
+- **child-099** = child-098 + band (`EXP/EXP002/kernels/build_c099.py` -> `c099_mb45_extlib_band`, id `rafiurrahman01/enveda-exp002-c099-mb45-extlib-band`, COMMIT_MODE 'fast'). Band runtime check PASS on CPU (`rafiurrahman01/enveda-exp197-bandcheck`: refs 324,884, 0 fires on 400 visible molecules, lists unchanged).
+- **To do after 14 Nov 00:00 UTC** (rafiurrahman01 GPU is 30.22 / 30 h now; the commit must be a GPU kernel because the rerun keeps its accelerator): `kaggle kernels push -p EXP/EXP002/kernels/c099_mb45_extlib_band`, wait COMPLETE, `submit_gate.py` on its output, submit with `-k rafiurrahman01/enveda-exp002-c099-mb45-extlib-band -v 1 -f submission.csv -m "$(cat message.txt)"`. Pick B: child-099 replaces child-098 unless public < 0.479.
+- Public notebook scan 9 Nov 13:00 UTC: nothing new above 0.487 (heliosli "0.486" = their 0.482 notebook renamed; bgunshui v4/v5 scorers = our closed scorer-member line; MSnLib is already train's pluskal_ms2).
+
 ## 9 Nov ~19:40 Dhaka — constitutional-isomer fingerprint reorder KILL
 
 Gold is not won. No submit. Queue stays empty. Best own public is **0.481**. Gold rank 20 is **0.490**, and a later tie at 0.490 is rank 22. The gap is **0.009**. Re-read from `reports/lb_20261109/` and `reports/own_submissions_2026-11-09.txt`.
@@ -45,6 +54,12 @@ On the child-020 NPX dbdrop final lists (the attack-15 parquet), truths already 
 expA04 final-list Tanimoto reorder (public library, no new candidates): MRR@25 **0.4235204906204906 → 0.4309241425241425**, **26** of the 48 correct heads demoted. **KILL.** Detail: `reports/agent_next_path_2026-11-09.md`.
 
 Kill reports already on disk and not all named in the 17:30 note: `reports/agent_finallist_drop_2026-11-09.md`, `reports/agent_retrieval_headroom_2026-11-09.md`. The 17:30 note still holds for NB-FRAG, SIM-FP / FIORA / extra DreaMS fingerprints, ICE / GL / E1 argmax, the mass band, CCS, and the public gold kernels.
+
+## 9 Nov ~19:10 Dhaka (13:10 UTC) - Claude Code (worktree branch): child-098 0.487 -> Pick B = child-098
+
+- child-098 (child-096 + ExtLib overlay TAU 0.80) public **0.487** (+0.006 vs child-096). Pick B = child-098 (D-2026-11-09-04). Pick A unchanged (child-078b-c 0.471).
+- Board 13:06 UTC: 5,018 teams; gold line ~0.490-0.492 (rank 19-20); we are rank 36 at 0.487. Gap to gold ~0.004-0.005 public (under one molecule at N=127).
+- 4 submit slots were left on 9 Nov after child-098. GPU back 14 Nov 00:00 UTC; CPU kernels and TPU available.
 
 ## 9 Nov ~17:30 Dhaka — public notebooks do not explain gold
 
@@ -73,6 +88,49 @@ Gold is not won. No submit. Queue stays empty. `splits/FROZEN` was not touched.
 - **Not a final-list MRR.** This is the dbdrop PubChem reorder of child-020, 50 molecules. Nospec-full and a child-086 NPX list are still absent, so `npx_compare.py` cannot pass. A gain versus child-020 would not be a submit anyway.
 - **Next.** Leave NB-FRAG out of the notebook. The child-096 kernel is now local at `tmp/c096_1109/` (`rafiurrahman01/enveda-exp002-c096-m1-midx-nens-mass-mb45`, internet off, T4). Visible cells set `V8 = 'MASS'` with center −1.5 ppm, no penalty inside 3 ppm, full penalty 0.15 at 8 ppm, and a rank-1 move when the leader is beyond 5 ppm and library similarity is under 0.9. The frozen pipeline also contains the expA195 M45 band: PubChem window rows more than 4.5 ppm from −1.5 ppm leave the pass-1 shortlist. Diff that notebook against child-086 before any new child. Do not add a second mass band on a displayed tie at 0.481. Detail: `reports/gold_constraint_2026-11-09.md`.
 
+## 9 Nov ~14:20 Dhaka (08:20 UTC) - Claude Code (worktree branch): ExtLib overlay tested and submitted as child-098
+
+Read with DECISION_LOG D-2026-11-09-01..03.
+
+- **Board 9 Nov 07:12 UTC** (`tmp/lb_1109/` in main): 5,003 teams; gold rank 19 = **0.490**, silver rank 247 = 0.481; we are rank 405 at 0.481.
+- **New public frontier = Gold Apex V22 + ExtLib** (ozertuu / alexchilton): external spectral library (takumuhata extlib, MassBank harmonized) hit at cosine >= TAU with >= 4 peaks promoted to rank 1 unless library_max >= 0.9. Public evidence is noisy (TAU 0.85 = 0.478, TAU 0.80 = 0.484 on alexchilton's account). roshanrobinc v33/v34 add public-tuned tiers; not used.
+- **Coverage:** enveda-180 structures in either library 0.0 %; NP examples 30 % / 86 %. The overlay can only help known molecules.
+- **expA196 PASS (TAU 0.80):** HOLD-180 0 / 1,200 false fires (best cosine max 0.771); NP precision 0.929; NPX dbdrop +0.240 [+0.200, +0.280], rank-1 93 / 0. N effect size is fame-biased, not a test estimate.
+- **child-098** = child-096 + overlay (alexchilton cell verbatim, TAU 0.80), `rafiurrahman01/enveda-exp002-c098-mb45-extlib` v1 (smoke-mode commit), runtime check PASS, **submitted ~08:20 UTC**. It becomes Pick B unless public < 0.473.
+- GPU: rafiurrahman01 ~0.4 h, k4 ~0.06 h until 14 Nov 00:00 UTC.
+
+## 9 Nov ~00:15 Dhaka (8 Nov 18:15 UTC) - Claude Code (worktree branch): Pick B = child-096
+
+- child-096 **0.481** (= child-094). Pick B = child-096 (D-2026-11-09-00). Kernel `rafiurrahman01/enveda-exp002-c096-m1-midx-nens-mass-mb45` v1.
+- Public frontier: our best 0.481; gold line was 0.490 on the 8 Nov board. GPU quota is used up on all accounts until 14 Nov 00:00 UTC; CPU kernels and TPU (20 h/account) remain.
+
+## 8 Nov ~18:50 Dhaka (12:50 UTC) - Claude Code (worktree branch): Pick B = child-094; child-096 submitted
+
+- child-094 **0.481**, child-095 **0.481** (D-2026-11-08-06). Pick B = child-094 by the tie rule. child-096 (child-094 + PubChem M45 band) submitted ~12:50 UTC; 2 slots left on 8 Nov.
+- When child-096 reads: it becomes Pick B unless its public is below 0.473; otherwise child-094 stays Pick B. child-097 is not to be submitted.
+
+## 8 Nov ~17:10 Dhaka (11:10 UTC) - Claude Code (worktree branch): expA195 PASS; band children ready, waiting for Pick B
+
+Read with DECISION_LOG D-2026-11-08-05.
+
+- **expA195 read:** M45 (PubChem window rows within 4.5 ppm of -1.5 ppm before the shortlist) vs production A1 on HOLD-180: **+0.0039 [+0.0023, +0.0055]**, rank-1 0 / 0, new wrong promotions 0. PASS.
+- **Built on both possible Pick B parents** (same frozen pipeline): **child-096** = child-094 + M45 (`rafiurrahman01/enveda-exp002-c096-m1-midx-nens-mass-mb45` v1, fast commit COMPLETE), **child-097** = child-095 + M45 (`rafiurrahman01/enveda-exp002-c097-v22mass-pcn15k-mb45` v1, fast commit COMPLETE). Builder `EXP/EXP002/kernels/build_c096_c097.py`.
+- **Runtime check PASS** (k4 smoke `shahedtheboss/enveda-exp002-c096-m1-midx-nens-mass-mb45-smoke`, `reports/mass_lab/check_mb_smoke.py`): listed PubChem candidates outside the band 50/300 -> 0/300, 11 of 12 PubChem lists changed, none emptied. Final lists equal child-094's on the 12 visible molecules (all library-strong, where the merge does not use PubChem). submit_gate.py PASS on both commits.
+- **Next:** when child-094 / child-095 public land, apply D-2026-11-08-03 to get Pick B, then submit only its band variant: `kaggle competitions submit -c enveda-CASMI26-molecule-id-mass-spectra -k rafiurrahman01/<c096 or c097 slug> -v 1 -f submission.csv -m <message.txt>`. If Pick B stays child-086, build child-086 + M45 with the same recipe. The band child replaces its parent as Pick B unless its public is > 0.008 below the parent's (D-2026-11-08-05).
+
+## 8 Nov ~13:40 Dhaka (07:40 UTC) - Claude Code (worktree branch claude/deep-research-gold-0d691a): mass prior children; expA195 running
+
+Read with DECISION_LOG D-2026-11-08-00..04. A concurrent agent's uncommitted 7 Nov NB-FRAG entries sit in the main checkout's HANDOFF.md; this entry was written on the worktree branch and does not include them.
+
+- **Readings:** child-087 **0.467** (killed), child-093 **0.475** (not adopted). child-086 (0.480) is still Pick B until the 8 Nov pair reads. The scorer-member line is closed (D-2026-11-08-00).
+- **Board 8 Nov 06:18 UTC** (`tmp/lb_1108/` in main): 4,952 teams; gold rank 19 = **0.490**, silver rank 247 = 0.481, bronze rank 495 = 0.480. 345 teams at 0.481 (popwenman / romanrozen "Gold Apex V22 + mass prior") and 407 at 0.480. We are rank 516 at 0.480, below the bronze rank by submission time.
+- **New lever: timsTOF mass-accuracy prior** (romanrozen v8, public 0.481/0.482). Physics on competition train: on 179,693 enveda-180 molecules only 0.7 % of truths are > 3 ppm and 0.1 % > 5 ppm from -1.5 ppm. Isomers share the truth's mass, so it acts at formula level. Lab on labelled final lists (`reports/mass_lab/`): NPX dbdrop +0.0062 [+0.0008, +0.0142], rank-1 +2 / -0; library-visible panels 0.
+- **Submitted 8 Nov:** **child-095** = popwenman's Version 22 + mass prior notebook with our PC_N1 15,000 (fast commit v1, rafiurrahman01; D-2026-11-08-02). **child-094** = child-086 + the mass prior only (fast commit v1, rafiurrahman01; D-2026-11-08-01): k4 validation smoke `shahedtheboss/enveda-exp002-c094-m1-midx-nens-mass-smoke` COMPLETE 07:10 UTC: mass prior on, rank-1 rule ran (0 leader moves), top-1 equal to child-086's smoke on all 12 ranked lists, 6 lists reordered inside ranks 2-25, same candidate sets (`reports/val/enveda-exp002-c094-m1-midx-nens-mass-smoke/`). **Submitted ~07:50 UTC.** Read both scores about 4-5 h after submit and apply D-2026-11-08-03.
+- **Pick B rule (D-2026-11-08-03):** a child at or below child-086 - 0.008 is killed; otherwise Pick B = the higher of child-094 / child-095 (tie -> child-094); child-086 stays only if both are killed.
+- **expA195 running (D-2026-11-08-04):** PubChem channel mass band on HOLD-180, Kaggle CPU kernels `rafiurrahman01/enveda-exp195-mband-h0of2` / `-h1of2` (pushed 07:00 UTC, ~3-3.5 h). When both COMPLETE: download each output to its own folder and run `python EXP/EXP002/pc_ranker/expA195/eval_mband.py <h0 dir> <h1 dir>`; apply the printed verdict exactly. PASS -> one child = Pick B + that band in the frozen PubChem channel (cell 24 window filter before the shortlist).
+- **Compute:** every Kaggle account is at or near 30 GPU-h until **14 Nov 00:00 UTC** (BLP, MMCQA, reteco and NB-FRAG runs used rafiurrahman01 / rhrh). Fast commits (popwenman's guards, now in child-094) cost minutes of GPU; the scoring rerun runs everything and does not need quota. Kaggle CPU kernels are free of GPU quota.
+- **Remote:** `git fetch origin` says the GitHub repository is not found (renamed, deleted or access lost). Nothing was pushed.
+- **Open for Rafi:** the multi-account compliance question (ROOT_CAUSE, 28 Oct) is still unanswered; the k4 smoke is compute-only on a non-team account.
 ## 7 Nov ~15:25 Dhaka - NB-FRAG peaks not on disk; 50-molecule export queued
 
 No usable ICE/GL/E1 fragment-peak dump for the lib or dbdrop PubChem candidates (SIM-FP store 0/6150 on each mask). `pytest tests/test_nb_frag.py` in `.venv` is 11 passed. `gpu.cmd` run `peaks50-1107-1444-s0` (account 2) errored: the E1 checkpoint was not mounted. Retry `peaks50-1107-1513-s0` is queued on account 1, kernel `rafiurrahman01/g-enveda-nbfrag-peaks50-1107-1513-s0`, folder `E:\runs\enveda-nbfrag\peaks50-1107-1513-s0`. Smoke MRR: none. Not a KEEP, not a submit. Next: pull that run and score the 50. The slice gate still needs all 15 attack ids, all 223 PubChem-rank-1-correct ids, and a child-086 NPX final list, which is not on disk. Detail: `reports/nb_frag_smoke_2026-11-07.md`.

@@ -1,0 +1,38 @@
+{
+ "molecules": 1200,
+ "parity_in_short": 0.9941666666666666,
+ "parity_in_window": 1.0,
+ "gate0": true,
+ "truths_in_window": 1166,
+ "truth_out_of_band_M45": 4,
+ "truth_out_of_band_M3": 9,
+ "A1_vs_A0": [
+  0.021524305555555553,
+  0.017690885416666663,
+  0.025465277777777774
+ ],
+ "M45": {
+  "d": 0.0038611111111111107,
+  "lo": 0.002260329861111111,
+  "hi": 0.0054826388888888885,
+  "rank1_gain": 0,
+  "rank1_loss": 0,
+  "new_wrong_promotions": 0,
+  "truth_new_top5": 29,
+  "truth_lost_top5": 7
+ },
+ "M3": {
+  "d": 0.0041875,
+  "lo": 0.001670138888888889,
+  "hi": 0.006378472222222222,
+  "rank1_gain": 0,
+  "rank1_loss": 1,
+  "new_wrong_promotions": 0,
+  "truth_new_top5": 32,
+  "truth_lost_top5": 9
+ }
+}
+
+PRE-REGISTERED VERDICT (D-2026-11-08-04)
+   M45: PASS
+PASS -> band 4.5 ppm goes into the PubChem channel of Pick B (one child, runtime check)

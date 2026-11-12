@@ -1,0 +1,67 @@
+{
+ "H_molecules": 1200,
+ "N_smiles": 251,
+ "TAU_0.80": {
+  "H_fires": 0,
+  "H_fire_rate": 0.0,
+  "H_fires_with_truth_key": 0,
+  "H_fires_by_source": {},
+  "N_fires": 141,
+  "N_precision": 0.9290780141843972,
+  "N_fires_by_source": {
+   "B": 139,
+   "A": 2
+  },
+  "N_dbdrop_delta": 0.2395712842712843,
+  "N_ci": [
+   0.20042541125541127,
+   0.2800404112554111
+  ],
+  "N_rank1_gain": 93,
+  "N_rank1_loss": 0,
+  "N_near_identical_fires": 0
+ },
+ "TAU_0.85": {
+  "H_fires": 0,
+  "H_fire_rate": 0.0,
+  "H_fires_with_truth_key": 0,
+  "H_fires_by_source": {},
+  "N_fires": 110,
+  "N_precision": 0.9363636363636364,
+  "N_fires_by_source": {
+   "B": 109,
+   "A": 1
+  },
+  "N_dbdrop_delta": 0.1975823953823954,
+  "N_ci": [
+   0.16038502886002887,
+   0.23637774891774893
+  ],
+  "N_rank1_gain": 77,
+  "N_rank1_loss": 0,
+  "N_near_identical_fires": 0
+ },
+ "TAU_0.90": {
+  "H_fires": 0,
+  "H_fire_rate": 0.0,
+  "H_fires_with_truth_key": 0,
+  "H_fires_by_source": {},
+  "N_fires": 65,
+  "N_precision": 0.9538461538461539,
+  "N_fires_by_source": {
+   "B": 65
+  },
+  "N_dbdrop_delta": 0.11233636363636364,
+  "N_ci": [
+   0.0831656313131313,
+   0.14387045454545455
+  ],
+  "N_rank1_gain": 45,
+  "N_rank1_loss": 0,
+  "N_near_identical_fires": 0
+ }
+}
+
+PRE-REGISTERED VERDICT (D-2026-11-09-01)
+   TAU 0.80: PASS  (H fires 0, N precision 0.929, N delta +0.2396 [+0.2004, +0.2800])
+PASS -> child-098 = Pick B (child-096) + overlay at TAU 0.80 with library_max protection

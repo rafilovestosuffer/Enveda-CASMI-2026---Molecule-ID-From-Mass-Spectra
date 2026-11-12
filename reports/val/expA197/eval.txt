@@ -1,0 +1,23 @@
+{
+ "H_band_fires": 4,
+ "H_band_fires_with_truth_key": 0,
+ "H_band_by_source": {
+  "B": 3,
+  "A": 1
+ },
+ "N_band_fires": 22,
+ "N_precision": 0.6818181818181818,
+ "N_band_by_source": {
+  "B": 16,
+  "A": 6
+ },
+ "N_delta": 0.009136363636363637,
+ "N_ci": [
+  0.0028,
+  0.016703030303030303
+ ],
+ "N_wins": 9,
+ "N_losses": 3
+}
+
+PRE-REGISTERED VERDICT (D-2026-11-09-05): PASS -> child-099 = child-098 + rank-2 band

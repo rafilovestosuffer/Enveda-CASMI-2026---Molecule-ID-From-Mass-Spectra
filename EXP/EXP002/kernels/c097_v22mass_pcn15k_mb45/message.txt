@@ -1,0 +1,1 @@
+exp002 child-097 = child-095 (popwenman 0482 Gold Apex V22 + PC_N1 15,000) + PubChem-channel mass band: window rows outside 4.5 ppm of -1.5 ppm leave the pass-1 shortlist and popularity union (expA195 M45 PASS on HOLD-180: +0.0039 [+0.0023, +0.0055], rank-1 0/0); attributed fork; D-2026-11-08-05
