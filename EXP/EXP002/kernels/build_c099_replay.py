@@ -120,6 +120,14 @@ SCORE_CELL = r'''# -- expA214 replay scoring: child-098 list, MRR@25 of every an
 import glob, json, shutil, os
 from pathlib import Path
 import numpy as np, pandas as pd
+try:
+    import rdkit
+except ModuleNotFoundError:   # the pipeline normally installs it; fallback = any attached offline wheel for this Python
+    import subprocess, sys
+    _tag = f'cp{sys.version_info.major}{sys.version_info.minor}'
+    _wh = sorted(w for w in glob.glob('/kaggle/input/**/rdkit-*.whl', recursive=True) if _tag in w)
+    print('rdkit wheels', _wh[-3:])
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '--no-index', '--no-deps', '-q', _wh[-1]], check=True)
 from rdkit import Chem, RDLogger
 from rdkit.Chem.MolStandardize import rdMolStandardize
 RDLogger.DisableLog('rdApp.*')

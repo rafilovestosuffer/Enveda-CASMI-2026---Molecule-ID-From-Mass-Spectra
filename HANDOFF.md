@@ -18,6 +18,12 @@ Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched.
   spectra removed from both ExtLibs; scores every layer (c096 pre-overlay, c098, c099). Chain `c214` in the supervisor
   (pushes `inshaallah001/enveda-exp214-c099-replay` from 14 Nov 00:08 UTC, downloads to `reports/val/expA214/`).
   Read rules: `reports/expA214_prereg_2026-11-13.md`. Bootstrap the paired deltas offline from `replay_ranks.csv`.
+- **expA214 CPU pre-check PASS** (`inshaallah001/enveda-exp214-replay-cpucheck` v2, 261 s): replay setup, overlay and
+  scoring cells run on Kaggle mounts (226 molecules / 827 spectra; 3,619 MassBank + 225 takumu rows removed; RDKit
+  fallback wheel found). It used a stand-in list (truth forced to rank 3), so its MRR is **not a reading**. One real
+  count from it, with no library_max protection: the overlay fired rank 1 on 19 / 226 of these library-absent molecules
+  and 1 fire carried the truth. Wait for the GPU run's protected lists before judging. Reader:
+  `EXP/EXP002/harness/read_expA214.py reports/val/expA214/replay_results`.
 - **takumuhata ExtLib provenance:** not GNPS / MassBank / MultiMS2 / MSnLib; 142,891 Orbitrap compounds with measured
   m/z (`reports/COMPLIANCE_PICKB_2026-11-13.md`, last section). Still unknown.
 - Armed at the reset: c099 (account 1, push + checks + queue), c099rt (account 4), c214 (account 3).
