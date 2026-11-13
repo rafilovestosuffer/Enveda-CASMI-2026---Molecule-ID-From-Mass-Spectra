@@ -10,6 +10,18 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 13 Nov 2026 ~15:23 Dhaka — Claude Code: expA214 current-pipeline replay armed; ExtLib provenance
+
+Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched.
+
+- **expA214 armed** (D-2026-11-13-04): child-099 run end to end on 226 MassBank molecules absent from train, with their own
+  spectra removed from both ExtLibs; scores every layer (c096 pre-overlay, c098, c099). Chain `c214` in the supervisor
+  (pushes `inshaallah001/enveda-exp214-c099-replay` from 14 Nov 00:08 UTC, downloads to `reports/val/expA214/`).
+  Read rules: `reports/expA214_prereg_2026-11-13.md`. Bootstrap the paired deltas offline from `replay_ranks.csv`.
+- **takumuhata ExtLib provenance:** not GNPS / MassBank / MultiMS2 / MSnLib; 142,891 Orbitrap compounds with measured
+  m/z (`reports/COMPLIANCE_PICKB_2026-11-13.md`, last section). Still unknown.
+- Armed at the reset: c099 (account 1, push + checks + queue), c099rt (account 4), c214 (account 3).
+
 ## 13 Nov 2026 ~07:15 Dhaka — Claude Code: board moved; expA213 MSnLib FAIL
 
 Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched. 0 GPU-h (one Kaggle CPU lab).
