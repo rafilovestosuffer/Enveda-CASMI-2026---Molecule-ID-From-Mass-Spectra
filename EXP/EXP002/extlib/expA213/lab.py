@@ -94,14 +94,16 @@ print('source B refs', nB, f'{time.time() - t0:.0f}s', flush=True)
 import urllib.request
 ZEN = 'https://zenodo.org/api/records/11163380'
 rec = json.load(urllib.request.urlopen(ZEN, timeout=120))
-files = sorted(f['key'] for f in rec['files'] if f['key'].endswith('_ms2.mgf'))
+links = {f['key']: f['links']['self'] for f in rec['files']}
+print('zenodo record version id', rec['id'], flush=True)
+files = sorted(k for k in links if k.endswith('_ms2.mgf'))
 assert len(files) == 18, files
 os.makedirs('msnlib', exist_ok=True)
 C_keys, c_skip, c_src = set(), 0, {}
 for fn in files:
     p = os.path.join('msnlib', fn)
     if not os.path.exists(p):
-        urllib.request.urlretrieve(f'{ZEN}/files/{fn}/content', p)
+        urllib.request.urlretrieve(links[fn], p)
     lib = fn.split('_', 1)[1].replace('_ms2.mgf', '')
     cur, mzs, its = {}, [], []
     for line in open(p, encoding='utf-8', errors='replace'):
