@@ -10,6 +10,24 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 13 Nov 2026 ~07:15 Dhaka — Claude Code: board moved; expA213 MSnLib FAIL
+
+Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched. 0 GPU-h (one Kaggle CPU lab).
+
+- **Board** (official CLI 13 Nov 06:29 UTC, `reports/lb_20261113/`): 5,211 teams; top 0.541; **gold rank 20 = 0.498**
+  (0.499 clears it). **652 teams sit at 0.487** (mass-forked public notebooks), so child-098 is rank 745. Newest public
+  notebooks (ozertuu "[0.500+]", zz3t3rn41 v50, prvsiyan analog-propagation v47/48, k3rn3l v592) are all the same 0.487
+  lineage; their extra knobs (rank-2/3 bands, LOTUS backfill of short lists, FRNet re-ranker = 0.486) are closed ladders
+  or measured losses. Nothing legal above 0.487 to adopt.
+- **GPU:** accounts 1 and rhrh over quota until 14 Nov 00:00 UTC. The c099 / c099rt chains (13 Nov 02:45 entry) are
+  still armed under the supervisor.
+- **expA213 FAIL** (D-2026-11-13-03): MSnLib (CC BY 4.0, 545k MS2 refs, own loader) as source D behind child-098's
+  overlay: H false fires 30 / 1,200 (limit 6). N precision 0.917, N +0.111. Closed, no retuning. MSnLib also does not
+  fix Pick B's provenance gap (B u D replacing A u B has the same 30 H fires) and is not takumuhata's source.
+  Note: MSnLib contains 225/251 NP-example truths, 0 HOLD truths. `reports/expA213_result_2026-11-13.md`.
+- **Pick B exposure stands:** takumuhata ExtLib provenance is still unknown. Next remediation idea is to find its real
+  source (Orbitrap-positive, [M+H]+/[M+NH4]+/[M+Na]+/[M+H-H2O]+, 200,724 spectra) or ask in the discussion; not started.
+
 ## 13 Nov 2026 ~02:45 Dhaka — Claude Code: child-099 armed for the reset; Pick B compliance audit
 
 Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched. Branch `claude/deep-research-better-score-c8d947`

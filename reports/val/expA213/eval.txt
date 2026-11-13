@@ -1,0 +1,56 @@
+{
+ "H_molecules": 1200,
+ "N_molecules": 250,
+ "repro_AB_fires": {
+  "H": 0,
+  "N": 141
+ },
+ "H_C_fallback_fires": 30,
+ "H_C_fires_with_truth_key": 0,
+ "H_C_fires_by_source": {
+  "C:enamdisc_pos": 13,
+  "C:enamdisc_neg": 5,
+  "C:mcediv_50k_sub_pos": 3,
+  "C:mcediv_50k_sub_neg": 3,
+  "C:mcescaf_pos": 1,
+  "C:mcescaf_neg": 1,
+  "C:mcebio_pos": 1,
+  "C:enammol_neg": 1,
+  "C:enammol_pos": 1,
+  "C:mcedrug_pos": 1
+ },
+ "N_C_fallback_fires": 48,
+ "N_C_precision": 0.9166666666666666,
+ "N_C_fires_by_source": {
+  "C:nihnp_pos": 12,
+  "C:mcebio_pos": 9,
+  "C:nihnp_neg": 8,
+  "C:targetmol_hts_np_pos": 7,
+  "C:mcebio_neg": 6,
+  "C:mcedrug_pos": 3,
+  "C:targetmol_hts_np_neg": 3
+ },
+ "N_delta": 0.11104675324675324,
+ "N_ci": [
+  0.0782848051948052,
+  0.1459577922077922
+ ],
+ "N_wins": 37,
+ "N_losses": 3,
+ "N_rank1_gain": 37,
+ "N_rank1_loss": 0,
+ "coverage": {
+  "H_truth_in_A": 0,
+  "H_truth_in_C": 0,
+  "N_truth_in_A": 76,
+  "N_truth_in_C": 224
+ },
+ "reported_pooled_max_fires": {
+  "H": 30,
+  "N": 189
+ }
+}
+
+REPRODUCTION (AB fires H 0 / N 141): OK
+PRE-REGISTERED VERDICT (expA213): FAIL (H C fires 30, N C fires 48, precision 0.917, delta +0.1110 [+0.0783, +0.1460], W/L 37/3)
+REMEDIATION (reported): H BuD fires 30 | N BuD vs none (0.3487323546019198, 0.3039769595018508, 0.39252650040780473) | vs AuB (0.10916107033063555, 0.0729508943471987, 0.14691071318777837)
