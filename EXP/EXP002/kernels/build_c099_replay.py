@@ -74,11 +74,13 @@ for r in _q.itertuples(index=False):
     cs, cev, cu = _ce(r.collision_energy)
     if cu == 'NCE' and cev:
         cev = [round(cev[0] * prec / 500.0, 2)]
+    if not cev:
+        cev = [30.0]   # 16 records without a parsable energy: fixed 30 eV so the test schema is never empty
     _rows.append(dict(molecule_id=r.molecule_id, spectrum_id=str(r.spectrum_id), ms2_mzs=mz.tolist(),
                       ms2_normalized_intensities=(it / it.max()).tolist(), base_peak_intensity=float(it.max()),
                       adduct=r.adduct, ionization_mode='positive' if r.adduct == '[M+H]+' else 'negative',
                       instrument_type='timsTOF', precursor_mz=prec, collision_energy_orig=cs,
-                      collision_energy_ev=cev, collision_energy_orig_units='eV' if cev else cu))
+                      collision_energy_ev=cev, collision_energy_orig_units='eV'))
 _te = pd.DataFrame(_rows)
 RC = Path('/kaggle/working/replay_comp'); RC.mkdir(parents=True, exist_ok=True)
 _te.to_parquet(RC / 'test.parquet', index=False)
