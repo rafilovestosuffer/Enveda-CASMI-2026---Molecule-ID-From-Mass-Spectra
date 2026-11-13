@@ -52,3 +52,15 @@ The author's GitHub repo `Gluzdov-Dmitrii/Enveda-CASMI-2026` holds only README a
 2. **Own slot-2 scorer.** Swap `bgunshui/casmi26-scorer-v2-model` for our expA191 retrain of the same recipe.
 3. child-100 = child-099 with 1 + 2, runtime check, one public calibration submit. Pick rule: whichever of child-099 /
    child-100 is chosen as Pick B, keep one pick whose every input has public generating code.
+
+## Provenance hunt for takumuhata/casmi26-extlib (13 Nov, afternoon) — source still unknown
+
+Metadata only (local `tmp/extlib/th/ext_meta.parquet` + `ext_mass.parquet`); no spectra compared.
+- 196,207 of 200,724 rows are `LC-ESI-Orbitrap` positive; adducts [M+H]+ 103k, [M+NH4]+ 44k, [M+Na]+ 25k, [M+H-H2O]+ 22k.
+- That block: **142,891 distinct InChIKey14 at 1.3 spectra each**; precursor m/z vs theoretical: median +0.03 ppm,
+  IQR -1.3 to +1.3 ppm, 5-95 % -3.9 to +3.9 ppm -> measured values (or jittered), not a theoretical-m/z export.
+- **Not** GNPS / MassBank / MultiMS2 (sergiomalv source C, 421,671 spectra incl. GNPS MSNLIB-POSITIVE): 1.2 % of takumu rows
+  match on (key, adduct, m/z to 3 dp); the matches are the small non-Orbitrap MassBank-style block (QFT, ESI-Orbitrap 67-73 %).
+- **Not** MSnLib (Zenodo 11163380): 2.2 % (NIH NP) / 15 % (MCE drug) key overlap; MSnLib has far fewer compounds.
+- A 143k-compound measured Orbitrap positive library matches no open library checked. Open question for the host: whether
+  this dataset is admissible. Asking in the discussion is Rafi's step (public post).
