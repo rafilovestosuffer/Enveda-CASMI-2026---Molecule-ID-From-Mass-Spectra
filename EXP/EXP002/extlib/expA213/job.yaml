@@ -1,0 +1,18 @@
+project: enveda-extlib213
+name: expA213-msnlib-fallback
+entry: lab.py
+args: ""
+code: .
+exclude: [outputs, __pycache__]
+gpu: false
+hours: 3
+internet: true
+pip: []
+kaggle_datasets:
+  - takumuhata/casmi26-extlib
+  - samartalwar/casmi-2026-spectral-library-massbankharmonized
+competitions:
+  - enveda-CASMI26-molecule-id-mass-spectra
+models: []
+hf_datasets: []
+download: [metrics.json, extlib213_matches.parquet]
