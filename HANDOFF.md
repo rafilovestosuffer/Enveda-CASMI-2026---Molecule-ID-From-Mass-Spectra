@@ -26,6 +26,8 @@ Gold is not won. `splits/FROZEN` untouched. Read D-2026-11-15-01.
   child-101 `rafiurrahman01/enveda-exp002-c101-net-lam035-rerank` v1 (mathleteutd's: the same + learned logistic re-ranker
   where library match < 0.90; rehearsal 0.267 -> 0.358 on 400 e180-not-in-train). Scores pending (hidden rerun takes hours):
   `python scripts/kaggle_ops.py own-submissions`. 3 slots left today.
+- **15 Nov 16:46 UTC: child-102** `rafiurrahman01/enveda-exp002-c102-net-lam040` v1 submitted (child-100 with LAM 0.40, centre of the
+  public 0.35 / 0.45 plateau at 0.492; D-2026-11-16-01). 2 slots left on 15 Nov UTC. Scores of 100 / 101 / 102 pending.
 - Next: if child-100 reproduces 0.492, port N-1c LAM 0.35 onto child-098 only if it adds something the fork lacks (it does not
   today: child-098 = the LAM-0 0.487 base). heliosli (team 0.499) needs private datasets: not forkable.
 - GPU: account 1 had 2.99 h left before these two ~10 min commits (resets 21 Nov 00:00 UTC).

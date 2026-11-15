@@ -1,0 +1,1 @@
+exp002 child-102 = child-100 (public rogersjohnson l4-lam035) with N-1c LAM 0.35 -> 0.40: centre of the public plateau (LAM 0.35 rogersjohnson 0.492, 0.45 evgendvorkin 0.492; 0.50 0.484); private-robust pick; D-2026-11-16-01
