@@ -1,0 +1,1 @@
+exp002 child-101 = public mathleteutd/casmi26-0-492-network-rerank-learned-reranker unchanged (child-100's LAM 0.35 network + learned logistic re-ranker where library match < 0.90; rehearsal MRR 0.267 -> 0.358 on 400 e180-not-in-train, grouped 5-fold); D-2026-11-15-01

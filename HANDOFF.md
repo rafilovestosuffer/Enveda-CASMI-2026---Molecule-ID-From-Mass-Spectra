@@ -10,6 +10,26 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 15 Nov 2026 ~20:15 Dhaka — Claude Code: child-099 0.486; public frontier 0.492; child-100 and child-101 submitted
+
+Gold is not won. `splits/FROZEN` untouched. Read D-2026-11-15-01.
+
+- **child-099 public 0.486** (submitted 14 Nov 04:04 UTC by the c099 chain), below child-098 0.487. The rank-2 band is not kept.
+- **Board** (official CLI 15 Nov 14:00 UTC, `reports/lb_20261115/`): 5,322 teams, top 0.549, **gold rank 20 = 0.503**;
+  child-098 is rank 979 in the 0.487 block; 494 teams strictly above 0.487.
+- **Public frontier 0.492** (title claims checked against team bests; ozertuu "[0.500+]" = team 0.488):
+  `rogersjohnson/casmi26-l4-lam035` = alexchilton's 0.488 network notebook with N-1c `LAM` 0.25 -> 0.35, nothing else
+  (cell diff checked). mathleteutd's sweep: LAM 0 / 0.15 / 0.25 / 0.35 / 0.50 = 0.487 / 0.487 / 0.488 / 0.492 / 0.484
+  (non-monotonic: treat as partly public noise for the private pick).
+- **Submitted 15 Nov 14:11 UTC (rafiurrahman01, fast commits, `submit_gate.py` PASS):**
+  child-100 `rafiurrahman01/enveda-exp002-c100-net-lam035` v1 (the 0.492 notebook unchanged) and
+  child-101 `rafiurrahman01/enveda-exp002-c101-net-lam035-rerank` v1 (mathleteutd's: the same + learned logistic re-ranker
+  where library match < 0.90; rehearsal 0.267 -> 0.358 on 400 e180-not-in-train). Scores pending (hidden rerun takes hours):
+  `python scripts/kaggle_ops.py own-submissions`. 3 slots left today.
+- Next: if child-100 reproduces 0.492, port N-1c LAM 0.35 onto child-098 only if it adds something the fork lacks (it does not
+  today: child-098 = the LAM-0 0.487 base). heliosli (team 0.499) needs private datasets: not forkable.
+- GPU: account 1 had 2.99 h left before these two ~10 min commits (resets 21 Nov 00:00 UTC).
+
 ## 13 Nov 2026 ~15:23 Dhaka — Claude Code: expA214 current-pipeline replay armed; ExtLib provenance
 
 Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched.

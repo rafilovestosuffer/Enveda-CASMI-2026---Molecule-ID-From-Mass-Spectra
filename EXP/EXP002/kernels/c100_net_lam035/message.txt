@@ -1,0 +1,1 @@
+exp002 child-100 = public rogersjohnson/casmi26-l4-lam035 unchanged (alexchilton 0.488 network notebook + N-1c LAM 0.25->0.35; public 0.492 calibration of a known variant); same inputs as child-098 plus popwenman v80 scorer; D-2026-11-15-01
