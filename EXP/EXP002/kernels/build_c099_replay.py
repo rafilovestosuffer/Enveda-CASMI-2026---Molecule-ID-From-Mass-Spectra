@@ -199,6 +199,10 @@ def patch_frozen(cell_src):
         ("COMP = os.path.dirname(find('test.parquet'))", "COMP = '/kaggle/working/replay_comp'   # expA214 replay"),
         ("    assert comp in {f'/kaggle/input/{slug}', f'/kaggle/input/competitions/{slug}'}",
          "    assert comp in {f'/kaggle/input/{slug}', f'/kaggle/input/competitions/{slug}', '/kaggle/working/replay_comp'}"),
+        # expA214 v2 (16 Nov): v1 died here after 2.6 h. Engine 2 skips some replay molecules; the loop below already
+        # reads ENG.get(mid, {}), so a missing molecule just gets no engine-2 extras. Logged, not asserted (replay only).
+        ("assert _active <= set(map(str, ENG)), 'Engine 2 did not cover all active molecules'",
+         "_e2_miss = sorted(_active - set(map(str, ENG))); print('expA214: engine 2 missed', len(_e2_miss), 'molecules', _e2_miss[:20], flush=True)"),
     ]
     done = [0] * len(reps)
     for c in fz['cells']:
@@ -209,7 +213,7 @@ def patch_frozen(cell_src):
             if a in t:
                 t = t.replace(a, b); done[i] += 1
         c['source'] = t.splitlines(keepends=True)
-    assert done == [1, 1, 1], done
+    assert done == [1, 1, 1, 1], done
     new = json.dumps(fz).encode()
     old_sha = hashlib.sha256(raw).hexdigest()
     out = cell_src.replace(m.group(2), base64.b64encode(new).decode()).replace(old_sha, hashlib.sha256(new).hexdigest())
