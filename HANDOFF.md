@@ -10,6 +10,25 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 16 Nov 2026 ~23:30 Dhaka — Claude Code: board read; heliosli demo is a decoy; expA215 replay armed
+
+Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched. Read D-2026-11-16-02.
+
+- **Scores:** child-100 **0.492** (best; rank 200 / 5,401, board 16 Nov 16:17 UTC in `reports/lb_20261116/`), child-101 **0.099**
+  (learned re-ranker broken; mathleteutd removed it from their own notebook; closed), child-102 0.490. Gold rank 20 = **0.503**
+  (0.504 clears it): **+0.012** needed. 60 teams > 0.494, 88 > 0.492. Deadline **14 Dec 2026 23:59 UTC**.
+- **heliosli "0.494 public demo" is a decoy:** all six heliosli datasets ship initialized demo weights / a synthetic fit (their
+  READMEs say so). Never fork it. Its cells do show the method (rank-1 re-judgement over all same-formula PubChem isomers with a
+  dual encoder + LightGBM ranker at a high swap margin; isomer reranker with a training-structure freeze; FRIGID+E1 generation).
+  alexchilton's 59-arm table: no single public knob gained more than +0.006; the public lane is harvested at 0.492.
+- **expA215 armed** (`reports/expA215_prereg_2026-11-16.md`): child-100 whole-pipeline replay on expA214's 226 MassBank molecules
+  plus an N-1c LAM ladder (0 / 0.25 / 0.35 / 0.40 / 0.50). Chain `c215` (supervisor) pushes `inshaallah001/enveda-exp215-c100-replay`
+  from 21 Nov 00:08 UTC, downloads to `reports/val/expA215/`. expA214 v1 died after 2.6 h on the frozen pipeline's
+  "Engine 2 did not cover all active molecules" assert; both replay builders now log that instead (replay only).
+  This replay is the harness every new overlay needs (a production-matched labelled reading).
+- **GPU:** account 1 2.9 h (kept for submit commits), rhrh and account 3 over, k4 key returns 401, kmiftuh 3.9 h but has not
+  accepted the competition rules. Reset 21 Nov 00:00 UTC.
+
 ## 15 Nov 2026 ~20:15 Dhaka — Claude Code: child-099 0.486; public frontier 0.492; child-100 and child-101 submitted
 
 Gold is not won. `splits/FROZEN` untouched. Read D-2026-11-15-01.
