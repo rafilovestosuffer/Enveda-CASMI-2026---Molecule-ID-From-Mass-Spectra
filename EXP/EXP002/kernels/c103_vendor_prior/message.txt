@@ -1,0 +1,1 @@
+exp002 child-103 = child-100 (public rogersjohnson l4-lam035, 0.492) + vendor reference-standard prior: AnalytiCon MEGx + PhytoLab keys (COCONUT 2026-11), rank 2-3 member -> rank 1 when rank 1 is not in it, library_max < 0.90 and no ExtLib rank-1 change; expA217 pre-registered; D-2026-11-17-02
