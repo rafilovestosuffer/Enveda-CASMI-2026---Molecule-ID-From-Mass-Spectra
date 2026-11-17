@@ -10,6 +10,13 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 17 Nov 2026 ~17:30 Dhaka — Claude Code: child-103 public 0.468, expA217 killed
+
+- child-103 (child-100 + vendor reference-standard prior) public **0.468** < child-100 0.492. Pre-registered KILL (D-2026-11-17-03).
+- Vendor-catalogue line closed with no variants. Another fame-bias case: NP-panel dbdrop +0.069 became -0.024 on public.
+- Best public stays child-100 0.492. Do not use child-103 as a final pick.
+- Still pending: expA215 replay (chain c215, downloads after 21 Nov 00:08 UTC) for the LAM ladder reading.
+
 ## 17 Nov 2026 ~16:00 Dhaka — Claude Code: expA217 vendor prior; child-103 submitted
 
 Gold is not won. `splits/FROZEN` untouched. Read D-2026-11-17-02 and `reports/expA217_prereg_2026-11-17.md`.
