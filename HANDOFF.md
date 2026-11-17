@@ -10,6 +10,26 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 17 Nov 2026 ~16:00 Dhaka — Claude Code: expA217 vendor prior; child-103 submitted
+
+Gold is not won. `splits/FROZEN` untouched. Read D-2026-11-17-02 and `reports/expA217_prereg_2026-11-17.md`.
+
+- **Board 17 Nov 09:07 UTC** (`reports/lb_20261117/`): 5,434 teams, gold rank 20 = 0.504, rank 40 = 0.498. child-100 0.492 is
+  rank 225 in a **490-team 0.492 block** (ranks 104-593). The silver line (top 5 %, ~rank 271) and bronze (~543) sit inside that
+  block, so any private-robust +0.001 over the block is worth more now than another public-equal fork.
+- New public notebooks checked: gloriachen0816 "0510 trainret / 0500 n1c3 / 0510 frigid" = attempts (team best 0.488); trainret's
+  `_insert` is commented out by a joined line (NameError on first hit, caught) and its train-spectrum retrieval repeats the
+  pipeline's own library search. mathieuw "0.494 new public dataset" = old 0.477 notebook, no data attached (team 0.487).
+  heliosli "0.495 public demo" adds a **MEGx prior**; his datasets are still decoys (analyticon-megx = 3,683 synthetic rows).
+- **expA217:** rebuilt the catalogue from COCONUT 2026-11 (CC0): AnalytiCon 3,700 + PhytoLab 1,034 keys (private dataset
+  `rafiurrahman01/casmi26-vendor-catalogue`, build script inside; raw CSV at `E:\data_ext\coconut_2026_11\`). NP-panel lab:
+  lib mask loses at every K, dbdrop K3 +0.069 (fame-biased panel). **child-103** = child-100 + the gated cell (ranks 2-3 ->
+  rank 1, library_max < 0.90, no ExtLib rank-1 change), commit v1 COMPLETE (cell skipped in the fast commit as designed:
+  no evidence file), gate PASS, **submitted 17 Nov 09:40 UTC** (ref 58464338). Score pending:
+  `python scripts/kaggle_ops.py own-submissions`. Read rule: > 0.492 KEEP, < 0.492 KILL, tie -> expA215 replay lists.
+- After expA215 downloads (21 Nov), also apply `EXP/EXP002/vendor_prior/overlay_cell.py`'s rule to its lists (secondary reading).
+- GPU: account 1 0.43 h left (enough for ~2 fast commits), accounts 2/3 over, 6 (kmiftuh) 1.5 h but rules not accepted.
+
 ## 17 Nov 2026 ~06:50 Dhaka — Claude Code: joint isomer ranker closed on public OOF; expA215 reader ready
 
 - Board 17 Nov 00:28 UTC: gold rank 20 = 0.503 (0.504 clears), first 0.549. Our best is still child-100 0.492.
