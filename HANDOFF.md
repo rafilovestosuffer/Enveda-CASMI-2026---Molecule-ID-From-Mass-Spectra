@@ -10,6 +10,13 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 17 Nov 2026 ~06:50 Dhaka — Claude Code: joint isomer ranker closed on public OOF; expA215 reader ready
+
+- Board 17 Nov 00:28 UTC: gold rank 20 = 0.503 (0.504 clears), first 0.549. Our best is still child-100 0.492.
+- flexonafft's public refit of the same-formula joint ranker shows no rank-1 signal on test-like molecules (D-2026-11-17-01). Do not build our own CV-JOINT from FPNet + documentation + NP bits.
+- `python EXP/EXP002/harness/read_expA215.py reports/val/expA215/replay_results/replay_ranks.csv` reads expA215 by its pre-registered rules once chain c215 has downloaded results (after 21 Nov 00:08 UTC, account 3).
+- GPU: account 1 2.87 h left (child-100 replay needs > 3 h, so it waits for the reset); TPU 20 h unused (pipeline is CUDA-built).
+
 ## 16 Nov 2026 ~23:30 Dhaka — Claude Code: board read; heliosli demo is a decoy; expA215 replay armed
 
 Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched. Read D-2026-11-16-02.
