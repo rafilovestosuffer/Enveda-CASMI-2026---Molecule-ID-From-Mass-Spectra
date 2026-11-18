@@ -24,7 +24,12 @@ Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched. Read D-202
   `tmp/chains/c215.done`), pushes on account 7, downloads to `reports/val/expA215/`. Gives up at 21 Nov 00:00 UTC (c215 then
   runs on account 3). New wrappers `scripts/kg_k6.sh`, `scripts/kg_k7.sh`. Chain scripts live in worktree `keep-working-ac73f5`.
 - The 18 Nov supervisor (pid 1721) stalled (heartbeat 17 min old); a new one was started from this session (pid 116082).
-- GitHub `git fetch` returns "Repository not found" again (as on 9 Nov).
+- GitHub "Repository not found" fixed: Windows credential manager held a token for another account; `gh auth setup-git` made
+  gh (logged in as rafilovestosuffer, `repo` scope) the git credential helper for github.com. `git push origin HEAD:main` works.
+- **child-104** (D-2026-11-18-02, pre-registered) = child-100 + child-096's frozen pipeline payload (PC_N1 15,000 + M45 band,
+  both HOLD-180 PASS, public-neutral before). Builder `EXP/EXP002/kernels/build_c104.py` asserts the only change is frozen cell
+  24. Pushed `rafiurrahman01/enveda-exp002-c104-net-lam035-pcn15k-mb45` v1 (fast commit; its frozen notebook sha c8ae0d148b46 = child-096's), `submit_gate.py` PASS, **submitted 18 Nov ~12:30 UTC** (official CLI, kernel v1; score pending: `python scripts/kaggle_ops.py own-submissions`). Read rule: >= 0.492 Pick A,
+  0.491 Pick B, <= 0.490 KILL.
 
 ## 17 Nov 2026 ~17:30 Dhaka — Claude Code: child-103 public 0.468, expA217 killed
 
