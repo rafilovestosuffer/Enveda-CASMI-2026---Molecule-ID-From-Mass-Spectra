@@ -1,0 +1,1 @@
+exp002 child-104 = child-100 (public rogersjohnson l4-lam035, 0.492) + our PubChem-channel changes from child-096: pass-2 shortlist PC_N1 5,000 -> 15,000 (expA182 A1, HOLD-180 +0.0215 [+0.0177, +0.0255]) and the 4.5 ppm mass band (expA195 M45, +0.0039 [+0.0023, +0.0055]); private-oriented; D-2026-11-18-02
