@@ -10,6 +10,12 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 19 Nov 2026 ~01:35 Dhaka — Claude Code: child-104 public 0.486, killed
+
+- child-104 (child-100 + PC_N1 15,000 + M45 band) scored **0.486** < child-100 0.492: pre-registered KILL (D-2026-11-19-01). Best stays child-100.
+- Account 7 still 403 on competition download at 19:30 UTC; chain `c215k7` keeps probing; supervisor pid 116082 alive.
+- Next fixed reading: expA215 (account 7 if its rules get accepted, else account 3 after 21 Nov 00:08 UTC), then the reset gives 30 GPU-h on accounts 1-3.
+
 ## 18 Nov 2026 ~17:20 Dhaka — Claude Code: board 0.506 gold line; nothing to fork; expA215 can run early on account 7
 
 Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched. Read D-2026-11-18-01.
