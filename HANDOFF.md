@@ -14,6 +14,7 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 
 - child-104 (child-100 + PC_N1 15,000 + M45 band) scored **0.486** < child-100 0.492: pre-registered KILL (D-2026-11-19-01). Best stays child-100.
 - Account 7 still 403 on competition download at 19:30 UTC; chain `c215k7` keeps probing; supervisor pid 116082 alive.
+- **Compliance (D-2026-11-19-02):** host ruling 758233 asks for a justification of index lists in public datasets. child-100's FPNet `fp_bits.npy` (10,226 bits) reproduced **bit-exactly** from train.parquet with ahmedberatozer's public MIT rule (`rafiurrahman01/enveda-fpbits-repro`, CPU, result in `EXP/EXP002/compliance/fpbits_repro/fpbits_repro.json`). Exposure closed. Still open: takumuhata ExtLib provenance (no code).
 - Next fixed reading: expA215 (account 7 if its rules get accepted, else account 3 after 21 Nov 00:08 UTC), then the reset gives 30 GPU-h on accounts 1-3.
 
 ## 18 Nov 2026 ~17:20 Dhaka — Claude Code: board 0.506 gold line; nothing to fork; expA215 can run early on account 7
