@@ -10,6 +10,22 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 18 Nov 2026 ~17:20 Dhaka — Claude Code: board 0.506 gold line; nothing to fork; expA215 can run early on account 7
+
+Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched. Read D-2026-11-18-01.
+
+- **Board 18 Nov 10:52 UTC** (`reports/lb_20261118/`): 5,494 teams, gold rank 20 = **0.506** (+0.014 needed), rank 100 = 0.494.
+  child-100 0.492 is rank 256 in a **612-team 0.492 block** that contains both the silver (~275) and bronze (~549) lines.
+- Newest public notebooks: every author's team best is 0.492 (heliosli 0.499). flexonafft "Anchored Spectral Network" is the
+  same pipeline repackaged; the "0.495" notebooks (mathleteutd, degnonguidi) attach heliosli's demo-weight decoy datasets.
+- **expA215 early:** accounts 6 (kmiftuh) and 7 (mashrafeechowdhury, 30 GPU-h) get 403 on competition download (rules not
+  accepted; Rafi's step on the website, logged in as that user). Chain `c215k7` (`scripts/c215k7_replay_when_ready.sh`,
+  kernel copy `EXP/EXP002/kernels/c100_replay_k7`, only the id changed) probes every 15 min; on access it stops c215 (writes
+  `tmp/chains/c215.done`), pushes on account 7, downloads to `reports/val/expA215/`. Gives up at 21 Nov 00:00 UTC (c215 then
+  runs on account 3). New wrappers `scripts/kg_k6.sh`, `scripts/kg_k7.sh`. Chain scripts live in worktree `keep-working-ac73f5`.
+- The 18 Nov supervisor (pid 1721) stalled (heartbeat 17 min old); a new one was started from this session (pid 116082).
+- GitHub `git fetch` returns "Repository not found" again (as on 9 Nov).
+
 ## 17 Nov 2026 ~17:30 Dhaka — Claude Code: child-103 public 0.468, expA217 killed
 
 - child-103 (child-100 + vendor reference-standard prior) public **0.468** < child-100 0.492. Pre-registered KILL (D-2026-11-17-03).
