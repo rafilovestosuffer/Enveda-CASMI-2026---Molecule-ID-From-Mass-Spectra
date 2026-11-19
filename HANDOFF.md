@@ -10,6 +10,13 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 19 Nov 2026 ~23:20 Dhaka — Claude Code: runtime/ICE-coverage check armed; Colab and TPU-host routes ruled out
+
+- Accounts 6, 7, 8 (irteza0101, new) and 9 (jobaid1111, new) all get 403 on competition download (rules not accepted). Wrappers `scripts/kg_k6..k9.sh`.
+- **Colab cannot run replays:** child-100's inputs are 86.5 GB (PubChem popularity prior 80.4 GB). **A TPU-VM host (224 cores) does not match production:** ICEBERG / GLACIER are called with device='cuda' under time budgets, and an `nvidia-smi` call fails without a GPU.
+- **Possible ICEBERG truncation:** expA214's log shows ~21 s per [M+H]+ molecule; ICE_BUDGET 5,400 s vs 366 [M+H]+ test molecules (~7,800 s). Chain `c100rt` (D-2026-11-19-03) pushes `rhrhrhrhrh/enveda-exp002-c100-runtime-check` after 21 Nov 00:05 UTC and downloads `reports/val/c100_runtime_check/runtime_check.json`. Read rule in the decision row (child-105 = raised ICE_BUDGET only if ICE was cut and runtime <= 7 h).
+- Armed for the reset: c215 (account 3, expA215 replay), c100rt (account 2), c215k7 (account 7, only if its rules get accepted).
+
 ## 19 Nov 2026 ~01:35 Dhaka — Claude Code: child-104 public 0.486, killed
 
 - child-104 (child-100 + PC_N1 15,000 + M45 band) scored **0.486** < child-100 0.492: pre-registered KILL (D-2026-11-19-01). Best stays child-100.
