@@ -37,6 +37,10 @@ Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched. Read `repo
   by Rafi (D-2026-11-21-01):** chain `cprobe` pushes R1 / R2 / R3P of child-106 on rafiurrahman01 from 21 Nov 00:02 UTC, one
   at a time, queues each for `daily_submit.sh` (3 of 21 Nov's 5 slots). Outputs `reports/val/probes_c106/`. Read by the rule
   in D-2026-11-21-01 (R2 >= 0.040 -> head arbiter next; else recall next). Then one own model aimed at the measured bucket.
+- **Read commands (written before any result exists):** probes, once all three are scored (hidden reruns take hours):
+  `python EXP/EXP002/children/probes/read_rankmap_c106.py` -> `reports/val/probes_c106/reading.json`. Replay, once c218 has
+  downloaded: `.venv/Scripts/python.exe EXP/EXP002/harness/read_expA218.py reports/val/expA218/replay_results [<expA215
+  replay_ranks.csv>]` -> rules 1, 2, 4 plus where the truth sits per layer and heads gained / lost per layer.
 
 ## 20 Nov 2026 ~12:45 Dhaka — Claude Code: public frontier 0.495; child-106 (taeyangg4 fork) submitted; expA218 replay armed
 
