@@ -10,6 +10,31 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 20 Nov 2026 ~12:45 Dhaka — Claude Code: public frontier 0.495; child-106 (taeyangg4 fork) submitted; expA218 replay armed
+
+Gold is not won. `splits/FROZEN` untouched. Read D-2026-11-20-01 and D-2026-11-20-02.
+
+- **Board 20 Nov 05:50 UTC** (`reports/lb_20261120/`): 5,614 teams, gold rank 20 = **0.507**, rank 100 = 0.496,
+  **533 teams >= 0.495**. child-100 0.492 is no longer top 10 %.
+- **New public frontier 0.495 = `taeyangg4/casmi26-lb-0-495-network-fr-p5-tail`** (scored 0.495 by taeyangg4, alexchilton
+  58517542 and arsen123 58527742; every newest 0.495 fork's team best is 0.495). Versus child-100 (cell-hash diff):
+  N-1c cell -> D-L1 network (train known-structure nodes, mass-difference edges, 2 steps, LAM 0.35, leader locked);
+  takumuhata ExtLib -> `taeyangg4/casmi26-extlib-gnps-full` (198,581 rows with source_library + source_id: closes our
+  takumuhata provenance gap); + FR 3-25 (own FRNet weights, training script in `taeyangg4/casmi26-fr3to25-clean`);
+  + P5 tail (Engine 1 rerun, new candidates on ranks 3-25). alexchilton's 60-arm table: no knob gained > +0.006.
+- **child-106** = that notebook unchanged (`EXP/EXP002/kernels/build_c106.py`, `rafiurrahman01/enveda-exp002-c106-taeyang-0495`
+  v1, fast commit ~12 min, gate PASS), **submitted 20 Nov 06:05 UTC** (ref 58598805). Read rule: >= 0.494 Pick A;
+  0.492-0.493 Pick A candidate on compliance, decided by expA218; <= 0.491 KILL. 4 slots left today; account 1 GPU ~0.1 h.
+- **expA218 armed** (`reports/expA218_prereg_2026-11-20.md`): child-106 replay on the 226-molecule replay set with
+  snapshots after each layer (pre-network, network, overlay, FR 3-25, P5) + a no-network overlay ablation. Chain `c218`
+  (supervisor) pushes `rafiurrahman01/enveda-exp218-c106-replay` from 21 Nov 00:10 UTC, downloads to
+  `reports/val/expA218/` in this worktree (deep-research-better-score-02a488).
+- If c100rt shows ICE truncation, build child-105 on whichever is Pick A, counting child-106's FR (2,400 s) and
+  P5 (5,400 s) budgets in the <= 8.0 h projection.
+- Discussion threads to read (pane rendering failed here): 760376 (three external libraries incl. CASMI/NIST
+  records; may concern the GNPS rebuild's 117 GNPS-NIST14-MATCHES rows), 760328 (PubChem depositor flag incl.
+  NIST MSDC), 760172 (IS_RERUN switch gotcha in forked kernels), 750330 (host's external-data thread, new comments).
+
 ## 19 Nov 2026 ~23:20 Dhaka — Claude Code: runtime/ICE-coverage check armed; Colab and TPU-host routes ruled out
 
 - Accounts 6, 7, 8 (irteza0101, new) and 9 (jobaid1111, new) all get 403 on competition download (rules not accepted). Wrappers `scripts/kg_k6..k9.sh`.
