@@ -33,9 +33,10 @@ Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched. Read `repo
 - **Compliance watch:** child-106 / Variant M uses `src_spectral_library` (includes NIST MSDC depositor records) as a
   ranks 2-25 bonus; thread 760328 asks if that is allowed, no host answer yet. Thread 760683 (competition data sent to
   hosted AI assistants) also unanswered.
-- **Next:** read expA218 when c218 downloads (child-106 per-layer lists on 226 MassBank molecules); then a three-probe
-  rank-map of child-106 (rank 1 only / rank 2 only / ranks 3-25 only) if Rafi approves the slots; then one own model aimed
-  at the measured bucket.
+- **Next:** read expA218 when c218 downloads (child-106 per-layer lists on 226 MassBank molecules). **Rank-map probes approved
+  by Rafi (D-2026-11-21-01):** chain `cprobe` pushes R1 / R2 / R3P of child-106 on rafiurrahman01 from 21 Nov 00:02 UTC, one
+  at a time, queues each for `daily_submit.sh` (3 of 21 Nov's 5 slots). Outputs `reports/val/probes_c106/`. Read by the rule
+  in D-2026-11-21-01 (R2 >= 0.040 -> head arbiter next; else recall next). Then one own model aimed at the measured bucket.
 
 ## 20 Nov 2026 ~12:45 Dhaka — Claude Code: public frontier 0.495; child-106 (taeyangg4 fork) submitted; expA218 replay armed
 

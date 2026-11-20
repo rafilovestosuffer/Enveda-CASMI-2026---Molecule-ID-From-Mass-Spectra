@@ -1,0 +1,1 @@
+exp002 PROBE R2 child-106: rank-2 guess alone at position 1; xN = truths at rank 2 (D-2026-11-21-01). Not a final pick.

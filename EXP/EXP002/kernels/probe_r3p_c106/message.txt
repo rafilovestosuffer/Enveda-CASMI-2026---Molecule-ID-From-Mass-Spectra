@@ -1,0 +1,1 @@
+exp002 PROBE R3P child-106: ranks 3-25 at their positions, ranks 1-2 methane / ethane; = tail MRR mass (D-2026-11-21-01). Not a final pick.
