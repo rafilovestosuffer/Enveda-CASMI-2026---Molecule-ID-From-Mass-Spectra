@@ -2,7 +2,7 @@
 
 Per (np-example structure T, same-formula candidate c), keeps every reference of c whose adduct equals a query adduct of T,
 with its max similarity over the adduct-matched query spectra. Selection of (T_sim, R) uses the dev half only; the
-confirm half checks the selected pair. Rules: reports/expA222_prereg_2026-11-21.md.
+confirm half checks the selected pair. Rules: reports/expA222_prereg_2026-11-20.md.
 usage: python calibrate2.py <npform_rows.parquet> <out.json>
 """
 import sys, json, time, random

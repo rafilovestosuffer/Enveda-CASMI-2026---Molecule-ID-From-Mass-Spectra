@@ -1,4 +1,4 @@
-# Why we are behind the 0.50+ teams, and what tonight's own research found (21 Nov 2026, ~01:00 Dhaka)
+# Why we are behind the 0.50+ teams, and what tonight's own research found (20 Nov 2026, ~23:40 Dhaka)
 
 Gold is not won. Nothing was submitted in this session. `splits/FROZEN` untouched.
 
@@ -57,7 +57,7 @@ every class. The pipeline uses library similarity only as a bonus, never as nega
 - **expA221** (`reports/expA221_prereg_2026-11-20.md`, D-2026-11-20-21): on the 250 np-example molecules (same instrument
   as the test), with all references the truth is almost never rejected (0.4 % at t = 0.20) while 48 % of same-formula
   decoys are. But when the truth has only 1 or 2 references, 32 % / 17 % of truths are rejected. FAIL.
-- **expA222** (`reports/expA222_prereg_2026-11-21.md`, D-2026-11-21-01): same-adduct references only, at least R of them,
+- **expA222** (`reports/expA222_prereg_2026-11-20.md`, D-2026-11-20-22): same-adduct references only, at least R of them,
   dev/confirm split. Safe (confirm: 0 % / 3.2 % truth rejection) but only 12.8 % of decoys rejected (< 20 % bar). FAIL.
 - **What it teaches:** the same structure's public spectra often do not match a timsTOF test spectrum (other adduct,
   collision energy, instrument). Cross-instrument library evidence is weak for compounds with few references. That is

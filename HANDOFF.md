@@ -14,16 +14,16 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 
 Official ref 58598805 scored **0.495**. The expA218 package in this worktree and the two expA215 packages selected by their existing scripts have a local postflight repair. Each now records an engine abstention while preserving the full 226 queries. A synthetic replay reproduced the previous failure and verified candidate parity under full coverage. Keep these changes when rebuilding. The main checkout's `reports/OWN_SCORE_RESEARCH_2026-11-20.md` records the two independent experiments, expA219 and expA220, both closed with no new submission.
 
-## 21 Nov 2026 ~01:00 Dhaka — Claude Code: child-106 scored 0.495; why we are behind; LVR line FAIL x2 (closed)
+## 20 Nov 2026 ~23:40 Dhaka — Claude Code: child-106 scored 0.495; why we are behind; LVR line FAIL x2 (closed)
 
-Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched. Read `reports/WHY_BEHIND_2026-11-21.md`.
+Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched. Read `reports/WHY_BEHIND_2026-11-20.md`.
 
 - **child-106 public 0.495** (ref 58598805): our best, = its public notebook. Read rule D-2026-11-20-01 (>= 0.494) -> **Pick A**.
   Board 20 Nov 16:40 UTC: rank 596 / 5,653 in a 504-team 0.495 tie; gold rank 21 = 0.507 (0.508 clears); leader 0.552;
   57 teams >= 0.500. Snapshot `reports/lb_20261120b/` in the main checkout.
 - Board history 9-20 Nov: the top four were already 0.525-0.537 on 9 Nov (own pipelines). A second wave jumped with few
   submissions (MarvinTMB 0.484 -> 0.510 in 3; Aneesh & Yash 0.407 -> 0.514; Terry Luo, goonew). Nothing public explains it.
-- **expA221 FAIL** (D-2026-11-20-21) and **expA222 FAIL** (D-2026-11-21-01): library-verified rejection (a guess whose own
+- **expA221 FAIL** (D-2026-11-20-21) and **expA222 FAIL** (D-2026-11-20-22): library-verified rejection (a guess whose own
   public reference spectra mismatch the query moves down). Safe with many references, unsafe with 1-2 (17-32 % of truths
   rejected); the safe adduct-matched version removes only 12.8 % of decoys. Line closed. Code `EXP/EXP002/libverify/`;
   child-107 cell built and tested (`EXP/EXP002/kernels/c107_lvr/`) but **not to be submitted**.
