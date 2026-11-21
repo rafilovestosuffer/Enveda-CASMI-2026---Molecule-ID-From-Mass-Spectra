@@ -10,6 +10,28 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 21 Nov 2026 ~13:00 Dhaka — Claude Code (worktree deep-research-gpu-e2871b): reboot killed tonight's chains; restarted
+
+Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched.
+
+- The laptop went down ~03:07 Dhaka (20 Nov 21:07 UTC). c218, cprobe, c215 and c100rt died with Windows logoff fork
+  errors before the 00:00 UTC reset, so **nothing was pushed at the reset** (checked 06:30 UTC: none of the four kernels
+  existed on Kaggle).
+- After the 12:00 Dhaka restart the supervisor (pid 315) skipped every chain: the old `tmp/chains/<name>.pid` files held
+  PIDs that other processes reused after the reboot, so `kill -0` reported dead chains as alive. Fixed by hand: stuck
+  supervisors killed, the six stale .pid files deleted, c215k7 closed (its window ended 21 Nov 00:00 UTC), supervisor
+  restarted from this session (pid 3677). All four chains started 06:39-06:40 UTC.
+- **After any reboot: delete `tmp/chains/<name>.pid` for every chain without a `.done` before trusting the supervisor.**
+- All four first pushes were refused ("Maximum batch GPU session count of 2") on accounts 1, 2 and 3: the sessions are
+  held by other projects' `gpu.cmd` jobs (thermo-conformal, blp, langcode-t2). `gpu.cmd` uses accounts 1, 2, 3 first and
+  counts only its own runs, so it refills freed sessions within minutes. `scripts/fastpush_acct1.sh` (this worktree)
+  retries account 1 every 90 s in the order R1, R2, R3P, replay, behind `lib_restart.sh`'s guard (log lines
+  `fastpush1:` in `reports/post_reset_push.log`); the chains then see RUNNING and carry on (status wait, output checks,
+  queue). c215 (account 3) and c100rt (account 2) keep the chains' 15-min retry.
+- Checked: train.parquet and test.parquet have **no ion-mobility / CCS column**, so CCS filtering is closed by the data.
+- Deep research running: `research_notes/Gold gap after child 106/` (competition intel, isomer ranking 2025-26, recall
+  of not-in-PubChem natural products, rank-1 override methods); report to `reports/Gold gap after child 106.md`.
+
 ## 20 Nov late, independent research and replay repair
 
 Official ref 58598805 scored **0.495**. The expA218 package in this worktree and the two expA215 packages selected by their existing scripts have a local postflight repair. Each now records an engine abstention while preserving the full 226 queries. A synthetic replay reproduced the previous failure and verified candidate parity under full coverage. Keep these changes when rebuilding. The main checkout's `reports/OWN_SCORE_RESEARCH_2026-11-20.md` records the two independent experiments, expA219 and expA220, both closed with no new submission.
