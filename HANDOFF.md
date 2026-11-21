@@ -10,6 +10,33 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 21 Nov 2026 ~23:45 Dhaka — Claude Code (worktree deep-research-gpu-e2871b): new public frontier 0.498 forked as child-109
+
+Gold is not won. No queue edit by hand, `splits/FROZEN` untouched.
+
+- **Board 17:17 UTC** (official CLI, `reports/lb_20261121b/`): 5,709 teams; top 0.552; **gold rank 21 = 0.509**;
+  0.495 block 621 teams (ranks 154-774) with silver (285) and bronze (571) inside it; 0.496-0.499 85 teams; ours
+  0.495 = rank 625. goodpjw2008 team best 0.498 (rank 87). Titles "0498" by hananfish / jnliang are 0.495 on the board.
+- **child-109 (D-2026-11-21-05)** = goodpjw2008/enveda-casmi-stack-aprior-uniq-lb-0-498 unchanged (pulled to
+  `tmp/public_nb_1121b/`): child-106's code cells byte-identical except the overlay cell (InChIKey14 identity,
+  exact-mass check, rank-2 hedge cos 0.72-0.80), plus APRIOR (LightGBM adduct-presence prior from enveda-180,
+  ranks 2-25 only; author: held-out AUC [M-H]- 0.946 / formate 0.903 / [M+H]+ 0.824 / [M+Na]+ 0.751) and UNIQ 1.1.
+  Author's own lessons: APRIOR allowed to change rank 1 scored 0.459 (-0.036); overlay off 0.488. Chain `c109`
+  pushes on account 1 every 90 s (takes the slot the expA218 replay frees), checks the format, queues. Reading rule
+  fixed in D-2026-11-21-05 (>= 0.497 -> new base).
+- **Commit runs are placeholder fast paths**: child-106's commit lists (rebuilt from the R1/R2/R3P commit outputs)
+  score 0.000 on the visible-test truths; the real lists exist only in Kaggle's scoring rerun. So a commit needs a
+  GPU slot for ~20 min, and commit checks are format checks only.
+- **Compaction closed:** child-106's 400 visible lists have 0 duplicate keys, 0 unparseable SMILES, all length 25
+  (official key, RDKit 2026.03.3). Mass-prior re-centring (electron-mass fix, ~+1.4 ppm) only reweights candidates of
+  other formulas inside ranks 2-25: ~0 effect, not pursued.
+- **expA224 builder** (`EXP/EXP002/gen100m/build_gen_children.py`): g2 now takes `--k {2,3,5,10}` (prereg rule)
+  and `--base c106|c109`; g1t pre-built locally (not pushed; needs expA223 complete). Synthetic test passed.
+- **GPU:** account 1 slots = expA218 replay (since 09:07) + thermo-conformal (gpu tool); c108 refused 26x, c109
+  waiting. gpu tool queue (langcode, reteco, hrp4k, blp) competes for freed slots on accounts 1-2.
+- **Pending reads:** R1/R2/R3P (PENDING, ~18:30-19:00 UTC, watcher runs `read_rankmap_c106.py`); expA223
+  (CPU, ~20-21 UTC est.); expA218 replay; c109 then c108 commits.
+
 ## 21 Nov 2026 ~19:45 Dhaka — Claude Code (worktree deep-research-gpu-e2871b): child-108 compliance hedge, official metric read, tie structure
 
 - **child-108 built and chained** (D-2026-11-21-02): child-106 with `SPEC_W` 0.12 -> 0.0 in cell 6 (the PubChem
