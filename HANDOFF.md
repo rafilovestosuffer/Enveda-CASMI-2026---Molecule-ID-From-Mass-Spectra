@@ -47,7 +47,7 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
   script at 19:30 (laptop load), the task hit its 1 h limit at 20:04, but the bash process kept going and submitted R2
   at 14:07 UTC; its lock stays until it exits. Read the probes with
   `python EXP/EXP002/children/probes/read_rankmap_c106.py` (02a488 worktree) once all three show a public score.
-- **Probe E180** (D-2026-11-21-03, CPU only, `rafiurrahman01/enveda-exp002-probe-e180` v1, queued): deepernet's table of
+- **Probe E180 = public 0.000 -> closed (D-2026-11-21-04).** (D-2026-11-21-03, CPU only, `rafiurrahman01/enveda-exp002-probe-e180` v1): deepernet's table of
   the 3,717 Enveda-180 structures absent from train within 5 ppm of each test neutral mass. 0.000 closes the line;
   >= 0.007 means hidden-test truths come from that left-out set (then child-106 + table tier, insertion rank fixed in
   the decision). Visible test: 211/400 false matches, MRR 0.0. False-match rate on NP examples 8.5 % at 5 ppm.
