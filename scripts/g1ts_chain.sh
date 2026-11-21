@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# g1ts probe chain (expA225 PASS branch, D-2026-11-22-03), 22 Nov 2026: child-106 + gen-S cell, list = the single top NEW
+# g1ts probe chain (expA225 PASS branch, D-2026-11-22-03; commit check = the cell's runner smoke test, 22 Nov), 22 Nov 2026: child-106 + gen-S cell, list = the single top NEW
 # generated NP structure under z(FPNet bank, UNIQ runner scoring) + 0.25 ln(1 + sampling count), top 500 tautomer groups of
 # the rank-1 formula, child-106's 25 excluded by the scorer's exact key. Not a final pick. scripts/acct1_pusher.sh pushes it
 # on account 1 (order file tmp/chains/acct1_order.txt); this chain waits for that version, waits for COMPLETE, downloads
@@ -58,10 +58,13 @@ try:
     if 'status' in a: bad.append(f"cell failed: {a.get('status')}")
     if a.get('variant') != 'g1ts' or a.get('molecules') != 400: bad.append(f"audit variant/molecules {a.get('variant')}/{a.get('molecules')}")
     if a.get('rdkit') != '2026.03.3' or a.get('topk') != 500 or a.get('beta') != 0.25: bad.append(f"rdkit/topk/beta {a.get('rdkit')}/{a.get('topk')}/{a.get('beta')}")
-    rn = a.get('runner') or {}
-    if not rn or rn.get('models', 0) < 2 or rn.get('molecules', 0) < 1: bad.append(f'runner {rn}')
-    if a.get('chosen', 0) < 1: bad.append('no structure chosen')
-    info = {k: a.get(k) for k in ('with_formula', 'requested', 'gen_rows', 'chosen', 'seconds', 'runner')}
+    # commit lists are the fast-path placeholders (CO;CCO;...), so the real FPNet runner is checked by the cell's commit
+    # smoke test on three common NP formulas (gens_audit['smoke']); the scoring rerun skips the smoke
+    sm = a.get('smoke') or {}
+    dg = sm.get('diag') or {}
+    if dg.get('models', 0) < 2 or sm.get('molecules', 0) < 1 or sm.get('finite_share', 0) < 0.9: bad.append(f'smoke {sm}')
+    if a.get('nform') != 1: bad.append(f"nform {a.get('nform')}")
+    info = {k: a.get(k) for k in ('with_formula', 'requested', 'gen_rows', 'chosen', 'seconds', 'runner', 'smoke', 'left_s_before_smoke')}
     info['cco_rows'] = int((s.smiles == 'CCO').sum())
 except Exception as e:
     bad.append(repr(e)[:200])

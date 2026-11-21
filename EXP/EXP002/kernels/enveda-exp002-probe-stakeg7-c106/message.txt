@@ -1,0 +1,1 @@
+exp002 PROBE STAKE-G child-106: the base lists unchanged for molecules whose pipeline library_max < 0.7, CCO elsewhere; xN = the base reciprocal-rank mass inside the library gate (what an insertion there can cost). Not a final pick.

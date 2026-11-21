@@ -29,12 +29,14 @@ BASE = {
     'm4': ['CCCCC(C)O'],                                               # short list (len 1)
     'm5': ['CC(C)(C)C(C)O', 'CCCCCC'],                                 # gate: missing evidence -> outside
     'm6': ['CCCCCC(C)C'],                                              # formula without generated structures
+    'm7': ['CCCCC(C)O', 'OCC(O)C(O)C(O)C(=O)CO'],                      # two formulas: hexanol rank 1, sugar rank 2
 }
 LIB = {'m1': 0.2, 'm2': 0.95, 'm3': 0.5, 'm4': 0.1, 'm6': float('nan')}   # m5 missing
 GEN = pd.DataFrame([
     ('OCC1OC(O)C(O)C(O)C1O', 'C6H12O6', 'tA', 100), ('OCC(O)C(O)C(O)C(O)C=O', 'C6H12O6', 'tB', 80),
     ('OCC(O)C(O)C(O)C(=O)CO', 'C6H12O6', 'tC', 60), ('OC1C(O)C(O)C(O)C(O)C1O', 'C6H12O6', 'tD', 5),
     ('CCCCCCO', 'C6H14O', 'tE', 10), ('CCCCC(C)O', 'C6H14O', 'tF', 90), ('CC(C)CC(C)O', 'C6H14O', 'tG', 20),
+    ('CCCCCCCCCCCCCC(=O)O', 'C15H22O3', 'tS1', 7), ('CCCCCCCCCCCCC(=O)O', 'C15H22O3', 'tS2', 3),   # smoke formula rows
 ], columns=['canon', 'formula', 'taut', 'n'])
 
 
@@ -63,15 +65,21 @@ def make_env(tmp, with_evidence=True, with_gen=True):
     return inp, root
 
 
-def run(v, k=2, gate=None, **env):
+def run(v, k=2, gate=None, nform=1, nbt0=None, is_rerun=None, **env):
     tmp = Path(tempfile.mkdtemp())
     try:
         inp, root = make_env(tmp, **env)
         cell = (b.CELL.replace('__TAG__', v.upper()).replace('__V__', v).replace('__K__', str(k))
-                .replace('__BETA__', repr(0.25)).replace('__GATE__', repr(gate)).replace('__RUNNER__', repr(FAKE_RUNNER)))
+                .replace('__BETA__', repr(0.25)).replace('__GATE__', repr(gate)).replace('__NFORM__', str(nform))
+                .replace('__RUNNER__', repr(FAKE_RUNNER)))
         cell = cell.replace("'/kaggle/input/**/'", repr(inp.as_posix() + '/**/')).replace("_S_Path('/kaggle/input')", f"_S_Path({inp.as_posix()!r})")
         before = (root / 'submission.csv').read_bytes()
-        exec(compile(cell, 'cell', 'exec'), {'ROOT': str(root), '__name__': '__main__'})
+        g = {'ROOT': str(root), '__name__': '__main__'}
+        if nbt0 is not None:
+            g['NB_T0'] = nbt0
+        if is_rerun is not None:
+            g['IS_RERUN'] = is_rerun
+        exec(compile(cell, 'cell', 'exec'), g)
         out = pd.read_csv(root / 'submission.csv', dtype=str, keep_default_na=False)
         audit = json.loads((root / 'gens_audit.json').read_text())
         return dict(zip(out.molecule_id, out.smiles.str.split(';'))), audit, before == (root / 'submission.csv').read_bytes()
@@ -120,4 +128,23 @@ check('g2sG k1 m2 outside gate -> unchanged', L['m2'] == BASE['m2'])
 
 L, a, same = run('g1tsG', gate=0.7, with_evidence=False)
 check('g1tsG without evidence file -> GENS FAILED, submission byte-identical', same and 'GENS FAILED' in a.get('status', ''))
+import time
+L, a, same = run('g1ts', nform=1)
+check('nform 1: m7 searches only the rank-1 formula (hexanol)', L['m7'] == ['CCCCCCO'])
+L, a, same = run('g1ts', nform=3)
+print('g1ts nform3', L, {k: a[k] for k in ('requested', 'candidates', 'nform')})
+check('nform 3: m7 pools both formulas -> planted glucose wins', L['m7'] == ['OCC1OC(O)C(O)C(O)C1O'])
+check('nform 3: single-formula molecules unchanged (m3 hexanol)', L['m3'] == ['CCCCCCO'])
+L, a, same = run('g1ts', nbt0=time.time() - 8.3 * 3600)
+check('time guard: 8.3 h elapsed -> GENS FAILED, submission byte-identical', same and 'GENS FAILED' in a.get('status', ''))
+L, a, same = run('g1ts', nbt0=time.time() - 1.0 * 3600)
+check('time guard: 1 h elapsed -> runs normally', L['m2'] == ['OCC1OC(O)C(O)C(O)C1O'] and a.get('left_s_before_main', 0) > 20000)
+L0, a0, _ = run('g1ts', is_rerun=True)
+L1, a1, _ = run('g1ts', is_rerun=False)
+print('smoke', a1.get('smoke'))
+check('rerun: no smoke test', 'smoke' not in a0)
+check('commit: smoke test ran the runner on the smoke formula', a1.get('smoke', {}).get('molecules') == 1 and a1['smoke']['finite_share'] == 1.0 and a1['smoke']['candidates'] == 2)
+check('commit: output identical to the rerun output (smoke does not touch lists)', L0 == L1)
+L2, a2, _ = run('stakeG', gate=0.7, with_gen=False, is_rerun=False)
+check('stakeG commit: no smoke, no generated index needed', 'smoke' not in a2 and a2['gen_rows'] == 0)
 print('ALL PASS' if ok else 'SOME FAILED')

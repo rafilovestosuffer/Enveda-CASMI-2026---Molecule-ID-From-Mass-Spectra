@@ -149,11 +149,17 @@ from pathlib import Path as _S_Path
 _s_t0 = _s_time.time()
 _S_V, _S_K_INS, _S_BETA, _S_TOPK = '__V__', __K__, __BETA__, 500
 _S_GATE = __GATE__   # None = every molecule; a number = only molecules whose pipeline library_max is below it
+_S_NFORM = __NFORM__   # 1 = the formula of the base's rank 1 (expA225 design); n > 1 = the first n distinct formulas of the list
+_S_HARD_H = 8.6   # the notebook limit is 9 h: the cell must be done this many hours after the pipeline's NB_T0
+_S_SMOKE = ('C15H22O3', 'C15H20O4', 'C17H20O10')   # commit-run runner smoke test (>= 500 generated groups each)
 _S_RUNNER = __RUNNER__
 def _s_main():
     global _s_root
     _s_root = _S_Path(globals().get('ROOT', '/kaggle/working'))
     _s_sub = _s_root / 'submission.csv'
+    _s_nbt0 = globals().get('NB_T0')
+    _s_left = lambda: (_S_HARD_H * 3600 - (_s_time.time() - _s_nbt0)) if _s_nbt0 else 3600.0
+    assert _s_left() > 1500, 'gen-s: not enough session time left at the start (%.0f s)' % _s_left()
     with open(_s_sub, newline='', encoding='utf-8') as _s_f:
         _s_rows = list(_s_csv.DictReader(_s_f))
     assert _s_rows and all(list(_r) == ['molecule_id', 'smiles'] for _r in _s_rows), 'gen-s: columns'
@@ -199,7 +205,18 @@ def _s_main():
         _t = [_x.strip() for _x in (_r['smiles'] or '').split(';') if _x.strip()]
         _s_lists.append(_t)
         _m0 = _s_mol(_t[0]) if _t else None
-        _s_form.append(_s_rdMD.CalcMolFormula(_m0) if _m0 is not None else None)
+        if _S_NFORM == 1:
+            _s_form.append([_s_rdMD.CalcMolFormula(_m0)] if _m0 is not None else [])
+        else:
+            _fl = []
+            for _x in _t:
+                _mx = _s_mol(_x)
+                _fx = _s_rdMD.CalcMolFormula(_mx) if _mx is not None else None
+                if _fx and _fx not in _fl:
+                    _fl.append(_fx)
+                if len(_fl) == _S_NFORM:
+                    break
+            _s_form.append(_fl)
         _s_have.append({_k for _k in (_s_key(_x) for _x in _t) if _k})
     _s_gate = None
     if _S_GATE is not None:   # library gate: the pipeline's own best library similarity per molecule (as cells 24 / 27 read it)
@@ -207,8 +224,11 @@ def _s_main():
         _s_ev = _s_pd.read_parquet(_s_root / 'frozen_candidate_evidence.parquet', columns=['molecule_id', 'library_max'])
         _s_lib = {str(_m): float(_v) for _m, _v in _s_ev.groupby('molecule_id', sort=False)['library_max'].max().items()}
         _s_gate = {_r['molecule_id'] for _r in _s_rows if _s_lib.get(str(_r['molecule_id']), _s_math.inf) < _S_GATE}
-    _s_need = sorted({_f for _f, _r in zip(_s_form, _s_rows)
-                      if _f and (_s_gate is None or _r['molecule_id'] in _s_gate)}) if _S_V != 'stakeG' else []
+    _s_need = sorted({_f for _fl, _r in zip(_s_form, _s_rows) for _f in _fl
+                      if _s_gate is None or _r['molecule_id'] in _s_gate}) if _S_V != 'stakeG' else []
+    _s_smoke = (globals().get('IS_RERUN', True) is False) and _S_V != 'stakeG'
+    if _s_smoke:   # commit run: the lists are placeholders, so the real runner is tested on three common NP formulas
+        _s_need = sorted(set(_s_need) | set(_S_SMOKE))
     _s_by, _s_ngen = {}, 0
     if _s_need:
         import pyarrow.dataset as _s_ds
@@ -220,15 +240,19 @@ def _s_main():
                   .sort_values(['formula', 'n', 'canon'], ascending=[True, False, True], kind='stable'))
         _s_by = {_f: _d.head(_S_TOPK) for _f, _d in _s_agg.groupby('formula', sort=False)}
         _s_ngen = int(len(_s_tbl))
-    _s_req = {}
-    for _r, _f in zip(_s_rows, _s_form):
-        if _f in _s_by and (_s_gate is None or _r['molecule_id'] in _s_gate):
-            _s_req[_r['molecule_id']] = _s_by[_f]['canon'].tolist()
-    _s_stats = dict(molecules=len(_s_rows), with_formula=sum(_f is not None for _f in _s_form), requested=len(_s_req),
+    _s_req, _s_cn = {}, {}
+    for _r, _fl in zip(_s_rows, _s_form):
+        _fs = [_f for _f in _fl if _f in _s_by]
+        if _fs and (_s_gate is None or _r['molecule_id'] in _s_gate):
+            _s_req[_r['molecule_id']] = [_c for _f in _fs for _c in _s_by[_f]['canon'].tolist()]
+            _s_cn[_r['molecule_id']] = _s_np.concatenate([_s_by[_f]['n'].to_numpy(dtype=float) for _f in _fs])
+    _s_stats = dict(molecules=len(_s_rows), with_formula=sum(bool(_fl) for _fl in _s_form), requested=len(_s_req),
                     gen_rows=_s_ngen, chosen=0, inserted=0, runner=None, gate=_S_GATE,
-                    gated=None if _s_gate is None else len(_s_gate))
+                    gated=None if _s_gate is None else len(_s_gate), nform=_S_NFORM,
+                    candidates=int(sum(len(_v) for _v in _s_req.values())))
     _s_scores = {}
-    if _s_req:
+
+    def _s_run(_req, _tag):
         _code = _S_Path(_s_find('casmi26-v3-models/**/casmi/engine.py')).parent.parent
         _models = _S_Path(_s_find('casmi26-v3-models/**/ranker_0.pkl')).parent
         _pool = _S_Path(_s_find('pool_meta.parquet')).parent
@@ -237,28 +261,43 @@ def _s_main():
         _w = _s_root / 'gens_work'
         _w.mkdir(exist_ok=True)
         (_w / 'gens_runner.py').write_text(_S_RUNNER, encoding='utf-8')
-        (_w / 'gens_request.json').write_text(_s_json.dumps(_s_req), encoding='utf-8')
+        (_w / f'gens_request_{_tag}.json').write_text(_s_json.dumps(_req), encoding='utf-8')
+        _s_stats[f'left_s_before_{_tag}'] = round(_s_left())
+        assert _s_left() > 900, 'gen-s: not enough session time left for the runner (%.0f s)' % _s_left()
         _p = _s_sp.run([_s_sys.executable, '-B', str(_w / 'gens_runner.py'), str(_code), str(_models), str(_fold0), str(_pool),
-                        str(_test), str(_w / 'gens_request.json'), str(_w / 'gens_out.json')],
-                       capture_output=True, text=True, timeout=3600, cwd=str(_w), env={**_s_os.environ, 'PYTHONHASHSEED': '0'})
-        assert _p.returncode == 0 and (_w / 'gens_out.json').exists(), 'gen-s runner failed: ' + _p.stdout[-300:] + _p.stderr[-600:]
-        _o = _s_json.loads((_w / 'gens_out.json').read_text())
-        _s_scores, _s_stats['runner'] = _o['scores'], _o['diag']
+                        str(_test), str(_w / f'gens_request_{_tag}.json'), str(_w / f'gens_out_{_tag}.json')],
+                       capture_output=True, text=True, timeout=min(3600.0, _s_left() - 300), cwd=str(_w), env={**_s_os.environ, 'PYTHONHASHSEED': '0'})
+        assert _p.returncode == 0 and (_w / f'gens_out_{_tag}.json').exists(), 'gen-s runner failed: ' + _p.stdout[-300:] + _p.stderr[-600:]
+        _o = _s_json.loads((_w / f'gens_out_{_tag}.json').read_text())
+        return _o['scores'], _o['diag']
+
+    if _s_req:
+        _s_scores, _s_stats['runner'] = _s_run(_s_req, 'main')
+    if _s_smoke:
+        _sm = {_r['molecule_id']: _s_by[_f0]['canon'].tolist() for _r, _f0 in zip(_s_rows[:3], _S_SMOKE) if _f0 in _s_by}
+        if _sm:
+            _sc0, _dg0 = _s_run(_sm, 'smoke')
+            _fin = [sum(_v is not None for _v in _x) / max(1, len(_x)) for _x in _sc0.values()]
+            _s_stats['smoke'] = dict(diag=_dg0, molecules=len(_sc0), candidates=sum(len(_x) for _x in _sm.values()),
+                                     finite_share=round(min(_fin), 3) if _fin else 0.0)
+        else:
+            _s_stats['smoke'] = dict(error='smoke formulas absent from the index')
     _s_out = []
-    for _r, _t, _f, _have in zip(_s_rows, _s_lists, _s_form, _s_have):
+    for _r, _t, _fl, _have in zip(_s_rows, _s_lists, _s_form, _s_have):
         _mid = _r['molecule_id']
         _best = None
-        if _mid in _s_scores and _f in _s_by:
-            _d = _s_by[_f]
+        if _mid in _s_scores and _mid in _s_req:
+            _dc, _dn = _s_req[_mid], _s_cn[_mid]
             _sc = _s_np.array([_s_np.nan if _v is None else _v for _v in _s_scores[_mid]], dtype=float)
+            assert len(_sc) == len(_dc) == len(_dn), 'gen-s: runner output length'
             if _s_np.isfinite(_sc).sum() >= 2:
                 _z = (_sc - _s_np.nanmean(_sc)) / (_s_np.nanstd(_sc) + 1e-9)
-                _c = _z + _S_BETA * _s_np.log1p(_d['n'].to_numpy(dtype=float))
+                _c = _z + _S_BETA * _s_np.log1p(_dn)
                 _c = _s_np.where(_s_np.isfinite(_c), _c, -_s_np.inf)
                 for _i in _s_np.argsort(-_c, kind='stable')[:50]:
                     if not _s_np.isfinite(_c[_i]):
                         break
-                    _cand = _d['canon'].iloc[int(_i)]
+                    _cand = _dc[int(_i)]
                     _k = _s_key(_cand)
                     if _k is not None and _k not in _have:
                         _best = _cand
@@ -315,8 +354,8 @@ MSG = {
 NAMES = {'c106': 'child-106', 'c109': 'child-109', 'c108': 'child-108', 'c110': 'child-110'}
 
 
-def build(v, beta, k=2, base='c106', gate=None):
-    assert v in MSG and base in BASES and 0.0 <= beta <= 4.0
+def build(v, beta, k=2, base='c106', gate=None, nform=1):
+    assert v in MSG and base in BASES and 0.0 <= beta <= 4.0 and nform in (1, 2, 3, 5)
     gated = v in ('g1tsG', 'stakeG', 'g2sG')
     assert (gate is not None) == gated, 'a gate goes with the G variants only'
     assert gate is None or 0.0 < gate < 1.0
@@ -329,12 +368,12 @@ def build(v, beta, k=2, base='c106', gate=None):
     n_parent = len(nb['cells'])
     compile(RUNNER, 'runner', 'exec')
     cell = (CELL.replace('__TAG__', v.upper()).replace('__V__', v).replace('__K__', str(k))
-            .replace('__BETA__', repr(float(beta))).replace('__GATE__', repr(gate)).replace('__RUNNER__', repr(RUNNER)))
+            .replace('__BETA__', repr(float(beta))).replace('__GATE__', repr(gate)).replace('__NFORM__', str(nform)).replace('__RUNNER__', repr(RUNNER)))
     compile(cell, 'gens', 'exec')
     nb['cells'].append(dict(cell_type='code', metadata={}, outputs=[], execution_count=None,
                             source=cell.splitlines(keepends=True)))
-    g = '' if gate is None else 'g' + f'{gate:.2f}'.replace('0.', '').rstrip('0')
-    slug = {'g1ts': 'enveda-exp002-probe-g1ts-c106', 'g2s': f'enveda-exp002-{base}-gens-rank{k}',
+    g = ('' if gate is None else 'g' + f'{gate:.2f}'.replace('0.', '').rstrip('0')) + ('' if nform == 1 else f'f{nform}')
+    slug = {'g1ts': f'enveda-exp002-probe-g1ts{g}-c106', 'g2s': f'enveda-exp002-{base}-gens{g}-rank{k}',
             'g1tsG': f'enveda-exp002-probe-g1ts{g}-c106', 'stakeG': f'enveda-exp002-probe-stake{g}-c106',
             'g2sG': f'enveda-exp002-{base}-gens{g}-rank{k}'}[v]
     meta0 = json.loads((src_dir / 'kernel-metadata.json').read_text(encoding='utf-8'))
@@ -345,6 +384,11 @@ def build(v, beta, k=2, base='c106', gate=None):
     owners = [('rafiurrahman01', slug)] + ([('rhrhrhrhrh', 'rhrh-' + slug)] if v == 'stakeG' else [])
     msg = (MSG[v].replace('__BASE__', NAMES[base]).replace('__K__', str(k)).replace('__BETA__', f'{beta:g}')
            .replace('__GATE__', '' if gate is None else f'{gate:g}'))
+    if nform > 1:
+        msg = (msg.replace('top 500 of the rank-1 formula', f'top 500 of each of the first {nform} distinct list formulas, pooled')
+               .replace('formula of rank 1', f'first {nform} distinct list formulas, pooled'))
+        msg = msg.replace('PROBE G1TS ', f'PROBE G1TS-F{nform} ').replace('PROBE G1TS-G ', f'PROBE G1TS-G-F{nform} ')
+        assert f'first {nform} distinct' in msg, msg
     parent = json.loads(src_nb.read_text(encoding='utf-8'))
     for owner, sub in owners:
         out = ROOT / f'EXP/EXP002/kernels/{sub}'
@@ -370,5 +414,6 @@ if __name__ == '__main__':
     ap.add_argument('--k', type=int, default=2)
     ap.add_argument('--base', default='c106', choices=sorted(BASES))
     ap.add_argument('--gate', type=float, default=None, help='library_max threshold for the G variants (e.g. 0.7)')
+    ap.add_argument('--nform', type=int, default=1, help='1 = rank-1 formula (expA225 design); n = first n distinct list formulas')
     a = ap.parse_args()
-    build(a.variant, a.beta, a.k, a.base, a.gate)
+    build(a.variant, a.beta, a.k, a.base, a.gate, a.nform)
