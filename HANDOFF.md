@@ -10,6 +10,40 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 22 Nov 2026 ~03:30 Dhaka — Claude Code (worktree deep-research-gpu-e2871b): rank map read, three more probes chained, expA226 running
+
+Gold is not won. No queue edit by hand, `splits/FROZEN` untouched. Supersedes the "child-110 NOT pushed" line below.
+
+- **Rank map of child-106 read (D-2026-11-22-05):** R1 0.456, R2 **0.070**, R3P 0.006 (sum 0.497 vs 0.495). On ~127
+  public molecules: ~58 truths at rank 1, ~9 at rank 2, ranks 3-25 hold only ~0.76 reciprocal-rank units, up to ~60
+  truths absent. Branch = "head arbiter": the next own model is a rank-1 / rank-2 arbiter, validated before any child.
+  Insertion cost bounds: loss_2 0.0133, loss_3 0.0016, loss_5 0.0011 -> a generated insert goes at **rank 3**.
+  child-106 already runs a learned same-formula reranker (romanrozen v8, cell 13), a library rank-1 promotion (cell 15)
+  and a rank-1-locked neighbour network (cell 14), so an arbiter must use information the pipeline lacks (candidates:
+  the RNN sampling count, which adds +0.04 top-1 over FPNet alone in expA225; our timsTOF E1).
+- **Probes pre-registered and chained (D-2026-11-22-06), not final picks:** `g1tsf3` (g1ts with the top 500 of each of the
+  first 3 distinct list formulas pooled; rule g1tsf3 >= g1ts + 0.007 -> nform 3) and `stakeg7` (child-106's list inside
+  the library gate library_max < 0.7, `CCO` outside; gives S_G for the gated-insert rule). Account-1 order file:
+  g1t -> g1ts -> g1tsf3. rhrh: c110 -> stakeg7 (both pushed by chains when a GPU slot frees).
+- **gen-S cell hardened:** commit runs only produce placeholder lists, so the cell now runs its FPNet runner on three
+  common NP formulas in commit mode (`gens_audit['smoke']`, checked by the g1ts/g1tsf3 chains) and stops before the
+  notebook's 9 h limit (`_S_HARD_H` 8.6 h). Synthetic test 28/28 (`EXP/EXP002/gen100m/test_gens_gate.py`).
+- **child-110** (child-109 + SPEC_W 0): chain `c110` pushes it on rhrh when a slot frees (not waiting for child-109's score).
+- **child-108** (child-106 + SPEC_W 0) committed on rhrh, checks OK (lists identical to child-106 in commit mode), queued
+  for 22 Nov 00:00 UTC.
+- **expA226 (D-2026-11-22-07) RUNNING** (`rafiurrahman01/enveda-exp226-c3reach`, CPU): merges DeeperNet's one-step
+  transform products (c3t + A128) with the RNN candidates on the expA225 panel in a class-3 simulation (truth and its
+  tautomers removed from the v2 pool, database window and exclusion sets). Rule: PASS if weighted test top-1 of MERGED >=
+  RNN-only + 0.02 and the paired 90 % CI of the MRR difference > 0 -> the next g-route probe uses merged candidates. Local
+  integration test with DeeperNet's real code passed. Chain `c226` logs the reading.
+- **Replay facts for the absent truths (expA218, 226 MassBank molecules):** when the truth is absent the rank-1 formula is
+  right only 37 % (truth formula among the top-3 distinct list formulas 48 %); rank-2 truths always share rank 1's formula
+  (median Tanimoto 0.61). Set mostly environmental chemicals, so read it as a direction, not a rate.
+- **GPU contention:** langcode runs (another project, gpu tool) hold GPU slots on account 1 and rhrh, the only accounts
+  Enveda can submit from; g1t has waited in Kaggle's GPU queue since 19:30 UTC. Not stopped (other project).
+- **Multi-insert note (not built):** inserting the top 3 generated structures at ranks 3-5 is worth ~1.45x one rank-3
+  insert on expA225 ranks but costs ~2x the displacement; it only pays if g1ts reads g >= ~0.01.
+
 ## 22 Nov 2026 ~02:00 Dhaka — Claude Code (worktree deep-research-gpu-e2871b): expA225 PASS, g1ts probe, child-108 on rhrh
 
 Gold is not won. No queue edit by hand, `splits/FROZEN` untouched.
