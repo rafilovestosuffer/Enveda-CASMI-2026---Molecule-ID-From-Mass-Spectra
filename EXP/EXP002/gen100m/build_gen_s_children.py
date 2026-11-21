@@ -150,6 +150,8 @@ _s_t0 = _s_time.time()
 _S_V, _S_K_INS, _S_BETA, _S_TOPK = '__V__', __K__, __BETA__, 500
 _S_GATE = __GATE__   # None = every molecule; a number = only molecules whose pipeline library_max is below it
 _S_NFORM = __NFORM__   # 1 = the formula of the base's rank 1 (expA225 design); n > 1 = the first n distinct formulas of the list
+_S_TAU = __TAU__   # head arbiter (arbS / arb2): swap ranks 1-2 when combo(rank 2) - combo(rank 1) > _S_TAU; None otherwise
+_S_ARB_MIN = 50   # the arbiter needs at least this many generated tautomer groups of the shared formula (z reference set)
 _S_HARD_H = 8.6   # the notebook limit is 9 h: the cell must be done this many hours after the pipeline's NB_T0
 _S_SMOKE = ('C15H22O3', 'C15H20O4', 'C17H20O10')   # commit-run runner smoke test (>= 500 generated groups each)
 _S_RUNNER = __RUNNER__
@@ -166,7 +168,7 @@ def _s_main():
     import numpy as _s_np
     import rdkit as _s_rdkit
     from rdkit import Chem as _s_Chem, RDLogger as _s_RDLogger
-    from rdkit.Chem import rdMolDescriptors as _s_rdMD
+    from rdkit.Chem import rdMolDescriptors as _s_rdMD, rdMolHash as _s_rdMH
     from rdkit.Chem.MolStandardize import rdMolStandardize as _s_rdMS
     _s_RDLogger.DisableLog('rdApp.*')
     assert _s_rdkit.__version__ == '2026.03.3', 'gen-s: needs the metric RDKit for the scorer key'
@@ -218,6 +220,20 @@ def _s_main():
                     break
             _s_form.append(_fl)
         _s_have.append({_k for _k in (_s_key(_x) for _x in _t) if _k})
+    _s_arb = {}   # head arbiter: molecule -> (rank-1 smiles, rank-2 smiles, shared formula, hash 1, hash 2)
+    if _S_V in ('arbS', 'arb2'):
+        for _r, _t in zip(_s_rows, _s_lists):
+            if len(_t) >= 2:
+                _m1, _m2 = _s_mol(_t[0]), _s_mol(_t[1])
+                if _m1 is not None and _m2 is not None:
+                    _f1, _f2 = _s_rdMD.CalcMolFormula(_m1), _s_rdMD.CalcMolFormula(_m2)
+                    if _f1 == _f2:
+                        try:
+                            _h1 = _s_rdMH.MolHash(_s_Chem.Mol(_m1), _s_rdMH.HashFunction.HetAtomTautomer)
+                            _h2 = _s_rdMH.MolHash(_s_Chem.Mol(_m2), _s_rdMH.HashFunction.HetAtomTautomer)
+                        except Exception:
+                            continue
+                        _s_arb[_r['molecule_id']] = (_t[0], _t[1], _f1, _h1, _h2)
     _s_gate = None
     if _S_GATE is not None:   # library gate: the pipeline's own best library similarity per molecule (as cells 24 / 27 read it)
         import pandas as _s_pd
@@ -226,6 +242,8 @@ def _s_main():
         _s_gate = {_r['molecule_id'] for _r in _s_rows if _s_lib.get(str(_r['molecule_id']), _s_math.inf) < _S_GATE}
     _s_need = sorted({_f for _fl, _r in zip(_s_form, _s_rows) for _f in _fl
                       if _s_gate is None or _r['molecule_id'] in _s_gate}) if _S_V != 'stakeG' else []
+    if _S_V in ('arbS', 'arb2'):
+        _s_need = sorted({_v[2] for _v in _s_arb.values()})
     _s_smoke = (globals().get('IS_RERUN', True) is False) and _S_V != 'stakeG'
     if _s_smoke:   # commit run: the lists are placeholders, so the real runner is tested on three common NP formulas
         _s_need = sorted(set(_s_need) | set(_S_SMOKE))
@@ -241,7 +259,19 @@ def _s_main():
         _s_by = {_f: _d.head(_S_TOPK) for _f, _d in _s_agg.groupby('formula', sort=False)}
         _s_ngen = int(len(_s_tbl))
     _s_req, _s_cn = {}, {}
+    _s_arb_ok = {}
+    if _S_V in ('arbS', 'arb2') and _s_by:
+        _s_hh = {_h for _v in _s_arb.values() for _h in _v[3:]}
+        _s_cnt = {(_f, _h): float(_n) for _f, _h, _n in _s_agg.loc[_s_agg['taut'].isin(_s_hh), ['formula', 'taut', 'n']].itertuples(index=False)}
+        for _mid, (_a1, _a2, _f, _h1, _h2) in _s_arb.items():
+            if _f in _s_by and len(_s_by[_f]) >= _S_ARB_MIN:
+                _s_req[_mid] = _s_by[_f]['canon'].tolist() + [_a1, _a2]
+                _s_cn[_mid] = _s_np.concatenate([_s_by[_f]['n'].to_numpy(dtype=float),
+                                                 [_s_cnt.get((_f, _h1), 0.0), _s_cnt.get((_f, _h2), 0.0)]])
+                _s_arb_ok[_mid] = (_s_cnt.get((_f, _h1), 0.0), _s_cnt.get((_f, _h2), 0.0))
     for _r, _fl in zip(_s_rows, _s_form):
+        if _S_V in ('arbS', 'arb2'):
+            break
         _fs = [_f for _f in _fl if _f in _s_by]
         if _fs and (_s_gate is None or _r['molecule_id'] in _s_gate):
             _s_req[_r['molecule_id']] = [_c for _f in _fs for _c in _s_by[_f]['canon'].tolist()]
@@ -250,6 +280,9 @@ def _s_main():
                     gen_rows=_s_ngen, chosen=0, inserted=0, runner=None, gate=_S_GATE,
                     gated=None if _s_gate is None else len(_s_gate), nform=_S_NFORM,
                     candidates=int(sum(len(_v) for _v in _s_req.values())))
+    if _S_V in ('arbS', 'arb2'):
+        _s_stats.update(tau=_S_TAU, arb_same_formula=len(_s_arb), arb_eligible=len(_s_arb_ok), arb_fired=0,
+                        arb_counted=sum(1 for _v in _s_arb_ok.values() if max(_v) > 0), arb_margins=[])
     _s_scores = {}
 
     def _s_run(_req, _tag):
@@ -286,7 +319,7 @@ def _s_main():
     for _r, _t, _fl, _have in zip(_s_rows, _s_lists, _s_form, _s_have):
         _mid = _r['molecule_id']
         _best = None
-        if _mid in _s_scores and _mid in _s_req:
+        if _mid in _s_scores and _mid in _s_req and _S_V not in ('arbS', 'arb2'):
             _dc, _dn = _s_req[_mid], _s_cn[_mid]
             _sc = _s_np.array([_s_np.nan if _v is None else _v for _v in _s_scores[_mid]], dtype=float)
             assert len(_sc) == len(_dc) == len(_dn), 'gen-s: runner output length'
@@ -302,9 +335,26 @@ def _s_main():
                     if _k is not None and _k not in _have:
                         _best = _cand
                         break
+        _fire = False
+        if _S_V in ('arbS', 'arb2'):
+            _best = None
+            if _mid in _s_scores and _mid in _s_req:
+                _sc = _s_np.array([_s_np.nan if _v is None else _v for _v in _s_scores[_mid]], dtype=float)
+                assert len(_sc) == len(_s_req[_mid]) == len(_s_cn[_mid]), 'gen-s: arbiter runner output length'
+                if _s_np.isfinite(_sc).sum() >= 3 and _s_np.isfinite(_sc[-2:]).all():
+                    _z = (_sc - _s_np.nanmean(_sc)) / (_s_np.nanstd(_sc) + 1e-9)
+                    _c = _z + _S_BETA * _s_np.log1p(_s_cn[_mid])
+                    _mg = float(_c[-1] - _c[-2])
+                    _s_stats['arb_margins'].append(round(_mg, 3))
+                    _fire = _mg > _S_TAU
+            _s_stats['arb_fired'] += int(_fire)
         _s_stats['chosen'] += int(_best is not None)
         _in = _s_gate is None or _mid in _s_gate
-        if _S_V in ('g1ts', 'g1tsG'):
+        if _S_V == 'arbS':
+            _n = [_t[1]] if _fire else (_t[:1] or ['CCO'])
+        elif _S_V == 'arb2':
+            _n = ([_t[1], _t[0]] + _t[2:]) if _fire else (_t or ['CCO'])
+        elif _S_V in ('g1ts', 'g1tsG'):
             _n = [_best] if (_best and _in) else ['CCO']
         elif _S_V == 'stakeG':
             _n = (_t or ['CCO']) if _in else ['CCO']
@@ -321,6 +371,9 @@ def _s_main():
         _s_w.writerow(['molecule_id', 'smiles'])
         _s_w.writerows(_s_out)
     _s_os.replace(_s_tmp, _s_sub)
+    if 'arb_margins' in _s_stats:
+        _mgs = _s_stats.pop('arb_margins')
+        _s_stats['arb_margin_q'] = [round(float(_q), 3) for _q in _s_np.quantile(_mgs, [0.1, 0.5, 0.9])] if _mgs else []
     _s_stats.update(variant=_S_V, k=_S_K_INS, beta=_S_BETA, topk=_S_TOPK, seconds=round(_s_time.time() - _s_t0, 1),
                     pipeline_done=bool(globals().get('PIPELINE_DONE')), rdkit=_s_rdkit.__version__)
     (_s_root / 'gens_audit.json').write_text(_s_json.dumps(_s_stats), encoding='utf-8')
@@ -350,17 +403,25 @@ MSG = {
                'elsewhere; xN = the base reciprocal-rank mass inside the library gate (what an insertion there can cost). Not a final pick.'),
     'g2sG': ('exp002 child-1XX = __BASE__ + top new generated NP structure under z(FPNet) + __BETA__ ln(1 + count) (Tay 2023 '
              'RNN samples, formula of rank 1) inserted at rank __K__ only where the pipeline library_max < __GATE__.'),
+    'arbS': ('exp002 PROBE ARB-S __BASE__: head arbiter, one structure per molecule: rank 2 where ranks 1-2 share a formula and '
+             'z(FPNet) + __BETA__ ln(1 + sampling count) (z over the top 500 Tay 2023 RNN groups of that formula plus both) prefers '
+             'rank 2 by > __TAU__, else rank 1; (xN - R1) x 127 = net rank-2 truths gained. Not a final pick.'),
+    'arb2': ('exp002 child-1XX = __BASE__ with ranks 1-2 swapped where they share a formula and z(FPNet) + __BETA__ ln(1 + '
+             'sampling count) prefers rank 2 by > __TAU__ (head arbiter, D-2026-11-22-08).'),
 }
 NAMES = {'c106': 'child-106', 'c109': 'child-109', 'c108': 'child-108', 'c110': 'child-110'}
 
 
-def build(v, beta, k=2, base='c106', gate=None, nform=1):
+def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None):
     assert v in MSG and base in BASES and 0.0 <= beta <= 4.0 and nform in (1, 2, 3, 5)
+    arb = v in ('arbS', 'arb2')
+    assert (tau is not None) == arb, 'tau goes with the arbiter variants only'
+    assert not arb or (nform == 1 and gate is None and 0.0 <= tau <= 3.0)
     gated = v in ('g1tsG', 'stakeG', 'g2sG')
     assert (gate is not None) == gated, 'a gate goes with the G variants only'
     assert gate is None or 0.0 < gate < 1.0
     assert k in ((1, 2, 3, 5, 10) if v == 'g2sG' else (2, 3, 5, 10))
-    assert v in ('g2s', 'g2sG') or base == 'c106', 'the probes are defined on child-106'
+    assert v in ('g2s', 'g2sG', 'arb2') or base == 'c106', 'the probes are defined on child-106'
     src_dir, sha = BASES[base]
     src_nb = next(src_dir.glob('*.ipynb'))
     assert hashlib.sha256(src_nb.read_bytes()).hexdigest() == sha, f'{base} notebook changed'
@@ -368,14 +429,16 @@ def build(v, beta, k=2, base='c106', gate=None, nform=1):
     n_parent = len(nb['cells'])
     compile(RUNNER, 'runner', 'exec')
     cell = (CELL.replace('__TAG__', v.upper()).replace('__V__', v).replace('__K__', str(k))
-            .replace('__BETA__', repr(float(beta))).replace('__GATE__', repr(gate)).replace('__NFORM__', str(nform)).replace('__RUNNER__', repr(RUNNER)))
+            .replace('__BETA__', repr(float(beta))).replace('__GATE__', repr(gate)).replace('__NFORM__', str(nform)).replace('__TAU__', repr(None if tau is None else float(tau))).replace('__RUNNER__', repr(RUNNER)))
     compile(cell, 'gens', 'exec')
     nb['cells'].append(dict(cell_type='code', metadata={}, outputs=[], execution_count=None,
                             source=cell.splitlines(keepends=True)))
     g = ('' if gate is None else 'g' + f'{gate:.2f}'.replace('0.', '').rstrip('0')) + ('' if nform == 1 else f'f{nform}')
     slug = {'g1ts': f'enveda-exp002-probe-g1ts{g}-c106', 'g2s': f'enveda-exp002-{base}-gens{g}-rank{k}',
             'g1tsG': f'enveda-exp002-probe-g1ts{g}-c106', 'stakeG': f'enveda-exp002-probe-stake{g}-c106',
-            'g2sG': f'enveda-exp002-{base}-gens{g}-rank{k}'}[v]
+            'g2sG': f'enveda-exp002-{base}-gens{g}-rank{k}',
+            'arbS': 'enveda-exp002-probe-arbs-t' + (f'{tau:g}'.replace('.', '') if tau is not None else '') + '-c106',
+            'arb2': f'enveda-exp002-{base}-arb-t' + (f'{tau:g}'.replace('.', '') if tau is not None else '')}[v]
     meta0 = json.loads((src_dir / 'kernel-metadata.json').read_text(encoding='utf-8'))
     assert meta0['enable_gpu'] and not meta0['enable_internet']
     assert 'dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets' in meta0['dataset_sources']
@@ -383,7 +446,7 @@ def build(v, beta, k=2, base='c106', gate=None, nform=1):
     # the stake probe reads no generated structure, so it can also run on the team's second account (rhrh)
     owners = [('rafiurrahman01', slug)] + ([('rhrhrhrhrh', 'rhrh-' + slug)] if v == 'stakeG' else [])
     msg = (MSG[v].replace('__BASE__', NAMES[base]).replace('__K__', str(k)).replace('__BETA__', f'{beta:g}')
-           .replace('__GATE__', '' if gate is None else f'{gate:g}'))
+           .replace('__GATE__', '' if gate is None else f'{gate:g}').replace('__TAU__', '' if tau is None else f'{tau:g}'))
     if nform > 1:
         msg = (msg.replace('top 500 of the rank-1 formula', f'top 500 of each of the first {nform} distinct list formulas, pooled')
                .replace('formula of rank 1', f'first {nform} distinct list formulas, pooled'))
@@ -415,5 +478,6 @@ if __name__ == '__main__':
     ap.add_argument('--base', default='c106', choices=sorted(BASES))
     ap.add_argument('--gate', type=float, default=None, help='library_max threshold for the G variants (e.g. 0.7)')
     ap.add_argument('--nform', type=int, default=1, help='1 = rank-1 formula (expA225 design); n = first n distinct list formulas')
+    ap.add_argument('--tau', type=float, default=None, help='arbiter margin for arbS / arb2 (combo(rank 2) - combo(rank 1))')
     a = ap.parse_args()
-    build(a.variant, a.beta, a.k, a.base, a.gate, a.nform)
+    build(a.variant, a.beta, a.k, a.base, a.gate, a.nform, a.tau)

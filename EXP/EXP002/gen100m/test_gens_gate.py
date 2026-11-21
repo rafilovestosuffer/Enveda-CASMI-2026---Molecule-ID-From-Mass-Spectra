@@ -30,6 +30,7 @@ BASE = {
     'm5': ['CC(C)(C)C(C)O', 'CCCCCC'],                                 # gate: missing evidence -> outside
     'm6': ['CCCCCC(C)C'],                                              # formula without generated structures
     'm7': ['CCCCC(C)O', 'OCC(O)C(O)C(O)C(=O)CO'],                      # two formulas: hexanol rank 1, sugar rank 2
+    'm8': ['CCCCC(C)O', 'CCCCCCO'],                                    # arbiter: same formula, planted rank 2 -> swap
 }
 LIB = {'m1': 0.2, 'm2': 0.95, 'm3': 0.5, 'm4': 0.1, 'm6': float('nan')}   # m5 missing
 GEN = pd.DataFrame([
@@ -40,7 +41,19 @@ GEN = pd.DataFrame([
 ], columns=['canon', 'formula', 'taut', 'n'])
 
 
-def make_env(tmp, with_evidence=True, with_gen=True):
+def _hat(s):
+    from rdkit import Chem
+    from rdkit.Chem import rdMolHash
+    m = Chem.MolFromSmiles(s)
+    Chem.RemoveStereochemistry(m)
+    return rdMolHash.MolHash(Chem.Mol(m), rdMolHash.HashFunction.HetAtomTautomer)
+
+
+GEN2 = GEN.copy()   # arbiter tests: the real index identity (HetAtomTautomer hash), so the rank-1 / rank-2 counts are looked up
+GEN2['taut'] = GEN2['canon'].map(_hat)
+
+
+def make_env(tmp, with_evidence=True, with_gen=True, gen=None):
     inp = tmp / 'input'
     (inp / 'casmi26-v3-models/code/casmi').mkdir(parents=True)
     (inp / 'casmi26-v3-models/code/casmi/engine.py').write_text('')
@@ -53,7 +66,7 @@ def make_env(tmp, with_evidence=True, with_gen=True):
     pd.DataFrame({'molecule_id': list(BASE)}).to_parquet(inp / 'enveda-mass-spectra/test.parquet')
     if with_gen:
         (inp / 'gen').mkdir()
-        GEN.to_parquet(inp / 'gen/gen_index.parquet')
+        (GEN if gen is None else gen).to_parquet(inp / 'gen/gen_index.parquet')
     root = tmp / 'working'
     root.mkdir()
     pd.DataFrame({'molecule_id': list(BASE), 'smiles': [';'.join(v) for v in BASE.values()]}).to_csv(root / 'submission.csv', index=False)
@@ -65,13 +78,16 @@ def make_env(tmp, with_evidence=True, with_gen=True):
     return inp, root
 
 
-def run(v, k=2, gate=None, nform=1, nbt0=None, is_rerun=None, **env):
+def run(v, k=2, gate=None, nform=1, nbt0=None, is_rerun=None, tau=None, arb_min=None, **env):
     tmp = Path(tempfile.mkdtemp())
     try:
         inp, root = make_env(tmp, **env)
         cell = (b.CELL.replace('__TAG__', v.upper()).replace('__V__', v).replace('__K__', str(k))
                 .replace('__BETA__', repr(0.25)).replace('__GATE__', repr(gate)).replace('__NFORM__', str(nform))
-                .replace('__RUNNER__', repr(FAKE_RUNNER)))
+                .replace('__TAU__', repr(tau)).replace('__RUNNER__', repr(FAKE_RUNNER)))
+        if arb_min is not None:
+            assert '_S_ARB_MIN = 50' in cell
+            cell = cell.replace('_S_ARB_MIN = 50', f'_S_ARB_MIN = {arb_min}')
         cell = cell.replace("'/kaggle/input/**/'", repr(inp.as_posix() + '/**/')).replace("_S_Path('/kaggle/input')", f"_S_Path({inp.as_posix()!r})")
         before = (root / 'submission.csv').read_bytes()
         g = {'ROOT': str(root), '__name__': '__main__'}
@@ -147,4 +163,26 @@ check('commit: smoke test ran the runner on the smoke formula', a1.get('smoke', 
 check('commit: output identical to the rerun output (smoke does not touch lists)', L0 == L1)
 L2, a2, _ = run('stakeG', gate=0.7, with_gen=False, is_rerun=False)
 check('stakeG commit: no smoke, no generated index needed', 'smoke' not in a2 and a2['gen_rows'] == 0)
+
+# head arbiter (D-2026-11-22-08): ranks 1-2 with one formula, z over the formula's generated groups + both, + 0.25 ln(1 + n)
+L, a, same = run('arbS', tau=0.5, arb_min=2, gen=GEN2, is_rerun=True)
+print('arbS', L, {k: a.get(k) for k in ('arb_same_formula', 'arb_eligible', 'arb_fired', 'arb_counted', 'arb_margin_q', 'tau')})
+check('arbS m8 same formula, rank 2 planted -> rank 2 alone', L['m8'] == ['CCCCCCO'])
+check('arbS m3 same formula, rank 2 weaker -> rank 1 alone', L['m3'] == [BASE['m3'][0]])
+check('arbS m1 same formula (sugar), rank 1 planted -> rank 1 alone', L['m1'] == [BASE['m1'][0]])
+check('arbS m7 / m5 / m2 different formulas -> rank 1 alone', all(L[m] == [BASE[m][0]] for m in ('m7', 'm5', 'm2')))
+check('arbS m4 / m6 one-item lists -> that item', L['m4'] == BASE['m4'] and L['m6'] == BASE['m6'])
+check('arbS counts: eligible m1 m3 m8, fired 1, rank-1/2 counts found by hash', a['arb_eligible'] == 3 and a['arb_fired'] == 1 and a['arb_counted'] == 3)
+L, a, same = run('arbS', tau=0.5, gen=GEN2, is_rerun=True)
+check('arbS with the real minimum (50 groups) -> nothing eligible -> rank 1 everywhere', a['arb_eligible'] == 0 and all(L[m] == [BASE[m][0]] for m in BASE))
+L, a, same = run('arbS', tau=50.0, arb_min=2, gen=GEN2, is_rerun=True)
+check('arbS huge margin -> never fires', a['arb_fired'] == 0 and L['m8'] == [BASE['m8'][0]])
+L, a, same = run('arb2', tau=0.5, arb_min=2, gen=GEN2, is_rerun=True)
+print('arb2', L)
+check('arb2 m8 swapped, rest of list kept', L['m8'] == ['CCCCCCO', 'CCCCC(C)O'])
+check('arb2 every other list unchanged', all(L[m] == BASE[m] for m in BASE if m != 'm8'))
+L1, a1, _ = run('arbS', tau=0.5, arb_min=2, gen=GEN2, is_rerun=False)
+check('arbS commit: smoke ran, lists identical to the rerun output', a1.get('smoke', {}).get('molecules') == 1 and L1 == run('arbS', tau=0.5, arb_min=2, gen=GEN2, is_rerun=True)[0])
+L, a, same = run('arbS', tau=0.5, arb_min=2, gen=GEN2, nbt0=time.time() - 8.3 * 3600)
+check('arbS time guard -> GENS FAILED, submission byte-identical', same and 'GENS FAILED' in a.get('status', ''))
 print('ALL PASS' if ok else 'SOME FAILED')

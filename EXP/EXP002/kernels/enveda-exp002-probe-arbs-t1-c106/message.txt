@@ -1,0 +1,1 @@
+exp002 PROBE ARB-S child-106: head arbiter, one structure per molecule: rank 2 where ranks 1-2 share a formula and z(FPNet) + 0.25 ln(1 + sampling count) (z over the top 500 Tay 2023 RNN groups of that formula plus both) prefers rank 2 by > 1, else rank 1; (xN - R1) x 127 = net rank-2 truths gained. Not a final pick.
