@@ -10,6 +10,39 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 21 Nov 2026 ~19:45 Dhaka — Claude Code (worktree deep-research-gpu-e2871b): child-108 compliance hedge, official metric read, tie structure
+
+- **child-108 built and chained** (D-2026-11-21-02): child-106 with `SPEC_W` 0.12 -> 0.0 in cell 6 (the PubChem
+  `src_spectral_library` flag in the ranks 2-25 documentation prior includes NIST-MSDC depositors; no host ruling).
+  Builder `EXP/EXP002/kernels/build_c108_specw0.py` (asserts the one literal, other cells byte-identical). Chain
+  `scripts/c108_chain.sh` (in `tmp/chains/managed.txt` as `c108`) pushes on account 1 when a GPU slot is free, guard checked
+  before every attempt, then checks rank 1 / candidate set against child-106's probe lists and queues it. At 13:40 UTC
+  account 1's second slot was held by another project's queued gpu.cmd runs (langcode, thermo-conformal); rhrh is busy too.
+  Do not stop those runs; the chain retries every 10 min.
+- **Official metric pulled** (`kaggle kernels pull metric/casmi-mean-reciprocal-rank`, `tmp/metric_nb/`): rank = raw list
+  position (duplicates and unparseable guesses still take places); key = `RemoveStereochemistry` **before** RDKit 2026.03.3
+  tautomer canonicalisation, then InChIKey14; the answer cell may hold several comma-separated accepted SMILES. Our
+  `src/metric.py` canonicalises without stripping stereo first: it can differ from the scorer on stereo-pinned tautomers.
+  Its own docstring says to replace it with the published code (not done yet; other worktrees use it).
+- **child-106 already dedups by the scorer's key** (cell 22, then fills from CUSTOM/V2, outsiders, LOTUS). Only the
+  external-library overlay (cell 27) can still add a duplicate: it inserts the library SMILES at rank 1 by string match
+  and cuts at 25, so the same structure written differently stays lower in the list. Cost is at most a one-place shift
+  for molecules where the overlay is wrong; a post-overlay compaction cell can only help and goes into later children.
+  Real NPX final lists (c020) had 0 duplicates and 0 unparseable guesses; 4/250 lists were shorter than 25.
+- **Tie structure (matters for any medal):** 573 teams sat at exactly 0.495 on 21 Nov and both the silver (rank 284) and
+  bronze (rank 568) cutoffs fall inside that tie; ties sort by submission time and ours is late (rank 613). Teams whose
+  final pick is the unchanged public notebook keep identical private scores, so a pick that is strictly better on even
+  one private molecule ranks above all of them, and one that is worse on one molecule ranks below them all. Changes
+  with a known non-negative sign (compaction, fill) have value beyond their size; changes of unknown sign near zero
+  (child-108 included) carry real downside.
+- **Public notebooks rechecked (official CLI, 13:10 UTC):** nothing verified above 0.495-0.496. flexonafft's "Anchored
+  Spectral Network" (second in the CLI's score order) is the taeyangg4 0.495 pipeline (its v18 = 0.495); its v20 pins the
+  network/overlay input files. child-106's network and overlay sort `test.parquet` hits with the competition path first
+  (`'mass-spectra' not in path`, then length) and the network asserts the molecule ids, so no stale-copy risk was found.
+- **Laptop load:** `UninstallMonitor.exe` (path hidden, started 11:54) has used about 3 of 4 CPU threads since login; the
+  19:04 submitter run started its script only at 19:30. Rafi's step: check what it is.
+- Probes R1/R2/R3P still in `reports/submit_queue.txt` at 13:40 UTC (submitter running); expA223 and expA218 running.
+
 ## 21 Nov 2026 ~13:00 Dhaka — Claude Code (worktree deep-research-gpu-e2871b): reboot killed tonight's chains; restarted
 
 Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched.
