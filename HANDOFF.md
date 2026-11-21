@@ -10,6 +10,38 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 22 Nov 2026 ~02:00 Dhaka — Claude Code (worktree deep-research-gpu-e2871b): expA225 PASS, g1ts probe, child-108 on rhrh
+
+Gold is not won. No queue edit by hand, `splits/FROZEN` untouched.
+
+- **expA223 read (D-2026-11-22-01):** the Tay et al. 2023 RNN space (100 M samples -> 67.8 M tautomer groups, index =
+  private output of `rafiurrahman01/enveda-exp223-gen100m-index`) contains 12.7 % of unseen public-library structures
+  (22.6 % of the NP-like ones) -> rule 2, build the g-route probes. Index can only be attached on account 1.
+- **expA225 read (D-2026-11-22-03): PASS.** Spectrum-scored order of a formula's generated isomers (fold-safe FPNet z +
+  0.25 ln(1 + count)) vs sampling frequency, NP-like test half n 459: top-1 **0.294 vs 0.078**, top-25 0.760 vs 0.466,
+  MRR 0.417 vs 0.158, 90 % CI of the difference [+0.230, +0.287]. Caveat: the panel uses the TRUE formula; the probes
+  use the formula of the base's rank 1.
+- **Probes on child-106 (not final picks):** R1 = **0.456** (rank-1 share; full child-106 0.495, so ranks 2-25 carry
+  0.039); R2 / R3P still PENDING at 19:50 UTC (submitted 14:07 / 14:35). g1t (frequency order, one structure per
+  molecule) v1 pushed 19:30 UTC, QUEUED on Kaggle's GPU queue at 19:53. **g1ts** (spectrum-scored, K 500, beta 0.25)
+  built and next on account 1 (`tmp/chains/acct1_order.txt`). Reading rule for g1ts fixed in D-2026-11-22-03 (expA224
+  formulas with g = g1ts; g >= 0.007 and no k qualifies -> library-gated probes g1tsG / stakeG, builder ready and
+  synthetic-tested: `EXP/EXP002/gen100m/build_gen_s_children.py`, `test_gens_gate.py`).
+- **child-109** (goodpjw2008 0.498 fork) submitted 19:14 UTC from rhrh; score due ~00:15 UTC; rule D-2026-11-21-05.
+  **child-110** = child-109 + SPEC_W 0 (compliance twin, `EXP/EXP002/kernels/build_c110_specw0.py`, account 1 + rhrh
+  dirs) built, NOT pushed: push it if child-109 reads >= 0.495.
+- **child-108** (SPEC_W 0 on child-106) pushed on **rhrh** 19:47 UTC by the new dual-account chain `c108b`
+  (`scripts/c108b_chain.sh`); old account-1-only `c108` and `fastpush1g` chains retired (.done written).
+- **expA218 read (D-2026-11-22-04):** network +0.017 and FR 3-25 +0.006 (CIs above 0); overlay -0.014 and P5 tail
+  -0.003 (CIs below 0, but own references are removed in this replay, so the overlay can only misfire there); rule 3
+  not triggered (child-106 public 0.495 > child-100 0.492); no layer variant.
+- **Public notebooks checked 21 Nov 19:20 UTC:** nothing above 0.498. flexonafft "Anchored Spectral Network" best
+  0.495 (v21 = NNET on all ten adducts, same-adduct matching, not yet scored); IONWRAITH v20 = taeyangg4's 0.495
+  reproduction; DeeperNet (0.501) `casmi26-c3gen`: BRICS/transform class-3 generator, tail ranks 21-25 only, gate
+  lib_max < 0.7 + low FPNet best-z + small margin (read, not used).
+- **Chains (supervisor):** acct1push, g1t, g1ts, c108b. Watchers in this session: child-109 score, R2/R3P.
+- **22 Nov UTC submit slots (5):** queue will hold g1t, child-108, g1ts as their commits finish.
+
 ## 21 Nov 2026 ~23:45 Dhaka — Claude Code (worktree deep-research-gpu-e2871b): new public frontier 0.498 forked as child-109
 
 Gold is not won. No queue edit by hand, `splits/FROZEN` untouched.
