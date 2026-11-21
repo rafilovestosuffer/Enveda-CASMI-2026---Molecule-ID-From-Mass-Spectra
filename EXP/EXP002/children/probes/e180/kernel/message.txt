@@ -1,0 +1,1 @@
+exp002 PROBE E180: Enveda-180 structures absent from train (deepernet table, Zenodo 21346580 CC BY 4.0) within 5 ppm of each test neutral mass, closest first; xN = public truths in that table. Not a final pick.
