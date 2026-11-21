@@ -49,6 +49,9 @@ def smiles_to_inchikey14(smiles: str | None) -> str | None:
     if mol is None:
         _IK_CACHE[text] = None
         return None
+    # 21 Nov 2026: the published scorer (metric/casmi-mean-reciprocal-rank v13) strips stereochemistry BEFORE the
+    # tautomer canonicalisation; a stereocentre can pin a double bond and change the canonical tautomer otherwise.
+    Chem.RemoveStereochemistry(mol)
     mol = canonicalize_mol(mol)
     if mol is None:
         _IK_CACHE[text] = None

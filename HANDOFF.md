@@ -23,7 +23,9 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
   position (duplicates and unparseable guesses still take places); key = `RemoveStereochemistry` **before** RDKit 2026.03.3
   tautomer canonicalisation, then InChIKey14; the answer cell may hold several comma-separated accepted SMILES. Our
   `src/metric.py` canonicalises without stripping stereo first: it can differ from the scorer on stereo-pinned tautomers.
-  Its own docstring says to replace it with the published code (not done yet; other worktrees use it).
+  Fixed 21 Nov (`src/metric.py` strips stereo first; new test `test_stereo_stripped_before_tautomer_canonicalisation`,
+  the scorer's own regression case: old local scorer 0.0, fixed 1.0, official 1.0). Local numbers can move slightly on
+  molecules with stereo-pinned tautomers.
 - **child-106 already dedups by the scorer's key** (cell 22, then fills from CUSTOM/V2, outsiders, LOTUS). Only the
   external-library overlay (cell 27) can still add a duplicate: it inserts the library SMILES at rank 1 by string match
   and cuts at 25, so the same structure written differently stays lower in the list. Cost is at most a one-place shift

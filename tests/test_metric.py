@@ -61,3 +61,9 @@ def test_mrr_mean():
 
 def test_tautomer_counts_as_hit():
     assert reciprocal_rank(["CC(=O)C=C(O)C"], "CC(=O)CC(=O)C") == 1.0
+
+
+def test_stereo_stripped_before_tautomer_canonicalisation():
+    # Regression case of the published scorer (metric/casmi-mean-reciprocal-rank v13): the stereocentre pins the
+    # enone double bond, so canonicalising before stripping gave two different InChIKey14 blocks.
+    assert reciprocal_rank(["C=C(C)[C@@H]1CCC2CCC(=O)C=C2C1"], "C=C(C)C1CCC2CCC(=O)C=C2C1") == 1.0
