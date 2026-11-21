@@ -1,0 +1,15 @@
+{
+  "id": "rafiurrahman01/enveda-exp226-c3reach",
+  "title": "enveda exp226 c3reach",
+  "code_file": "enveda_exp226_c3reach.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets", "dmitriigluzdov/casmi26-fold-safe-fpnet", "deepernet/casmi26-c3gen"],
+  "competition_sources": ["enveda-CASMI26-molecule-id-mass-spectra"],
+  "kernel_sources": ["rafiurrahman01/enveda-exp223-gen100m-index"],
+  "model_sources": []
+}
