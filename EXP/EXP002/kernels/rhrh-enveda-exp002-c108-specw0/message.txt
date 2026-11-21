@@ -1,0 +1,1 @@
+exp002 child-108 = child-106 with SPEC_W 0.12 -> 0.0: PubChem src_spectral_library flag (includes NIST-MSDC depositors, no host ruling) unused in the ranks 2-25 documentation prior; compliance hedge, rank 1 untouched.

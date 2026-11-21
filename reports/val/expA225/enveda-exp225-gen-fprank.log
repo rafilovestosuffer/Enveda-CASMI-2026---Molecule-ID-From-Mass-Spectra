@@ -1,0 +1,37 @@
+[{"stream_name":"stdout","time":12.434460242,"data":"[     11s] rdkit 2026.03.3 cpus 4 {\"code\": \"/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v3-models/code\", \"fold0\": \"/kaggle/input/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet/fpnet_fold0.pt\", \"split\": \"/kaggle/input/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet/split.parquet\", \"pool\": \"/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v2-pool\", \"gen\": \"/kaggle/input/notebooks/rafiurrahman01/enveda-exp223-gen100m-index/gen_index.parquet\", \"truths\": \"/kaggle/input/notebooks/rafiurrahman01/enveda-exp223-gen100m-index/truths_gen.csv\", \"train\": \"/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet\"}\n"}
+,{"stream_name":"stdout","time":19.691251992,"data":"[     19s] panel {\"p4\": 66248, \"p4_hold\": 13202, \"contained_hold\": 1684, \"contained_hold_np_like\": 968} used 1684\n"}
+,{"stream_name":"stdout","time":31.135269211,"data":"[     30s] train rows for panel 9957\n"}
+,{"stream_name":"stdout","time":689.623416362,"data":"[    688s] generated rows for panel formulas 4342106 tautomer groups 4310721 kept 471443\n"}
+,{"stream_name":"stdout","time":756.527592617,"data":"[    755s] logits 200\n"}
+,{"stream_name":"stdout","time":816.165624967,"data":"[    815s] logits 400\n"}
+,{"stream_name":"stdout","time":867.543752809,"data":"[    866s] logits 600\n"}
+,{"stream_name":"stdout","time":924.978431201,"data":"[    924s] logits 800\n"}
+,{"stream_name":"stdout","time":977.722579047,"data":"[    977s] logits 1000\n"}
+,{"stream_name":"stdout","time":1027.214590863,"data":"[   1026s] logits 1200\n"}
+,{"stream_name":"stdout","time":1083.582001533,"data":"[   1082s] logits 1400\n"}
+,{"stream_name":"stdout","time":1146.701117756,"data":"[   1146s] logits 1600\n"}
+,{"stream_name":"stdout","time":1157.88154569,"data":"[   1157s] logits done 1641 no logits 43\n"}
+,{"stream_name":"stdout","time":1160.515191204,"data":"[   1159s] fingerprint formulas 0 of 1318\n"}
+,{"stream_name":"stdout","time":1187.085340509,"data":"[   1186s] fingerprint formulas 100 of 1318\n"}
+,{"stream_name":"stdout","time":1213.607115803,"data":"[   1212s] fingerprint formulas 200 of 1318\n"}
+,{"stream_name":"stdout","time":1243.3012784,"data":"[   1242s] fingerprint formulas 300 of 1318\n"}
+,{"stream_name":"stdout","time":1279.707580071,"data":"[   1279s] fingerprint formulas 400 of 1318\n"}
+,{"stream_name":"stdout","time":1318.859661029,"data":"[   1318s] fingerprint formulas 500 of 1318\n"}
+,{"stream_name":"stdout","time":1363.242110647,"data":"[   1362s] fingerprint formulas 600 of 1318\n"}
+,{"stream_name":"stdout","time":1402.198145317,"data":"[   1401s] fingerprint formulas 700 of 1318\n"}
+,{"stream_name":"stdout","time":1440.564798256,"data":"[   1439s] fingerprint formulas 800 of 1318\n"}
+,{"stream_name":"stdout","time":1464.089798227,"data":"[   1463s] fingerprint formulas 900 of 1318\n"}
+,{"stream_name":"stdout","time":1480.730637538,"data":"[   1480s] fingerprint formulas 1000 of 1318\n"}
+,{"stream_name":"stdout","time":1503.038668706,"data":"[   1502s] fingerprint formulas 1100 of 1318\n"}
+,{"stream_name":"stdout","time":1519.722751319,"data":"[   1519s] fingerprint formulas 1200 of 1318\n"}
+,{"stream_name":"stdout","time":1540.415966117,"data":"[   1539s] fingerprint formulas 1300 of 1318\n"}
+,{"stream_name":"stdout","time":1545.289812798,"data":"[   1544s] ranked structures 1641 in top K 1309\n"}
+,{"stream_name":"stdout","time":1545.366568959,"data":"[   1544s] READING {\"beta_star\": 0.25, \"n_test\": 459, \"top1_combo\": 0.29411764705882354, \"top1_freq\": 0.0784313725490196, \"mrr_combo\": 0.41744177336491556, \"mrr_freq\": 0.15834336598200302, \"mrr_diff\": 0.25909840738291257, \"ci90\": [0.23014204854987888, 0.28694766998021926], \"verdict\": \"PASS\"}\n"}
+,{"stream_name":"stdout","time":1545.36665265,"data":"[   1544s] done\n"}
+,{"stream_name":"stderr","time":1550.416660464,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1550.416704054,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1550.868976312,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1550.869018042,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1552.261811019,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1553.769609907,"data":"[NbConvertApp] Writing 365709 bytes to __results__.html\n"}
+]

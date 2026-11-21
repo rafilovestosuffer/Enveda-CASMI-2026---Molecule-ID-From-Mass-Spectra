@@ -1,0 +1,8 @@
+[{"stream_name":"stdout","time":5.1402320679999995,"data":"PROBE_E180_APPLIED {\"probe\": \"e180\", \"molecules\": 400, \"with_match\": 211, \"mean_matches\": 2.56, \"max_matches\": 25, \"table_rows\": 3717, \"table\": \"/kaggle/input/datasets/deepernet/casmi26-e180-nontrain-tab/e180_nontrain_tab.parquet\", \"comp\": \"/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra\", \"half_ppm\": 5.0, \"is_rerun\": false}\n"}
+,{"stream_name":"stderr","time":8.556940012,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8.556982871,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9.033661157,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9.033696857,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":11.941355981,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":13.573752574,"data":"[NbConvertApp] Writing 292515 bytes to __results__.html\n"}
+]

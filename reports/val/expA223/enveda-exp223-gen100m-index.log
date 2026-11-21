@@ -1,0 +1,52 @@
+[{"stream_name":"stdout","time":14.265573218,"data":"[     13s] rdkit 2026.03.3 duckdb 1.3.2 cpus 4 free GB /tmp 2699.8 working 20.9\n"}
+,{"stream_name":"stdout","time":214.40674439,"data":"[    213s] fetched g100m 5040634705\n"}
+,{"stream_name":"stdout","time":217.16195884,"data":"[    216s] fetched held20 5016564\n"}
+,{"stream_name":"stdout","time":219.941881782,"data":"[    218s] fetched train80 19738632\n"}
+,{"stream_name":"stdout","time":219.942029652,"data":"[    218s] first lines of the 100M file: ['O=C(C)c1c(OC(C)=O)cc(OC(C)=O)cc1', 'CC(CCCC)O', 'C1C(C)OC(=O)C1', 'C1(CCCCCCCCC)=C(O)CC(=O)C=C1', 'c1c(C)c(N=c2c3c(C)oc(C)c3c(OC)cc(-c3ccncc3)c2)cno1']\n"}
+,{"stream_name":"stdout","time":320.919664598,"data":"[    319s] raw lines 100000000 unique strings 91921748\n"}
+,{"stream_name":"stdout","time":811.221116783,"data":"[    810s] canon batch 1 rows 2000000\n"}
+,{"stream_name":"stdout","time":3203.430488925,"data":"[   3202s] canon batch 6 rows 2000000\n"}
+,{"stream_name":"stdout","time":5565.055966722,"data":"[   5564s] canon batch 11 rows 2000000\n"}
+,{"stream_name":"stdout","time":7932.393095963,"data":"[   7931s] canon batch 16 rows 2000000\n"}
+,{"stream_name":"stdout","time":10281.024191967,"data":"[  10280s] canon batch 21 rows 2000000\n"}
+,{"stream_name":"stdout","time":12640.584514443,"data":"[  12639s] canon batch 26 rows 2000000\n"}
+,{"stream_name":"stdout","time":15037.661790506,"data":"[  15036s] canon batch 31 rows 2000000\n"}
+,{"stream_name":"stdout","time":17457.903701797,"data":"[  17456s] canon batch 36 rows 2000000\n"}
+,{"stream_name":"stdout","time":19862.873880568,"data":"[  19861s] canon batch 41 rows 2000000\n"}
+,{"stream_name":"stdout","time":22258.034116583,"data":"[  22257s] canon batch 46 rows 1921748\n"}
+,{"stream_name":"stdout","time":22258.03726249,"data":"[  22257s] canonicalised batches 46\n"}
+,{"stream_name":"stdout","time":22568.673911625,"data":"[  22567s] unique canonical 68029171 unique tautomer hashes 67818523 valid samples 90314271 invalid samples 9685729 formulas 2080161\n"}
+,{"stream_name":"stdout","time":22680.201646018,"data":"[  22679s] canon coconut train80 325535 parsed 325533\n"}
+,{"stream_name":"stdout","time":22705.284614919,"data":"[  22704s] canon coconut heldout20 81384 parsed 81383\n"}
+,{"stream_name":"stdout","time":22705.609241916,"data":"[  22704s] train.parquet ['/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet']\n"}
+,{"stream_name":"stdout","time":22779.980936065,"data":"[  22778s] canon train structures 275810 parsed 275810\n"}
+,{"stream_name":"stderr","time":22780.265462345,"data":"reading NP model ...\n"}
+,{"stream_name":"stderr","time":22780.396957488,"data":"model in\n"}
+,{"stream_name":"stdout","time":23028.137660308,"data":"[  23027s] reference structures found in the generated space: 164729\n"}
+,{"stream_name":"stdout","time":23028.363842176,"data":"[  23027s] P1 {\"n\": 81383, \"contained\": 30513, \"containment\": 0.37493088237101113, \"rank1_of_contained\": 0.11008422639530692, \"rank5_of_contained\": 0.295644479402222, \"rank25_of_contained\": 0.5464228361681907, \"rank25_of_all\": 0.20487079611221018, \"median_isomers_per_formula_contained\": 3154.0}\n"}
+,{"stream_name":"stdout","time":23029.008755913,"data":"[  23027s] P2 {\"n\": 325533, \"contained\": 125239, \"containment\": 0.3847198287116821, \"rank1_of_contained\": 0.11791055501880404, \"rank5_of_contained\": 0.3056555865185765, \"rank25_of_contained\": 0.5560568193613811, \"rank25_of_all\": 0.21392608429867324, \"median_isomers_per_formula_contained\": 3188.0}\n"}
+,{"stream_name":"stdout","time":23029.946821153,"data":"[  23028s] P3 all {\"n\": 250, \"contained\": 140, \"containment\": 0.56, \"rank1_of_contained\": 0.34285714285714286, \"rank5_of_contained\": 0.6357142857142857, \"rank25_of_contained\": 0.8571428571428571, \"rank25_of_all\": 0.48, \"median_isomers_per_formula_contained\": 5570.5}\n"}
+,{"stream_name":"stdout","time":23029.952862344,"data":"[  23028s] P3 in rnn coconut {\"n\": 247, \"contained\": 140, \"containment\": 0.5668016194331984, \"rank1_of_contained\": 0.34285714285714286, \"rank5_of_contained\": 0.6357142857142857, \"rank25_of_contained\": 0.8571428571428571, \"rank25_of_all\": 0.48582995951417, \"median_isomers_per_formula_contained\": 5570.5}\n"}
+,{"stream_name":"stdout","time":23029.972441328,"data":"[  23028s] P3 not in rnn coconut {\"n\": 3, \"contained\": 0, \"containment\": 0.0, \"rank1_of_contained\": null, \"rank5_of_contained\": null, \"rank25_of_contained\": null, \"rank25_of_all\": 0.0, \"median_isomers_per_formula_contained\": null}\n"}
+,{"stream_name":"stdout","time":23030.345432493,"data":"[  23029s] P4 primary {\"n\": 66248, \"contained\": 8428, \"containment\": 0.12721893491124261, \"rank1_of_contained\": 0.09290460370194589, \"rank5_of_contained\": 0.25035595633602276, \"rank25_of_contained\": 0.5131703844328429, \"rank25_of_all\": 0.06528498973553919, \"median_isomers_per_formula_contained\": 1023.0}\n"}
+,{"stream_name":"stdout","time":23030.428473832,"data":"[  23029s] P4 np-like {\"n\": 21222, \"contained\": 4788, \"containment\": 0.22561492790500423, \"rank1_of_contained\": 0.11215538847117794, \"rank5_of_contained\": 0.3109857978279031, \"rank25_of_contained\": 0.6198830409356725, \"rank25_of_all\": 0.13985486759023655, \"median_isomers_per_formula_contained\": 444.0}\n"}
+,{"stream_name":"stdout","time":23030.576811956,"data":"[  23029s] P4 not np-like {\"n\": 45026, \"contained\": 3640, \"containment\": 0.08084218007373517, \"rank1_of_contained\": 0.06758241758241758, \"rank5_of_contained\": 0.1706043956043956, \"rank25_of_contained\": 0.3728021978021978, \"rank25_of_all\": 0.030138142406609513, \"median_isomers_per_formula_contained\": 2232.0}\n"}
+,{"stream_name":"stdout","time":23030.629992107,"data":"[  23029s] P4 drug_plus {\"n\": 590, \"contained\": 54, \"containment\": 0.09152542372881356, \"rank1_of_contained\": 0.3333333333333333, \"rank5_of_contained\": 0.5555555555555556, \"rank25_of_contained\": 0.6666666666666666, \"rank25_of_all\": 0.061016949152542375, \"median_isomers_per_formula_contained\": 243.5}\n"}
+,{"stream_name":"stdout","time":23030.749648099,"data":"[  23029s] P4 gnps {\"n\": 27216, \"contained\": 3962, \"containment\": 0.1455761316872428, \"rank1_of_contained\": 0.07824331145885917, \"rank5_of_contained\": 0.18929833417465927, \"rank25_of_contained\": 0.40636042402826855, \"rank25_of_all\": 0.05915637860082305, \"median_isomers_per_formula_contained\": 2177.0}\n"}
+,{"stream_name":"stdout","time":23030.775185146,"data":"[  23029s] P4 masaryk {\"n\": 23, \"contained\": 9, \"containment\": 0.391304347826087, \"rank1_of_contained\": 0.3333333333333333, \"rank5_of_contained\": 0.6666666666666666, \"rank25_of_contained\": 0.8888888888888888, \"rank25_of_all\": 0.34782608695652173, \"median_isomers_per_formula_contained\": 25.0}\n"}
+,{"stream_name":"stdout","time":23030.807322334,"data":"[  23029s] P4 massbank {\"n\": 2065, \"contained\": 418, \"containment\": 0.20242130750605328, \"rank1_of_contained\": 0.20095693779904306, \"rank5_of_contained\": 0.4258373205741627, \"rank25_of_contained\": 0.6578947368421053, \"rank25_of_all\": 0.13317191283292978, \"median_isomers_per_formula_contained\": 515.0}\n"}
+,{"stream_name":"stdout","time":23030.830695154,"data":"[  23029s] P4 mona {\"n\": 1056, \"contained\": 204, \"containment\": 0.19318181818181818, \"rank1_of_contained\": 0.20588235294117646, \"rank5_of_contained\": 0.47058823529411764, \"rank25_of_contained\": 0.75, \"rank25_of_all\": 0.14488636363636365, \"median_isomers_per_formula_contained\": 397.0}\n"}
+,{"stream_name":"stdout","time":23030.854209153,"data":"[  23029s] P4 msdial {\"n\": 1081, \"contained\": 96, \"containment\": 0.08880666049953746, \"rank1_of_contained\": 0.3333333333333333, \"rank5_of_contained\": 0.5416666666666666, \"rank25_of_contained\": 0.75, \"rank25_of_all\": 0.0666049953746531, \"median_isomers_per_formula_contained\": 336.5}\n"}
+,{"stream_name":"stdout","time":23030.989762706,"data":"[  23029s] P4 pluskal_ms2 {\"n\": 37115, \"contained\": 2270, \"containment\": 0.0611612555570524, \"rank1_of_contained\": 0.04713656387665198, \"rank5_of_contained\": 0.126431718061674, \"rank25_of_contained\": 0.3004405286343612, \"rank25_of_all\": 0.018375319951502087, \"median_isomers_per_formula_contained\": 2693.0}\n"}
+,{"stream_name":"stdout","time":23031.027210446,"data":"[  23030s] P4 riken {\"n\": 1313, \"contained\": 142, \"containment\": 0.10814927646610815, \"rank1_of_contained\": 0.2535211267605634, \"rank5_of_contained\": 0.4507042253521127, \"rank25_of_contained\": 0.704225352112676, \"rank25_of_all\": 0.07616146230007616, \"median_isomers_per_formula_contained\": 402.0}\n"}
+,{"stream_name":"stdout","time":23031.082467967,"data":"[  23030s] P4 spectraverse {\"n\": 8406, \"contained\": 2310, \"containment\": 0.27480371163454675, \"rank1_of_contained\": 0.1341991341991342, \"rank5_of_contained\": 0.4082251082251082, \"rank25_of_contained\": 0.8021645021645022, \"rank25_of_all\": 0.2204377825362836, \"median_isomers_per_formula_contained\": 155.0}\n"}
+,{"stream_name":"stdout","time":23031.544043228,"data":"[  23030s] P5 control {\"n\": 180631, \"contained\": 1240, \"containment\": 0.006864823867442466, \"rank1_of_contained\": 0.027419354838709678, \"rank5_of_contained\": 0.09274193548387097, \"rank25_of_contained\": 0.23629032258064517, \"rank25_of_all\": 0.0016220914460972923, \"median_isomers_per_formula_contained\": 4011.0}\n"}
+,{"stream_name":"stdout","time":23626.747093075,"data":"[  23625s] gen_index.parquet GB 2.38\n"}
+,{"stream_name":"stdout","time":23626.754519598,"data":"[  23625s] done\n"}
+,{"stream_name":"stderr","time":23636.395193074,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":23636.395311295,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":23637.079577074,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":23637.079640309,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":23639.694818154,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":23641.423293957,"data":"[NbConvertApp] Writing 342053 bytes to __results__.html\n"}
+]

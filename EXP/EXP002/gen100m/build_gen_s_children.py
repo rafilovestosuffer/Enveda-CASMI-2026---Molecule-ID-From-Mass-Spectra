@@ -3,7 +3,7 @@
 Like build_gen_children.py (expA224), one cell is appended after the base notebook's last cell (every base cell stays
 byte-identical) and rewrites the final submission.csv. Per test molecule: formula of the base's rank 1; the generated
 structures of that formula (Tay et al. 2023 RNN samples, index from expA223), grouped by RDKit HetAtomTautomer hash with
-counts summed (expA223 / expA225 identity), top K by count; each scored by the pipeline's FPNet bank exactly as UNIQ 1.1's
+counts summed (expA223 / expA225 identity), top K = 500 by count (expA225's validated K); each scored by the pipeline's FPNet bank exactly as UNIQ 1.1's
 runner scores a candidate (molecule logits from the test spectra, score = fingerprint bits . logits; models = the public
 casmi26-v3-models FPNet checkpoints + fpnet_fold0.pt), z-standardised over the molecule's K candidates; order =
 z + BETA * ln(1 + count) with BETA = expA225's beta*. The first structure in that order whose scorer key (stereo removed,
@@ -130,7 +130,7 @@ import csv as _s_csv, glob as _s_glob, json as _s_json, math as _s_math, os as _
 import time as _s_time
 from pathlib import Path as _S_Path
 _s_t0 = _s_time.time()
-_S_V, _S_K_INS, _S_BETA, _S_TOPK = '__V__', __K__, __BETA__, 200
+_S_V, _S_K_INS, _S_BETA, _S_TOPK = '__V__', __K__, __BETA__, 500
 _S_RUNNER = __RUNNER__
 def _s_main():
     global _s_root
@@ -211,7 +211,7 @@ def _s_main():
         (_w / 'gens_request.json').write_text(_s_json.dumps(_s_req), encoding='utf-8')
         _p = _s_sp.run([_s_sys.executable, '-B', str(_w / 'gens_runner.py'), str(_code), str(_models), str(_fold0), str(_pool),
                         str(_test), str(_w / 'gens_request.json'), str(_w / 'gens_out.json')],
-                       capture_output=True, text=True, timeout=2400, cwd=str(_w), env={**_s_os.environ, 'PYTHONHASHSEED': '0'})
+                       capture_output=True, text=True, timeout=3600, cwd=str(_w), env={**_s_os.environ, 'PYTHONHASHSEED': '0'})
         assert _p.returncode == 0 and (_w / 'gens_out.json').exists(), 'gen-s runner failed: ' + _p.stdout[-300:] + _p.stderr[-600:]
         _o = _s_json.loads((_w / 'gens_out.json').read_text())
         _s_scores, _s_stats['runner'] = _o['scores'], _o['diag']
@@ -269,7 +269,7 @@ except Exception as _s_e:   # any failure keeps the base submission.csv byte-ide
 
 MSG = {
     'g1ts': ('exp002 PROBE G1TS __BASE__: the single top NEW generated NP structure under z(FPNet) + __BETA__ ln(1 + sampling '
-             'count) (Tay 2023 RNN samples, formula of rank 1, base list excluded; expA225 PASS branch); xN = molecules whose '
+             'count) (Tay 2023 RNN samples, top 500 of the rank-1 formula, base list excluded; expA225 PASS, beta*); xN = molecules whose '
              'truth it is. Not a final pick.'),
     'g2s': ('exp002 child-1XX = __BASE__ + top new generated NP structure under z(FPNet) + __BETA__ ln(1 + count) (Tay 2023 '
             'RNN samples, formula of rank 1) inserted at rank __K__ (expA224/expA225 rules).'),

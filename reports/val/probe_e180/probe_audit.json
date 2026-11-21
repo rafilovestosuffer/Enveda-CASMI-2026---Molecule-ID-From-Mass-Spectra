@@ -1,0 +1,1 @@
+{"probe": "e180", "molecules": 400, "with_match": 211, "mean_matches": 2.56, "max_matches": 25, "table_rows": 3717, "table": "/kaggle/input/datasets/deepernet/casmi26-e180-nontrain-tab/e180_nontrain_tab.parquet", "comp": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra", "half_ppm": 5.0, "is_rerun": false}

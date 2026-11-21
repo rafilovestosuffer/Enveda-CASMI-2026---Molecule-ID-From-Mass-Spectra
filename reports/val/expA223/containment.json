@@ -1,0 +1,208 @@
+{
+ "rdkit": "2026.03.3",
+ "stages": {
+  "download_s": 218.42359399795532,
+  "raw_count_s": 319.4003396034241,
+  "canon_s": 22256.518634319305,
+  "aggregate_s": 22567.15554046631,
+  "analysis_s": 23030.027337551117,
+  "total_s": 23625.229526281357
+ },
+ "head_100m": [
+  "O=C(C)c1c(OC(C)=O)cc(OC(C)=O)cc1",
+  "CC(CCCC)O",
+  "C1C(C)OC(=O)C1",
+  "C1(CCCCCCCCC)=C(O)CC(=O)C=C1",
+  "c1c(C)c(N=c2c3c(C)oc(C)c3c(OC)cc(-c3ccncc3)c2)cno1"
+ ],
+ "raw_lines": 100000000,
+ "raw_unique_strings": 91921748,
+ "unique_canonical": 68029171,
+ "unique_taut": 67818523,
+ "valid_samples": 90314271,
+ "invalid_samples": 9685729,
+ "formulas": 2080161,
+ "np_score_available": true,
+ "panels": {
+  "P1_coconut_heldout20": {
+   "n": 81383,
+   "contained": 30513,
+   "containment": 0.37493088237101113,
+   "rank1_of_contained": 0.11008422639530692,
+   "rank5_of_contained": 0.295644479402222,
+   "rank25_of_contained": 0.5464228361681907,
+   "rank25_of_all": 0.20487079611221018,
+   "median_isomers_per_formula_contained": 3154.0
+  },
+  "P2_coconut_train80": {
+   "n": 325533,
+   "contained": 125239,
+   "containment": 0.3847198287116821,
+   "rank1_of_contained": 0.11791055501880404,
+   "rank5_of_contained": 0.3056555865185765,
+   "rank25_of_contained": 0.5560568193613811,
+   "rank25_of_all": 0.21392608429867324,
+   "median_isomers_per_formula_contained": 3188.0
+  },
+  "P3_np_examples_all": {
+   "n": 250,
+   "contained": 140,
+   "containment": 0.56,
+   "rank1_of_contained": 0.34285714285714286,
+   "rank5_of_contained": 0.6357142857142857,
+   "rank25_of_contained": 0.8571428571428571,
+   "rank25_of_all": 0.48,
+   "median_isomers_per_formula_contained": 5570.5
+  },
+  "P3_np_examples_in_rnn_coconut": {
+   "n": 247,
+   "contained": 140,
+   "containment": 0.5668016194331984,
+   "rank1_of_contained": 0.34285714285714286,
+   "rank5_of_contained": 0.6357142857142857,
+   "rank25_of_contained": 0.8571428571428571,
+   "rank25_of_all": 0.48582995951417,
+   "median_isomers_per_formula_contained": 5570.5
+  },
+  "P3_np_examples_not_in_rnn_coconut": {
+   "n": 3,
+   "contained": 0,
+   "containment": 0.0,
+   "rank1_of_contained": null,
+   "rank5_of_contained": null,
+   "rank25_of_contained": null,
+   "rank25_of_all": 0.0,
+   "median_isomers_per_formula_contained": null
+  },
+  "P4_public_not_in_rnn_coconut": {
+   "n": 66248,
+   "contained": 8428,
+   "containment": 0.12721893491124261,
+   "rank1_of_contained": 0.09290460370194589,
+   "rank5_of_contained": 0.25035595633602276,
+   "rank25_of_contained": 0.5131703844328429,
+   "rank25_of_all": 0.06528498973553919,
+   "median_isomers_per_formula_contained": 1023.0
+  },
+  "P4_np_like": {
+   "n": 21222,
+   "contained": 4788,
+   "containment": 0.22561492790500423,
+   "rank1_of_contained": 0.11215538847117794,
+   "rank5_of_contained": 0.3109857978279031,
+   "rank25_of_contained": 0.6198830409356725,
+   "rank25_of_all": 0.13985486759023655,
+   "median_isomers_per_formula_contained": 444.0
+  },
+  "P4_not_np_like": {
+   "n": 45026,
+   "contained": 3640,
+   "containment": 0.08084218007373517,
+   "rank1_of_contained": 0.06758241758241758,
+   "rank5_of_contained": 0.1706043956043956,
+   "rank25_of_contained": 0.3728021978021978,
+   "rank25_of_all": 0.030138142406609513,
+   "median_isomers_per_formula_contained": 2232.0
+  },
+  "P4_lib_drug_plus": {
+   "n": 590,
+   "contained": 54,
+   "containment": 0.09152542372881356,
+   "rank1_of_contained": 0.3333333333333333,
+   "rank5_of_contained": 0.5555555555555556,
+   "rank25_of_contained": 0.6666666666666666,
+   "rank25_of_all": 0.061016949152542375,
+   "median_isomers_per_formula_contained": 243.5
+  },
+  "P4_lib_gnps": {
+   "n": 27216,
+   "contained": 3962,
+   "containment": 0.1455761316872428,
+   "rank1_of_contained": 0.07824331145885917,
+   "rank5_of_contained": 0.18929833417465927,
+   "rank25_of_contained": 0.40636042402826855,
+   "rank25_of_all": 0.05915637860082305,
+   "median_isomers_per_formula_contained": 2177.0
+  },
+  "P4_lib_masaryk": {
+   "n": 23,
+   "contained": 9,
+   "containment": 0.391304347826087,
+   "rank1_of_contained": 0.3333333333333333,
+   "rank5_of_contained": 0.6666666666666666,
+   "rank25_of_contained": 0.8888888888888888,
+   "rank25_of_all": 0.34782608695652173,
+   "median_isomers_per_formula_contained": 25.0
+  },
+  "P4_lib_massbank": {
+   "n": 2065,
+   "contained": 418,
+   "containment": 0.20242130750605328,
+   "rank1_of_contained": 0.20095693779904306,
+   "rank5_of_contained": 0.4258373205741627,
+   "rank25_of_contained": 0.6578947368421053,
+   "rank25_of_all": 0.13317191283292978,
+   "median_isomers_per_formula_contained": 515.0
+  },
+  "P4_lib_mona": {
+   "n": 1056,
+   "contained": 204,
+   "containment": 0.19318181818181818,
+   "rank1_of_contained": 0.20588235294117646,
+   "rank5_of_contained": 0.47058823529411764,
+   "rank25_of_contained": 0.75,
+   "rank25_of_all": 0.14488636363636365,
+   "median_isomers_per_formula_contained": 397.0
+  },
+  "P4_lib_msdial": {
+   "n": 1081,
+   "contained": 96,
+   "containment": 0.08880666049953746,
+   "rank1_of_contained": 0.3333333333333333,
+   "rank5_of_contained": 0.5416666666666666,
+   "rank25_of_contained": 0.75,
+   "rank25_of_all": 0.0666049953746531,
+   "median_isomers_per_formula_contained": 336.5
+  },
+  "P4_lib_pluskal_ms2": {
+   "n": 37115,
+   "contained": 2270,
+   "containment": 0.0611612555570524,
+   "rank1_of_contained": 0.04713656387665198,
+   "rank5_of_contained": 0.126431718061674,
+   "rank25_of_contained": 0.3004405286343612,
+   "rank25_of_all": 0.018375319951502087,
+   "median_isomers_per_formula_contained": 2693.0
+  },
+  "P4_lib_riken": {
+   "n": 1313,
+   "contained": 142,
+   "containment": 0.10814927646610815,
+   "rank1_of_contained": 0.2535211267605634,
+   "rank5_of_contained": 0.4507042253521127,
+   "rank25_of_contained": 0.704225352112676,
+   "rank25_of_all": 0.07616146230007616,
+   "median_isomers_per_formula_contained": 402.0
+  },
+  "P4_lib_spectraverse": {
+   "n": 8406,
+   "contained": 2310,
+   "containment": 0.27480371163454675,
+   "rank1_of_contained": 0.1341991341991342,
+   "rank5_of_contained": 0.4082251082251082,
+   "rank25_of_contained": 0.8021645021645022,
+   "rank25_of_all": 0.2204377825362836,
+   "median_isomers_per_formula_contained": 155.0
+  },
+  "P5_enveda180_not_in_rnn_coconut": {
+   "n": 180631,
+   "contained": 1240,
+   "containment": 0.006864823867442466,
+   "rank1_of_contained": 0.027419354838709678,
+   "rank5_of_contained": 0.09274193548387097,
+   "rank25_of_contained": 0.23629032258064517,
+   "rank25_of_all": 0.0016220914460972923,
+   "median_isomers_per_formula_contained": 4011.0
+  }
+ }
+}

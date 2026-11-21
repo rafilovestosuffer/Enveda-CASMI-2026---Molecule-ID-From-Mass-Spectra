@@ -1,0 +1,1 @@
+exp002 PROBE G1TS child-106: the single top NEW generated NP structure under z(FPNet) + 0.25 ln(1 + sampling count) (Tay 2023 RNN samples, top 500 of the rank-1 formula, base list excluded; expA225 PASS, beta*); xN = molecules whose truth it is. Not a final pick.
