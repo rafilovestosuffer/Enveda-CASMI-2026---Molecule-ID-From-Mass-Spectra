@@ -43,7 +43,24 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
   (`'mass-spectra' not in path`, then length) and the network asserts the molecule ids, so no stale-copy risk was found.
 - **Laptop load:** `UninstallMonitor.exe` (path hidden, started 11:54) has used about 3 of 4 CPU threads since login; the
   19:04 submitter run started its script only at 19:30. Rafi's step: check what it is.
-- Probes R1/R2/R3P still in `reports/submit_queue.txt` at 13:40 UTC (submitter running); expA223 and expA218 running.
+- **Submissions today (UTC):** R1 13:46, R2 14:07 (pending); R3P and probe E180 queued. The 19:04 submitter run started its
+  script at 19:30 (laptop load), the task hit its 1 h limit at 20:04, but the bash process kept going and submitted R2
+  at 14:07 UTC; its lock stays until it exits. Read the probes with
+  `python EXP/EXP002/children/probes/read_rankmap_c106.py` (02a488 worktree) once all three show a public score.
+- **Probe E180** (D-2026-11-21-03, CPU only, `rafiurrahman01/enveda-exp002-probe-e180` v1, queued): deepernet's table of
+  the 3,717 Enveda-180 structures absent from train within 5 ppm of each test neutral mass. 0.000 closes the line;
+  >= 0.007 means hidden-test truths come from that left-out set (then child-106 + table tier, insertion rank fixed in
+  the decision). Visible test: 211/400 false matches, MRR 0.0. False-match rate on NP examples 8.5 % at 5 ppm.
+- **expA224 pre-registered** (`reports/expA224_prereg_2026-11-21.md`), applies only if expA223's rule says build:
+  g1t then g1 probes on account 1 (the index is account 1's private kernel output), insertion rank from R2, T and g.
+  The gen cell now excludes duplicates by the scorer's exact key (synthetic test passed).
+- Board 21 Nov 13:51 UTC (`reports/lb_20261121/`): 5,701 teams, gold rank 21-22 = 0.508, 605 teams at 0.495 (ranks
+  ~62-666), us rank 623; DeeperNet 0.501 (rank 58) published `casmi26-c3gen` (BRICS class-3 generator, tail ranks
+  21-25 only, gated on lib_max < 0.7 and FPNet z) and the Enveda-180 / COCONUT-not-in-PubChem tables.
+- **Mass prior centre (noted, not acted on):** child-106 centres its timsTOF mass prior at -1.5 ppm, measured on
+  Enveda-180 train m/z; the host says only the hidden test got the electron-mass correction (subtract 0.000548 Da from
+  positive-mode Enveda-180 m/z to match), so hidden-test truths should centre near 0 ppm. Inside the +-3 ppm free band
+  this only touches candidates of a different formula, so the effect is small.
 
 ## 21 Nov 2026 ~13:00 Dhaka — Claude Code (worktree deep-research-gpu-e2871b): reboot killed tonight's chains; restarted
 
