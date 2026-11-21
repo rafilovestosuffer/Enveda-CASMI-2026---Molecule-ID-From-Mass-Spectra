@@ -1,0 +1,1 @@
+exp002 PROBE G1T child-106: the single top NEW generated NP structure (Tay 2023 RNN samples, sampling-count order, formula of child-106 rank 1) alone; xN = molecules whose truth it is (expA224). Not a final pick.
