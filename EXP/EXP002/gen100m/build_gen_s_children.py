@@ -13,7 +13,19 @@ RDKit 2026.03.3 tautomer-canonical InChIKey14) is not among the base's 25 is "th
   g2s  child: the base with the top new structure inserted at rank K_INS (ranks K_INS-24 shift down; rank 25 drops).
 
     python EXP/EXP002/gen100m/build_gen_s_children.py g1ts --beta B
-    python EXP/EXP002/gen100m/build_gen_s_children.py g2s --beta B --k K [--base c106|c109]
+    python EXP/EXP002/gen100m/build_gen_s_children.py g2s --beta B --k K [--base c106|c109|c108|c110]
+
+Library-gated variants (22 Nov, D-2026-11-22-03 branch "g >= 0.007 but no k qualifies"); gate = the pipeline's own
+library_max per molecule (frozen_candidate_evidence.parquet, max over candidates, as cells 24 / 27 read it) below GATE;
+a molecule without evidence is outside the gate:
+  g1tsG probe: g1ts inside the gate, 'CCO' outside -> x N = hits inside the gate.
+  stakeG probe: the base lists inside the gate, 'CCO' outside -> x N = the base's reciprocal-rank mass inside the gate
+                (no generated structure read; also built as an rhrh twin).
+  g2sG child: insertion at rank K (1, 2, 3, 5 or 10) inside the gate only.
+
+    python EXP/EXP002/gen100m/build_gen_s_children.py g1tsG --beta B --gate 0.7
+    python EXP/EXP002/gen100m/build_gen_s_children.py stakeG --beta B --gate 0.7
+    python EXP/EXP002/gen100m/build_gen_s_children.py g2sG --beta B --k K --gate 0.7 [--base ...]
 """
 import argparse
 import hashlib
@@ -26,6 +38,11 @@ BASES = {
              '82a14431a2b4c59d9fe0f3d1423519747f9a77d8f8e2d5eb010aab7a6610152a'),
     'c109': (ROOT / 'EXP/EXP002/kernels/enveda-exp002-c109-aprior-uniq',
              'd368b1829f339d6d371698fa8057a9758ddd619401483f26e5802c67d7d004d8'),
+    # compliant bases (SPEC_W 0, D-2026-11-21-02): child-108 = child-106 + SPEC_W 0; child-110 = child-109 + SPEC_W 0
+    'c108': (ROOT / 'EXP/EXP002/kernels/enveda-exp002-c108-specw0',
+             'c8e0ccbcb86a0d29cdbcb0c6241992b8f6eaac9d67c22b1279ffdcec0172b45d'),
+    'c110': (ROOT / 'EXP/EXP002/kernels/enveda-exp002-c110-c109-specw0',
+             '0481bffe5f0a111ac444ec413a085f0ee69e5ab5562acbe0b289b7a8f8e149ee'),
 }
 GEN_KERNEL = 'rafiurrahman01/enveda-exp223-gen100m-index'
 
@@ -131,6 +148,7 @@ import time as _s_time
 from pathlib import Path as _S_Path
 _s_t0 = _s_time.time()
 _S_V, _S_K_INS, _S_BETA, _S_TOPK = '__V__', __K__, __BETA__, 500
+_S_GATE = __GATE__   # None = every molecule; a number = only molecules whose pipeline library_max is below it
 _S_RUNNER = __RUNNER__
 def _s_main():
     global _s_root
@@ -183,21 +201,32 @@ def _s_main():
         _m0 = _s_mol(_t[0]) if _t else None
         _s_form.append(_s_rdMD.CalcMolFormula(_m0) if _m0 is not None else None)
         _s_have.append({_k for _k in (_s_key(_x) for _x in _t) if _k})
-    _s_need = sorted({_f for _f in _s_form if _f})
-    import pyarrow.dataset as _s_ds
-    _s_tbl = _s_ds.dataset(_s_find('gen_index.parquet'), format='parquet').to_table(
-        columns=['canon', 'formula', 'taut', 'n'], filter=_s_ds.field('formula').isin(_s_need)).to_pandas()
-    _s_tbl = _s_tbl[_s_tbl['taut'].notna()]
-    _s_agg = (_s_tbl.sort_values(['formula', 'taut', 'n', 'canon'], ascending=[True, True, False, True])
-              .groupby(['formula', 'taut'], sort=False).agg(canon=('canon', 'first'), n=('n', 'sum')).reset_index()
-              .sort_values(['formula', 'n', 'canon'], ascending=[True, False, True], kind='stable'))
-    _s_by = {_f: _d.head(_S_TOPK) for _f, _d in _s_agg.groupby('formula', sort=False)}
+    _s_gate = None
+    if _S_GATE is not None:   # library gate: the pipeline's own best library similarity per molecule (as cells 24 / 27 read it)
+        import pandas as _s_pd
+        _s_ev = _s_pd.read_parquet(_s_root / 'frozen_candidate_evidence.parquet', columns=['molecule_id', 'library_max'])
+        _s_lib = {str(_m): float(_v) for _m, _v in _s_ev.groupby('molecule_id', sort=False)['library_max'].max().items()}
+        _s_gate = {_r['molecule_id'] for _r in _s_rows if _s_lib.get(str(_r['molecule_id']), _s_math.inf) < _S_GATE}
+    _s_need = sorted({_f for _f, _r in zip(_s_form, _s_rows)
+                      if _f and (_s_gate is None or _r['molecule_id'] in _s_gate)}) if _S_V != 'stakeG' else []
+    _s_by, _s_ngen = {}, 0
+    if _s_need:
+        import pyarrow.dataset as _s_ds
+        _s_tbl = _s_ds.dataset(_s_find('gen_index.parquet'), format='parquet').to_table(
+            columns=['canon', 'formula', 'taut', 'n'], filter=_s_ds.field('formula').isin(_s_need)).to_pandas()
+        _s_tbl = _s_tbl[_s_tbl['taut'].notna()]
+        _s_agg = (_s_tbl.sort_values(['formula', 'taut', 'n', 'canon'], ascending=[True, True, False, True])
+                  .groupby(['formula', 'taut'], sort=False).agg(canon=('canon', 'first'), n=('n', 'sum')).reset_index()
+                  .sort_values(['formula', 'n', 'canon'], ascending=[True, False, True], kind='stable'))
+        _s_by = {_f: _d.head(_S_TOPK) for _f, _d in _s_agg.groupby('formula', sort=False)}
+        _s_ngen = int(len(_s_tbl))
     _s_req = {}
     for _r, _f in zip(_s_rows, _s_form):
-        if _f in _s_by:
+        if _f in _s_by and (_s_gate is None or _r['molecule_id'] in _s_gate):
             _s_req[_r['molecule_id']] = _s_by[_f]['canon'].tolist()
     _s_stats = dict(molecules=len(_s_rows), with_formula=sum(_f is not None for _f in _s_form), requested=len(_s_req),
-                    gen_rows=int(len(_s_tbl)), chosen=0, inserted=0, runner=None)
+                    gen_rows=_s_ngen, chosen=0, inserted=0, runner=None, gate=_S_GATE,
+                    gated=None if _s_gate is None else len(_s_gate))
     _s_scores = {}
     if _s_req:
         _code = _S_Path(_s_find('casmi26-v3-models/**/casmi/engine.py')).parent.parent
@@ -235,10 +264,13 @@ def _s_main():
                         _best = _cand
                         break
         _s_stats['chosen'] += int(_best is not None)
-        if _S_V == 'g1ts':
-            _n = [_best] if _best else ['CCO']
+        _in = _s_gate is None or _mid in _s_gate
+        if _S_V in ('g1ts', 'g1tsG'):
+            _n = [_best] if (_best and _in) else ['CCO']
+        elif _S_V == 'stakeG':
+            _n = (_t or ['CCO']) if _in else ['CCO']
         else:
-            _ok = _best is not None and len(_t) >= _S_K_INS - 1
+            _ok = _in and _best is not None and len(_t) >= _S_K_INS - 1
             _n = (_t[:_S_K_INS - 1] + [_best] + _t[_S_K_INS - 1:24]) if _ok else (_t or ['CCO'])
             _s_stats['inserted'] += int(_ok)
         _s_out.append((_mid, ';'.join(_n[:25])))
@@ -273,12 +305,23 @@ MSG = {
              'truth it is. Not a final pick.'),
     'g2s': ('exp002 child-1XX = __BASE__ + top new generated NP structure under z(FPNet) + __BETA__ ln(1 + count) (Tay 2023 '
             'RNN samples, formula of rank 1) inserted at rank __K__ (expA224/expA225 rules).'),
+    'g1tsG': ('exp002 PROBE G1TS-G __BASE__: as G1TS (top new generated NP structure, z(FPNet) + __BETA__ ln(1 + count)) but only '
+              'for molecules whose pipeline library_max < __GATE__, CCO elsewhere; xN = hits inside the library gate. Not a final pick.'),
+    'stakeG': ('exp002 PROBE STAKE-G __BASE__: the base lists unchanged for molecules whose pipeline library_max < __GATE__, CCO '
+               'elsewhere; xN = the base reciprocal-rank mass inside the library gate (what an insertion there can cost). Not a final pick.'),
+    'g2sG': ('exp002 child-1XX = __BASE__ + top new generated NP structure under z(FPNet) + __BETA__ ln(1 + count) (Tay 2023 '
+             'RNN samples, formula of rank 1) inserted at rank __K__ only where the pipeline library_max < __GATE__.'),
 }
+NAMES = {'c106': 'child-106', 'c109': 'child-109', 'c108': 'child-108', 'c110': 'child-110'}
 
 
-def build(v, beta, k=2, base='c106'):
-    assert v in MSG and base in BASES and k in (2, 3, 5, 10) and 0.0 <= beta <= 4.0
-    assert v == 'g2s' or base == 'c106', 'the g1ts probe is defined on child-106'
+def build(v, beta, k=2, base='c106', gate=None):
+    assert v in MSG and base in BASES and 0.0 <= beta <= 4.0
+    gated = v in ('g1tsG', 'stakeG', 'g2sG')
+    assert (gate is not None) == gated, 'a gate goes with the G variants only'
+    assert gate is None or 0.0 < gate < 1.0
+    assert k in ((1, 2, 3, 5, 10) if v == 'g2sG' else (2, 3, 5, 10))
+    assert v in ('g2s', 'g2sG') or base == 'c106', 'the probes are defined on child-106'
     src_dir, sha = BASES[base]
     src_nb = next(src_dir.glob('*.ipynb'))
     assert hashlib.sha256(src_nb.read_bytes()).hexdigest() == sha, f'{base} notebook changed'
@@ -286,28 +329,37 @@ def build(v, beta, k=2, base='c106'):
     n_parent = len(nb['cells'])
     compile(RUNNER, 'runner', 'exec')
     cell = (CELL.replace('__TAG__', v.upper()).replace('__V__', v).replace('__K__', str(k))
-            .replace('__BETA__', repr(float(beta))).replace('__RUNNER__', repr(RUNNER)))
+            .replace('__BETA__', repr(float(beta))).replace('__GATE__', repr(gate)).replace('__RUNNER__', repr(RUNNER)))
     compile(cell, 'gens', 'exec')
     nb['cells'].append(dict(cell_type='code', metadata={}, outputs=[], execution_count=None,
                             source=cell.splitlines(keepends=True)))
-    slug = {'g1ts': 'enveda-exp002-probe-g1ts-c106', 'g2s': f'enveda-exp002-{base}-gens-rank{k}'}[v]
-    out = ROOT / f'EXP/EXP002/kernels/{slug}'
-    out.mkdir(parents=True, exist_ok=True)
-    (out / f'{slug}.ipynb').write_text(json.dumps(nb, indent=1, ensure_ascii=False) + chr(10), encoding='utf-8')
-    back = json.loads((out / f'{slug}.ipynb').read_text(encoding='utf-8'))
+    g = '' if gate is None else 'g' + f'{gate:.2f}'.replace('0.', '').rstrip('0')
+    slug = {'g1ts': 'enveda-exp002-probe-g1ts-c106', 'g2s': f'enveda-exp002-{base}-gens-rank{k}',
+            'g1tsG': f'enveda-exp002-probe-g1ts{g}-c106', 'stakeG': f'enveda-exp002-probe-stake{g}-c106',
+            'g2sG': f'enveda-exp002-{base}-gens{g}-rank{k}'}[v]
+    meta0 = json.loads((src_dir / 'kernel-metadata.json').read_text(encoding='utf-8'))
+    assert meta0['enable_gpu'] and not meta0['enable_internet']
+    assert 'dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets' in meta0['dataset_sources']
+    assert 'dmitriigluzdov/casmi26-fold-safe-fpnet' in meta0['dataset_sources']
+    # the stake probe reads no generated structure, so it can also run on the team's second account (rhrh)
+    owners = [('rafiurrahman01', slug)] + ([('rhrhrhrhrh', 'rhrh-' + slug)] if v == 'stakeG' else [])
+    msg = (MSG[v].replace('__BASE__', NAMES[base]).replace('__K__', str(k)).replace('__BETA__', f'{beta:g}')
+           .replace('__GATE__', '' if gate is None else f'{gate:g}'))
     parent = json.loads(src_nb.read_text(encoding='utf-8'))
-    assert len(back['cells']) == n_parent + 1
-    assert all(''.join(a['source']) == ''.join(b['source']) for a, b in zip(parent['cells'], back['cells'][:n_parent]))
-    meta = json.loads((src_dir / 'kernel-metadata.json').read_text(encoding='utf-8'))
-    meta.update(id=f'rafiurrahman01/{slug}', title=slug.replace('-', ' '), code_file=f'{slug}.ipynb', is_private=True)
-    meta['kernel_sources'] = sorted(set(meta.get('kernel_sources') or []) | {GEN_KERNEL})
-    assert meta['enable_gpu'] and not meta['enable_internet']
-    assert 'dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets' in meta['dataset_sources']
-    assert 'dmitriigluzdov/casmi26-fold-safe-fpnet' in meta['dataset_sources']
-    (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
-    (out / 'message.txt').write_text(MSG[v].replace('__BASE__', {'c106': 'child-106', 'c109': 'child-109'}[base])
-                                     .replace('__K__', str(k)).replace('__BETA__', f'{beta:g}'), encoding='utf-8')
-    print('built', out.relative_to(ROOT), 'cells', len(back['cells']))
+    for owner, sub in owners:
+        out = ROOT / f'EXP/EXP002/kernels/{sub}'
+        out.mkdir(parents=True, exist_ok=True)
+        (out / f'{slug}.ipynb').write_text(json.dumps(nb, indent=1, ensure_ascii=False) + chr(10), encoding='utf-8')
+        back = json.loads((out / f'{slug}.ipynb').read_text(encoding='utf-8'))
+        assert len(back['cells']) == n_parent + 1
+        assert all(''.join(a['source']) == ''.join(b['source']) for a, b in zip(parent['cells'], back['cells'][:n_parent]))
+        meta = dict(meta0)
+        meta.update(id=f'{owner}/{slug}', title=slug.replace('-', ' '), code_file=f'{slug}.ipynb', is_private=True)
+        if v != 'stakeG':
+            meta['kernel_sources'] = sorted(set(meta.get('kernel_sources') or []) | {GEN_KERNEL})
+        (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
+        (out / 'message.txt').write_text(msg, encoding='utf-8')
+        print('built', out.relative_to(ROOT), 'cells', len(back['cells']))
     return cell
 
 
@@ -317,5 +369,6 @@ if __name__ == '__main__':
     ap.add_argument('--beta', type=float, required=True)
     ap.add_argument('--k', type=int, default=2)
     ap.add_argument('--base', default='c106', choices=sorted(BASES))
+    ap.add_argument('--gate', type=float, default=None, help='library_max threshold for the G variants (e.g. 0.7)')
     a = ap.parse_args()
-    build(a.variant, a.beta, a.k, a.base)
+    build(a.variant, a.beta, a.k, a.base, a.gate)

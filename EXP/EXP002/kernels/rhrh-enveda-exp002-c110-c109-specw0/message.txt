@@ -1,0 +1,1 @@
+exp002 child-110 = child-109 (public goodpjw2008 0.498, unchanged) with SPEC_W 0.12 -> 0.0: PubChem src_spectral_library flag (includes NIST-MSDC depositors, no host ruling) unused in the ranks 2-25 documentation prior; compliance twin of child-109 (same edit as child-108), rank 1 untouched.
