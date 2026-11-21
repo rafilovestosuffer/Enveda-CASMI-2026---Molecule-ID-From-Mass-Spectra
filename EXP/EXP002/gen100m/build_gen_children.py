@@ -10,9 +10,11 @@ ranked by sampling count.
 
   g1  probe, NOT a final pick: the list is the top-25 new generated structures only (CCO when none) -> the public score is
       the incremental reservoir that frequency alone can reach (truths child-106 does not have anywhere in its 25).
+  g1t probe, NOT a final pick: the single top new generated structure alone -> score x N = molecules whose truth it is
+      (with R2 from D-2026-11-21-01 this predicts the net effect of a rank-1 or rank-2 insertion before it is submitted).
   g2  child: child-106 with the top new generated structure inserted at rank 2 (ranks 2-24 shift down one).
 
-    python EXP/EXP002/gen100m/build_gen_children.py g1|g2
+    python EXP/EXP002/gen100m/build_gen_children.py g1|g1t|g2
 """
 import hashlib
 import json
@@ -78,6 +80,8 @@ for _r, _t, _f, _have in zip(_g_rows, _g_lists, _g_form, _g_have):
     _g_stats['with_gen'] += int(bool(_new))
     if _G_V == 'g1':
         _n = _new[:25] if _new else ['CCO']
+    elif _G_V == 'g1t':
+        _n = _new[:1] if _new else ['CCO']
     else:
         _n = (_t[:1] + _new[:1] + _t[1:24]) if (_new and _t) else (_t or ['CCO'])
         _g_stats['inserted'] += int(bool(_new and _t))
@@ -99,6 +103,8 @@ print('GEN___TAG___APPLIED', _g_json.dumps(_g_stats), flush=True)
 MSG = {
     'g1': 'exp002 PROBE G1 child-106: top-25 NEW generated NP structures only (Tay 2023 RNN samples, sampling-count order, '
           'formula of child-106 rank 1, child-106 candidates excluded) = incremental generated reservoir (expA224). Not a final pick.',
+    'g1t': 'exp002 PROBE G1T child-106: the single top NEW generated NP structure (Tay 2023 RNN samples, sampling-count '
+           'order, formula of child-106 rank 1) alone; xN = molecules whose truth it is (expA224). Not a final pick.',
     'g2': 'exp002 child-107 = child-106 + top new generated NP structure (Tay 2023 RNN samples, sampling count, formula of '
           'rank 1) inserted at rank 2 (expA224).',
 }
@@ -114,7 +120,8 @@ def build(v):
     compile(cell, 'gen', 'exec')
     nb['cells'].append(dict(cell_type='code', metadata={}, outputs=[], execution_count=None,
                             source=cell.splitlines(keepends=True)))
-    slug = {'g1': 'enveda-exp002-probe-g1-c106', 'g2': 'enveda-exp002-c107-gen-rank2'}[v]
+    slug = {'g1': 'enveda-exp002-probe-g1-c106', 'g1t': 'enveda-exp002-probe-g1t-c106',
+            'g2': 'enveda-exp002-c107-gen-rank2'}[v]
     out = ROOT / f'EXP/EXP002/kernels/{slug}'
     out.mkdir(parents=True, exist_ok=True)
     (out / f'{slug}.ipynb').write_text(json.dumps(nb, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')

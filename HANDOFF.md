@@ -29,6 +29,22 @@ Gold is not won. No submit, no queue edit, `splits/FROZEN` untouched.
   `fastpush1:` in `reports/post_reset_push.log`); the chains then see RUNNING and carry on (status wait, output checks,
   queue). c215 (account 3) and c100rt (account 2) keep the chains' 15-min retry.
 - Checked: train.parquet and test.parquet have **no ion-mobility / CCS column**, so CCS filtering is closed by the data.
+- **State at 12:45 UTC:** fastpush1 pushed R1 (07:31), R2 (07:39), R3P (09:01) and the expA218 replay (09:07, running);
+  all three probes passed their output checks and are queued (`reports/submit_queue.txt`) for `daily_submit.sh`
+  (3 of 21 Nov's 5 slots). c218/cprobe now run wait-only scripts (`scripts/c218_wait.sh`, `scripts/cprobe_wait.sh`):
+  the originals' push loops never re-check the guard and would have pushed second versions. c215 queued on account 3.
+- **c100rt is not a reading:** its log shows `RERUN False ... ICE_BUDGET 300` (the forced rerun did not take; it timed
+  the 24-min fast-commit path; same trap as thread 760172). No child (D-2026-11-19-03 rule); not re-run, because the
+  molecules ICE might skip are the strongest library matches.
+- **No forkable notebook above 0.495:** backtracking's "0496" notebook is the 0.477 lineage plus heliosli's demo-weight
+  datasets. Board 21 Nov 07:15 UTC: 5,685 teams; silver (rank 284) and bronze (rank 568) both inside the 573-team
+  0.495 tie; we are rank 613 at its bottom, so any genuine +1 molecule moves us to about rank 110.
+- **New line, expA223** (`reports/expA223_prereg_2026-11-21.md`): Tay et al. 2023 generated NP space (100 M RNN
+  samples, CC0) indexed on Kaggle CPU (`rafiurrahman01/enveda-exp223-gen100m-index`, running); containment and
+  sampling-frequency rank of unseen natural products (DeepMet-style prior). Watcher `scripts/c223_after.sh` downloads
+  `containment.json` to `reports/val/expA223/`. If GO: `EXP/EXP002/gen100m/build_gen_children.py g1t|g1|g2`
+  (probes G1T / G1 and child-107 on child-106; mechanics tested on synthetic data; not built yet).
+- Deep research notes complete (four files); report being written to `reports/Gold gap after child 106.md`.
 - Deep research running: `research_notes/Gold gap after child 106/` (competition intel, isomer ranking 2025-26, recall
   of not-in-PubChem natural products, rank-1 override methods); report to `reports/Gold gap after child 106.md`.
 
