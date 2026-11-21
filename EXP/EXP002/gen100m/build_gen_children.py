@@ -37,17 +37,35 @@ _g_sub = _g_root / 'submission.csv'
 with open(_g_sub, newline='', encoding='utf-8') as _g_f:
     _g_rows = list(_g_csv.DictReader(_g_f))
 assert _g_rows and all(list(_r) == ['molecule_id', 'smiles'] for _r in _g_rows), 'gen: columns'
+import rdkit as _g_rdkit
 from rdkit import Chem as _g_Chem, RDLogger as _g_RDLogger
 from rdkit.Chem import rdMolDescriptors as _g_rdMD, rdMolHash as _g_rdMH
+from rdkit.Chem.MolStandardize import rdMolStandardize as _g_rdMS
 _g_RDLogger.DisableLog('rdApp.*')
+_g_TE = _g_rdMS.TautomerEnumerator()
+# identity = the scorer's key (metric/casmi-mean-reciprocal-rank v13: stereo stripped, RDKit 2026.03.3 tautomer-canonical
+# InChIKey14) when the pinned RDKit is loaded; otherwise the HetAtomTautomer hash (coarser: can only exclude more)
+_G_EXACT = _g_rdkit.__version__ == '2026.03.3'
+
+
+def _g_ident(_m):
+    try:
+        if _G_EXACT:
+            return _g_Chem.MolToInchiKey(_g_TE.Canonicalize(_m))[:14] or None
+        return _g_rdMH.MolHash(_g_Chem.Mol(_m), _g_rdMH.HashFunction.HetAtomTautomer)
+    except Exception:
+        return None
 
 
 def _g_key(_s):
-    _m = _g_Chem.MolFromSmiles(_s) if _s else None
+    try:
+        _m = _g_Chem.MolFromSmiles(_s) if _s else None
+    except Exception:
+        _m = None
     if _m is None:
         return None, None
     _g_Chem.RemoveStereochemistry(_m)
-    return _g_rdMD.CalcMolFormula(_m), _g_rdMH.MolHash(_g_Chem.Mol(_m), _g_rdMH.HashFunction.HetAtomTautomer)
+    return _g_rdMD.CalcMolFormula(_m), _g_ident(_m)
 
 
 _g_lists, _g_form, _g_have = [], [], []
@@ -71,8 +89,9 @@ for _r, _t, _f, _have in zip(_g_rows, _g_lists, _g_form, _g_have):
     _d = _g_by.get(_f)
     _new = []
     if _d is not None:
-        for _c, _h in zip(_d['canon'].tolist(), _d['taut'].tolist()):
-            if _h not in _have:
+        for _c in _d['canon'].tolist()[:200]:
+            _h = _g_key(_c)[1]
+            if _h is not None and _h not in _have:
                 _new.append(_c)
                 _have.add(_h)
                 if len(_new) >= 25:
@@ -95,7 +114,7 @@ with open(_g_tmp, 'w', newline='', encoding='utf-8') as _g_f:
     _g_w.writerows(_g_out)
 _g_os.replace(_g_tmp, _g_sub)
 _g_stats.update(variant=_G_V, seconds=round(_g_time.time() - _g_t0, 1), pipeline_done=bool(globals().get('PIPELINE_DONE')),
-                is_rerun=bool(globals().get('IS_RERUN')), index=_g_idx[0])
+                is_rerun=bool(globals().get('IS_RERUN')), index=_g_idx[0], exact_key=_G_EXACT, rdkit=_g_rdkit.__version__)
 (_g_root / 'gen_audit.json').write_text(_g_json.dumps(_g_stats), encoding='utf-8')
 print('GEN___TAG___APPLIED', _g_json.dumps(_g_stats), flush=True)
 '''
