@@ -1,0 +1,1 @@
+exp002 child-109 = public goodpjw2008/enveda-casmi-stack-aprior-uniq-lb-0-498 unchanged (taeyangg4 0.495 + UNIQ 1.1 + overlay InChIKey14/mass checks + APRIOR adduct-pattern prior on ranks 2-25; author LB 0.498): calibration of the new public frontier on our team.
