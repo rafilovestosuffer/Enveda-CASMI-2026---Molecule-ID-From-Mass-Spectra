@@ -12,26 +12,34 @@ ranked by sampling count.
       the incremental reservoir that frequency alone can reach (truths child-106 does not have anywhere in its 25).
   g1t probe, NOT a final pick: the single top new generated structure alone -> score x N = molecules whose truth it is
       (with R2 from D-2026-11-21-01 this predicts the net effect of a rank-1 or rank-2 insertion before it is submitted).
-  g2  child: child-106 with the top new generated structure inserted at rank 2 (ranks 2-24 shift down one).
+  g2  child: the base with the top new generated structure inserted at rank K (ranks K-24 shift down one; rank 25
+      drops). K comes from the expA224 rule (reports/expA224_prereg_2026-11-21.md): smallest K in {2, 3, 5, 10} with
+      g / K > loss_K.
 
-    python EXP/EXP002/gen100m/build_gen_children.py g1|g1t|g2
+    python EXP/EXP002/gen100m/build_gen_children.py g1|g1t
+    python EXP/EXP002/gen100m/build_gen_children.py g2 --k K [--base c106|c109]
 """
+import argparse
 import hashlib
 import json
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-SRC_DIR = ROOT / 'EXP/EXP002/kernels/c106_taeyang_0495'
-C106_SHA = '82a14431a2b4c59d9fe0f3d1423519747f9a77d8f8e2d5eb010aab7a6610152a'
+BASES = {  # base notebook dir, sha256 of its notebook, number of code cells
+    'c106': (ROOT / 'EXP/EXP002/kernels/c106_taeyang_0495',
+             '82a14431a2b4c59d9fe0f3d1423519747f9a77d8f8e2d5eb010aab7a6610152a'),
+    'c109': (ROOT / 'EXP/EXP002/kernels/enveda-exp002-c109-aprior-uniq',
+             'd368b1829f339d6d371698fa8057a9758ddd619401483f26e5802c67d7d004d8'),
+}
 GEN_KERNEL = 'rafiurrahman01/enveda-exp223-gen100m-index'
 
 CELL = r'''# ---- GEN __TAG__ (expA224): generated NP candidates (Tay et al. 2023 RNN samples, CC0; index from expA223) ----
-# g1 = probe (top-25 new generated structures only); g2 = child-106 with the top new generated structure at rank 2.
+# g1 = probe (top-25 new generated structures only); g1t = top-1 only; g2 = base with the top new structure at rank __K__.
 import csv as _g_csv, glob as _g_glob, json as _g_json, os as _g_os, time as _g_time
 from pathlib import Path as _G_Path
 _g_t0 = _g_time.time()
 _G_V = '__V__'
+_G_K = __K__
 _g_root = _G_Path(globals().get('ROOT', '/kaggle/working'))
 _g_sub = _g_root / 'submission.csv'
 with open(_g_sub, newline='', encoding='utf-8') as _g_f:
@@ -102,8 +110,8 @@ for _r, _t, _f, _have in zip(_g_rows, _g_lists, _g_form, _g_have):
     elif _G_V == 'g1t':
         _n = _new[:1] if _new else ['CCO']
     else:
-        _n = (_t[:1] + _new[:1] + _t[1:24]) if (_new and _t) else (_t or ['CCO'])
-        _g_stats['inserted'] += int(bool(_new and _t))
+        _n = (_t[:_G_K - 1] + _new[:1] + _t[_G_K - 1:24]) if (_new and len(_t) >= _G_K - 1) else (_t or ['CCO'])
+        _g_stats['inserted'] += int(bool(_new and len(_t) >= _G_K - 1))
     _g_out.append((_r['molecule_id'], ';'.join(_n[:25])))
 assert [_m for _m, _ in _g_out] == [_r['molecule_id'] for _r in _g_rows], 'gen: molecule order'
 assert all(1 <= len(_s.split(';')) <= 25 for _, _s in _g_out), 'gen: list length'
@@ -113,7 +121,7 @@ with open(_g_tmp, 'w', newline='', encoding='utf-8') as _g_f:
     _g_w.writerow(['molecule_id', 'smiles'])
     _g_w.writerows(_g_out)
 _g_os.replace(_g_tmp, _g_sub)
-_g_stats.update(variant=_G_V, seconds=round(_g_time.time() - _g_t0, 1), pipeline_done=bool(globals().get('PIPELINE_DONE')),
+_g_stats.update(variant=_G_V, k=_G_K, seconds=round(_g_time.time() - _g_t0, 1), pipeline_done=bool(globals().get('PIPELINE_DONE')),
                 is_rerun=bool(globals().get('IS_RERUN')), index=_g_idx[0], exact_key=_G_EXACT, rdkit=_g_rdkit.__version__)
 (_g_root / 'gen_audit.json').write_text(_g_json.dumps(_g_stats), encoding='utf-8')
 print('GEN___TAG___APPLIED', _g_json.dumps(_g_stats), flush=True)
@@ -124,39 +132,47 @@ MSG = {
           'formula of child-106 rank 1, child-106 candidates excluded) = incremental generated reservoir (expA224). Not a final pick.',
     'g1t': 'exp002 PROBE G1T child-106: the single top NEW generated NP structure (Tay 2023 RNN samples, sampling-count '
            'order, formula of child-106 rank 1) alone; xN = molecules whose truth it is (expA224). Not a final pick.',
-    'g2': 'exp002 child-107 = child-106 + top new generated NP structure (Tay 2023 RNN samples, sampling count, formula of '
-          'rank 1) inserted at rank 2 (expA224).',
+    'g2': 'exp002 child-1XX = __BASE__ + top new generated NP structure (Tay 2023 RNN samples, sampling count, formula of '
+          'rank 1) inserted at rank __K__ (expA224 rule).',
 }
 
 
-def build(v):
-    assert v in MSG
-    src_nb = next(SRC_DIR.glob('*.ipynb'))
-    assert hashlib.sha256(src_nb.read_bytes()).hexdigest() == C106_SHA, 'child-106 notebook changed'
+def build(v, k=2, base='c106'):
+    assert v in MSG and base in BASES and k in (2, 3, 5, 10)
+    assert v == 'g2' or base == 'c106', 'probes g1 / g1t are defined on child-106 (expA224 prereg)'
+    src_dir, sha = BASES[base]
+    src_nb = next(src_dir.glob('*.ipynb'))
+    assert hashlib.sha256(src_nb.read_bytes()).hexdigest() == sha, f'{base} notebook changed'
     nb = json.loads(src_nb.read_text(encoding='utf-8'))
     n_parent = len(nb['cells'])
-    cell = CELL.replace('__TAG__', v.upper()).replace('__V__', v)
+    cell = CELL.replace('__TAG__', v.upper()).replace('__V__', v).replace('__K__', str(k))
     compile(cell, 'gen', 'exec')
     nb['cells'].append(dict(cell_type='code', metadata={}, outputs=[], execution_count=None,
                             source=cell.splitlines(keepends=True)))
     slug = {'g1': 'enveda-exp002-probe-g1-c106', 'g1t': 'enveda-exp002-probe-g1t-c106',
-            'g2': 'enveda-exp002-c107-gen-rank2'}[v]
+            'g2': f'enveda-exp002-{base}-gen-rank{k}'}[v]
     out = ROOT / f'EXP/EXP002/kernels/{slug}'
     out.mkdir(parents=True, exist_ok=True)
-    (out / f'{slug}.ipynb').write_text(json.dumps(nb, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    (out / f'{slug}.ipynb').write_text(json.dumps(nb, indent=1, ensure_ascii=False) + chr(10), encoding='utf-8')
     back = json.loads((out / f'{slug}.ipynb').read_text(encoding='utf-8'))
     parent = json.loads(src_nb.read_text(encoding='utf-8'))
     assert len(back['cells']) == n_parent + 1
     assert all(''.join(a['source']) == ''.join(b['source']) for a, b in zip(parent['cells'], back['cells'][:n_parent]))
-    meta = json.loads((SRC_DIR / 'kernel-metadata.json').read_text(encoding='utf-8'))
+    meta = json.loads((src_dir / 'kernel-metadata.json').read_text(encoding='utf-8'))
     meta.update(id=f'rafiurrahman01/{slug}', title=slug.replace('-', ' '), code_file=f'{slug}.ipynb', is_private=True)
     meta['kernel_sources'] = sorted(set(meta.get('kernel_sources') or []) | {GEN_KERNEL})
     assert meta['enable_gpu'] and not meta['enable_internet']
     (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
-    (out / 'message.txt').write_text(MSG[v], encoding='utf-8')
+    (out / 'message.txt').write_text(MSG[v].replace('__BASE__', {'c106': 'child-106', 'c109': 'child-109'}[base])
+                                     .replace('__K__', str(k)), encoding='utf-8')
     print('built', out.relative_to(ROOT), 'cells', len(back['cells']))
     return cell
 
 
 if __name__ == '__main__':
-    build(sys.argv[1])
+    ap = argparse.ArgumentParser()
+    ap.add_argument('variant', choices=sorted(MSG))
+    ap.add_argument('--k', type=int, default=2)
+    ap.add_argument('--base', default='c106', choices=sorted(BASES))
+    a = ap.parse_args()
+    build(a.variant, a.k, a.base)
