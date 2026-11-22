@@ -13,7 +13,7 @@ RDKit 2026.03.3 tautomer-canonical InChIKey14) is not among the base's 25 is "th
   g2s  child: the base with the top new structure inserted at rank K_INS (ranks K_INS-24 shift down; rank 25 drops).
 
     python EXP/EXP002/gen100m/build_gen_s_children.py g1ts --beta B
-    python EXP/EXP002/gen100m/build_gen_s_children.py g2s --beta B --k K [--base c106|c109|c108|c110]
+    python EXP/EXP002/gen100m/build_gen_s_children.py g2s --beta B --k K [--base c106|c109|c108|c110|c111]
 
 Library-gated variants (22 Nov, D-2026-11-22-03 branch "g >= 0.007 but no k qualifies"); gate = the pipeline's own
 library_max per molecule (frozen_candidate_evidence.parquet, max over candidates, as cells 24 / 27 read it) below GATE;
@@ -43,6 +43,9 @@ BASES = {
              'c8e0ccbcb86a0d29cdbcb0c6241992b8f6eaac9d67c22b1279ffdcec0172b45d'),
     'c110': (ROOT / 'EXP/EXP002/kernels/enveda-exp002-c110-c109-specw0',
              '0481bffe5f0a111ac444ec413a085f0ee69e5ab5562acbe0b289b7a8f8e149ee'),
+    # child-111 = goodpjw2008 0.501 (child-109 + FR after P5 + E180X) + SPEC_W 0 (D-2026-11-22-18)
+    'c111': (ROOT / 'EXP/EXP002/kernels/enveda-exp002-c111-e180x-specw0',
+             '3b050bc96cd1476c9ec6a73598ddcfdabb81be1752f5155eced6b8982ae831e3'),
 }
 GEN_KERNEL = 'rafiurrahman01/enveda-exp223-gen100m-index'
 
@@ -755,7 +758,7 @@ MSG = {
             'products of the list; z(FPNet) + __BETA__ ln(1 + count)) inserted from rank __K__ (expA226 / D-2026-11-22-11 / -12 rules).'),
 }
 C3GEN_DATASET = 'deepernet/casmi26-c3gen'   # DeeperNet's class-3 generators (c3t, A128), CC BY-NC-SA 4.0 (D-2026-10-17-01)
-NAMES = {'c106': 'child-106', 'c109': 'child-109', 'c108': 'child-108', 'c110': 'child-110'}
+NAMES = {'c106': 'child-106', 'c109': 'child-109', 'c108': 'child-108', 'c110': 'child-110', 'c111': 'child-111'}
 
 
 def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None, n_ins=1, frag=None):
