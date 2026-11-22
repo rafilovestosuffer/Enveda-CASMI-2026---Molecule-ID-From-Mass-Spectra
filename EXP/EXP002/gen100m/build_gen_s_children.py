@@ -327,6 +327,7 @@ _S_NFORM = __NFORM__   # 1 = the formula of the base's rank 1 (expA225 design); 
 _S_TAU = __TAU__   # head arbiter (arbS / arb2): swap ranks 1-2 when combo(rank 2) - combo(rank 1) > _S_TAU; None otherwise
 _S_ARB_MIN = 50   # the arbiter needs at least this many generated tautomer groups of the shared formula (z reference set)
 _S_MERGED = _S_V in ('g1tm', 'g2m')   # expA226 PASS: + DeeperNet c3t / A128 one-step products of the base list (runner gen-M)
+_S_NINS = __NINS__   # g2m: number of new merged candidates inserted at ranks k .. k + _S_NINS - 1 (D-2026-11-22-12)
 # commit smoke database: three C21H20O11 flavonoid glycosides (cynaroside, astragalin, quercitrin); the generators make NEW
 # isomers of the database formulas (pool parent of formula F - delta + delta), kept within 10 ppm of the target
 _S_SMOKE_DB = ('OCC1OC(Oc2cc(O)c3c(=O)cc(-c4ccc(O)c(O)c4)oc3c2)C(O)C(O)C1O', 'OCC1OC(Oc2c(-c3ccc(O)cc3)oc3cc(O)cc(O)c3c2=O)C(O)C(O)C1O',
@@ -533,6 +534,7 @@ def _s_main():
                     if _k is not None and _k not in _have:
                         _best = _cand
                         break
+        _bests = []
         if _S_MERGED and _mid in _s_scores:
             _cl = _s_scores[_mid]
             _sc = _s_np.array([_s_np.nan if _v[1] is None else _v[1] for _v in _cl], dtype=float)
@@ -540,15 +542,20 @@ def _s_main():
             if _s_np.isfinite(_sc).sum() >= 2:
                 _z = (_sc - _s_np.nanmean(_sc)) / (_s_np.nanstd(_sc) + 1e-9)
                 _c = _s_np.where(_s_np.isfinite(_z), _z + _S_BETA * _s_np.log1p(_dn), -_s_np.inf)
+                _bk = set()
                 for _i in _s_np.argsort(-_c, kind='stable')[:50]:
                     if not _s_np.isfinite(_c[_i]):
                         break
                     _k = _s_key(_cl[int(_i)][0])
-                    if _k is not None and _k not in _have:
-                        _best = _cl[int(_i)][0]
-                        _s_stats.setdefault('chosen_src', {})
-                        _s_stats['chosen_src'][_cl[int(_i)][3]] = _s_stats['chosen_src'].get(_cl[int(_i)][3], 0) + 1
-                        break
+                    if _k is not None and _k not in _have and _k not in _bk:
+                        _bk.add(_k)
+                        _bests.append(_cl[int(_i)][0])
+                        if len(_bests) == 1:
+                            _s_stats.setdefault('chosen_src', {})
+                            _s_stats['chosen_src'][_cl[int(_i)][3]] = _s_stats['chosen_src'].get(_cl[int(_i)][3], 0) + 1
+                        if len(_bests) >= _S_NINS:
+                            break
+                _best = _bests[0] if _bests else None
         _fire = False
         if _S_V in ('arbS', 'arb2'):
             _best = None
@@ -574,8 +581,10 @@ def _s_main():
             _n = (_t or ['CCO']) if _in else ['CCO']
         else:
             _ok = _in and _best is not None and len(_t) >= _S_K_INS - 1
-            _n = (_t[:_S_K_INS - 1] + [_best] + _t[_S_K_INS - 1:24]) if _ok else (_t or ['CCO'])
+            _ins = (_bests if _S_V == 'g2m' else [_best]) if _ok else []
+            _n = (_t[:_S_K_INS - 1] + _ins + _t[_S_K_INS - 1:25 - len(_ins)]) if _ok else (_t or ['CCO'])
             _s_stats['inserted'] += int(_ok)
+            _s_stats['inserted_items'] = _s_stats.get('inserted_items', 0) + len(_ins)
         _s_out.append((_mid, ';'.join(_n[:25])))
     assert [_m for _m, _ in _s_out] == [_r['molecule_id'] for _r in _s_rows], 'gen-s: molecule order'
     assert all(1 <= len(_s.split(';')) <= 25 for _, _s in _s_out), 'gen-s: list length'
@@ -625,14 +634,14 @@ MSG = {
     'g1tm': ('exp002 PROBE G1TM __BASE__: the single top NEW structure among MERGED candidates (top 500 Tay 2023 RNN groups of '
              'the rank-1 formula + DeeperNet c3t / A128 one-step products of the base list; expA226 PASS) under z(FPNet) + __BETA__ ln(1 + '
              'count), base list excluded; xN = molecules whose truth it is. Not a final pick.'),
-    'g2m': ('exp002 child-1XX = __BASE__ + top new MERGED candidate (RNN top 500 of rank-1 formula + DeeperNet c3t / A128 products of '
-            'the list; z(FPNet) + __BETA__ ln(1 + count)) inserted at rank __K__ (expA226 / D-2026-11-22-11 rules).'),
+    'g2m': ('exp002 child-1XX = __BASE__ + top __NINS__ new MERGED candidate(s) (RNN top 500 of rank-1 formula + DeeperNet c3t / A128 '
+            'products of the list; z(FPNet) + __BETA__ ln(1 + count)) inserted from rank __K__ (expA226 / D-2026-11-22-11 / -12 rules).'),
 }
 C3GEN_DATASET = 'deepernet/casmi26-c3gen'   # DeeperNet's class-3 generators (c3t, A128), CC BY-NC-SA 4.0 (D-2026-10-17-01)
 NAMES = {'c106': 'child-106', 'c109': 'child-109', 'c108': 'child-108', 'c110': 'child-110'}
 
 
-def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None):
+def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None, n_ins=1):
     assert v in MSG and base in BASES and 0.0 <= beta <= 4.0 and nform in (1, 2, 3, 5)
     arb = v in ('arbS', 'arb2')
     assert (tau is not None) == arb, 'tau goes with the arbiter variants only'
@@ -643,6 +652,7 @@ def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None):
     assert k in ((1, 2, 3, 5, 10) if v == 'g2sG' else (2, 3, 5, 10))
     assert v in ('g2s', 'g2sG', 'arb2', 'g2m') or base == 'c106', 'the probes are defined on child-106'
     assert v not in ('g1tm', 'g2m') or (nform == 1 and gate is None), 'gen-M uses the rank-1 formula and no gate'
+    assert n_ins == 1 or (v == 'g2m' and n_ins in (2, 3, 5)), 'several inserts only for g2m'
     src_dir, sha = BASES[base]
     src_nb = next(src_dir.glob('*.ipynb'))
     assert hashlib.sha256(src_nb.read_bytes()).hexdigest() == sha, f'{base} notebook changed'
@@ -652,7 +662,8 @@ def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None):
     compile(RUNNER_M, 'runner_m', 'exec')
     runner = RUNNER_M if v in ('g1tm', 'g2m') else RUNNER
     cell = (CELL.replace('__TAG__', v.upper()).replace('__V__', v).replace('__K__', str(k))
-            .replace('__BETA__', repr(float(beta))).replace('__GATE__', repr(gate)).replace('__NFORM__', str(nform)).replace('__TAU__', repr(None if tau is None else float(tau))).replace('__RUNNER__', repr(runner)))
+            .replace('__BETA__', repr(float(beta))).replace('__GATE__', repr(gate)).replace('__NFORM__', str(nform)).replace('__TAU__', repr(None if tau is None else float(tau))).replace('__NINS__', str(int(n_ins)))
+            .replace('__RUNNER__', repr(runner)))
     compile(cell, 'gens', 'exec')
     nb['cells'].append(dict(cell_type='code', metadata={}, outputs=[], execution_count=None,
                             source=cell.splitlines(keepends=True)))
@@ -660,7 +671,7 @@ def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None):
     slug = {'g1ts': f'enveda-exp002-probe-g1ts{g}-c106', 'g2s': f'enveda-exp002-{base}-gens{g}-rank{k}',
             'g1tsG': f'enveda-exp002-probe-g1ts{g}-c106', 'stakeG': f'enveda-exp002-probe-stake{g}-c106',
             'g2sG': f'enveda-exp002-{base}-gens{g}-rank{k}',
-            'g1tm': 'enveda-exp002-probe-g1tm-c106', 'g2m': f'enveda-exp002-{base}-genm-rank{k}',
+            'g1tm': 'enveda-exp002-probe-g1tm-c106', 'g2m': f'enveda-exp002-{base}-genm-rank{k}' + ('' if n_ins == 1 else f'x{n_ins}'),
             'arbS': 'enveda-exp002-probe-arbs-t' + (f'{tau:g}'.replace('.', '') if tau is not None else '') + '-c106',
             'arb2': f'enveda-exp002-{base}-arb-t' + (f'{tau:g}'.replace('.', '') if tau is not None else '')}[v]
     meta0 = json.loads((src_dir / 'kernel-metadata.json').read_text(encoding='utf-8'))
@@ -670,7 +681,8 @@ def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None):
     # the stake probe reads no generated structure, so it can also run on the team's second account (rhrh)
     owners = [('rafiurrahman01', slug)] + ([('rhrhrhrhrh', 'rhrh-' + slug)] if v == 'stakeG' else [])
     msg = (MSG[v].replace('__BASE__', NAMES[base]).replace('__K__', str(k)).replace('__BETA__', f'{beta:g}')
-           .replace('__GATE__', '' if gate is None else f'{gate:g}').replace('__TAU__', '' if tau is None else f'{tau:g}'))
+           .replace('__GATE__', '' if gate is None else f'{gate:g}').replace('__TAU__', '' if tau is None else f'{tau:g}')
+           .replace('__NINS__', str(n_ins)))
     if nform > 1:
         msg = (msg.replace('top 500 of the rank-1 formula', f'top 500 of each of the first {nform} distinct list formulas, pooled')
                .replace('formula of rank 1', f'first {nform} distinct list formulas, pooled'))
@@ -705,5 +717,6 @@ if __name__ == '__main__':
     ap.add_argument('--gate', type=float, default=None, help='library_max threshold for the G variants (e.g. 0.7)')
     ap.add_argument('--nform', type=int, default=1, help='1 = rank-1 formula (expA225 design); n = first n distinct list formulas')
     ap.add_argument('--tau', type=float, default=None, help='arbiter margin for arbS / arb2 (combo(rank 2) - combo(rank 1))')
+    ap.add_argument('--n_ins', type=int, default=1, help='g2m: number of new merged candidates inserted from rank k')
     a = ap.parse_args()
-    build(a.variant, a.beta, a.k, a.base, a.gate, a.nform, a.tau)
+    build(a.variant, a.beta, a.k, a.base, a.gate, a.nform, a.tau, a.n_ins)

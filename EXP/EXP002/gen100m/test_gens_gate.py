@@ -101,13 +101,13 @@ def make_env(tmp, with_evidence=True, with_gen=True, gen=None, with_c3gen=True):
     return inp, root
 
 
-def run(v, k=2, gate=None, nform=1, nbt0=None, is_rerun=None, tau=None, arb_min=None, **env):
+def run(v, k=2, gate=None, nform=1, nbt0=None, is_rerun=None, tau=None, arb_min=None, n_ins=1, **env):
     tmp = Path(tempfile.mkdtemp())
     try:
         inp, root = make_env(tmp, **env)
         cell = (b.CELL.replace('__TAG__', v.upper()).replace('__V__', v).replace('__K__', str(k))
                 .replace('__BETA__', repr(0.25)).replace('__GATE__', repr(gate)).replace('__NFORM__', str(nform))
-                .replace('__TAU__', repr(tau)).replace('__RUNNER__', repr(FAKE_RUNNER_M if v in ('g1tm', 'g2m') else FAKE_RUNNER)))
+                .replace('__TAU__', repr(tau)).replace('__NINS__', str(n_ins)).replace('__RUNNER__', repr(FAKE_RUNNER_M if v in ('g1tm', 'g2m') else FAKE_RUNNER)))
         if arb_min is not None:
             assert '_S_ARB_MIN = 50' in cell
             cell = cell.replace('_S_ARB_MIN = 50', f'_S_ARB_MIN = {arb_min}')
@@ -221,6 +221,16 @@ L, a, same = run('g2m', k=3, is_rerun=True)
 print('g2m k3', L)
 check('g2m k3 m3: product inserted at rank 3', L['m3'] == BASE['m3'] + ['CCCCCCCO'])
 check('g2m k3 m4: one-item list too short for rank 3 -> unchanged', L['m4'] == BASE['m4'])
+L, a, same = run('g2m', k=3, n_ins=2, is_rerun=True)
+print('g2m k3 x2', L['m3'], a.get('inserted'), a.get('inserted_items'))
+check('g2m k3 x2 m3: two new candidates (product, then best RNN group) at ranks 3-4', L['m3'] == BASE['m3'] + ['CCCCCCCO', 'CCCCCCO'])
+print('g2m k3 x2 m1', L['m1'])
+check('g2m x2: 1-2 inserts per qualifying molecule (scorer-key duplicates skipped), every list <= 25',
+      a['inserted'] <= a['inserted_items'] <= 2 * a['inserted'] and all(len(v) <= 25 for v in L.values()))
+check('g2m x2 m1: open-chain ketose shares the scorer key of the in-list aldose (tautomer) -> only the inositol is new',
+      L['m1'] == BASE['m1'] + ['OC1C(O)C(O)C(O)C(O)C1O'])
+L, a, same = run('g2s', k=3, n_ins=1, is_rerun=True)
+check('g2s unaffected by the multi-insert code (single insert at rank 3)', L['m2'] == BASE['m2'] + ['OCC1OC(O)C(O)C(O)C1O'])
 L1, a1, _ = run('g1tm', is_rerun=False)
 print('g1tm smoke', a1.get('smoke'), a1.get('gen_smoke'))
 check('g1tm commit: smoke ran a generation on the flavone db (products > 0, finite scores)',
