@@ -10,6 +10,38 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 22 Nov 2026 ~22:50 Dhaka — Claude Code (worktree working-for-gold-b513d5): 22 Nov reads, public frontier 0.501 forked as child-111
+
+Gold is not won. `splits/FROZEN` untouched. One queue edit, logged (D-2026-11-22-18): child-111 took child-110's slot.
+
+- **Board 16:28 UTC** (official CLI, `reports/lb_20261122/`): 5,777 teams; gold rank 21 = **0.511**; silver cut (rank 288)
+  **0.498**; bronze cut (rank 577) 0.495; 119 teams at 0.500, 203 at 0.498 (ours, ranks 245-447). Team bests: goodpjw2008
+  0.501, DeeperNet 0.501, omerfarukmerey 0.500, kozykappa 0.500, alexchilton 0.499.
+- **22 Nov reads (D-2026-11-22-17):** child-108 **0.495** (SPEC_W 0 costs nothing on child-106); g1t / g1ts / g1tsf3
+  **0.000** (RNN-only generated top-1 hits no public truth -> no g2s, nform 1); arbS **0.448** vs R1 0.456 -> count/FPNet
+  arbiter closed, arb2 not built, stakeg7 stays queued (D-16 slot rule).
+- **child-111 (D-2026-11-22-18)** = goodpjw2008's 22 Nov notebook (team best 0.501: child-109 + FR 3-25 moved after the P5
+  tail [omerfarukmerey 0.500] + E180X, which sends enveda-180 non-natural-product structures to the end of every list)
+  + SPEC_W 0. Builder `EXP/EXP002/kernels/build_c111_e180x_specw0.py` (asserts every cell vs child-109; source pinned in
+  `src_goodpjw_0501_1122/`). Committed on **rhrh** (`rhrhrhrhrh/enveda-exp002-c111-e180x-specw0` v1, 7 min, checks OK),
+  queued; child-110 moved to `reports/submit_queue_hold_c110.txt`. Reading: >= 0.498 -> child-111 is the base of every
+  later child (g2m with `--base c111`) and the Pick A lineage; < 0.498 -> back to child-110.
+- **23 Nov slate (00:04 UTC):** stakeg7, child-111, g1tm, g25m, g1tmf. Scores ~05:00 UTC. Rules: D-18 (child-111),
+  D-11 / -12 / -16 (g2m from g_m = g1tm, g_mf = g1tmf: insert if >= 0.007, three at ranks 3-5 if >= 0.010, MetFrag order
+  unless g_mf <= g_m - 0.016), D-13 (g25m: D = M25 - g_m >= 0.024 -> reorder work first), D-06 (stakeg7).
+- **Building g2m on child-111** (only if the rule says insert): in this worktree
+  `python EXP/EXP002/gen100m/build_gen_s_children.py g2m --beta 0.25 --k 3 [--n_ins 3] [--no_frag] --base c111`
+  (base c111 added, synthetic test ALL PASS), copy the kernel dir into the deep-research-gpu-e2871b worktree's
+  `EXP/EXP002/kernels/` (acct1push pushes from there), add the slug to `tmp/chains/acct1_order.txt`, register
+  `TAG|<deep-research wt>/scripts/genchild_chain.sh SLUG <this wt>/reports/val/c111 TAG g2m` in `tmp/chains/managed.txt`.
+  child-111's commit output is in this worktree's `reports/val/c111/`.
+- **GPU until Sat 28 Nov 00:00 UTC: account 1 1.65 h, rhrh 1.34 h** (other projects' gpu-tool runs used them; the gpu
+  tool's `accounts.yaml` now lists only account 5). Commits only (7-20 min each); scoring reruns use no quota. g2m must
+  run on account 1 (RNN index), so keep account 1 for it.
+- `tmp/chains/acct1_order.txt`: all finished entries marked `#done` (lib_restart's guard treats a failed status call as
+  "push", so during the 15:25 UTC network drop acct1push was retrying g1t). `scripts/dual_chain.sh` takes an optional 4th
+  argument (worktree); `scripts/c111_chain.sh` wraps it with the queue swap.
+
 ## 22 Nov 2026 ~07:30 Dhaka — Claude Code (worktree deep-research-gpu-e2871b): multi-insert rule, g25m probe, expA227 running
 
 Gold is not won. No queue edit by hand, `splits/FROZEN` untouched. Public gold line now **0.509** (rank 21 of 5,726 teams,
