@@ -107,7 +107,7 @@ def run(v, k=2, gate=None, nform=1, nbt0=None, is_rerun=None, tau=None, arb_min=
         inp, root = make_env(tmp, **env)
         cell = (b.CELL.replace('__TAG__', v.upper()).replace('__V__', v).replace('__K__', str(k))
                 .replace('__BETA__', repr(0.25)).replace('__GATE__', repr(gate)).replace('__NFORM__', str(nform))
-                .replace('__TAU__', repr(tau)).replace('__NINS__', str(n_ins)).replace('__RUNNER__', repr(FAKE_RUNNER_M if v in ('g1tm', 'g2m') else FAKE_RUNNER)))
+                .replace('__TAU__', repr(tau)).replace('__NINS__', str(n_ins)).replace('__RUNNER__', repr(FAKE_RUNNER_M if v in ('g1tm', 'g2m', 'g25m') else FAKE_RUNNER)))
         if arb_min is not None:
             assert '_S_ARB_MIN = 50' in cell
             cell = cell.replace('_S_ARB_MIN = 50', f'_S_ARB_MIN = {arb_min}')
@@ -231,6 +231,16 @@ check('g2m x2 m1: open-chain ketose shares the scorer key of the in-list aldose 
       L['m1'] == BASE['m1'] + ['OC1C(O)C(O)C(O)C(O)C1O'])
 L, a, same = run('g2s', k=3, n_ins=1, is_rerun=True)
 check('g2s unaffected by the multi-insert code (single insert at rank 3)', L['m2'] == BASE['m2'] + ['OCC1OC(O)C(O)C(O)C1O'])
+L, a, same = run('g25m', n_ins=25, is_rerun=True)
+print('g25m', L, a.get('bests_src'), a.get('g25m_len'))
+check('g25m m3: every new merged candidate in merged order (product, then RNN groups), base list excluded',
+      L['m3'] == ['CCCCCCCO', 'CCCCCCO', 'CC(C)CC(C)O'])
+check('g25m m1: in-list structures and scorer-key duplicates excluded', L['m1'] == ['OC1C(O)C(O)C(O)C(O)C1O'])
+check('g25m m6: no candidates -> CCO', L['m6'] == ['CCO'])
+check('g25m: lists 1-25 long, first item = g1tm item everywhere', all(1 <= len(v) <= 25 for v in L.values())
+      and all(L[m][0] == run('g1tm', is_rerun=True)[0][m][0] for m in L))
+L2, a2, _ = run('g25m', n_ins=25, is_rerun=False)
+check('g25m commit: smoke generation ran (products > 0)', a2.get('gen_smoke', {}).get('products', 0) >= 1)
 L1, a1, _ = run('g1tm', is_rerun=False)
 print('g1tm smoke', a1.get('smoke'), a1.get('gen_smoke'))
 check('g1tm commit: smoke ran a generation on the flavone db (products > 0, finite scores)',
