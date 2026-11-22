@@ -9,12 +9,12 @@
 set -u
 cd /c/Users/Rafi/Desktop/ENVEDA-CASMI || exit 1
 source scripts/lib_restart.sh
-SLUG=$1; REF=$2; TAG=$3
+SLUG=$1; REF=$2; TAG=$3   # optional 4th arg: worktree that holds the kernel dirs and reports/val (default below)
 LOG=reports/post_reset_push.log
 say() { echo "$(date -u +%FT%TZ) $TAG: $*" | tee -a "$LOG"; }
 export PATH="/c/Users/Rafi/AppData/Local/hermes/hermes-agent/venv/Scripts:/usr/bin:$PATH"
 PY=/c/Users/Rafi/Desktop/ENVEDA-CASMI/.venv/Scripts/python.exe
-WT=/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktrees/deep-research-gpu-e2871b
+WT=${4:-/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktrees/deep-research-gpu-e2871b}
 KK=$WT/EXP/EXP002/kernels
 KD1=$KK/$SLUG
 KD2=$KK/rhrh-$SLUG
