@@ -45,10 +45,10 @@ for try in 1 2 3; do
   [ -s "$D/submission.csv" ] && [ -s "$D/gens_audit.json" ] && break
   sleep 120
 done
-chk=$(PYTHONIOENCODING=utf-8 $PY - "$D" "$REF" "$TAG" "$VAR" <<'EOF'
+chk=$(PYTHONIOENCODING=utf-8 $PY - "$D" "$REF" "$TAG" "$VAR" "$SLUG" <<'EOF'
 import json, sys
 import pandas as pd
-d, ref, tag, var = sys.argv[1:5]
+d, ref, tag, var, slug = sys.argv[1:6]
 bad, info = [], {}
 try:
     rd = lambda f: pd.read_csv(f, dtype=str, keep_default_na=False)
@@ -68,7 +68,9 @@ try:
     dg = sm.get('diag') or {}
     if dg.get('models', 0) < 2 or sm.get('molecules', 0) < 1 or sm.get('finite_share', 0) < 0.9: bad.append(f'smoke {sm}')
     if var.startswith('g2m') and (a.get('gen_smoke') or {}).get('products', 0) < 1: bad.append(f"gen-M smoke made no products {a.get('gen_smoke')}")
-    info = {k: a.get(k) for k in ('variant', 'k', 'with_formula', 'requested', 'chosen', 'inserted', 'inserted_items', 'arb_fired',
+    if a.get('frag') != ('genmf' in slug): bad.append(f"MetFrag flag {a.get('frag')} does not match the slug")
+    if 'genmf' in slug and ((a.get('gen_smoke') or {}).get('frag_head', 0) < 1 or (a.get('gen_smoke') or {}).get('frag_errors')): bad.append(f"MetFrag smoke {a.get('gen_smoke')}")
+    info = {k: a.get(k) for k in ('variant', 'k', 'frag', 'n_ins', 'with_formula', 'requested', 'chosen', 'inserted', 'inserted_items', 'arb_fired',
                                   'gen_smoke', 'seconds', 'smoke', 'left_s_before_smoke')}
     info['lists_same'] = round(same, 4)
 except Exception as e:

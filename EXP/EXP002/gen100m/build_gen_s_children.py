@@ -711,7 +711,7 @@ def _s_main():
     if 'arb_margins' in _s_stats:
         _mgs = _s_stats.pop('arb_margins')
         _s_stats['arb_margin_q'] = [round(float(_q), 3) for _q in _s_np.quantile(_mgs, [0.1, 0.5, 0.9])] if _mgs else []
-    _s_stats.update(variant=_S_V, k=_S_K_INS, beta=_S_BETA, topk=_S_TOPK, seconds=round(_s_time.time() - _s_t0, 1),
+    _s_stats.update(variant=_S_V, k=_S_K_INS, beta=_S_BETA, topk=_S_TOPK, frag=bool(_S_FRAG), n_ins=_S_NINS, seconds=round(_s_time.time() - _s_t0, 1),
                     pipeline_done=bool(globals().get('PIPELINE_DONE')), rdkit=_s_rdkit.__version__)
     (_s_root / 'gens_audit.json').write_text(_s_json.dumps(_s_stats), encoding='utf-8')
     print('GENS___TAG___APPLIED', _s_json.dumps(_s_stats), flush=True)
@@ -774,7 +774,7 @@ def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None, n_ins=1, frag
     assert n_ins == 1 or (v == 'g2m' and n_ins in (2, 3, 5)) or (v == 'g25m' and n_ins == 25), 'several inserts only for g2m'
     if frag is None:
         frag = v == 'g2m'   # D-2026-11-22-14: expA227 PASS -> g2m picks its inserts by the MetFrag order
-    assert not frag or v == 'g2m', 'the MetFrag order is defined for g2m only'
+    assert not frag or v in ('g2m', 'g1tm'), 'the MetFrag order is defined for g2m (and its probe g1tmf) only'
     fsrc = None
     if frag:
         fsrc = (ROOT / 'EXP/EXP002/gen100m/expA227/frag_rescore.py').read_text(encoding='utf-8')
@@ -798,7 +798,7 @@ def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None, n_ins=1, frag
     slug = {'g1ts': f'enveda-exp002-probe-g1ts{g}-c106', 'g2s': f'enveda-exp002-{base}-gens{g}-rank{k}',
             'g1tsG': f'enveda-exp002-probe-g1ts{g}-c106', 'stakeG': f'enveda-exp002-probe-stake{g}-c106',
             'g2sG': f'enveda-exp002-{base}-gens{g}-rank{k}',
-            'g1tm': 'enveda-exp002-probe-g1tm-c106', 'g25m': 'enveda-exp002-probe-g25m-c106', 'g2m': f'enveda-exp002-{base}-genm' + ('f' if frag else '') + f'-rank{k}' + ('' if n_ins == 1 else f'x{n_ins}'),
+            'g1tm': 'enveda-exp002-probe-g1tm' + ('f' if frag else '') + '-c106', 'g25m': 'enveda-exp002-probe-g25m-c106', 'g2m': f'enveda-exp002-{base}-genm' + ('f' if frag else '') + f'-rank{k}' + ('' if n_ins == 1 else f'x{n_ins}'),
             'arbS': 'enveda-exp002-probe-arbs-t' + (f'{tau:g}'.replace('.', '') if tau is not None else '') + '-c106',
             'arb2': f'enveda-exp002-{base}-arb-t' + (f'{tau:g}'.replace('.', '') if tau is not None else '')}[v]
     meta0 = json.loads((src_dir / 'kernel-metadata.json').read_text(encoding='utf-8'))
@@ -812,6 +812,8 @@ def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None, n_ins=1, frag
            .replace('__NINS__', str(n_ins)))
     if frag:
         msg = msg.replace('z(FPNet) + ' + f'{beta:g}' + ' ln(1 + count))', 'z(FPNet) + ' + f'{beta:g}' + ' ln(1 + count), top 50 re-ordered by + 0.5 z(MetFrag-lite), expA227)')
+        msg = msg.replace('PROBE G1TM ', 'PROBE G1TMF ').replace(' ln(1 + count), base list excluded',
+                          ' ln(1 + count) with the top 50 re-ordered by + 0.5 z(MetFrag-lite) (expA227, the order g2m uses), base list excluded')
         assert 'MetFrag' in msg, msg
     if nform > 1:
         msg = (msg.replace('top 500 of the rank-1 formula', f'top 500 of each of the first {nform} distinct list formulas, pooled')
@@ -849,5 +851,6 @@ if __name__ == '__main__':
     ap.add_argument('--tau', type=float, default=None, help='arbiter margin for arbS / arb2 (combo(rank 2) - combo(rank 1))')
     ap.add_argument('--n_ins', type=int, default=1, help='g2m: number of new merged candidates inserted from rank k')
     ap.add_argument('--no_frag', action='store_true', help='g2m without the MetFrag order (D-2026-11-22-14 default: with it)')
+    ap.add_argument('--frag', action='store_true', help='g1tm with the MetFrag order = probe g1tmf (D-2026-11-22-16)')
     a = ap.parse_args()
-    build(a.variant, a.beta, a.k, a.base, a.gate, a.nform, a.tau, a.n_ins, False if a.no_frag else None)
+    build(a.variant, a.beta, a.k, a.base, a.gate, a.nform, a.tau, a.n_ins, True if a.frag else (False if a.no_frag else None))

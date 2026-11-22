@@ -253,6 +253,8 @@ print('g2m frag k3', L['m3'], {k_: a.get(k_) for k_ in ('frag_reordered', 'frag_
 check('g2m MetFrag order: hexanol (MetFrag 0.9) overtakes the heptanol product (MetFrag 0.0) at rank 3', L['m3'] == BASE['m3'] + ['CCCCCCO'])
 check('g2m MetFrag order: reordered every molecule with candidates, pick changed where MetFrag disagrees, head counted',
       a.get('frag_reordered', 0) >= 6 and a.get('frag_changed_first', 0) >= 3 and a['gen_main'].get('frag_head', 0) > 0)
+L, a, same = run('g1tm', frag=True, is_rerun=True)
+check('g1tmf m3: MetFrag order picks hexanol, not the heptanol product', L['m3'] == ['CCCCCCO'] and a.get('frag_reordered', 0) >= 6)
 L, a, same = run('g2m', k=3, n_ins=3, frag=True, is_rerun=True)
 check('g2m MetFrag x3 m3: hexanol, heptanol, 4-methyl-2-pentanol at ranks 3-5', L['m3'] == BASE['m3'] + ['CCCCCCO', 'CCCCCCCO', 'CC(C)CC(C)O'])
 L1f, a1f, _ = run('g2m', k=3, frag=True, is_rerun=False)
