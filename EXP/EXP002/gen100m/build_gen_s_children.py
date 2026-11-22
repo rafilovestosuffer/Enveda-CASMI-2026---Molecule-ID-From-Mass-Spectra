@@ -145,13 +145,48 @@ RUNNER_M = r'''"""gen-M runner (expA226 PASS): FPNet z per test molecule (UNIQ 1
 base list (c3t + A128, deepernet/casmi26-c3gen, CC BY-NC-SA 4.0) merged with the requested RNN groups by HetAtomTautomer hash,
 every candidate scored by f.z with the same z.
 usage: python gens_runner_m.py <casmi_code_dir> <fpnet_models_dir> <fold0.pt> <v2_pool_dir> <c3gen_dir> <test.parquet> <request.json> <out.json>
+       [<frag_dir> <beta>]: MetFrag-lite (frag_dir/frag_rescore.py) for the top FHEAD candidates of z(f.z) + beta ln(1 + n);
+       those rows get a 5th field (frag score, NaN if unscorable), the other rows None (expA227 / D-2026-11-22-14)
 request: {molecule_id: {"rnn": [[canon, n, hash], ...], "db": [smiles, ...], "target": optional neutral mass}}
 out: {"scores": {molecule_id: [[smiles, score or null, n, src], ...]}, "info": {molecule_id: {...}}, "diag": {...}}"""
 import json, os, sys, time
 import numpy as np
 
-G = C = POOL = RULES = None
-Z, TGT, REQ = {}, {}, {}
+G = C = POOL = RULES = FR = None
+Z, TGT, REQ, SPEC, FCACHE = {}, {}, {}, {}, {}
+FBETA, FHEAD = 0.25, 50
+
+
+def select_spectra(frame, max_n=12):
+    """child-106 cell 15 select_spectra (as expA227): MetFrag-lite input spectra of one molecule."""
+    out, by_bucket = [], {}
+    for r in frame.itertuples(index=False):
+        mz = np.asarray(r.ms2_mzs, dtype=float).ravel() if r.ms2_mzs is not None else np.zeros(0)
+        it = np.asarray(r.ms2_normalized_intensities, dtype=float).ravel() if r.ms2_normalized_intensities is not None else np.zeros(0)
+        n = min(len(mz), len(it))
+        mz, it = mz[:n], it[:n]
+        good = np.isfinite(mz) & np.isfinite(it) & (it > 0)
+        if good.sum() < 5:
+            continue
+        order = np.argsort(it[good])[-120:]
+        mz, it = mz[good][order], it[good][order]
+        ce = r.collision_energy_ev
+        try:
+            e = float(np.mean(np.atleast_1d(np.asarray(ce, dtype=float)))) if ce is not None else 30.0
+        except (TypeError, ValueError):
+            e = 30.0
+        e = e if np.isfinite(e) else 30.0
+        adduct = str(r.adduct)
+        mode = 1 if str(r.ionization_mode).lower() == 'positive' else -1
+        try:
+            prec = float(r.precursor_mz)
+        except (TypeError, ValueError):
+            prec = float(mz.max())
+        item = {'mz': mz, 'it': it, 'adduct': adduct, 'prec': prec if np.isfinite(prec) else float(mz.max()), 'mode': mode}
+        by_bucket.setdefault((adduct, round(e / 10)), []).append((int(good.sum()), item))
+    for key in sorted(by_bucket):
+        out += [v for _, v in sorted(by_bucket[key], key=lambda x: -x[0])[:2]]
+    return out[:max_n]
 
 
 def molecule_logits(bank, spectra):
@@ -232,13 +267,42 @@ def gen_one(mid):
                 cands.append([x, 0.0, src])
     sco = sc.fz([c[0] for c in cands], z) if cands else np.zeros(0)
     out = [[c[0], (float(v) if np.isfinite(v) else None), c[1], c[2]] for c, v in zip(cands, sco)]
+    if FR is not None and len(out) >= 2:
+        # the cell's base order, exactly: z over the finite f.z scores, + beta ln(1 + n), non-finite last
+        sv = np.array([np.nan if o[1] is None else o[1] for o in out], dtype=float)
+        nv = np.array([o[2] for o in out], dtype=float)
+        head = []
+        if np.isfinite(sv).sum() >= 2:
+            zz = (sv - np.nanmean(sv)) / (np.nanstd(sv) + 1e-9)
+            cc = np.where(np.isfinite(zz), zz + FBETA * np.log1p(nv), -np.inf)
+            head = [int(i) for i in np.argsort(-cc, kind='stable')[:FHEAD] if np.isfinite(cc[i])]
+        fv = []
+        if head:
+            if len(FCACHE) > 30000:
+                FCACHE.clear()
+            try:
+                fv = FR.score_molecule(SPEC.get(mid) or [], [out[i][0] for i in head], cache=FCACHE)
+            except Exception as e:
+                info['frag_error'] = repr(e)[:160]
+                fv = [None] * len(head)
+        hv = {i: (float('nan') if v is None else float(v)) for i, v in zip(head, fv)}
+        for i, o in enumerate(out):
+            o.append(hv.get(i))
+        info.update(frag_head=len(head), frag_finite=int(sum(1 for v in hv.values() if np.isfinite(v))), frag_spectra=len(SPEC.get(mid) or []))
     info.update(rnn=n_rnn, c3t=len(c3_smi), a128=len(a_smi), merged=len(out), secs=round(time.time() - t1, 2))
     return mid, out, info
 
 
 def main():
-    global G, C, POOL, RULES, Z, TGT, REQ
+    global G, C, POOL, RULES, Z, TGT, REQ, FR, FBETA
     code_dir, models_dir, fold0, pool_dir, c3g_dir, test_path, req_path, out_path = sys.argv[1:9]
+    frag_dir = sys.argv[9] if len(sys.argv) > 10 else '-'
+    if frag_dir != '-':
+        FBETA = float(sys.argv[10])
+        os.environ.setdefault('NUMBA_CACHE_DIR', os.path.join(frag_dir, 'numba_cache'))
+        sys.path.insert(0, frag_dir)
+        import frag_rescore as _fr
+        FR = _fr
     sys.path.insert(0, code_dir)
     import glob, importlib.util
     import pandas as pd
@@ -271,6 +335,8 @@ def main():
             diag['no_logits'] += 1
             continue
         Z[mid] = np.asarray(z, np.float32)
+        if FR is not None:
+            SPEC[mid] = select_spectra(sub)
         t = REQ[mid].get('target')
         if t is None:
             mz = sub.precursor_mz.values.astype(np.float64)
@@ -289,6 +355,9 @@ def main():
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
     diag['z_seconds'] = round(time.time() - t0, 1)
+    if FR is not None:
+        FR.warmup()   # compile the numba kernel before the fork, so the workers inherit it
+        diag['frag'] = dict(beta=FBETA, head=FHEAD, molecules_with_spectra=sum(1 for v in SPEC.values() if v))
     spec = importlib.util.spec_from_file_location('c3gen_main', os.path.join(c3g_dir, 'c3gen.py'))
     G = importlib.util.module_from_spec(spec)
     sys.modules['c3gen_main'] = G
@@ -305,7 +374,8 @@ def main():
             scores[mid], info[mid] = out, inf
     diag.update(molecules=len(scores), models=len(paths), seconds=round(time.time() - t0, 1),
                 c3t=int(sum(v.get('c3t', 0) for v in info.values())), a128=int(sum(v.get('a128', 0) for v in info.values())),
-                gen_errors=int(sum(('c3t_error' in v) or ('a128_error' in v) for v in info.values())))
+                gen_errors=int(sum(('c3t_error' in v) or ('a128_error' in v) for v in info.values())),
+                frag_errors=int(sum('frag_error' in v for v in info.values())))
     json.dump(dict(scores=scores, info=info, diag=diag), open(out_path + '.tmp', 'w'))
     os.replace(out_path + '.tmp', out_path)
     print('GENS_RUNNER_M done', json.dumps(diag), flush=True)
@@ -328,6 +398,10 @@ _S_TAU = __TAU__   # head arbiter (arbS / arb2): swap ranks 1-2 when combo(rank 
 _S_ARB_MIN = 50   # the arbiter needs at least this many generated tautomer groups of the shared formula (z reference set)
 _S_MERGED = _S_V in ('g1tm', 'g2m', 'g25m')   # expA226 PASS: + DeeperNet c3t / A128 one-step products of the base list (runner gen-M)
 _S_NINS = __NINS__   # g2m: number of new merged candidates inserted at ranks k .. k + _S_NINS - 1 (D-2026-11-22-12)
+_S_FRAG = __FRAG__   # expA227 PASS (D-2026-11-22-14): the runner's top 50 re-ordered by base + _S_FRAG_W z(MetFrag-lite)
+_S_FRAG_W = 0.5
+_S_FRAG_SHA = 'eeacdcf0afb173a8b438054d93c30f061df7c9c69d1ae32db3530b2916f2e6a7'   # child-106 cell 15 frag_rescore.py (untrained MetFrag-lite), as in expA227
+_S_FRAG_SRC = __FRAGSRC__
 # commit smoke database: three C21H20O11 flavonoid glycosides (cynaroside, astragalin, quercitrin); the generators make NEW
 # isomers of the database formulas (pool parent of formula F - delta + delta), kept within 10 ppm of the target
 _S_SMOKE_DB = ('OCC1OC(Oc2cc(O)c3c(=O)cc(-c4ccc(O)c(O)c4)oc3c2)C(O)C(O)C1O', 'OCC1OC(Oc2c(-c3ccc(O)cc3)oc3cc(O)cc(O)c3c2=O)C(O)C(O)C1O',
@@ -483,6 +557,13 @@ def _s_main():
         _w.mkdir(exist_ok=True)
         (_w / 'gens_runner.py').write_text(_S_RUNNER, encoding='utf-8')
         _xargs = []
+        _fargs = []
+        if _S_MERGED and _S_FRAG:
+            import hashlib as _s_hl
+            assert _s_hl.sha256(_S_FRAG_SRC.encode('utf-8')).hexdigest() == _S_FRAG_SHA, 'gen-s: frag_rescore source changed'
+            (_w / 'gens_frag').mkdir(exist_ok=True)
+            (_w / 'gens_frag' / 'frag_rescore.py').write_text(_S_FRAG_SRC, encoding='utf-8')
+            _fargs = [str(_w / 'gens_frag'), repr(float(_S_BETA))]
         if _S_MERGED:
             _pool = _S_Path(_s_find('casmi26-v2-pool/pool_fp.npy')).parent
             _xargs = [str(_S_Path(_s_find('c3gen.py')).parent)]
@@ -490,13 +571,17 @@ def _s_main():
         _s_stats[f'left_s_before_{_tag}'] = round(_s_left())
         assert _s_left() > 900, 'gen-s: not enough session time left for the runner (%.0f s)' % _s_left()
         _p = _s_sp.run([_s_sys.executable, '-B', str(_w / 'gens_runner.py'), str(_code), str(_models), str(_fold0), str(_pool)] + _xargs + [
-                        str(_test), str(_w / f'gens_request_{_tag}.json'), str(_w / f'gens_out_{_tag}.json')],
+                        str(_test), str(_w / f'gens_request_{_tag}.json'), str(_w / f'gens_out_{_tag}.json')] + _fargs,
                        capture_output=True, text=True, timeout=min(3600.0, _s_left() - 300), cwd=str(_w), env={**_s_os.environ, 'PYTHONHASHSEED': '0'})
         assert _p.returncode == 0 and (_w / f'gens_out_{_tag}.json').exists(), 'gen-s runner failed: ' + _p.stdout[-300:] + _p.stderr[-600:]
         _o = _s_json.loads((_w / f'gens_out_{_tag}.json').read_text())
         if _S_MERGED:
             _s_stats[f'gen_{_tag}'] = dict(molecules_with_products=sum(1 for _v in _o['info'].values() if _v.get('c3t', 0) + _v.get('a128', 0) > 0),
                                            products=sum(_v.get('c3t', 0) + _v.get('a128', 0) for _v in _o['info'].values()))
+            if _S_FRAG:
+                _s_stats[f'gen_{_tag}'].update(frag_head=sum(_v.get('frag_head', 0) for _v in _o['info'].values()),
+                                               frag_finite=sum(_v.get('frag_finite', 0) for _v in _o['info'].values()),
+                                               frag_errors=_o['diag'].get('frag_errors'))
         return _o['scores'], _o['diag']
 
     if _s_req:
@@ -543,7 +628,29 @@ def _s_main():
                 _z = (_sc - _s_np.nanmean(_sc)) / (_s_np.nanstd(_sc) + 1e-9)
                 _c = _s_np.where(_s_np.isfinite(_z), _z + _S_BETA * _s_np.log1p(_dn), -_s_np.inf)
                 _bk = set()
-                for _i in _s_np.argsort(-_c, kind='stable')[:max(50, 4 * _S_NINS)]:
+                _ord = _s_np.argsort(-_c, kind='stable')
+                _fb0 = Ellipsis   # base-order first new candidate (diagnostic: how often the MetFrag order changes the pick)
+                if _S_FRAG:
+                    _hd = [int(_i) for _i in _ord if len(_cl[int(_i)]) > 4 and _cl[int(_i)][4] is not None and _s_np.isfinite(_c[_i])]
+                    if _hd:
+                        _fb0 = None
+                        for _i in _ord[:max(50, 4 * _S_NINS)]:
+                            if not _s_np.isfinite(_c[_i]):
+                                break
+                            _k0 = _s_key(_cl[int(_i)][0])
+                            if _k0 is not None and _k0 not in _have:
+                                _fb0 = _cl[int(_i)][0]
+                                break
+                        _fv = _s_np.array([_cl[_i][4] for _i in _hd], dtype=float)
+                        _ff = _s_np.isfinite(_fv)
+                        _fz = _s_np.zeros(len(_hd))
+                        if _ff.sum() >= 2:
+                            _fz = _s_np.nan_to_num(_s_np.where(_ff, (_fv - _s_np.nanmean(_fv)) / (_s_np.nanstd(_fv) + 1e-9), _s_np.nan))
+                        _hn = _s_np.array([_c[_i] for _i in _hd]) + _S_FRAG_W * _fz
+                        _hs = set(_hd)
+                        _ord = _s_np.array([_hd[_j] for _j in _s_np.argsort(-_hn, kind='stable')] + [int(_i) for _i in _ord if int(_i) not in _hs])
+                        _s_stats['frag_reordered'] = _s_stats.get('frag_reordered', 0) + 1
+                for _i in _ord[:max(50, 4 * _S_NINS)]:
                     if not _s_np.isfinite(_c[_i]):
                         break
                     _k = _s_key(_cl[int(_i)][0])
@@ -558,6 +665,8 @@ def _s_main():
                         if len(_bests) >= _S_NINS:
                             break
                 _best = _bests[0] if _bests else None
+                if _fb0 is not Ellipsis:
+                    _s_stats['frag_changed_first'] = _s_stats.get('frag_changed_first', 0) + int(_fb0 != _best)
         _fire = False
         if _S_V in ('arbS', 'arb2'):
             _best = None
@@ -649,7 +758,7 @@ C3GEN_DATASET = 'deepernet/casmi26-c3gen'   # DeeperNet's class-3 generators (c3
 NAMES = {'c106': 'child-106', 'c109': 'child-109', 'c108': 'child-108', 'c110': 'child-110'}
 
 
-def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None, n_ins=1):
+def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None, n_ins=1, frag=None):
     assert v in MSG and base in BASES and 0.0 <= beta <= 4.0 and nform in (1, 2, 3, 5)
     arb = v in ('arbS', 'arb2')
     assert (tau is not None) == arb, 'tau goes with the arbiter variants only'
@@ -663,6 +772,13 @@ def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None, n_ins=1):
     if v == 'g25m':
         n_ins = 25
     assert n_ins == 1 or (v == 'g2m' and n_ins in (2, 3, 5)) or (v == 'g25m' and n_ins == 25), 'several inserts only for g2m'
+    if frag is None:
+        frag = v == 'g2m'   # D-2026-11-22-14: expA227 PASS -> g2m picks its inserts by the MetFrag order
+    assert not frag or v == 'g2m', 'the MetFrag order is defined for g2m only'
+    fsrc = None
+    if frag:
+        fsrc = (ROOT / 'EXP/EXP002/gen100m/expA227/frag_rescore.py').read_text(encoding='utf-8')
+        assert hashlib.sha256(fsrc.encode('utf-8')).hexdigest() == 'eeacdcf0afb173a8b438054d93c30f061df7c9c69d1ae32db3530b2916f2e6a7', 'frag_rescore.py changed'
     src_dir, sha = BASES[base]
     src_nb = next(src_dir.glob('*.ipynb'))
     assert hashlib.sha256(src_nb.read_bytes()).hexdigest() == sha, f'{base} notebook changed'
@@ -673,6 +789,7 @@ def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None, n_ins=1):
     runner = RUNNER_M if v in ('g1tm', 'g2m', 'g25m') else RUNNER
     cell = (CELL.replace('__TAG__', v.upper()).replace('__V__', v).replace('__K__', str(k))
             .replace('__BETA__', repr(float(beta))).replace('__GATE__', repr(gate)).replace('__NFORM__', str(nform)).replace('__TAU__', repr(None if tau is None else float(tau))).replace('__NINS__', str(int(n_ins)))
+            .replace('__FRAG__', repr(bool(frag))).replace('__FRAGSRC__', repr(fsrc))
             .replace('__RUNNER__', repr(runner)))
     compile(cell, 'gens', 'exec')
     nb['cells'].append(dict(cell_type='code', metadata={}, outputs=[], execution_count=None,
@@ -681,7 +798,7 @@ def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None, n_ins=1):
     slug = {'g1ts': f'enveda-exp002-probe-g1ts{g}-c106', 'g2s': f'enveda-exp002-{base}-gens{g}-rank{k}',
             'g1tsG': f'enveda-exp002-probe-g1ts{g}-c106', 'stakeG': f'enveda-exp002-probe-stake{g}-c106',
             'g2sG': f'enveda-exp002-{base}-gens{g}-rank{k}',
-            'g1tm': 'enveda-exp002-probe-g1tm-c106', 'g25m': 'enveda-exp002-probe-g25m-c106', 'g2m': f'enveda-exp002-{base}-genm-rank{k}' + ('' if n_ins == 1 else f'x{n_ins}'),
+            'g1tm': 'enveda-exp002-probe-g1tm-c106', 'g25m': 'enveda-exp002-probe-g25m-c106', 'g2m': f'enveda-exp002-{base}-genm' + ('f' if frag else '') + f'-rank{k}' + ('' if n_ins == 1 else f'x{n_ins}'),
             'arbS': 'enveda-exp002-probe-arbs-t' + (f'{tau:g}'.replace('.', '') if tau is not None else '') + '-c106',
             'arb2': f'enveda-exp002-{base}-arb-t' + (f'{tau:g}'.replace('.', '') if tau is not None else '')}[v]
     meta0 = json.loads((src_dir / 'kernel-metadata.json').read_text(encoding='utf-8'))
@@ -693,6 +810,9 @@ def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None, n_ins=1):
     msg = (MSG[v].replace('__BASE__', NAMES[base]).replace('__K__', str(k)).replace('__BETA__', f'{beta:g}')
            .replace('__GATE__', '' if gate is None else f'{gate:g}').replace('__TAU__', '' if tau is None else f'{tau:g}')
            .replace('__NINS__', str(n_ins)))
+    if frag:
+        msg = msg.replace('z(FPNet) + ' + f'{beta:g}' + ' ln(1 + count))', 'z(FPNet) + ' + f'{beta:g}' + ' ln(1 + count), top 50 re-ordered by + 0.5 z(MetFrag-lite), expA227)')
+        assert 'MetFrag' in msg, msg
     if nform > 1:
         msg = (msg.replace('top 500 of the rank-1 formula', f'top 500 of each of the first {nform} distinct list formulas, pooled')
                .replace('formula of rank 1', f'first {nform} distinct list formulas, pooled'))
@@ -728,5 +848,6 @@ if __name__ == '__main__':
     ap.add_argument('--nform', type=int, default=1, help='1 = rank-1 formula (expA225 design); n = first n distinct list formulas')
     ap.add_argument('--tau', type=float, default=None, help='arbiter margin for arbS / arb2 (combo(rank 2) - combo(rank 1))')
     ap.add_argument('--n_ins', type=int, default=1, help='g2m: number of new merged candidates inserted from rank k')
+    ap.add_argument('--no_frag', action='store_true', help='g2m without the MetFrag order (D-2026-11-22-14 default: with it)')
     a = ap.parse_args()
-    build(a.variant, a.beta, a.k, a.base, a.gate, a.nform, a.tau, a.n_ins)
+    build(a.variant, a.beta, a.k, a.base, a.gate, a.nform, a.tau, a.n_ins, False if a.no_frag else None)

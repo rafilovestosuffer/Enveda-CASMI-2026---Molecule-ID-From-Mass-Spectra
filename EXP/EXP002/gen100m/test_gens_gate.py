@@ -26,6 +26,7 @@ json.dump(dict(scores=out, diag=dict(molecules=len(out), models=3, no_logits=0, 
 FAKE_RUNNER_M = r'''import json, sys
 req = json.load(open(sys.argv[7]))
 PLANT = {'OCC1OC(O)C(O)C(O)C1O': 50.0, 'CCCCCCO': 40.0, 'CC(C)CC(C)O': 30.0}
+PLANT_F = {'CCCCCCO': 0.9, 'CCCCCCCO': 0.0}   # MetFrag-lite: strongly prefers 1-hexanol over the planted heptanol product
 scores, info = {}, {}
 for m, r in req.items():
     out = [[c, PLANT.get(c, float(-i)), n, 'rnn'] for i, (c, n, h) in enumerate(r['rnn'])]
@@ -34,8 +35,22 @@ for m, r in req.items():
         prods.append(['CCCCCCCO', 99.0, 0.0, 'a128'])
     if r.get('target') == 448.100561:
         prods.append(['OCC1OC(Oc2cc(O)c3c(=O)cc(-c4ccc(O)c(O)c4)oc3c2)C(O)C(O)C1O', 5.0, 0.0, 'c3t'])
-    scores[m] = out + prods
-    info[m] = dict(c3t=sum(p[3] == 'c3t' for p in prods), a128=sum(p[3] == 'a128' for p in prods))
+    rows = out + prods
+    fi = {}
+    if len(sys.argv) > 10 and len(rows) >= 2:
+        import math, os
+        assert os.path.exists(os.path.join(sys.argv[9], 'frag_rescore.py')), 'cell did not write frag_rescore.py'
+        beta = float(sys.argv[10])
+        sv = [x[1] for x in rows]
+        mu = sum(sv) / len(sv)
+        sd = (sum((x - mu) ** 2 for x in sv) / len(sv)) ** 0.5
+        cc = [(x[1] - mu) / (sd + 1e-9) + beta * math.log1p(x[2]) for x in rows]
+        head = sorted(range(len(rows)), key=lambda i: -cc[i])[:50]
+        for i, x in enumerate(rows):
+            x.append(PLANT_F.get(x[0], 0.1) if i in head else None)
+        fi = dict(frag_head=len(head), frag_finite=len(head))
+    scores[m] = rows
+    info[m] = dict(c3t=sum(p[3] == 'c3t' for p in prods), a128=sum(p[3] == 'a128' for p in prods), **fi)
 json.dump(dict(scores=scores, info=info, diag=dict(molecules=len(scores), models=3, no_logits=0)), open(sys.argv[8], 'w'))
 '''
 
@@ -101,13 +116,17 @@ def make_env(tmp, with_evidence=True, with_gen=True, gen=None, with_c3gen=True):
     return inp, root
 
 
-def run(v, k=2, gate=None, nform=1, nbt0=None, is_rerun=None, tau=None, arb_min=None, n_ins=1, **env):
+FRAG_SRC = (BUILDER.parent / 'expA227/frag_rescore.py').read_text(encoding='utf-8')
+
+
+def run(v, k=2, gate=None, nform=1, nbt0=None, is_rerun=None, tau=None, arb_min=None, n_ins=1, frag=False, **env):
     tmp = Path(tempfile.mkdtemp())
     try:
         inp, root = make_env(tmp, **env)
         cell = (b.CELL.replace('__TAG__', v.upper()).replace('__V__', v).replace('__K__', str(k))
                 .replace('__BETA__', repr(0.25)).replace('__GATE__', repr(gate)).replace('__NFORM__', str(nform))
-                .replace('__TAU__', repr(tau)).replace('__NINS__', str(n_ins)).replace('__RUNNER__', repr(FAKE_RUNNER_M if v in ('g1tm', 'g2m', 'g25m') else FAKE_RUNNER)))
+                .replace('__TAU__', repr(tau)).replace('__NINS__', str(n_ins)).replace('__FRAG__', repr(frag))
+                .replace('__FRAGSRC__', repr(FRAG_SRC if frag else None)).replace('__RUNNER__', repr(FAKE_RUNNER_M if v in ('g1tm', 'g2m', 'g25m') else FAKE_RUNNER)))
         if arb_min is not None:
             assert '_S_ARB_MIN = 50' in cell
             cell = cell.replace('_S_ARB_MIN = 50', f'_S_ARB_MIN = {arb_min}')
@@ -229,6 +248,15 @@ check('g2m x2: 1-2 inserts per qualifying molecule (scorer-key duplicates skippe
       a['inserted'] <= a['inserted_items'] <= 2 * a['inserted'] and all(len(v) <= 25 for v in L.values()))
 check('g2m x2 m1: open-chain ketose shares the scorer key of the in-list aldose (tautomer) -> only the inositol is new',
       L['m1'] == BASE['m1'] + ['OC1C(O)C(O)C(O)C(O)C1O'])
+L, a, same = run('g2m', k=3, frag=True, is_rerun=True)
+print('g2m frag k3', L['m3'], {k_: a.get(k_) for k_ in ('frag_reordered', 'frag_changed_first', 'gen_main')})
+check('g2m MetFrag order: hexanol (MetFrag 0.9) overtakes the heptanol product (MetFrag 0.0) at rank 3', L['m3'] == BASE['m3'] + ['CCCCCCO'])
+check('g2m MetFrag order: reordered every molecule with candidates, pick changed where MetFrag disagrees, head counted',
+      a.get('frag_reordered', 0) >= 6 and a.get('frag_changed_first', 0) >= 3 and a['gen_main'].get('frag_head', 0) > 0)
+L, a, same = run('g2m', k=3, n_ins=3, frag=True, is_rerun=True)
+check('g2m MetFrag x3 m3: hexanol, heptanol, 4-methyl-2-pentanol at ranks 3-5', L['m3'] == BASE['m3'] + ['CCCCCCO', 'CCCCCCCO', 'CC(C)CC(C)O'])
+L1f, a1f, _ = run('g2m', k=3, frag=True, is_rerun=False)
+check('g2m MetFrag commit: smoke ran with MetFrag values', a1f.get('gen_smoke', {}).get('frag_head', 0) > 0 and a1f.get('gen_smoke', {}).get('products', 0) >= 1)
 L, a, same = run('g2s', k=3, n_ins=1, is_rerun=True)
 check('g2s unaffected by the multi-insert code (single insert at rank 3)', L['m2'] == BASE['m2'] + ['OCC1OC(O)C(O)C(O)C1O'])
 L, a, same = run('g25m', n_ins=25, is_rerun=True)
