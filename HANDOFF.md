@@ -10,6 +10,31 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 22 Nov 2026 ~07:30 Dhaka — Claude Code (worktree deep-research-gpu-e2871b): multi-insert rule, g25m probe, expA227 running
+
+Gold is not won. No queue edit by hand, `splits/FROZEN` untouched. Public gold line now **0.509** (rank 21 of 5,726 teams,
+CLI leaderboard 01:03 UTC); silver and bronze lines sit inside the 0.495 tie (620 teams); we are at 0.498.
+
+- **D-2026-11-22-12 (multi-insert, before any g1ts / g1tm number):** builder `--n_ins` for g2m. g_m >= 0.010 (>= 2 public
+  molecules) -> the top 3 new merged candidates at ranks 3-5; 0.007 <= g_m < 0.010 -> one insert (D-11). Basis: expA226
+  merged ranks give x1.64 / x1.58 the value of one rank-3 insert; loss bound 0.0033 vs 0.0016. Synthetic test 55/55.
+- **D-2026-11-22-13 (measurement probe g25m):** list = the top 25 new merged candidates (first item = g1tm's), so
+  M25 - g_m = generated reciprocal-rank mass below generated rank 1. D >= 0.024 -> next step is a better order of the
+  merged candidates (validated on the expA226 panel first); else the g-route stays the D-11 / -12 inserts. Kernel
+  `enveda-exp002-probe-g25m-c106`, account-1 order file after g1tm, chain `g25m`. Synthetic test 60/60.
+- **D-2026-11-22-14 (expA227 RUNNING, CPU, account 1):** `rafiurrahman01/enveda-exp227-fragorder` = expA226's candidates
+  with the top 50 re-ordered by base + 0.5 z(MetFrag-lite) (child-106's untrained `frag_rescore.py`, DeeperNet's c3t
+  weight). PASS (test top-1 >= base + 0.02, paired CI > 0) -> g2m picks its inserts by that order. Waiter `c227`.
+- **`scripts/genchild_chain.sh SLUG REFDIR TAG VARIANT`:** account-1 chain for gen-S children on child-110 (arb2 / g2s /
+  g2m): add SLUG to `tmp/chains/acct1_order.txt`, register `TAG|<path> SLUG <wt>/reports/val/c110 TAG VARIANT` in
+  `tmp/chains/managed.txt`.
+- **Pending (watchers in this session):** five 22 Nov scores (~05:00 UTC: child-108, g1t, g1ts, g1tsf3, arbS) -> rules
+  D-2026-11-21-02, D-03 / -11, D-06, D-08; g1tm and g25m commits (account 1 GPU sessions are taken by other projects'
+  gpu-tool runs, acct1push retries every 90 s; both must be queued before 23 Nov 00:00 UTC for the 23 Nov slate:
+  stakeg7, child-110, g1tm, g25m, + arb2-c110 if arbS passes).
+- **Account 1 GPU: 8.0 h left this week** (resets Sat 28 Nov 00:00 UTC); other projects' gpu-tool jobs draw on it first.
+  Enveda commits are ~10-20 min each, so keep account-1 use to g-route kernels.
+
 ## 22 Nov 2026 ~07:00 Dhaka — Claude Code (worktree deep-research-gpu-e2871b): child-109 0.498 is the new base; expA226 PASS -> merged probe g1tm
 
 Gold is not won. No queue edit by hand, `splits/FROZEN` untouched.
