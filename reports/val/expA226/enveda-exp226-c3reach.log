@@ -1,0 +1,33 @@
+[{"stream_name":"stdout","time":12.054769555,"data":"[     11s] rdkit 2026.03.3 cpus 4 {\"code\": \"/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v3-models/code\", \"fold0\": \"/kaggle/input/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet/fpnet_fold0.pt\", \"split\": \"/kaggle/input/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet/split.parquet\", \"pool\": \"/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v2-pool\", \"gen\": \"/kaggle/input/notebooks/rafiurrahman01/enveda-exp223-gen100m-index/gen_index.parquet\", \"truths\": \"/kaggle/input/notebooks/rafiurrahman01/enveda-exp223-gen100m-index/truths_gen.csv\", \"train\": \"/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet\", \"c3gen\": \"/kaggle/input/datasets/deepernet/casmi26-c3gen\"}\n"}
+,{"stream_name":"stdout","time":19.295819515,"data":"[     18s] panel {\"population\": 4261, \"contained_share\": 0.22717671908002815, \"used\": 1000, \"used_contained\": 500}\n"}
+,{"stream_name":"stdout","time":864.916353466,"data":"[    864s] RNN candidates for 887 formulas\n"}
+,{"stream_name":"stdout","time":1115.042831613,"data":"[   1114s] logits 915 none 85\n"}
+,{"stream_name":"stdout","time":1117.844929194,"data":"[   1117s] pool 710701 rules 76\n"}
+,{"stream_name":"stdout","time":1120.374185947,"data":"[   1119s] structures 0 of 915 last secs 2.32 \n"}
+,{"stream_name":"stdout","time":1182.858946845,"data":"[   1182s] structures 50 of 915 last secs 2.45 \n"}
+,{"stream_name":"stdout","time":1255.016883228,"data":"[   1254s] structures 100 of 915 last secs 4.44 \n"}
+,{"stream_name":"stdout","time":1314.980055158,"data":"[   1314s] structures 150 of 915 last secs 12.02 \n"}
+,{"stream_name":"stdout","time":1401.93889192,"data":"[   1401s] structures 200 of 915 last secs 2.08 \n"}
+,{"stream_name":"stdout","time":1470.007189289,"data":"[   1469s] structures 250 of 915 last secs 7.7 \n"}
+,{"stream_name":"stdout","time":1538.875802765,"data":"[   1538s] structures 300 of 915 last secs 5.59 \n"}
+,{"stream_name":"stdout","time":1611.245075288,"data":"[   1610s] structures 350 of 915 last secs 5.49 \n"}
+,{"stream_name":"stdout","time":1678.076560619,"data":"[   1677s] structures 400 of 915 last secs 8.64 \n"}
+,{"stream_name":"stdout","time":1758.72412919,"data":"[   1758s] structures 450 of 915 last secs 13.12 \n"}
+,{"stream_name":"stdout","time":1823.787865717,"data":"[   1823s] structures 500 of 915 last secs 6.22 \n"}
+,{"stream_name":"stdout","time":1896.595610364,"data":"[   1896s] structures 550 of 915 last secs 3.28 \n"}
+,{"stream_name":"stdout","time":1965.477493397,"data":"[   1964s] structures 600 of 915 last secs 5.15 \n"}
+,{"stream_name":"stdout","time":2027.468897434,"data":"[   2026s] structures 650 of 915 last secs 6.58 \n"}
+,{"stream_name":"stdout","time":2089.330948397,"data":"[   2088s] structures 700 of 915 last secs 5.11 \n"}
+,{"stream_name":"stdout","time":2148.867063509,"data":"[   2148s] structures 750 of 915 last secs 5.64 \n"}
+,{"stream_name":"stdout","time":2212.975056474,"data":"[   2212s] structures 800 of 915 last secs 0.32 \n"}
+,{"stream_name":"stdout","time":2271.456001884,"data":"[   2270s] structures 850 of 915 last secs 1.41 \n"}
+,{"stream_name":"stdout","time":2327.013470402,"data":"[   2326s] structures 900 of 915 last secs 0.09 \n"}
+,{"stream_name":"stdout","time":2342.70152887,"data":"[   2342s] READING {\"c\": 0.22717671908002815, \"n_test_contained\": 228, \"n_test_not\": 222, \"top1_merged\": 0.1338969931282089, \"top1_rnn\": 0.06376890360141141, \"top1_diff\": 0.0701280895267975, \"mrr_merged\": 0.21130515615483125, \"mrr_rnn\": 0.09313296122456506, \"mrr_diff\": 0.11817219493026619, \"ci90\": [0.09325988878125312, 0.1449055803089707], \"verdict\": \"PASS\", \"note\": \"invalid if errors, fail-fast or a budget cut left a stratum under 100 test rows\"}\n"}
+,{"stream_name":"stdout","time":2342.701624953,"data":"[   2342s] done\n"}
+,{"stream_name":"stderr","time":2347.980614451,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2347.980683527,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2348.315913722,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2348.315954316,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2349.520385183,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2350.929482043,"data":"[NbConvertApp] Writing 401467 bytes to __results__.html\n"}
+]
