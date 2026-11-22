@@ -21,6 +21,24 @@ out = {m: [PLANT.get(s, float(-i)) for i, s in enumerate(v)] for m, v in req.ite
 json.dump(dict(scores=out, diag=dict(molecules=len(out), models=3, no_logits=0, fp_fail=0)), open(sys.argv[7], 'w'))
 '''
 
+# gen-M fake: argv = code models fold0 pool c3gen test request out; RNN groups scored as above, plus a planted one-step
+# product per database: heptanol (score 99, a128) when the list holds 2-hexanol, a glucoside-like product for the smoke db
+FAKE_RUNNER_M = r'''import json, sys
+req = json.load(open(sys.argv[7]))
+PLANT = {'OCC1OC(O)C(O)C(O)C1O': 50.0, 'CCCCCCO': 40.0, 'CC(C)CC(C)O': 30.0}
+scores, info = {}, {}
+for m, r in req.items():
+    out = [[c, PLANT.get(c, float(-i)), n, 'rnn'] for i, (c, n, h) in enumerate(r['rnn'])]
+    prods = []
+    if 'CCCCC(C)O' in r['db']:
+        prods.append(['CCCCCCCO', 99.0, 0.0, 'a128'])
+    if r.get('target') == 448.100561:
+        prods.append(['OCC1OC(Oc2cc(O)c3c(=O)cc(-c4ccc(O)c(O)c4)oc3c2)C(O)C(O)C1O', 5.0, 0.0, 'c3t'])
+    scores[m] = out + prods
+    info[m] = dict(c3t=sum(p[3] == 'c3t' for p in prods), a128=sum(p[3] == 'a128' for p in prods))
+json.dump(dict(scores=scores, info=info, diag=dict(molecules=len(scores), models=3, no_logits=0)), open(sys.argv[8], 'w'))
+'''
+
 # base lists: rank-1 formulas C6H12O6 (glucose isomers) and C6H14O (hexanols)
 BASE = {
     'm1': ['OCC1OC(O)C(O)C(O)C1O', 'OCC(O)C(O)C(O)C(O)C=O'],          # planted best already in list -> must pick next
@@ -53,8 +71,13 @@ GEN2 = GEN.copy()   # arbiter tests: the real index identity (HetAtomTautomer ha
 GEN2['taut'] = GEN2['canon'].map(_hat)
 
 
-def make_env(tmp, with_evidence=True, with_gen=True, gen=None):
+def make_env(tmp, with_evidence=True, with_gen=True, gen=None, with_c3gen=True):
     inp = tmp / 'input'
+    (inp / 'v4g/casmi26-v2-pool').mkdir(parents=True)
+    (inp / 'v4g/casmi26-v2-pool/pool_fp.npy').write_text('')
+    if with_c3gen:
+        (inp / 'casmi26-c3gen').mkdir()
+        (inp / 'casmi26-c3gen/c3gen.py').write_text('')
     (inp / 'casmi26-v3-models/code/casmi').mkdir(parents=True)
     (inp / 'casmi26-v3-models/code/casmi/engine.py').write_text('')
     (inp / 'casmi26-v3-models/models').mkdir(parents=True)
@@ -84,7 +107,7 @@ def run(v, k=2, gate=None, nform=1, nbt0=None, is_rerun=None, tau=None, arb_min=
         inp, root = make_env(tmp, **env)
         cell = (b.CELL.replace('__TAG__', v.upper()).replace('__V__', v).replace('__K__', str(k))
                 .replace('__BETA__', repr(0.25)).replace('__GATE__', repr(gate)).replace('__NFORM__', str(nform))
-                .replace('__TAU__', repr(tau)).replace('__RUNNER__', repr(FAKE_RUNNER)))
+                .replace('__TAU__', repr(tau)).replace('__RUNNER__', repr(FAKE_RUNNER_M if v in ('g1tm', 'g2m') else FAKE_RUNNER)))
         if arb_min is not None:
             assert '_S_ARB_MIN = 50' in cell
             cell = cell.replace('_S_ARB_MIN = 50', f'_S_ARB_MIN = {arb_min}')
@@ -185,4 +208,26 @@ L1, a1, _ = run('arbS', tau=0.5, arb_min=2, gen=GEN2, is_rerun=False)
 check('arbS commit: smoke ran, lists identical to the rerun output', a1.get('smoke', {}).get('molecules') == 1 and L1 == run('arbS', tau=0.5, arb_min=2, gen=GEN2, is_rerun=True)[0])
 L, a, same = run('arbS', tau=0.5, arb_min=2, gen=GEN2, nbt0=time.time() - 8.3 * 3600)
 check('arbS time guard -> GENS FAILED, submission byte-identical', same and 'GENS FAILED' in a.get('status', ''))
+
+# merged g-route (expA226 PASS, D-2026-11-22-11): RNN groups of the rank-1 formula + one-step products of the base list
+L, a, same = run('g1tm', is_rerun=True)
+print('g1tm', L, {k: a.get(k) for k in ('requested', 'chosen', 'chosen_src', 'gen_main', 'candidates')})
+check('g1tm m3: planted transform product beats the RNN groups', L['m3'] == ['CCCCCCCO'])
+check('g1tm m2: planted RNN glucose (not in list) chosen', L['m2'] == ['OCC1OC(O)C(O)C(O)C1O'])
+check('g1tm m1: in-list planted glucose skipped (scorer key) -> another candidate', len(L['m1']) == 1 and L['m1'][0] not in BASE['m1'])
+check('g1tm m6: no RNN groups, no product -> CCO', L['m6'] == ['CCO'])
+check('g1tm requests every molecule with a list (8) and records product sources', a['requested'] == 8 and a.get('chosen_src', {}).get('a128', 0) >= 3 and a['gen_main']['products'] >= 3)
+L, a, same = run('g2m', k=3, is_rerun=True)
+print('g2m k3', L)
+check('g2m k3 m3: product inserted at rank 3', L['m3'] == BASE['m3'] + ['CCCCCCCO'])
+check('g2m k3 m4: one-item list too short for rank 3 -> unchanged', L['m4'] == BASE['m4'])
+L1, a1, _ = run('g1tm', is_rerun=False)
+print('g1tm smoke', a1.get('smoke'), a1.get('gen_smoke'))
+check('g1tm commit: smoke ran a generation on the flavone db (products > 0, finite scores)',
+      a1.get('smoke', {}).get('molecules') == 1 and a1['smoke']['finite_share'] == 1.0 and a1.get('gen_smoke', {}).get('products', 0) >= 1)
+check('g1tm commit: lists identical to the rerun output', L1 == run('g1tm', is_rerun=True)[0])
+L, a, same = run('g1tm', is_rerun=True, with_c3gen=False)
+check('g1tm without DeeperNet code -> GENS FAILED, submission byte-identical', same and 'GENS FAILED' in a.get('status', ''))
+L, a, same = run('g1tm', nbt0=time.time() - 8.3 * 3600)
+check('g1tm time guard -> GENS FAILED, submission byte-identical', same and 'GENS FAILED' in a.get('status', ''))
 print('ALL PASS' if ok else 'SOME FAILED')
