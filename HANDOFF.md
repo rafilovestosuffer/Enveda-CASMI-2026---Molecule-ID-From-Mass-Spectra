@@ -10,6 +10,27 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 22 Nov 2026 ~07:00 Dhaka — Claude Code (worktree deep-research-gpu-e2871b): child-109 0.498 is the new base; expA226 PASS -> merged probe g1tm
+
+Gold is not won. No queue edit by hand, `splits/FROZEN` untouched.
+
+- **child-109 public 0.498** (D-2026-11-22-10): new best and Pick A candidate. Its compliant twin **child-110** (SPEC_W 0, no
+  NIST-tainted depositor flag) is the base for every child from now on; committed on account 1, queued for 23 Nov.
+- **expA226 PASS** (D-2026-11-22-09): merging DeeperNet's one-step transform products (c3t + A128) with the RNN candidates
+  doubles the population-weighted top-1 of unseen NP-like structures in a class-3 simulation (0.134 vs 0.064, MRR CI
+  [+0.093, +0.145]); transforms regenerate 52 % / 34 % of the structures the RNN space misses. Post-hoc: not a lipid
+  artifact (non-lipid 0.106 vs 0.054).
+- **g1tm** (D-2026-11-22-11) = the merged g-route probe: new gen-M runner (z on GPU, c3t + A128 on 4 forked CPU workers,
+  database = the base 25-list, target = median neutral mass), synthetic test 51/51 and a local run of the real runner with
+  DeeperNet's code (40 + 280 products for a quercetin-glucoside list). Queued 5th in the account-1 order file; chain `g1tm`
+  refuses a commit whose smoke generation made no products. Rule: g_m >= 0.007 -> `g2m` on child-110 at rank 3 (smallest k
+  with g_m/k > loss_k); else g >= 0.007 -> `g2s`; else no generated insertion.
+- **Submitted 22 Nov 00:04-00:06 UTC (all 5 slots):** child-108, g1t, g1ts, g1tsf3, arbS (each passed its commit check incl.
+  the runner smoke). Scores due ~05:00 UTC; rules: child-108 D-2026-11-21-02, g1ts D-2026-11-22-03 / -11, g1tsf3
+  D-2026-11-22-06, arbS D-2026-11-22-08. Queued for 23 Nov: stakeg7, child-110, then g1tm when committed.
+- **Builder** `EXP/EXP002/gen100m/build_gen_s_children.py` variants: g1ts / g2s, g1tsG / stakeG / g2sG, arbS / arb2
+  (`--tau`), g1tm / g2m (merged). Children are built with `--base c110`.
+
 ## 22 Nov 2026 ~03:30 Dhaka — Claude Code (worktree deep-research-gpu-e2871b): rank map read, three more probes chained, expA226 running
 
 Gold is not won. No queue edit by hand, `splits/FROZEN` untouched. Supersedes the "child-110 NOT pushed" line below.
