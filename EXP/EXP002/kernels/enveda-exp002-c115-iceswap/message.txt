@@ -1,0 +1,1 @@
+exp002 child-115 = child-112 (goodpjw2008 0.505 notebook + SPEC_W 0) + ICESWAP: ranks 1-2 swapped when both have finite ICEBERG scores, the same formula, ICE(2) > ICE(1), library_max < 0.87 and rank 2 is not another molecule's rank 1 (D-2026-11-23-05; expA218 replay net +6 of 213).

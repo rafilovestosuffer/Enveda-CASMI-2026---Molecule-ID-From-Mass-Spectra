@@ -10,6 +10,28 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 24 Nov 2026 ~00:10 Dhaka — Claude Code (worktree research-score-improvement-915e07): child-115 = child-112 + ICESWAP
+
+Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-23-05 (pre-registered before any child-115 number).
+
+- **Lever:** on the expA218 replay (226 MassBank molecules absent from train, own references removed; outside ICEBERG's
+  MassSpecGym training set because MSG is 99.7 % inside train) ICEBERG separates rank-2 truths from rank-1 truths (ICE gap
+  rank 2 - rank 1: median +0.01 for rank-2 truths vs mean -0.145 for rank-1 truths). GLACIER does not (net -1). Rule
+  ICESWAP: swap ranks 1-2 iff both have finite ICE, same formula, ICE(2) > ICE(1), library_max < 0.87, and rank 2 is not
+  another molecule's rank 1. The exact cell on the replay files: 27 swaps, 11 right / 5 wrong, **net +6 (+0.013)**.
+  Projected on the child-106 public rank map: ~+1.5 public molecules (~+0.006). Not gold alone; its value is a pick that
+  leaves the 281-team 0.505 tie block with E[delta] > 0.
+- **child-115** = child-112 + one ICESWAP cell after E180X (fail-safe; fast commit runs only the self-test). Builder
+  `EXP/EXP002/kernels/build_c115_iceswap.py` (pins child-112's sha, drops one trailing markdown cell for the 1 MiB limit).
+  Pushed on **rafiurrahman01** ~18:05 UTC 23 Nov (v1 RUNNING); chain `c115` (`scripts/fork_chain_acct1.sh`, new: account-1
+  copy of the rhrh fork chain plus a commit-log check for `ICESWAP_SELFTEST_OK`) queues it as the 4th 24 Nov slot.
+- **Reading (D-2026-11-23-05), Delta = child-115 - child-112:** >= +0.004 -> child-115 is the Pick A lineage candidate;
+  -0.003..+0.003 -> child-115 preferred over child-112 as a pick (off the tie block, panel E > 0); <= -0.004 -> ICESWAP
+  closed, no other threshold. If Delta >= 0 and child-114 holds, put the same cell on child-114 (check its evidence table
+  has 'ice').
+- **Also checked, closed by earlier work:** class-2 candidate recall (PC_N1 adds < 1 public molecule, CLASSMIX report 28
+  Oct); MS-GPT mirror (fingerprint-conditioned; our encoders reach Tanimoto 0.2-0.28, FRIGID line closed).
+
 ## 23 Nov 2026 ~23:45 Dhaka — Claude Code (worktree research-score-improvement-915e07): host rulings, second lineage child-114, three quick looks closed
 
 Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-23-03 / -04.
