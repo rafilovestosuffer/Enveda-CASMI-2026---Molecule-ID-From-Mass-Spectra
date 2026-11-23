@@ -1,0 +1,38 @@
+{
+  "id": "rafiurrahman01/enveda-exp002-c112-genmf-rank3",
+  "title": "enveda exp002 c112 genmf rank3",
+  "code_file": "enveda-exp002-c112-genmf-rank3.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "deepernet/casmi26-c3gen",
+    "dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets",
+    "dmitriigluzdov/casmi26-fold-safe-fpnet",
+    "dmitriigluzdov/casmi26-natural-product-knowledge-table",
+    "dmitriigluzdov/casmi26-natural-product-panel-benchmark",
+    "dmitriigluzdov/casmi26-pubchem-popularity-prior",
+    "metric/rdkit-2026-3-3-wheel",
+    "samartalwar/casmi-2026-spectral-library-massbankharmonized",
+    "sanpier/casmi-spectrum-model-v1",
+    "sanpier/catalogue-experiment-saner",
+    "taeyangg4/casmi26-extlib-gnps-full",
+    "taeyangg4/casmi26-fr3to25-clean"
+  ],
+  "kernel_sources": [
+    "popwenman/casmi26-scorer-train-v80",
+    "rafiurrahman01/enveda-exp223-gen100m-index"
+  ],
+  "competition_sources": [
+    "enveda-CASMI26-molecule-id-mass-spectra"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:37c64f7dd9c54116ecd1bcc88817c5469b88387388fade02bfa8bf3fc647d461",
+  "machine_shape": "NvidiaTeslaT4"
+}
