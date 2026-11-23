@@ -27,8 +27,10 @@ Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-23-05 (pre-regist
   copy of the rhrh fork chain plus a commit-log check for `ICESWAP_SELFTEST_OK`) queues it as the 4th 24 Nov slot.
 - **Reading (D-2026-11-23-05), Delta = child-115 - child-112:** >= +0.004 -> child-115 is the Pick A lineage candidate;
   -0.003..+0.003 -> child-115 preferred over child-112 as a pick (off the tie block, panel E > 0); <= -0.004 -> ICESWAP
-  closed, no other threshold. If Delta >= 0 and child-114 holds, put the same cell on child-114 (check its evidence table
-  has 'ice').
+  closed, no other threshold. If Delta >= 0 and child-114 holds, put the same cell on child-114: checked, its notebook
+  exports the same evidence table (ICE_SCORES -> neural_candidate_features.parquet, ROOT /kaggle/working, PIPELINE_DONE /
+  NB_T0 present; last code cell is a figure, so append after it). Copy `build_c115_iceswap.py` with SRC = the child-114 dir,
+  its sha, the E180X assert replaced by an 'answers are final' check, account 1 or rhrh. Chain `c115` started 17:57 UTC.
 - **Also checked, closed by earlier work:** class-2 candidate recall (PC_N1 adds < 1 public molecule, CLASSMIX report 28
   Oct); MS-GPT mirror (fingerprint-conditioned; our encoders reach Tanimoto 0.2-0.28, FRIGID line closed).
 
