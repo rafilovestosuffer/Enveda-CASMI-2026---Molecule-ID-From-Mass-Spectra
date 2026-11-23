@@ -10,6 +10,37 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 23 Nov 2026 ~23:45 Dhaka — Claude Code (worktree research-score-improvement-915e07): host rulings, second lineage child-114, three quick looks closed
+
+Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-23-03 / -04.
+
+- **Board 16:23 UTC** (`reports/lb_20261123c/`): 5,862 teams; gold rank 21 = **0.514** (top 0.554); ranks ~99-379 are a
+  **281-team tie at 0.505** (silver cut, rank ~293, is inside it); bronze rank 580 = 0.500; ours 0.501 = rank 438.
+- **Pick rule (memory `enveda-block-tie`):** private ties go to the earlier submission and identical code gives identical
+  private scores, so a byte-equal fork of the 0.505 notebook submitted now can never rank above the block. Every final pick
+  must differ from the most-copied notebook with expected delta >= 0 (own layers, or a different public lineage).
+- **Host rulings (~21 Nov, read 23 Nov):** PubChem `src_spectral_library` flag incl. NIST MSDC depositor **allowed** (760328)
+  -> SPEC_W 0 twins are no longer needed (0.12 is fine); CC BY-NC data, GNPS-NIST14-MATCHES and historical CASMI records
+  allowed, reproducibility still required (760376); LLM use incl. competition data allowed (760683). Open, no answer:
+  761105 (class-3 lookup key; MassSpecGym ICEBERG/GLACIER collision energies imputed with a NIST'20 model per FOAM).
+- **child-114** = pablodiegoo/enveda-casmi26-starter-notebook v30 (Code tab **0.506**, team best 0.506), an independent
+  rewrite of the stack (dual-neural v1 + v80, omni-adduct N-1c, D-L1 train anchors, dual-mode mass sync, ExtLib tier-2
+  rank-2 hedge, P5 -> FR 3-25, APRIOR, UNIQ 1.1, NPX, E180X; extlib2 and the cross-adduct overlay are OFF by its own gates).
+  Builder `EXP/EXP002/kernels/build_c114_pablo_v30.py` (one edit: fast commit). Pushed on **rhrh** 16:39 UTC; chain `c114`
+  (`scripts/fork_chain_rhrh.sh`, supervisor-managed) waits for COMPLETE, checks the CSV format and queues it. At 17:15 UTC
+  the commit was still QUEUED in Kaggle's GPU queue. Reading: >= child-112 - 0.004 -> Pick B lineage candidate.
+- **24 Nov slate:** child-112, child-113 (already queued) + child-114 when its commit completes. Readings: D-2026-11-23-02
+  (child-112 / child-113) and D-2026-11-23-03 (child-114).
+- **Ready but not built:** child-114 + g2m insert (the gen cell only needs the v4g assets + fold-safe FPNet, which child-114
+  attaches; add a `c114` entry to BASES in `build_gen_s_children.py` in the working-for-gold worktree; must run on
+  account 1). Build it only if child-113 - child-112 >= -0.008 and child-114 holds its reading.
+- **Closed today (D-2026-11-23-04, laptop quick looks):** intensity-ratio prior (no NP transfer), NP pathway prior (weak once
+  the formula is fixed), subformula formula repair (the replay's "37 % right formula when absent" is a MassBank salt /
+  pesticide artifact). Public notebooks above 0.505: heliosli v4-final 0.508 (six private datasets, not forkable); all
+  other 0.505 variants (kozykappa npf family, mathleteutd APRIOR 0.65, jnliang e068/e070, jiyuhao v112-117) read 0.505.
+- **GPU until Sat 28 Nov 00:00 UTC:** account 1 ~1.4 h, rhrh ~1.2 h minus child-114's fast commit. Keep account 1 for
+  g-route kernels.
+
 ## 23 Nov 2026 ~12:40 Dhaka — Claude Code (worktree working-for-gold-b513d5): 23 Nov reads, frontier 0.505 forked as child-112, g2m insert as child-113
 
 Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-23-01 / -02.

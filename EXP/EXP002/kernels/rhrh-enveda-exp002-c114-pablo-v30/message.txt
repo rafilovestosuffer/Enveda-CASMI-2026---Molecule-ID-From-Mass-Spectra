@@ -1,0 +1,1 @@
+exp002 child-114 = public pablodiegoo/enveda-casmi26-starter-notebook v30 (public 0.506; independent rewrite of the 0.505 stack: dual-neural v1+v80, omni-adduct N-1c, D-L1 train anchors, dual-mode mass sync, ExtLib tier-2 rank-2 hedge, P5 -> FR 3-25, APRIOR, UNIQ 1.1, NPX, E180X), attributed fork; one run-mode edit (fast commit).
