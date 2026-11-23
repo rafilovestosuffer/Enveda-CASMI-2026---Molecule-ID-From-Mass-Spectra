@@ -35,6 +35,15 @@ Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-23-01 / -02.
 - **Ops fix:** `#done ` markers (with a space) in `tmp/chains/acct1_order.txt` did not work: acct1_pusher.sh word-splits the
   file, so the slug after the space was still pushed (g1tsf3 re-pushed as v2 at 20:33 UTC 22 Nov, ~7 min GPU). Use
   `#done-<slug>` / `#hold-<slug>` (no space).
+- **Update ~10:45 UTC:** both commits sat in Kaggle's GPU queue for 4+ h (not our quota, and not the langcode TPU jobs:
+  child-112 started on rhrh at 10:36 while rhrh's TPU job was still running). child-112 COMPLETE 10:43 (7 min), checks OK
+  (rank 1 / set = child-111 placeholders 1.0), dry runs OK (`[npx]` gate_ok, held-out AUC 1.0, NP-example median p 1.0;
+  `[e180x]` 1.1 loaded), **queued** for 24 Nov. child-113 still QUEUED on account 1. New chain `rq112`
+  (`scripts/requeue_on_timeout.sh c112 g2mc112`) re-arms a chain that hits its 10 h wait while the kernel is still
+  QUEUED / RUNNING (never after ERROR / CANCEL), so a late commit still reaches the queue (the submitter runs hourly).
+  Board 09:42 UTC (`reports/lb_20261123b/`): gold rank 21 = **0.513**, silver rank 291 = 0.501, bronze rank 583 = 0.499;
+  202 teams >= 0.505, 33 >= 0.510; ours 0.501 at **rank 314** (ties go to earlier submissions), i.e. bronze until child-112
+  scores.
 - Watch: titles claiming 0.505 from teams whose best is lower (adityaraj0612 exp330, govindupadhyay1307) are not real;
   heliosli's team is at 0.508, but its public notebook attaches private datasets (empty source names) and is not forkable.
 
