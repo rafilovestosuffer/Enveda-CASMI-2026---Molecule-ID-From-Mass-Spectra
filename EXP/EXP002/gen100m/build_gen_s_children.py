@@ -51,6 +51,7 @@ BASES = {
              '6bb12d298ec9584a6c6ba915343ce93581f00534ce779bd007c63ce9e5668f4f'),
 }
 GEN_KERNEL = 'rafiurrahman01/enveda-exp223-gen100m-index'
+PUSH_MAX = 1_040_000          # bytes; Kaggle's push limit is about 1 MiB (see build())
 
 RUNNER = r'''"""gen-S fingerprint runner: FPNet scores of requested candidate SMILES per test molecule (UNIQ 1.1 runner's scoring).
 usage: python gens_runner.py <casmi_code_dir> <fpnet_models_dir> <fold0.pt> <pool_dir> <test.parquet> <request.json> <out.json>
@@ -827,13 +828,26 @@ def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None, n_ins=1, frag
         msg = msg.replace('PROBE G1TS ', f'PROBE G1TS-F{nform} ').replace('PROBE G1TS-G ', f'PROBE G1TS-G-F{nform} ')
         assert f'first {nform} distinct' in msg, msg
     parent = json.loads(src_nb.read_text(encoding='utf-8'))
+    text = json.dumps(nb, indent=1, ensure_ascii=False) + chr(10)
+    stripped = False
+    if len(text.encode('utf-8')) > PUSH_MAX:
+        # Kaggle refuses pushes of notebooks above ~1 MiB (23 Nov: 1,086,706 bytes -> 400 Bad Request, 1,035,217 pushed).
+        # Markdown cells are never executed, so dropping them changes no code; every code cell stays byte-identical.
+        nb = dict(nb, cells=[c for c in nb['cells'] if c['cell_type'] == 'code'])
+        text = json.dumps(nb, indent=1, ensure_ascii=False) + chr(10)
+        stripped = True
+        assert len(text.encode('utf-8')) <= PUSH_MAX, len(text.encode('utf-8'))
+    pcode = [''.join(c['source']) for c in parent['cells'] if c['cell_type'] == 'code']
     for owner, sub in owners:
         out = ROOT / f'EXP/EXP002/kernels/{sub}'
         out.mkdir(parents=True, exist_ok=True)
-        (out / f'{slug}.ipynb').write_text(json.dumps(nb, indent=1, ensure_ascii=False) + chr(10), encoding='utf-8')
+        (out / f'{slug}.ipynb').write_text(text, encoding='utf-8')
         back = json.loads((out / f'{slug}.ipynb').read_text(encoding='utf-8'))
-        assert len(back['cells']) == n_parent + 1
-        assert all(''.join(a['source']) == ''.join(b['source']) for a, b in zip(parent['cells'], back['cells'][:n_parent]))
+        bcode = [''.join(c['source']) for c in back['cells'] if c['cell_type'] == 'code']
+        assert bcode[:-1] == pcode and bcode[-1] == cell and back['cells'][-1]['cell_type'] == 'code'
+        assert stripped or len(back['cells']) == n_parent + 1
+        if not stripped:
+            assert all(''.join(a['source']) == ''.join(b['source']) for a, b in zip(parent['cells'], back['cells'][:n_parent]))
         meta = dict(meta0)
         meta.update(id=f'{owner}/{slug}', title=slug.replace('-', ' '), code_file=f'{slug}.ipynb', is_private=True)
         if v != 'stakeG':
@@ -842,7 +856,8 @@ def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None, n_ins=1, frag
             meta['dataset_sources'] = sorted(set(meta['dataset_sources']) | {C3GEN_DATASET})
         (out / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
         (out / 'message.txt').write_text(msg, encoding='utf-8')
-        print('built', out.relative_to(ROOT), 'cells', len(back['cells']))
+        print('built', out.relative_to(ROOT), 'cells', len(back['cells']), 'bytes', len(text.encode('utf-8')),
+              '(markdown dropped: push limit)' if stripped else '')
     return cell
 
 

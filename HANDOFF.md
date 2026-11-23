@@ -10,6 +10,34 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 23 Nov 2026 ~12:40 Dhaka — Claude Code (worktree working-for-gold-b513d5): 23 Nov reads, frontier 0.505 forked as child-112, g2m insert as child-113
+
+Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-23-01 / -02.
+
+- **23 Nov scores:** child-111 **0.501** (= goodpjw2008's 0.501; base per D-18), g1tmf **0.007**, g25m 0.006, g1tm 0.000,
+  stakeg7 0.325. Rules: g_mf 0.007 -> one MetFrag-ordered merged insert at rank 3 (k = 3, n_ins 1); g25m D = 0.006 < 0.024 ->
+  no reorder work; stakeg7 S_G 0.325 with H_G <= 0.007 -> gated insertion closed.
+- **Board 06:22 UTC** (`reports/lb_20261123/`): 5,824 teams; gold rank 21 = **0.512**; silver rank 291 = **0.500**; bronze
+  rank 582 = 0.498; 126 teams >= 0.505; ours 0.501 (rank 250). The frontier moved through public notebooks again:
+  goodpjw2008 / kozykappa 0.505 = child-111's source + kozykappa's **NPX** cell (in-kernel LightGBM natural-product likeness,
+  ranks 2-25, narrow gated rank-1 rule) + **E180X 1.1**.
+- **child-112** = goodpjw2008 0.505 notebook + SPEC_W 0 (`EXP/EXP002/kernels/build_c112_npx_specw0.py`, source pinned in
+  `src_goodpjw_0505_1123/`, asserts every cell). Pushed on **rhrh** 06:29 UTC (chain `c112`, dual_chain.sh, ref = child-111's
+  commit output in `reports/val/c111/`); queues itself when its checks pass.
+- **child-113** = child-112 + the g2m insert (`build_gen_s_children.py g2m --beta 0.25 --k 3 --base c112`; slug
+  `enveda-exp002-c112-genmf-rank3`), pushed on **account 1** 06:33 UTC (chain `g2mc112`). The first push failed with HTTP 400:
+  **Kaggle refuses notebooks above ~1 MiB** (1,086,706 bytes refused, 1,035,217 accepted). The builder now drops markdown
+  cells when the notebook exceeds `PUSH_MAX` = 1,040,000 bytes (code cells byte-identical, asserted). child-111's g2m
+  build (`enveda-exp002-c111-genmf-rank3`, 1.1 MB) is held (`#hold-` in the order file) and will not be pushed.
+- **24 Nov slate:** child-112, child-113 (only two: GPU is the limit, about 1.2 h left on each team account until Sat
+  28 Nov 00:00 UTC, i.e. about 8 more commits). Readings (D-23-02): child-112 >= 0.501 -> base + Pick A lineage;
+  child-113 - child-112 >= -0.008 -> the one insert stays in the generated line (Pick B candidate); < -0.008 -> closed.
+- **Ops fix:** `#done ` markers (with a space) in `tmp/chains/acct1_order.txt` did not work: acct1_pusher.sh word-splits the
+  file, so the slug after the space was still pushed (g1tsf3 re-pushed as v2 at 20:33 UTC 22 Nov, ~7 min GPU). Use
+  `#done-<slug>` / `#hold-<slug>` (no space).
+- Watch: titles claiming 0.505 from teams whose best is lower (adityaraj0612 exp330, govindupadhyay1307) are not real;
+  heliosli's team is at 0.508, but its public notebook attaches private datasets (empty source names) and is not forkable.
+
 ## 22 Nov 2026 ~22:50 Dhaka — Claude Code (worktree working-for-gold-b513d5): 22 Nov reads, public frontier 0.501 forked as child-111
 
 Gold is not won. `splits/FROZEN` untouched. One queue edit, logged (D-2026-11-22-18): child-111 took child-110's slot.
