@@ -10,6 +10,34 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 25 Nov 2026 ~00:45 Dhaka — Claude Code (worktree research-score-improvement-915e07): 24 Nov reads, child-116 = 0.509 notebook + g2m, vt0 regeneration
+
+Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-24-01.
+
+- **24 Nov scores:** child-112 **0.505**, child-113 **0.507** (team best; g2m insert +0.002 -> stays in every child),
+  child-115 **0.470** (ICESWAP -0.035, about -9 net molecules -> closed). child-114's commit ERRORed (the pablodiegoo
+  source's 'fast' path ends in `raise SystemExit`); dropped, not re-pushed.
+- **Board 18:00 UTC 24 Nov** (`reports/lb_20261124/`): 5,929 teams; gold (rank 21) **0.518**; silver cut 0.506; bronze 0.505;
+  **159 teams at 0.509**, 160 at 0.506, 331 at 0.505; ours 0.507 ~rank 234.
+- **Public frontier 0.509** (pages read in the built-in browser): ishankarnick and mizeroluckygall = the 0.505 stack + a
+  **virtual NP tier** (vt0: 47.7M one-step `derive.py` products of ahmedberatozer's v2 pool; FPNet + vtlp prior + two
+  spectrum scorers; merge margins c 1.0 / c1 1.5, kmax 10, fill ranks 3-10; only on molecules with library >= 0.825, an
+  ExtLib change or a negative spectrum). ozertuu "0.515+" = best 0.509 (pablodiegoo lineage + NPX 0.38 + the same tier).
+  Source pinned: `EXP/EXP002/kernels/src_ishankarnick_0509_1124/` (sha 5f2557c2...).
+- **child-116** = that notebook unchanged + the g2m cell (`build_gen_s_children.py g2m --beta 0.25 --k 3 --base v509`;
+  new base `v509`; builder now strips a pulled source's `id_no`). Pushed on account 1 v1 ~18:10 UTC (Kaggle GPU queue);
+  chain `g116` (`scripts/genchild_chain_wt.sh` = genchild_chain.sh with the worktree as 5th argument) queues it.
+  Reading: >= 0.507 -> Pick A candidate (child-113 becomes Pick B, the hedge without the tier's datasets); <= 0.506 -> no.
+- **Compliance of the tier (open, must close before final selection if child-116 is a pick):** vt0 / vtlp ship no
+  generating code (753662 risk); x1full is reproducible from bgunshui's public training notebook. **vt0 regeneration
+  running:** `EXP/EXP002/vtregen/vt_regen_shard.py` (4 CPU shards via `gpu.cmd`, accounts 12 / 13, runs
+  `enveda-vtregen/vt0-regen-s4-1125-0024-s{0..3}`): the pipeline's 45 transforms on all 710,701 pool rows, product
+  hashes vs vt0's 47.7M (containment, pool overlap, transform bits, cap >= 32, coverage bitmap per shard). Next: OR the
+  four `shard*_hit.npy` bitmaps -> vt0 coverage; if ~100 %, vt0 is reproducible by public code; then replace vtlp with a
+  prior trained by our own public code (positives = products that are pool structures) and read that child on public.
+- **Checked, nothing to stack:** alexchilton's 70-arm table (APRIOR rank-1 release +0.004 on 0.501 but 0.000 on the
+  NPX stack; every other gain already in the lineage); kozykappa vt + npf 0.505.
+
 ## 24 Nov 2026 ~00:10 Dhaka — Claude Code (worktree research-score-improvement-915e07): child-115 = child-112 + ICESWAP
 
 Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-23-05 (pre-registered before any child-115 number).

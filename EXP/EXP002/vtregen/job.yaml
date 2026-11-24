@@ -1,0 +1,13 @@
+project: enveda-vtregen   # results go to E:\runs\enveda-vtregen\
+name: vt0-regen-s4        # 4 shards of the 710,701-structure pool (shard = seed)
+entry: vt_regen_shard.py
+args: "4"                 # NSHARD; the shard index is $SEED
+code: .
+gpu: false                # CPU job, no GPU quota
+hours: 11
+internet: false
+pip: []
+kaggle_datasets: [ahmedberatozer/casmi26-v2-pool, ishankarnick/casmi26-vt0, metric/rdkit-2026-3-3-wheel, dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets]
+competitions: []
+models: []
+download: ["shard*_summary.json", "shard*_hit.npy", "shard*_extra.txt", metrics.json]

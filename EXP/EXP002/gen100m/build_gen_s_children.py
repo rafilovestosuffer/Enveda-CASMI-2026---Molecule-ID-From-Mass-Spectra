@@ -49,6 +49,10 @@ BASES = {
     # child-112 = goodpjw2008 0.505 (child-111 source + kozykappa NPX + E180X 1.1) + SPEC_W 0 (D-2026-11-23-01)
     'c112': (ROOT / 'EXP/EXP002/kernels/enveda-exp002-c112-npx-specw0',
              '6bb12d298ec9584a6c6ba915343ce93581f00534ce779bd007c63ce9e5668f4f'),
+    # public ishankarnick/casmi26-lb-0-509-47-7m-virtual-natural-products v3 (public 0.509 = the 0.505 stack + the virtual
+    # NP tier cell, Apache 2.0), pulled with the official CLI 24 Nov 18:03 UTC, unchanged (D-2026-11-24-01)
+    'v509': (ROOT / 'EXP/EXP002/kernels/src_ishankarnick_0509_1124',
+             '5f2557c2ddd8a134f272ae06f52bc32b9751dfbc4510ebf708950e9cd9814f0e'),
 }
 GEN_KERNEL = 'rafiurrahman01/enveda-exp223-gen100m-index'
 PUSH_MAX = 1_040_000          # bytes; Kaggle's push limit is about 1 MiB (see build())
@@ -762,7 +766,7 @@ MSG = {
             'products of the list; z(FPNet) + __BETA__ ln(1 + count)) inserted from rank __K__ (expA226 / D-2026-11-22-11 / -12 rules).'),
 }
 C3GEN_DATASET = 'deepernet/casmi26-c3gen'   # DeeperNet's class-3 generators (c3t, A128), CC BY-NC-SA 4.0 (D-2026-10-17-01)
-NAMES = {'c106': 'child-106', 'c109': 'child-109', 'c108': 'child-108', 'c110': 'child-110', 'c111': 'child-111', 'c112': 'child-112'}
+NAMES = {'c106': 'child-106', 'c109': 'child-109', 'c108': 'child-108', 'c110': 'child-110', 'c111': 'child-111', 'c112': 'child-112', 'v509': 'public ishankarnick 0.509 notebook (0.505 stack + 47.7M virtual NP tier)'}
 
 
 def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None, n_ins=1, frag=None):
@@ -849,6 +853,7 @@ def build(v, beta, k=2, base='c106', gate=None, nform=1, tau=None, n_ins=1, frag
         if not stripped:
             assert all(''.join(a['source']) == ''.join(b['source']) for a, b in zip(parent['cells'], back['cells'][:n_parent]))
         meta = dict(meta0)
+        meta.pop('id_no', None)   # a pulled public source carries its owner's kernel number; never push to it
         meta.update(id=f'{owner}/{slug}', title=slug.replace('-', ' '), code_file=f'{slug}.ipynb', is_private=True)
         if v != 'stakeG':
             meta['kernel_sources'] = sorted(set(meta.get('kernel_sources') or []) | {GEN_KERNEL})
