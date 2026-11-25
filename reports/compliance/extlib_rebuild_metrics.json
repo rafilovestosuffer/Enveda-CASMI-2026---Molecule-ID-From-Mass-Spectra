@@ -1,0 +1,354 @@
+{
+ "gnps_libraries": {
+  "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-1": {
+   "spectra": 88333,
+   "needed_found": 45049,
+   "seconds": 12.1
+  },
+  "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-2": {
+   "spectra": 88333,
+   "needed_found": 32899,
+   "seconds": 11.6
+  },
+  "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-3": {
+   "spectra": 88333,
+   "needed_found": 33143,
+   "seconds": 10.6
+  },
+  "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-4": {
+   "spectra": 88333,
+   "needed_found": 37973,
+   "seconds": 10.7
+  },
+  "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-5": {
+   "spectra": 88330,
+   "needed_found": 34371,
+   "seconds": 10.7
+  },
+  "MULTIPLEX-SYNTHESIS-LIBRARY-ALL-PARTITION-6": {
+   "spectra": 50714,
+   "needed_found": 9542,
+   "seconds": 6.4
+  },
+  "BERKELEY-LAB": {
+   "spectra": 25009,
+   "needed_found": 317,
+   "seconds": 2.6
+  },
+  "BIRMINGHAM-UHPLC-MS-NEG": {
+   "spectra": 7232,
+   "needed_found": 5,
+   "seconds": 1.6
+  },
+  "BIRMINGHAM-UHPLC-MS-POS": {
+   "spectra": 7058,
+   "needed_found": 9,
+   "seconds": 1.1
+  },
+  "BMDMS-NP": {
+   "spectra": 227307,
+   "needed_found": 143,
+   "seconds": 12.0
+  },
+  "DMIM-DRUG-METABOLITE-LIBRARY": {
+   "spectra": 6576,
+   "needed_found": 1,
+   "seconds": 5.9
+  },
+  "DRUGS-OF-ABUSE-LIBRARY": {
+   "spectra": 480,
+   "needed_found": 71,
+   "seconds": 0.3
+  },
+  "GNPS-ALKYLAMINES-BILE-ACIDS-LIBRARY": {
+   "spectra": 2148,
+   "needed_found": 172,
+   "seconds": 1.0
+  },
+  "GNPS-ALKYLAMINES-LIBRARY": {
+   "spectra": 13854,
+   "needed_found": 995,
+   "seconds": 1.6
+  },
+  "GNPS-COLLECTIONS-PESTICIDES-POSITIVE": {
+   "spectra": 653,
+   "needed_found": 5,
+   "seconds": 0.9
+  },
+  "GNPS-LIBRARY": {
+   "spectra": 16141,
+   "needed_found": 213,
+   "seconds": 10.7
+  },
+  "GNPS-N-ACYL-LIPIDS-MASSQL": {
+   "spectra": 3063,
+   "needed_found": 1,
+   "seconds": 1.7
+  },
+  "GNPS-NIH-NATURALPRODUCTSLIBRARY": {
+   "spectra": 1267,
+   "needed_found": 5,
+   "seconds": 3.1
+  },
+  "GNPS-NIH-NATURALPRODUCTSLIBRARY_ROUND2_POSITIVE": {
+   "spectra": 7915,
+   "needed_found": 65,
+   "seconds": 4.9
+  },
+  "GNPS-NIH-SMALLMOLECULEPHARMACOLOGICALLYACTIVE": {
+   "spectra": 1460,
+   "needed_found": 19,
+   "seconds": 6.1
+  },
+  "GNPS-NIST14-MATCHES": {
+   "spectra": 5763,
+   "needed_found": 193,
+   "seconds": 2.0
+  },
+  "GNPS-NUTRI-METAB-FEM-POS": {
+   "spectra": 2543,
+   "needed_found": 1,
+   "seconds": 1.0
+  },
+  "GNPS-SCIEX-LIBRARY": {
+   "spectra": 314,
+   "needed_found": 1,
+   "seconds": 0.2
+  },
+  "GNPS-SELLECKCHEM-FDA-PART1": {
+   "spectra": 2388,
+   "needed_found": 64,
+   "seconds": 1.8
+  },
+  "GNPS-SELLECKCHEM-FDA-PART2": {
+   "spectra": 656,
+   "needed_found": 19,
+   "seconds": 1.5
+  },
+  "HCE-CELL-LYSATE-LIPIDS": {
+   "spectra": 115,
+   "needed_found": 9,
+   "seconds": 0.3
+  },
+  "HMDB": {
+   "spectra": 2235,
+   "needed_found": 3,
+   "seconds": 0.5
+  },
+  "IQAMDB": {
+   "spectra": 324,
+   "needed_found": 1,
+   "seconds": 0.3
+  },
+  "LEAFBOT": {
+   "spectra": 802,
+   "needed_found": 4,
+   "seconds": 0.3
+  },
+  "MASSBANK": {
+   "spectra": 64783,
+   "needed_found": 194,
+   "seconds": 4.6
+  },
+  "MCE-DRUG": {
+   "spectra": 22921,
+   "needed_found": 10,
+   "seconds": 2.3
+  },
+  "MIADB": {
+   "spectra": 422,
+   "needed_found": 1,
+   "seconds": 0.3
+  },
+  "MONA": {
+   "spectra": 56292,
+   "needed_found": 30,
+   "seconds": 38.8
+  },
+  "MSNLIB-NEGATIVE": {
+   "spectra": 149074,
+   "needed_found": 38,
+   "seconds": 9.7
+  },
+  "MSNLIB-POSITIVE": {
+   "spectra": 208346,
+   "needed_found": 54,
+   "seconds": 20.0
+  },
+  "NEO-MSMS": {
+   "spectra": 477,
+   "needed_found": 3,
+   "seconds": 0.3
+  },
+  "PHENOLICSDB": {
+   "spectra": 320,
+   "needed_found": 1,
+   "seconds": 0.2
+  },
+  "PSU-MSMLS": {
+   "spectra": 576,
+   "needed_found": 2,
+   "seconds": 1.2
+  },
+  "RESPECT": {
+   "spectra": 7112,
+   "needed_found": 57,
+   "seconds": 0.4
+  },
+  "SUMNER": {
+   "spectra": 904,
+   "needed_found": 1,
+   "seconds": 1.2
+  },
+  "TUEBINGEN-NATURAL-PRODUCT-COLLECTION": {
+   "spectra": 980,
+   "needed_found": 101,
+   "seconds": 0.4
+  },
+  "WFSR-LIBRARY": {
+   "spectra": 6993,
+   "needed_found": 1,
+   "seconds": 2.1
+  },
+  "WINE-DB-ORBITRAP": {
+   "spectra": 383,
+   "needed_found": 1,
+   "seconds": 0.3
+  },
+  "WINE-DB-QTOF": {
+   "spectra": 1383,
+   "needed_found": 2,
+   "seconds": 0.6
+  }
+ },
+ "massbank": {
+  "error": "RuntimeError(\"('git', 'rev-list', '-1', '--before=2026-11-09T16:46:00Z', 'origin/main'): fatal: ambiguous argument 'origin/main': unknown revision or path not in the working tree.\\nUse '--' to separate paths from revisions, like this:\\n'git <command> [<revision>...] -- [<file>...]'\\n\")"
+ },
+ "variants": {
+  "top128": {
+   "identical": 197433,
+   "of_rebuilt": 0.9998379459651078,
+   "of_published": 0.9942189836892754
+  },
+  "top128_belowprec": {
+   "identical": 166271,
+   "of_rebuilt": 0.8420277011115894,
+   "of_published": 0.8372956123697635
+  },
+  "top128_rel1pct": {
+   "identical": 90476,
+   "of_rebuilt": 0.4581875269035019,
+   "of_published": 0.45561257119261156
+  },
+  "top128_rel01pct": {
+   "identical": 180624,
+   "of_rebuilt": 0.9147139999493581,
+   "of_published": 0.9095734234393018
+  },
+  "top128_belowprec_rel1pct": {
+   "identical": 76742,
+   "of_rebuilt": 0.3886359608031803,
+   "of_published": 0.3864518760606503
+  }
+ },
+ "best_variant": "top128",
+ "by_group": {
+  "gnps2": {
+   "rows": 2501,
+   "rebuilt": 2501,
+   "identical": 2483
+  },
+  "massbank": {
+   "rows": 918,
+   "rebuilt": 0,
+   "identical": 0
+  },
+  "massspecgym": {
+   "rows": 2,
+   "rebuilt": 0,
+   "identical": 0
+  },
+  "mona": {
+   "rows": 17,
+   "rebuilt": 0,
+   "identical": 0
+  },
+  "ms2deepscore": {
+   "rows": 441,
+   "rebuilt": 312,
+   "identical": 298
+  },
+  "msnlib": {
+   "rows": 50,
+   "rebuilt": 0,
+   "identical": 0
+  },
+  "multiplex": {
+   "rows": 194652,
+   "rebuilt": 194652,
+   "identical": 194652
+  }
+ },
+ "identical_rows": 197433,
+ "identical_of_published": 0.9942189836892754,
+ "reproduced": true,
+ "selection": {
+  "multiplex_spectra": 492376,
+  "multiplex_chosen_found": 192977,
+  "ik14_agree": 1.0,
+  "adduct_agree": 0.9913948996157245,
+  "groups": 192978,
+  "groups_with_chosen": 192977,
+  "min_id": 0.943257486643486,
+  "max_id": 0.6352725972525223,
+  "max_peaks": 0.8113868492100095,
+  "max_tic": 0.8068111743886577,
+  "max_basepeak": 0.8092052420754805,
+  "first_in_file": 0.9999948180353099,
+  "last_in_file": 0.6086580266042068,
+  "groups_with_more_than_one_spectrum": 75520,
+  "unchosen_groups": 1,
+  "unchosen_adducts": {
+   "[M+Na]+": 1
+  },
+  "chosen_adducts": {
+   "[M+H]+": 102176,
+   "[M+NH4]+": 43449,
+   "[M+Na]+": 23712,
+   "[M+H-H2O]+": 21308,
+   "[M+H-2H2O]+": 1833,
+   "[M+K]+": 499
+  },
+  "unchosen_max_peaks_quantiles": [
+   18.0,
+   18.0,
+   18.0
+  ],
+  "chosen_max_peaks_quantiles": [
+   16.0,
+   38.0,
+   124.0
+  ],
+  "unchosen_isobaric_note": {
+   "0": 1
+  },
+  "chosen_isobaric_note": {
+   "0": 94293,
+   "1": 47247,
+   "2": 21055,
+   "3": 10865,
+   "4": 5248
+  },
+  "unchosen_isomers_note": {
+   "1": 1
+  },
+  "chosen_isomers_note": {
+   "0": 26656,
+   "1": 20050,
+   "2": 16265,
+   "3": 9560,
+   "5": 8321
+  }
+ },
+ "wall_s": 393.1
+}

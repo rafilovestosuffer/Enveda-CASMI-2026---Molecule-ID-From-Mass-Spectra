@@ -195,8 +195,16 @@ try:
     assert mb_ids, 'no MassBank ids (skipped)'
     repo = WORK / 'massbank-data'
     if not repo.exists():
-        sh('git', 'clone', '--quiet', '--shallow-since=2026-06-01', MB_URL, str(repo))
-    c = sh('git', 'rev-list', '-1', f'--before={MB_CUTOFF}', 'origin/main', cwd=repo).strip() or sh('git', 'rev-parse', 'HEAD', cwd=repo).strip()
+        sh('git', 'clone', '--quiet', '--shallow-since=2026-06-01', '--no-single-branch', MB_URL, str(repo))
+    c = ''
+    for ref in ('origin/main', 'origin/HEAD', 'HEAD'):
+        try:
+            c = sh('git', 'rev-list', '-1', f'--before={MB_CUTOFF}', ref, cwd=repo).strip()
+        except RuntimeError:
+            c = ''
+        if c:
+            break
+    assert c, 'no MassBank commit before the cutoff'
     sh('git', 'checkout', '--quiet', '--force', c, cwd=repo)
     files = {f.stem: f for f in repo.rglob('MSBNK-*.txt')}
     found = 0
