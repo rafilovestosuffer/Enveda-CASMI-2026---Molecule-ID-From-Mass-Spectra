@@ -1,0 +1,13 @@
+project: enveda-vtlp      # results go to E:\runs\enveda-vtlp\
+name: vtlp-pos-s8         # stage A: positives of our own tier prior; 8 interleaved shards of the pool (shard = seed)
+entry: vtlp_pos_shard.py
+args: "8"                 # NSHARD; the shard index is $SEED
+code: .
+gpu: false                # CPU job, no GPU quota
+hours: 5
+internet: false
+pip: []
+kaggle_datasets: [ahmedberatozer/casmi26-v2-pool, ishankarnick/casmi26-vt0, dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets]
+competitions: []
+models: []
+download: ["pos*.npz", "par*.npz", "tf*.json", pool_h.npy, "shard*_summary.json", metrics.json]

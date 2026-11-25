@@ -10,6 +10,30 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 25 Nov 2026 ~19:50 Dhaka — Claude Code (worktree research-score-improvement-915e07): child-116 = 0.513, vt0 reproduced, own vtlp in progress
+
+Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-25-01.
+
+- **child-116 = public 0.513** (submitted 01:06 UTC 25 Nov, ref 58858820): the 0.509 tier notebook + g2m, +0.004 over its
+  parent. Team best; board 13:20 UTC (`reports/lb_20261125/`): 5,974 teams, ours (CUET_AL_Masaar) rank 64, gold (rank 21)
+  **0.520**, 15 teams at 0.513, 538 at 0.509. Public notebooks titled 0.512-0.515 are 0.489 / 0.509 / 0.509 / unscored on
+  their pages; VT knob variants (c1 1.25, APRIOR keep-1 off, E180X 1.1) are all 0.509. Public frontier = 0.509.
+- **Picks now:** A = child-116 lineage, B = child-113 (0.507, no tier datasets). child-116 itself cannot be the final A
+  while it reads ishankarnick/casmi26-vtlp (no generating code, ruling 753662).
+- **vt0 reproduced:** the four regen shards cover **47,702,392 / 47,702,392** vt0 rows (0 hash collisions). 3.57M extra
+  products (98 % from the heaviest quarter of the pool) are in neither vt0 nor the pool: vt0's builder used an unstated
+  filter; stage A's per-parent counts (`par*.npz`) are there to find it.
+- **Own vtlp (in progress):** stage A `EXP/EXP002/vtlp/vtlp_pos_shard.py` (8 CPU shards, accounts 14 / 10, runs
+  `E:uns\enveda-vtlptlp-pos-s8-1125-193*`, ~45 min each) -> positives = pool structures that are one-step
+  derivatives of other pool structures. Next: put `pos*.npz` + `pool_h.npy` + `tf*.json` in a private dataset
+  `rafiurrahman01/enveda-vtlp-pos`; run stage B `EXP/EXP002/vtlp/vtlp_train.py` on **account 1** (CPU; output
+  `outputs/vt_lp_own.npy` must be attachable to account-1 children); read its metrics (OOF AUC, TF log-odds corr,
+  corr with vt_lp_e1 overall / in windows, both means / SDs / quantiles); pre-register child-117 with a, b = affine map of
+  our logit onto vt_lp_e1's mean / SD; build with `EXP/EXP002/kernels/build_c117_ownlp.py --a A --b B --lp-kernel
+  rafiurrahman01/<stage B kernel>` (tested: only the VT cell + metadata change, 1,027,640 bytes); push on account 1; queue.
+- **np-examples prior** (quick looks 7 / 7b, scratchpad): LOO on the 250 np-examples MRR 0.420 vs famous-NP control 0.276;
+  the real-list check (`npex_check2.py` on the expA218 replay) was still running at 13:50 UTC.
+
 ## 25 Nov 2026 ~00:45 Dhaka — Claude Code (worktree research-score-improvement-915e07): 24 Nov reads, child-116 = 0.509 notebook + g2m, vt0 regeneration
 
 Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-24-01.
