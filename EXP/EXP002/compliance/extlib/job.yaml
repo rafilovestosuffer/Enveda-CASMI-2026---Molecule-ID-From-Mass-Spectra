@@ -1,0 +1,14 @@
+project: enveda-compliance   # results go to E:\runs\enveda-compliance\
+name: extlib-rebuild           # own rebuild of taeyangg4/casmi26-extlib-gnps-full from GNPS + MassBank records (host rule 753662)
+entry: extlib_rebuild.py
+args: ""
+code: .
+exclude: [outputs, __pycache__]
+gpu: false                     # CPU job, no GPU quota
+hours: 4
+internet: true                 # external.gnps2.org library MGFs, github.com/MassBank/MassBank-data
+pip: [rdkit]
+kaggle_datasets: [taeyangg4/casmi26-extlib-gnps-full]
+competitions: []
+models: []
+download: [metrics.json, diff_sample.csv, unchosen_groups_sample.csv]
