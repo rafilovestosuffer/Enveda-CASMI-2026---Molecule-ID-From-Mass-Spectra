@@ -10,6 +10,27 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 25 Nov 2026 ~23:00 Dhaka — Claude Code (worktree research-score-improvement-915e07): child-118 queued, child-117 re-pushed, compliance
+
+Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-25-05 / -06.
+
+- **child-118** (D-2026-11-25-06, pre-registered) = child-117 + MetFrag-lite (weight 0.5) as one more score in the
+  virtual tier's re-order. Commit v1 COMPLETE: `[vt] prior affine 2.0058 7.2332` (own prior loaded), `MetFrag term (w 0.5):
+  applied 12 molecules, errors 0, 1s`, VT 12/12 failed 0, g2m smoke OK. **Queued 16:49 UTC** for daily_submit (25 Nov slot 2).
+  Reading: replaces child-117 in the Pick A lineage iff >= 0.509 and >= child-117 - 0.001; <= child-117 - 0.002 -> dropped.
+- **child-117** v1 sat QUEUED on Kaggle > 1 h while child-118 (same inputs) ran -> re-pushed as **v2** (16:47 UTC); chain
+  `c117` restarted on the fixed chain script. It will take the 26 Nov slot.
+- **Chain fix:** `scripts/genchild_chain_wt.sh` has an optional 6th arg FRAG (1/0). Its g2m MetFrag check used to key on
+  'genmf' in the slug, which c117/c118 lack (c118's first chain run refused with rc 4). The c117/c118 lines in
+  `tmp/chains/managed.txt` now end in ` 1`. Never edit a chain script while a chain runs it (bash reads by offset): stop
+  the run_chain wrapper first, then the chain, then delete the `.done`.
+- **Compliance:** MassBank-harmonized reproduced exactly (D-2026-11-25-05). ExtLib rebuild full run
+  `E:\runs\enveda-compliance\extlib-rebuild-1125-2244-s0` (account 13). Local test on partition 6: 9,542 / 9,542 identical
+  arrays; choice = first spectrum in file order per (InChIKey-14, adduct); 1,304 groups there had no chosen spectrum (filter
+  under study). Record of every input: `reports/compliance/COMPLIANCE_PICKA_2026-11-25.md`.
+- Account 1 GPU after both commits: about 0.4 h until the 28 Nov 00:00 UTC reset. Our children must run on account 1 (the
+  g2m RNN index and the stage-B prior are account-1 kernel outputs).
+
 ## 25 Nov 2026 ~21:55 Dhaka — Claude Code (worktree research-score-improvement-915e07): child-117 pushed, SWAPTAIL dropped, compliance rebuilds
 
 Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-25-04.
