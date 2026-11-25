@@ -24,15 +24,25 @@ Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-25-01.
   products (98 % from the heaviest quarter of the pool) are in neither vt0 nor the pool: vt0's builder used an unstated
   filter; stage A's per-parent counts (`par*.npz`) are there to find it.
 - **Own vtlp (in progress):** stage A `EXP/EXP002/vtlp/vtlp_pos_shard.py` (8 CPU shards, accounts 14 / 10, runs
-  `E:uns\enveda-vtlptlp-pos-s8-1125-193*`, ~45 min each) -> positives = pool structures that are one-step
+  `E:
+uns\enveda-vtlptlp-pos-s8-1125-193*`, ~45 min each) -> positives = pool structures that are one-step
   derivatives of other pool structures. Next: put `pos*.npz` + `pool_h.npy` + `tf*.json` in a private dataset
   `rafiurrahman01/enveda-vtlp-pos`; run stage B `EXP/EXP002/vtlp/vtlp_train.py` on **account 1** (CPU; output
   `outputs/vt_lp_own.npy` must be attachable to account-1 children); read its metrics (OOF AUC, TF log-odds corr,
   corr with vt_lp_e1 overall / in windows, both means / SDs / quantiles); pre-register child-117 with a, b = affine map of
   our logit onto vt_lp_e1's mean / SD; build with `EXP/EXP002/kernels/build_c117_ownlp.py --a A --b B --lp-kernel
   rafiurrahman01/<stage B kernel>` (tested: only the VT cell + metadata change, 1,027,640 bytes); push on account 1; queue.
-- **np-examples prior** (quick looks 7 / 7b, scratchpad): LOO on the 250 np-examples MRR 0.420 vs famous-NP control 0.276;
-  the real-list check (`npex_check2.py` on the expA218 replay) was still running at 13:50 UTC.
+- **np-examples prior: closed** (D-2026-11-25-02): no better than random-NP similarity off its own set; loses on real
+  replay lists at every weight (rank-1 swap 9 right / 31 wrong).
+- **Host rulings 22 Nov** (read with `kaggle competitions topics show <id> --format json`: 753502 / 753775 / 753900 /
+  756893): "leaderboard position will reflect only eligible submissions" (eligibility filters medals too); third-party
+  assets need their training / generating code + permitted data from the team; "bit-identical reproducibility is not
+  required if the solution can be reproduced within a reasonable performance delta"; own retrains are fine.
+- **child-116 input audit (dataset files / descriptions, CLI 25 Nov):** code shipped or linked: dmitriigluzdov assets /
+  FPNet / NP tables / popularity prior, sanpier models, taeyangg4 fr3to25, x1full (bgunshui's public training notebook),
+  c3gen. **No code:** vtlp (-> child-117), vt0 (-> our regen kernel), bgunshui scorer-v2 (-> our expA191 retrain),
+  samartalwar MassBank-harmonized (method notes + MassBank link), taeyangg4 extlib-gnps-full (links the 0.495 notebook;
+  check whether that notebook builds it). Close these before final selection (14 Dec).
 
 ## 25 Nov 2026 ~00:45 Dhaka — Claude Code (worktree research-score-improvement-915e07): 24 Nov reads, child-116 = 0.509 notebook + g2m, vt0 regeneration
 

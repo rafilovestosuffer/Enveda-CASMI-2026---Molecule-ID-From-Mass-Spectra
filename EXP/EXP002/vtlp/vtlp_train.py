@@ -60,6 +60,8 @@ NT = len(names)
 V = {k: np.load(os.path.join(vdir, f'vt_{k}.npy'), mmap_mode='r') for k in ('smiles', 'off', 'mass', 'npar', 'tfmask')}
 NV = len(V['off']) - 1
 assert len(V['mass']) == NV and len(V['npar']) == NV and len(V['tfmask']) == NV
+for k in ('off', 'mass', 'npar', 'tfmask'):     # small columns into RAM once (the SMILES bytes stay memory-mapped)
+    V[k] = np.asarray(V[k])
 M['vt0_rows'] = int(NV)
 log('vt0', NV, 'rows', {k: str(v.dtype) for k, v in V.items()})
 
@@ -99,14 +101,14 @@ def build(tfmask, npar, mass, buf, starts):
 
 def vt_rows(idx):
     """features of vt0 rows idx (sorted int64 array)"""
-    off = np.asarray(V['off'])
+    off = V['off']
     smi = V['smiles']
     parts, starts, pos = [], [], 0
     for i in idx:
         a, b = int(off[i]), int(off[i + 1])
         parts.append(np.asarray(smi[a:b])); starts.append(pos); pos += b - a
     buf = np.concatenate(parts)
-    return build(np.asarray(V['tfmask'])[idx], np.asarray(V['npar'])[idx], np.asarray(V['mass'])[idx], buf, np.array(starts))
+    return build(V['tfmask'][idx], V['npar'][idx], V['mass'][idx], buf, np.array(starts))
 
 
 def vt_block(a, b):
