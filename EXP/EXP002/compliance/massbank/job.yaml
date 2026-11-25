@@ -1,0 +1,14 @@
+project: enveda-compliance   # results go to E:\runs\enveda-compliance\
+name: massbank-rebuild         # own build of samartalwar's MassBank-harmonized library from MassBank-data (host rule 753662)
+entry: massbank_rebuild.py
+args: ""
+code: .
+exclude: [outputs, __pycache__]
+gpu: false                     # CPU job, no GPU quota
+hours: 3
+internet: true                 # git clone of github.com/MassBank/MassBank-data
+pip: [rdkit]
+kaggle_datasets: [samartalwar/casmi-2026-spectral-library-massbankharmonized]
+competitions: []
+models: []
+download: [metrics.json, diff_sample.csv]

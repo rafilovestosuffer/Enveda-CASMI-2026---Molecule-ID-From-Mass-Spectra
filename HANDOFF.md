@@ -10,6 +10,39 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 25 Nov 2026 ~21:55 Dhaka — Claude Code (worktree research-score-improvement-915e07): child-117 pushed, SWAPTAIL dropped, compliance rebuilds
+
+Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-25-04.
+
+- **child-117 pushed** (account 1 v1, QUEUED 15:50 UTC; chain `c117` in `tmp/chains/managed.txt`, REF = this worktree's
+  `reports/val/g116`). Stage B (`rafiurrahman01/g-enveda-vtlp-vtlp-train-1125-2025-s0`, 3,867 s CPU) passed both stop checks
+  (OOF AUC 0.949, window Spearman with vt_lp_e1 0.695). Locked scale: a = 2.00577755567526, b = 7.233194821769319 (moment
+  match). Our prior's upper tail is higher after the map (q0.99 +1.51 vs +0.12), so child-117 may insert more tier
+  structures than child-116; reading unchanged (>= 0.509 -> Pick A, <= 0.508 -> child-113 stays the fallback).
+  A COMPLETE commit means the VT cell ran (commit runs raise on any overlay error); the log line to look for is
+  `[vt] prior affine`.
+- **SWAPTAIL not built:** weak-group molecules (no library match >= 0.825, no ExtLib change, positive only) are barren
+  for every analog-based source measured on the real test (tier top 25, DreaMS analogs, network / taxonomy orders all
+  0.000; the existing ranks 2-25 incl. P5 config-A generated rows hold ~0.001). Do not retry generated inserts there.
+- **Public frontier still 0.509** (official CLI `--sort-by scoreDescending` + pages, ~15:20 UTC). Titles 0.512-0.516 are
+  claims; mathleteutd's adduct-aware VNPs 0.495; the tier's target mass already uses the adduct.
+- **Compliance = medal protection** (host 22 Nov: the leaderboard reflects only eligible submissions). Open inputs of the
+  Pick A stack and their state:
+  - vtlp -> child-117 (own prior, public code `EXP/EXP002/vtlp/`).
+  - vt0 -> own regeneration (100 % of rows, `EXP/EXP002/vtregen/`).
+  - samartalwar MassBank-harmonized -> **rebuild running**: `EXP/EXP002/compliance/massbank/massbank_rebuild.py`, run
+    `E:\runs\enveda-compliance\massbank-rebuild-1125-2136-s0` (account 12, CPU). It clones MassBank-data at the dataset's
+    build date (17 Sep 2026) and compares record by record. Pass = >= 99 % of published rows rebuilt with identical
+    precursor, adduct, ion mode and peaks.
+  - bgunshui scorer-v2 -> public kit + shipped config_used.json; our expA191 retrain is the reproduction (document, no swap).
+  - taeyangg4 extlib-gnps-full -> **next**: BUILD.json says 194,652 rows = GNPS MULTIPLEX-SYNTHESIS-LIBRARY-ALL (one
+    spectrum per InChIKey-14 + adduct) + 3,929 rows with source ids (GNPS / MassBank / MoNA / MSnLib / MS2DeepScore /
+    MassSpecGym; 117 GNPS-NIST14-MATCHES rows, allowed since 760376). Rebuild = download the GNPS libraries, infer the
+    per-(InChIKey-14, adduct) choice rule from ext_meta, apply the 128-peak sqrt(intensity / max) format, compare arrays.
+- **Pick idea for Rafi (not locked):** if child-117 >= 0.509, Pick A = child-117 and Pick B = child-116 (higher expected
+  private score than child-113; its vtlp is then covered by our own retrain "within a reasonable delta"). child-113 only
+  stays a pick if the tier itself is ruled out.
+
 ## 25 Nov 2026 ~19:50 Dhaka — Claude Code (worktree research-score-improvement-915e07): child-116 = 0.513, vt0 reproduced, own vtlp in progress
 
 Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-25-01.
