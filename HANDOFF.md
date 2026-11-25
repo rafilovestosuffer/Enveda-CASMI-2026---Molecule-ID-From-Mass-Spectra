@@ -30,7 +30,7 @@ Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-25-04.
   Pick A stack and their state:
   - vtlp -> child-117 (own prior, public code `EXP/EXP002/vtlp/`).
   - vt0 -> own regeneration (100 % of rows, `EXP/EXP002/vtregen/`).
-  - samartalwar MassBank-harmonized -> **rebuild running**: `EXP/EXP002/compliance/massbank/massbank_rebuild.py`, run
+  - samartalwar MassBank-harmonized -> **CLOSED 25 Nov (D-2026-11-25-05): exact reproduction, 139,744 / 139,744 rows identical at MassBank-data commit befc8a1e (7 Aug 2026)**; was: `EXP/EXP002/compliance/massbank/massbank_rebuild.py`, run
     `E:\runs\enveda-compliance\massbank-rebuild-1125-2136-s0` (account 12, CPU). It clones MassBank-data at the dataset's
     build date (17 Sep 2026) and compares record by record. Pass = >= 99 % of published rows rebuilt with identical
     precursor, adduct, ion mode and peaks.
