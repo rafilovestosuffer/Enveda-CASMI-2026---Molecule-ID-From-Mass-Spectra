@@ -23,6 +23,11 @@ Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-25-01.
 - **vt0 reproduced:** the four regen shards cover **47,702,392 / 47,702,392** vt0 rows (0 hash collisions). 3.57M extra
   products (98 % from the heaviest quarter of the pool) are in neither vt0 nor the pool: vt0's builder used an unstated
   filter; stage A's per-parent counts (`par*.npz`) are there to find it.
+- **25 Nov ~20:40 Dhaka update:** stage A done (8/8 shards; 615,593 (parent, transform, product) pool hits, ~470k unique
+  positives) -> private dataset `rafiurrahman01/enveda-vtlp-pos`; **stage B running** on account 1 as run
+  `E:uns\enveda-vtlptlp-train-1125-2025-s0` (kernel name in its run.json). vt0's unstated filter = a product-mass
+  window (D-2026-11-25-03 point 5). The GPT agent's 25 Nov research (main checkout reports/GOLD_WORKFLOW_2026-11-25.md,
+  SCORE_RESEARCH_2026-11-25.md) checked: no new lever (expA228 hold, expA229 ceiling +0.0044), D-2026-11-25-03.
 - **Own vtlp (in progress):** stage A `EXP/EXP002/vtlp/vtlp_pos_shard.py` (8 CPU shards, accounts 14 / 10, runs
   `E:
 uns\enveda-vtlptlp-pos-s8-1125-193*`, ~45 min each) -> positives = pool structures that are one-step

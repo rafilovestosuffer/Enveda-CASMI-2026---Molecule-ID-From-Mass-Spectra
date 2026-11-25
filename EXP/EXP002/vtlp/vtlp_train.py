@@ -63,6 +63,7 @@ assert len(V['mass']) == NV and len(V['npar']) == NV and len(V['tfmask']) == NV
 for k in ('off', 'mass', 'npar', 'tfmask'):     # small columns into RAM once (the SMILES bytes stay memory-mapped)
     V[k] = np.asarray(V[k])
 M['vt0_rows'] = int(NV)
+M['vt0_mass_min_max'] = [float(V['mass'][0]), float(V['mass'][-1])]   # vt0 is mass-sorted: the product-mass window of its builder
 log('vt0', NV, 'rows', {k: str(v.dtype) for k, v in V.items()})
 
 # ---------------------------------------------------------------- features
