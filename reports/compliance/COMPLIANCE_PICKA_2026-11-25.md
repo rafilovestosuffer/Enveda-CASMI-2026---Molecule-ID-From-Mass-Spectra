@@ -29,5 +29,9 @@ the compliant successors of child-116 (public 0.513). Host rules that apply:
 ## Still to close
 
 Nothing for the inputs listed above. Before final selection (14 Dec), re-run the host-rule check on any input added after
-25 Nov. The ExtLib's MassBank rows (918 + 143) are being re-run for completeness (`extlib-rebuild-1125-2254-s0`); the pass
-above does not depend on them.
+25 Nov.
+
+ExtLib re-run with the MassBank part fixed (`extlib-rebuild-1125-2254-s0`, MassBank-data commit 72980b3a): 197,502 / 198,581
+rows identical (99.46 %). All 918 MassBank rows were found by accession, but only 66 have identical arrays; the rest were
+probably scaled from the records' relative-intensity column, which these rows (0.46 % of the library) do not test. The pass
+does not depend on them.
