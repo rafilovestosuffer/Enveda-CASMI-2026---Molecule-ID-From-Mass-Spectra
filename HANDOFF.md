@@ -41,6 +41,10 @@ Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-26-01 / -02.
   aggressive at the top (c1 1.15-1.25 + fill [2, 10]) read 0.506-0.508.
 - agy headless: shell and file-write tools are auto-denied; give it explicit file paths, tell it to only read, and redirect
   its stdout to the output file.
+- **~15:05 Dhaka:** **child-117 = 0.426** (fails; affine prior alone -0.087 vs child-116); child-118 dropped; MetFrag
+  term +0.019 only in the broken regime (D-2026-11-26-03). The main checkout's local `config.yaml` had the daily cap at 2
+  (another agent, citing the 8 Oct AGENTS.md) -> restored to 5 (Rafi 17 Oct); **child-120 submitted 09:00 UTC** (manual
+  daily_submit run). Pending: child-119 (07:23 UTC), child-120 (09:00 UTC). 2 slots left on 26 Nov.
 
 ## 25 Nov 2026 ~23:00 Dhaka — Claude Code (worktree research-score-improvement-915e07): child-118 queued, child-117 re-pushed, compliance
 
