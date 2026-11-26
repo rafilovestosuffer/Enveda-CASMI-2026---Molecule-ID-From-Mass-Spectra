@@ -32,6 +32,15 @@ Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-26-01 / -02.
   bronze cuts 0.509. Public board ~125 molecules (ishankarnick): rank 2 -> 1 = 0.004, one rank-1 answer = 0.008.
 - Public notebooks: top is still 0.509 (ozertuu analog ranker page 0.509); nothing to fork.
 - Account 1 GPU: 0.56 h before these two commits (~0.18 h each) -> ~0.2 h until the 28 Nov 00:00 UTC reset.
+- **~13:55 Dhaka update:** the laptop slept ~02:20-07:20 UTC, so daily_submit missed its runs: **child-119 submitted 07:23
+  UTC**, child-120 at the 08:04 UTC run (one per run). Keep-awake requested for this session. child-117 still pending at
+  07:50 UTC.
+- **Public sweep** (`reports/public_sweep_20261126.md`): 18 notebooks claiming 0.510-0.516, diffed vs the pinned sources
+  (agy read the diffs, Claude checked the key lines, page scores read in the browser). Frontier still 0.509; nothing to
+  stack (NPF 0.509, AXV c1 gate 0.509, multi-task FPNet 0.505, ExtLib2 0.487). The notebooks that made the tier more
+  aggressive at the top (c1 1.15-1.25 + fill [2, 10]) read 0.506-0.508.
+- agy headless: shell and file-write tools are auto-denied; give it explicit file paths, tell it to only read, and redirect
+  its stdout to the output file.
 
 ## 25 Nov 2026 ~23:00 Dhaka — Claude Code (worktree research-score-improvement-915e07): child-118 queued, child-117 re-pushed, compliance
 
