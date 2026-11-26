@@ -26,6 +26,17 @@ the compliant successors of child-116 (public 0.513). Host rules that apply:
 | rafiurrahman01/enveda-exp223-gen100m-index (kernel) | RNN candidate index for g2m (Tay et al. 2023 model, CC) | our kernel | covered (ours) |
 | metric/rdkit-2026-3-3-wheel | RDKit wheel | software | n/a |
 
+## Added 26 Nov: child-119 / child-120
+
+child-119 (`rafiurrahman01/enveda-exp002-c119-ownq`) and child-120 (`rafiurrahman01/enveda-exp002-c120-noc1`) read the same
+inputs as child-117 (table above); no input was added. The only new element is a calibration of our prior: 335 knots
+(`EXP/EXP002/vtlp/qmap_1126.json`) written into the notebook as constants and applied with np.interp. They come from
+`EXP/EXP002/vtlp/vtlp_qmap.py` (kernel `rafiurrahman01/enveda-vtlp-qmap-1126`): quantiles of our vt_lp_own.npy paired with
+quantiles of the published vt_lp_e1.npy at the same probabilities. They carry only the published prior's value distribution
+(the scale the tier's margins were tuned on), not its per-row values; our row order is unchanged (Spearman 1.0 with
+vt_lp_own). The scoring run reads no file from ishankarnick/casmi26-vtlp. Same status as child-117's affine (a, b), which
+was also set from vt_lp_e1's mean and SD. child-120 differs from child-119 only in VT_RULE c1 (1.5 -> 1e9).
+
 ## Still to close
 
 Nothing for the inputs listed above. Before final selection (14 Dec), re-run the host-rule check on any input added after
