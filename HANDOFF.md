@@ -45,6 +45,14 @@ Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-26-01 / -02.
   term +0.019 only in the broken regime (D-2026-11-26-03). The main checkout's local `config.yaml` had the daily cap at 2
   (another agent, citing the 8 Oct AGENTS.md) -> restored to 5 (Rafi 17 Oct); **child-120 submitted 09:00 UTC** (manual
   daily_submit run). Pending: child-119 (07:23 UTC), child-120 (09:00 UTC). 2 slots left on 26 Nov.
+- **~17:10 Dhaka:** child-121 (0.509 notebook + c1 off, rhrh) commit passed, **submitted 10:04 UTC** (D-2026-11-26-04:
+  combined c1 reading Delta_a + Delta_b). 1 slot left on 26 Nov. Board 11:09 UTC: gold 0.520, ours 0.513 rank 83 (26 teams
+  at 0.513, 719 at 0.509). Not retried: more scorer members (closed D-2026-11-08-00), tier neighbour term (only re-orders
+  the top 40; network levers ~0 here).
+- **What to do when the scores land:** child-119 vs 0.509 (D-2026-11-26-01), then the combined c1 rule. Outcomes:
+  c1 off adopted -> Pick A = child-120; child-119 >= 0.509 and c1 kept -> Pick A = child-119; child-119 <= 0.505 but
+  child-120 >= 0.509 -> Pick A = child-120; both fail -> Pick A falls back (child-113 compliant 0.507, or child-116 with the
+  vtlp risk). Pick B stays open (child-113 compliant vs child-116 / its c1-off twin with vtlp).
 
 ## 25 Nov 2026 ~23:00 Dhaka — Claude Code (worktree research-score-improvement-915e07): child-118 queued, child-117 re-pushed, compliance
 
