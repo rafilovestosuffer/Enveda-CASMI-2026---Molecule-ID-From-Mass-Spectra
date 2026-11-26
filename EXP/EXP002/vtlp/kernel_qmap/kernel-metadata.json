@@ -1,0 +1,15 @@
+{
+  "id": "rafiurrahman01/enveda-vtlp-qmap-1126",
+  "title": "enveda vtlp qmap 1126",
+  "code_file": "vtlp_qmap.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["ishankarnick/casmi26-vtlp", "ishankarnick/casmi26-vt0"],
+  "competition_sources": [],
+  "kernel_sources": ["rafiurrahman01/g-enveda-vtlp-vtlp-train-1125-2025-s0"],
+  "model_sources": []
+}
