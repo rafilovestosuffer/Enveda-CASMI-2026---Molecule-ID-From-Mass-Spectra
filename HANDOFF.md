@@ -10,6 +10,29 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 26 Nov 2026 ~07:30 Dhaka — Claude Code (worktree keep-working-gold-6615bf): child-118 = 0.445, cause found, child-119 / child-120
+
+Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-26-01 / -02.
+
+- **child-118 = public 0.445** (child-116 0.513). child-117 was submitted 00:45 UTC 26 Nov (pending at 01:10 UTC).
+- **Cause (tier code + Kaggle measurement):** tier score s = z(f.z) + 0.25 * prior; a tier structure goes in front of the
+  pipeline answer iff s > z(f.z)_answer + c (c1 1.5 at rank 1), only on confident molecules (library >= 0.825, ExtLib change,
+  negative spectrum), where rank 1 is usually right. child-117/118's moment-matched affine made our prior's upper tail far
+  heavier: over 2,949 random tier windows the window-max prior median is e1 2.31, affine 4.93 (+0.66 in s units), quantile
+  map 2.00 (kernel `rafiurrahman01/enveda-vtlp-qmap-1126`, `EXP/EXP002/vtlp/vtlp_qmap.py`, metrics
+  `EXP/EXP002/vtlp/qmap_1126_metrics.json`). Expect child-117 to read low as well; child-118 - child-117 = the MetFrag term.
+- **child-119** (D-2026-11-26-01) = child-117 with a 335-knot quantile map (own row order, e1's marginal; knots are notebook
+  constants, no third-party file read). Pushed account 1 ~00:56 UTC, chain `c119`. Reading: >= 0.509 -> Pick A lineage.
+- **child-120** (D-2026-11-26-02) = child-119 with c1 off (the tier never replaces rank 1; a strong tier structure lands at
+  rank 2). Pushed account 1 ~01:04 UTC, chain `c120`. Reading: child-120 - child-119 >= +0.004 -> c1 off in Pick A; in
+  between or below -> keep c1 1.5; if child-119 <= 0.505 and child-120 >= 0.509 -> Pick A = child-120.
+- Both chains use the research worktree's `genchild_chain_wt.sh` (LF copy; this worktree's copy is CRLF) with REF
+  `research-score-improvement-915e07/reports/val/g116`; daily_submit takes them when they queue (4 slots left on 26 Nov).
+- **Board 00:58 UTC 26 Nov** (`reports/lb_20261126/`): 6,010 teams, gold (rank 21) **0.520**, ours 0.513 rank 70, silver and
+  bronze cuts 0.509. Public board ~125 molecules (ishankarnick): rank 2 -> 1 = 0.004, one rank-1 answer = 0.008.
+- Public notebooks: top is still 0.509 (ozertuu analog ranker page 0.509); nothing to fork.
+- Account 1 GPU: 0.56 h before these two commits (~0.18 h each) -> ~0.2 h until the 28 Nov 00:00 UTC reset.
+
 ## 25 Nov 2026 ~23:00 Dhaka — Claude Code (worktree research-score-improvement-915e07): child-118 queued, child-117 re-pushed, compliance
 
 Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-25-05 / -06.
