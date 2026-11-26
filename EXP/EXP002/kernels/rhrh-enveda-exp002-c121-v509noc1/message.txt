@@ -1,0 +1,1 @@
+exp002 child-121 = public ishankarnick/casmi26-lb-0-509-47-7m-virtual-natural-products unchanged except VT_RULE c1 1.5 -> off (the virtual tier never replaces rank 1; ranks 2+ and fill unchanged); twin of child-120 on the published prior (D-2026-11-26-04). Measurement, not a final pick.
