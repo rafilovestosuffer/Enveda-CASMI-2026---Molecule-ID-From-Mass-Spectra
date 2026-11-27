@@ -37,6 +37,12 @@ Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-27-00 / -01.
   `genchild_chain_wt.sh enveda-exp002-c123-v509mf-genmf <REF g116> c123 g2m <worktree> 1`; it replaces child-116 as Pick A
   iff >= 0.513. -0.003..+0.003 -> not adopted; <= -0.004 -> closed.
 - Builder `EXP/EXP002/kernels/build_c122_v509mf.py` (`--src/--owner/--slug/--child` build child-123).
+- **Automated:** chain `c123after` (`scripts/c123_after.sh`, in managed.txt, started 02:19 UTC) polls the official CLI for
+  child-122's score, logs the reading (`reports/val/c122/reading.txt`, post_reset_push.log) and, on a pass only, pushes
+  child-123 on account 1 after 00:05 UTC 28 Nov (needs >= 0.6 GPU h) and execs `genchild_chain_wt.sh ... c123 g2m ... 1`.
+- **Numbering:** the keep-working-gold-6615bf session runs the own-prior v2 line (D-2026-11-27-10/-11, chain `vtlp2`);
+  its child is **child-124** (`build_c124_ownlp2.py`), child-123 is this session's MetFrag twin. Both may push on account
+  1 after the reset; together they use 2 of the 28 Nov slots.
 - GPU: account 1 0.22 h, rhrh ~0.75 h after child-122 until 28 Nov 00:00 UTC.
 - Ops: the supervisor loop seemed hung (beat 00:41 UTC, a `kill -0` loop over managed.txt also hung in this session);
   chains can be run directly with `bash scripts/run_chain.sh <tag> <chain script> <args>`.
