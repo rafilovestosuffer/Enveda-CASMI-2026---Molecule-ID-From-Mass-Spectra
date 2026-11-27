@@ -74,6 +74,13 @@ Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-27-12 / -13.
   267014, before it even reads the submissions list: the Task Scheduler bash-launch stall). This session runs
   `scripts/daily_submit.sh` by hand once both chains have queued; a later session should check the queue is empty and
   the two probes appear in `kaggle competitions submissions`.
+- **Done 11:43 UTC:** both commits COMPLETE, CSV checks OK, **SUBMITTED** p125-tg v1 and p125-c1z v1 (27 Nov slots 4 and
+  5). Commit logs agree with the design: on the 12 smoke molecules p125-tg put 3 tier top-1s at rank 1 ('hi') and 9 at
+  rank 5, and p125-c1z made exactly 3 rank-1 inserts. Chain **`c125after`** (`scripts/c125_after.sh`) waits for both
+  public scores, decodes them, writes `reports/val/p125/reading.txt`, and only on branch (b) builds / pushes child-125
+  (account 1, after the reset) and queues it through `genchild_chain_wt.sh`. New chain **`subloop`**
+  (`scripts/submit_loop.sh`) runs the same gated `daily_submit.sh` hourly under the supervisor until 15 Dec, in place of
+  the stalled Task Scheduler task (first run 11:28 UTC: rc 0 in 16 s).
 
 ## 27 Nov 2026 ~08:20 Dhaka — Claude Code (worktree keep-working-gold-6615bf): readings, own tier prior v2 running
 
