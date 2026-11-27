@@ -10,6 +10,30 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 28 Nov 2026 ~02:30 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): tier readings, 4 builds for 28 Nov
+
+Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-28-00.
+
+- **Readings (27 Nov):** child-122 0.506, VNEWO 0.020, VNEWM 0.015, P125-TG 0.009, P125-C1Z 0.401. MetFrag in the tier
+  and c1 0 are closed; child-123 / child-125 not pushed. Team best still **child-116 0.513** (rank ~105 of 6,138 at 19:40
+  UTC 27 Nov; gold line rank 22 = **0.522**; 908 teams tie at 0.509; `reports/lb_20261128/`).
+- **New public lever:** koushikrudra = the 0.509 notebook with VT_RULE kmax 10 -> 1, that team's best **0.510** (+0.001,
+  one public submission). Other new public notebooks (mathleteutd c 0.6 + adduct-gated c1, kozykappa NPF family prior,
+  OmerFarukMerey's 20,113 extra NP rows) have team bests of 0.509.
+- **Diagnosis carried forward:** OmerFarukMerey's repo notes that one-step derivatives reach 89 % of np-examples and 43 %
+  of NP structures outside the pool, but few reachable answers make the tier's top 8. The tier's neural bi-encoders only
+  re-order the first 40 of 50 FPNet survivors, so deep truths in the ~2,800-row window never rise. In the weak group the
+  pipeline's ranks 2-25 hold ~0, so any tier truth placed there is a free gain (the tier is off there today).
+- **Built (`EXP/EXP002/kernels/build_p126.py`), pushed automatically after the reset by `scripts/p126_push.sh`
+  (supervisor-managed chains `p126a`, `p126b`, `c126` from 00:05 UTC; `p126c` via `scripts/p126c_push.sh` from 00:40 UTC
+  because rhrh runs at most 2 GPU sessions):**
+  - **child-126** (account 1) = child-116 + kmax 1; `genchild_chain_wt.sh` queues it. >= 0.514 replaces child-116 as Pick A.
+  - **p126a / p126b** (rhrh) = 0.509 notebook, vnew mode, tier K 300 / NEURAL_K 300 at published / 4x neural weights; read
+    vs VNEWO 0.020 (>= 0.028 -> child-127 with that config).
+  - **p126c** (rhrh) = p126b's tier on the weak group (strat restpos); >= 0.008 -> weak-group ranks 2+ fill design next.
+  - Probe chains check `vt_lists.json` (> 50 kept, > 40 re-ordered) and 'neural rerank 12/12' before queueing.
+- Uses 4 of the 5 28 Nov slots. If the other session pushes on rhrh after the reset, mind the 2-GPU-session limit.
+
 ## 27 Nov 2026 ~08:30 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): 26 Nov readings, child-122 queued
 
 Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-27-00 / -01.
