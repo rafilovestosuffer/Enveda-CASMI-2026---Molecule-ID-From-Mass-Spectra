@@ -40,6 +40,10 @@ Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-27-00 / -01.
 - **Automated:** chain `c123after` (`scripts/c123_after.sh`, in managed.txt, started 02:19 UTC) polls the official CLI for
   child-122's score, logs the reading (`reports/val/c122/reading.txt`, post_reset_push.log) and, on a pass only, pushes
   child-123 on account 1 after 00:05 UTC 28 Nov (needs >= 0.6 GPU h) and execs `genchild_chain_wt.sh ... c123 g2m ... 1`.
+- **Paired tier-order probes** (D-2026-11-27-02, rhrh, pushed 02:25 UTC, chains `p122o` / `p122m`): `vnewo` / `vnewm` =
+  the tier's new candidates alone (VT_RULE mode 'vnew', stratum only, 'C' elsewhere) in the published order / child-122's
+  MetFrag order. V_m - V_o >= +0.008 also sends child-123 ahead from child-122's neutral band (re-run `scripts/c123_after.sh`
+  by hand then; the automatic chain only acts on a child-122 pass); max(V) >= 0.032 -> tier placement study next.
 - **Numbering:** the keep-working-gold-6615bf session runs the own-prior v2 line (D-2026-11-27-10/-11, chain `vtlp2`);
   its child is **child-124** (`build_c124_ownlp2.py`), child-123 is this session's MetFrag twin. Both may push on account
   1 after the reset; together they use 2 of the 28 Nov slots.

@@ -1,0 +1,1 @@
+exp002 PROBE VNEWO (D-2026-11-27-02): the 0.509 notebook's virtual tier, new candidates only (VT_RULE mode vnew), in the tier's published order (s, then the two scorers), for molecules in the tier stratum; C elsewhere; xN = reciprocal-rank mass of the new tier candidates. Not a final pick.

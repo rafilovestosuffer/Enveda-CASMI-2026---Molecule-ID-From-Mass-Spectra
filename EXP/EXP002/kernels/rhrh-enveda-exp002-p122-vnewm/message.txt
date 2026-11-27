@@ -1,0 +1,1 @@
+exp002 PROBE VNEWM (D-2026-11-27-02): the 0.509 notebook's virtual tier, new candidates only (VT_RULE mode vnew), in child-122's order (+ 0.5 z(MetFrag-lite)), for molecules in the tier stratum; C elsewhere; xN = reciprocal-rank mass of the new tier candidates. Not a final pick.
