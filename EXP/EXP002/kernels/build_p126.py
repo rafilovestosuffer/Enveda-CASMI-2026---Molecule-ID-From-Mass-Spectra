@@ -49,6 +49,15 @@ JOBS = [
     dict(slug='enveda-exp002-p126b-vnewk300x4', owner='rhrhrhrhrh', src=SRC509,
          edits=[(RULE_OLD, RULE_VNEW), (CFG_OLD, cfg_wide(0.5, 1.5))],
          msg=VMSG.format(tag='P126B', w2=0.5, wx=1.5)),
+    # p126c: p126b's tier on the WEAK group instead (strat 'restpos': library match < 0.825, no ExtLib change, positive
+    # spectra only), where the published tier is off and the pipeline's ranks 2-25 hold ~0 (ishankarnick's reversal probe)
+    dict(slug='enveda-exp002-p126c-vnewweak', owner='rhrhrhrhrh', src=SRC509,
+         edits=[(RULE_OLD, RULE_VNEW.replace("'strat': 'notrestpos'", "'strat': 'restpos'").replace(
+             "(stratum only", "(WEAK group only")), (CFG_OLD, cfg_wide(0.5, 1.5))],
+         msg=VMSG.format(tag='P126C', w2=0.5, wx=1.5).replace(
+             'stratum molecules only, C elsewhere; read against VNEWO 0.020',
+             'WEAK-group molecules only (strat restpos: library < 0.825, no ExtLib change, positive spectra), C elsewhere; '
+             'read against 0')),
 ]
 
 for job in JOBS:
