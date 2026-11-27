@@ -1,0 +1,13 @@
+project: enveda-vtlp      # results go to E:\runs\enveda-vtlp\
+name: vtlp-train2         # stage B2 (D-2026-11-27-11): prior v2 with leave-one-out route features -> outputs/vt_lp_own.npy
+entry: vtlp_train2.py
+args: ""
+code: .
+gpu: false                # CPU job, no GPU quota; run with --account 1 so account-1 children can attach the output
+hours: 9
+internet: false
+pip: []
+kaggle_datasets: [ishankarnick/casmi26-vt0, ahmedberatozer/casmi26-v2-pool, dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets, rafiurrahman01/enveda-vtlp-routes, ishankarnick/casmi26-vtlp]
+competitions: []
+models: []
+download: [metrics.json, qmap.json]

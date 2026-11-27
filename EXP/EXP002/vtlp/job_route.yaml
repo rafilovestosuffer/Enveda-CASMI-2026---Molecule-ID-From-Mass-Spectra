@@ -1,0 +1,13 @@
+project: enveda-vtlp      # results go to E:\runs\enveda-vtlp\
+name: vtlp-route-s8       # stage A2 (D-2026-11-27-11): every (vt0 row, pool parent, transform) route; 8 interleaved shards (shard = seed)
+entry: vtlp_route_shard.py
+args: "8"                 # NSHARD; the shard index is $SEED
+code: .
+gpu: false                # CPU job, no GPU quota
+hours: 5
+internet: false
+pip: []
+kaggle_datasets: [ahmedberatozer/casmi26-v2-pool, ishankarnick/casmi26-vt0, dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets]
+competitions: []
+models: []
+download: ["routes*.npz", "pos*.npz", "par*.npz", pool_h.npy, "shard*_summary.json", metrics.json]
