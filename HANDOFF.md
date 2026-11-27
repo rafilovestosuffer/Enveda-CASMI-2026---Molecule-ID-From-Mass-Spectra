@@ -74,6 +74,11 @@ worktree `gold-score-improvement-1d2a84` uses D-2026-11-27-00.. and child-122 / 
   supervisor heartbeat was stale) pulls them, creates private dataset `rafiurrahman01/enveda-vtlp-routes`, runs B2 on
   account 1, applies the gates, builds child-124, pushes it after 28 Nov 00:05 UTC and hands over to
   `genchild_chain_wt.sh` (checks vs child-116's commit output, queues). Its log: `tmp/chains/vtlp2.log`.
+- **~09:20 Dhaka:** all 8 A2 shards done (2,285-2,599 s each; 710,701 / 710,701 parents; **48,285,323** vt0 routes = the
+  25 Nov regeneration's matched-occurrence count; 615,593 positive records = stage A). Private dataset
+  `rafiurrahman01/enveda-vtlp-routes` (129 MB) created by hand: kaggle 2.2.4 `datasets create -p E:/...` fails (it builds
+  its upload temp-file name from the absolute path); run it inside the folder with `-p .` (chain fixed). **B2 running** on
+  account 1: `E:\runs\enveda-vtlp\vtlp-train2-1127-0915-s0` (started 03:15 UTC).
 - **Parallel session's child-122** (0.509 notebook + MetFrag 0.5 in the tier re-order, rhrh) passed its commit checks and
   is in `reports/submit_queue.txt` for 27 Nov.
 - Account 1 CPU: "Maximum batch CPU session count of 5" is per account; the gpu tool puts every CPU job on account 1 first.

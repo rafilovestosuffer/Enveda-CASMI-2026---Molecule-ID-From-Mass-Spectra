@@ -65,7 +65,8 @@ s=$(dstat)
 case "$s" in
   *ready*) say "dataset exists: $s" ;;
   *) say "creating $DSID ($(du -sh "$DS" | cut -f1))"
-     timeout 7200 kaggle datasets create -p "$DS" -q >> "tmp/chains/vtlp2_upload.log" 2>&1
+     # kaggle 2.2.4 builds its upload temp-file name from the folder path: an absolute E:/ path breaks it, so run inside
+     (cd "$DS" && timeout 7200 kaggle datasets create -p . -q) >> "tmp/chains/vtlp2_upload.log" 2>&1
      say "create rc=$? $(tail -1 tmp/chains/vtlp2_upload.log)" ;;
 esac
 for i in $(seq 1 60); do s=$(dstat); case "$s" in *ready*) break ;; esac; sleep 60; done
