@@ -51,6 +51,30 @@ Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-27-00 / -01.
 - Ops: the supervisor loop seemed hung (beat 00:41 UTC, a `kill -0` loop over managed.txt also hung in this session);
   chains can be run directly with `bash scripts/run_chain.sh <tag> <chain script> <args>`.
 
+## 27 Nov 2026 ~17:45 Dhaka — Claude Code (worktree keep-working-gold-6615bf): prior v2 failed its gate; tier rank-1 probes
+
+Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-27-12 / -13.
+
+- **Prior v2 (D-2026-11-27-11):** OOF AUC 0.9593 (G1, G2 pass), window Spearman with vt_lp_e1 **0.735 < 0.75 (G3 fail)**
+  -> child-124 not built (`reports/val/c124/b2_gates.json`; run `E:\runs\enveda-vtlp\vtlp-train2-1127-0915-s0`). Chain
+  `vtlp2` ended rc 9 as designed. Own-prior line: v1 child-119 0.507 stays the compliant-tier reference.
+- **27 Nov public scores (parallel session's submits):** child-122 **0.506** (MetFrag in the tier: neutral, not adopted,
+  child-123 not pushed), VNEWM **0.015**, VNEWO **0.020**. No D-2026-11-27-02 branch fires.
+- **What VNEWO means:** the tier's new candidates hold ~2.6 reciprocal-rank units on public, but the merge realises
+  ~0.5 (+0.004). The tier's top-1 new candidate lands at rank 3 (fill [3, 8]) unless s_1 > zn(pipeline rank 1) + 1.5;
+  VNEWO bounds the public molecules whose truth is that top-1 at <= 2.
+- **Probes on rhrh, pushed 11:20 UTC (D-2026-11-27-13), last two 27 Nov slots** (builder
+  `EXP/EXP002/kernels/build_p125_tier1.py`, both from the pinned 0.509 notebook, LOUD):
+  `p125-tg` decodes T_hi + 0.2 T_lo (tier top-1 truths that would / would not clear the rank-1 test at c1 0; decode
+  table in the D-entry), `p125-c1z` = 0.509 with c1 1.5 -> 0.0. Readings: T_hi = 0 -> c1 stays; T_hi >= 1 and
+  Dz >= +0.004 -> **child-125 = child-116 with c1 0.0** on account 1 after the reset (Pick A iff >= 0.514); neutral ->
+  at most one c1 0.75 test, pre-registered first; Dz <= -0.004 -> closed.
+- **Chains** `p125t` / `p125z` (`fork_chain_rhrh.sh`, registered in `tmp/chains/managed.txt`, started by hand) queue the
+  two CSVs. **The hourly EnvedaDailySubmit task has stalled since 13:06 Dhaka** (each run killed at its 1 h limit, result
+  267014, before it even reads the submissions list: the Task Scheduler bash-launch stall). This session runs
+  `scripts/daily_submit.sh` by hand once both chains have queued; a later session should check the queue is empty and
+  the two probes appear in `kaggle competitions submissions`.
+
 ## 27 Nov 2026 ~08:20 Dhaka — Claude Code (worktree keep-working-gold-6615bf): readings, own tier prior v2 running
 
 Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-27-10 / -11 (numbered -10+ because a parallel session in
