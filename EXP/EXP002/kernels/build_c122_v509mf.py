@@ -32,6 +32,10 @@ ap.add_argument('--w', type=float, default=0.5)
 ap.add_argument('--src', default='src_ishankarnick_0509_1124')
 ap.add_argument('--owner', default='rhrhrhrhrh')
 ap.add_argument('--child', default='122')
+# wider tier block (plain VT_CFG keys read by vt_core / vt_runner): survivors kept per molecule (default 50) and the
+# first NEURAL_K of them re-ordered by the scorers + MetFrag (default 40); omitted -> unchanged
+ap.add_argument('--K', type=int, default=None)
+ap.add_argument('--nk', type=int, default=None)
 args = ap.parse_args()
 SLUG = args.slug
 SRC = HERE / args.src
@@ -99,7 +103,8 @@ R_PRINT_NEW = (
 
 # ---- VT cell patch (published prior: the config ends with the vt_lp_e1 file name)
 C_CFG_OLD = "'LP': 'vt_lp_e1.npy'}"
-C_CFG_NEW = f"'LP': 'vt_lp_e1.npy', 'MF_W': {args.w!r}, 'MF_BUDGET_S': 900}}"
+_extra = (f", 'K': {args.K}" if args.K else '') + (f", 'NEURAL_K': {args.nk}" if args.nk else '')
+C_CFG_NEW = f"'LP': 'vt_lp_e1.npy', 'MF_W': {args.w!r}, 'MF_BUDGET_S': 900{_extra}}}"
 C_MF_OLD = "    cfg = dict(VT_CFG); cfg.pop('LOUD', None)\n"
 C_MF_NEW = C_MF_OLD + (
     "    if cfg.get('MF_W'):                        # child-122: MetFrag-lite term in the tier's re-order (expA227 weight)\n"
