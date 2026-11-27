@@ -10,6 +10,37 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 27 Nov 2026 ~08:30 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): 26 Nov readings, child-122 queued
+
+Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-27-00 / -01.
+
+- **26 Nov scores:** child-119 **0.507**, child-120 **0.507**, child-121 **0.509**. Own vtlp (quantile map) costs -0.006 vs
+  child-116 (< 1 public molecule); c1 off changes nothing at either prior's scale -> c1 1.5 stays. Team best still
+  **child-116 0.513**. Recommendation for Rafi (not locked): Pick A = child-116 lineage, with `EXP/EXP002/vtlp/` + child-119
+  as the reproduction evidence for vtlp under the 22 Nov 'reasonable performance delta' ruling; Pick B open.
+- **Board 01:03 UTC 27 Nov** (`reports/lb_20261127/`): 6,079 teams, gold (rank 22) **0.522**, ours 0.513 rank 93,
+  leader 0.562 (pjmathematician, 353 submissions). Public notebooks: frontier still 0.509 (CLI scoreDescending + newest).
+  Host 23 Nov (761105): class 3 is absent from PubChem and COCONUT and "needs de novo generation"; 761952 (26 Nov, no
+  answer yet) asks whether an offline one-step derivative table (the tier's vt0) counts as generation.
+- **Where the score is lost (from probes already on file, no new submission):** ~58 of ~125 public molecules have no
+  correct structure anywhere in the 25-list (R1 0.456 / R2 0.070 / R3P 0.006 on child-106); the PubChem-only list
+  ordered by A+B or r2b holds only ~5 molecule-equivalents (pcdeep, 23 Oct), so most of the missing half is class 3.
+  Every lever since mid-November re-orders lists (arbiters, priors, knobs) and can only reach the ~10 truths at ranks
+  2-25. The tier's own top 25 holds 0.024 outside the weak group (ishankarnick's probe) while the tier adds +0.004 to
+  its base: its truths sit inside the block but mostly not where the merge rule places them. Tier ordering is the one
+  lever that touches the missing half.
+- **child-122** (D-2026-11-27-01) = the 0.509 notebook + child-118's MetFrag-lite term (w 0.5) in the tier's top-40
+  re-order, on rhrh. Commit v1 COMPLETE (~13 min): MetFrag applied 12/12, errors 0, vt_lp_e1 loaded; **queued 02:04 UTC**
+  (chain `c122` run by hand: the supervisor heartbeat was stale since 00:41 UTC, `tmp/chains/supervisor.beat`). Reading:
+  child-122 - 0.509 >= +0.004 -> push **child-123** (already built: `EXP/EXP002/kernels/enveda-exp002-c123-v509mf-genmf`,
+  = child-116 + the same term, only the VT cell differs, account 1) right after the 28 Nov 00:00 UTC reset, chain via
+  `genchild_chain_wt.sh enveda-exp002-c123-v509mf-genmf <REF g116> c123 g2m <worktree> 1`; it replaces child-116 as Pick A
+  iff >= 0.513. -0.003..+0.003 -> not adopted; <= -0.004 -> closed.
+- Builder `EXP/EXP002/kernels/build_c122_v509mf.py` (`--src/--owner/--slug/--child` build child-123).
+- GPU: account 1 0.22 h, rhrh ~0.75 h after child-122 until 28 Nov 00:00 UTC.
+- Ops: the supervisor loop seemed hung (beat 00:41 UTC, a `kill -0` loop over managed.txt also hung in this session);
+  chains can be run directly with `bash scripts/run_chain.sh <tag> <chain script> <args>`.
+
 ## 27 Nov 2026 ~08:20 Dhaka — Claude Code (worktree keep-working-gold-6615bf): readings, own tier prior v2 running
 
 Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-27-10 / -11 (numbered -10+ because a parallel session in
@@ -40,6 +71,7 @@ worktree `gold-score-improvement-1d2a84` uses D-2026-11-27-00.. and child-122 / 
 - **Parallel session's child-122** (0.509 notebook + MetFrag 0.5 in the tier re-order, rhrh) passed its commit checks and
   is in `reports/submit_queue.txt` for 27 Nov.
 - Account 1 CPU: "Maximum batch CPU session count of 5" is per account; the gpu tool puts every CPU job on account 1 first.
+
 
 ## 26 Nov 2026 ~07:30 Dhaka — Claude Code (worktree keep-working-gold-6615bf): child-118 = 0.445, cause found, child-119 / child-120
 

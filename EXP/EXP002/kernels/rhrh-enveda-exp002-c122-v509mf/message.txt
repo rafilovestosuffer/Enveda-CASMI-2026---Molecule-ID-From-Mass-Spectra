@@ -1,0 +1,1 @@
+exp002 child-122 = public ishankarnick/casmi26-lb-0-509-47-7m-virtual-natural-products unchanged except a MetFrag-lite term (w 0.5, the notebook's own frag_rescore.py) in the virtual tier's top-40 re-order (merge margins, fill and prior unchanged; child-118's term at the published prior's scale; D-2026-11-27-01). Measurement, not a final pick.
