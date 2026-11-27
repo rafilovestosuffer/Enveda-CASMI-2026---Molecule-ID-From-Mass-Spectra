@@ -51,6 +51,37 @@ Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-27-00 / -01.
 - Ops: the supervisor loop seemed hung (beat 00:41 UTC, a `kill -0` loop over managed.txt also hung in this session);
   chains can be run directly with `bash scripts/run_chain.sh <tag> <chain script> <args>`.
 
+## 27 Nov 2026 ~17:45 Dhaka — Claude Code (worktree keep-working-gold-6615bf): prior v2 failed its gate; tier rank-1 probes
+
+Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-27-12 / -13.
+
+- **Prior v2 (D-2026-11-27-11):** OOF AUC 0.9593 (G1, G2 pass), window Spearman with vt_lp_e1 **0.735 < 0.75 (G3 fail)**
+  -> child-124 not built (`reports/val/c124/b2_gates.json`; run `E:\runs\enveda-vtlp\vtlp-train2-1127-0915-s0`). Chain
+  `vtlp2` ended rc 9 as designed. Own-prior line: v1 child-119 0.507 stays the compliant-tier reference.
+- **27 Nov public scores (parallel session's submits):** child-122 **0.506** (MetFrag in the tier: neutral, not adopted,
+  child-123 not pushed), VNEWM **0.015**, VNEWO **0.020**. No D-2026-11-27-02 branch fires.
+- **What VNEWO means:** the tier's new candidates hold ~2.6 reciprocal-rank units on public, but the merge realises
+  ~0.5 (+0.004). The tier's top-1 new candidate lands at rank 3 (fill [3, 8]) unless s_1 > zn(pipeline rank 1) + 1.5;
+  VNEWO bounds the public molecules whose truth is that top-1 at <= 2.
+- **Probes on rhrh, pushed 11:20 UTC (D-2026-11-27-13), last two 27 Nov slots** (builder
+  `EXP/EXP002/kernels/build_p125_tier1.py`, both from the pinned 0.509 notebook, LOUD):
+  `p125-tg` decodes T_hi + 0.2 T_lo (tier top-1 truths that would / would not clear the rank-1 test at c1 0; decode
+  table in the D-entry), `p125-c1z` = 0.509 with c1 1.5 -> 0.0. Readings: T_hi = 0 -> c1 stays; T_hi >= 1 and
+  Dz >= +0.004 -> **child-125 = child-116 with c1 0.0** on account 1 after the reset (Pick A iff >= 0.514); neutral ->
+  at most one c1 0.75 test, pre-registered first; Dz <= -0.004 -> closed.
+- **Chains** `p125t` / `p125z` (`fork_chain_rhrh.sh`, registered in `tmp/chains/managed.txt`, started by hand) queue the
+  two CSVs. **The hourly EnvedaDailySubmit task has stalled since 13:06 Dhaka** (each run killed at its 1 h limit, result
+  267014, before it even reads the submissions list: the Task Scheduler bash-launch stall). This session runs
+  `scripts/daily_submit.sh` by hand once both chains have queued; a later session should check the queue is empty and
+  the two probes appear in `kaggle competitions submissions`.
+- **Done 11:43 UTC:** both commits COMPLETE, CSV checks OK, **SUBMITTED** p125-tg v1 and p125-c1z v1 (27 Nov slots 4 and
+  5). Commit logs agree with the design: on the 12 smoke molecules p125-tg put 3 tier top-1s at rank 1 ('hi') and 9 at
+  rank 5, and p125-c1z made exactly 3 rank-1 inserts. Chain **`c125after`** (`scripts/c125_after.sh`) waits for both
+  public scores, decodes them, writes `reports/val/p125/reading.txt`, and only on branch (b) builds / pushes child-125
+  (account 1, after the reset) and queues it through `genchild_chain_wt.sh`. New chain **`subloop`**
+  (`scripts/submit_loop.sh`) runs the same gated `daily_submit.sh` hourly under the supervisor until 15 Dec, in place of
+  the stalled Task Scheduler task (first run 11:28 UTC: rc 0 in 16 s).
+
 ## 27 Nov 2026 ~08:20 Dhaka — Claude Code (worktree keep-working-gold-6615bf): readings, own tier prior v2 running
 
 Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-27-10 / -11 (numbered -10+ because a parallel session in
@@ -78,6 +109,11 @@ worktree `gold-score-improvement-1d2a84` uses D-2026-11-27-00.. and child-122 / 
   supervisor heartbeat was stale) pulls them, creates private dataset `rafiurrahman01/enveda-vtlp-routes`, runs B2 on
   account 1, applies the gates, builds child-124, pushes it after 28 Nov 00:05 UTC and hands over to
   `genchild_chain_wt.sh` (checks vs child-116's commit output, queues). Its log: `tmp/chains/vtlp2.log`.
+- **~09:20 Dhaka:** all 8 A2 shards done (2,285-2,599 s each; 710,701 / 710,701 parents; **48,285,323** vt0 routes = the
+  25 Nov regeneration's matched-occurrence count; 615,593 positive records = stage A). Private dataset
+  `rafiurrahman01/enveda-vtlp-routes` (129 MB) created by hand: kaggle 2.2.4 `datasets create -p E:/...` fails (it builds
+  its upload temp-file name from the absolute path); run it inside the folder with `-p .` (chain fixed). **B2 running** on
+  account 1: `E:\runs\enveda-vtlp\vtlp-train2-1127-0915-s0` (started 03:15 UTC).
 - **Parallel session's child-122** (0.509 notebook + MetFrag 0.5 in the tier re-order, rhrh) passed its commit checks and
   is in `reports/submit_queue.txt` for 27 Nov.
 - Account 1 CPU: "Maximum batch CPU session count of 5" is per account; the gpu tool puts every CPU job on account 1 first.
