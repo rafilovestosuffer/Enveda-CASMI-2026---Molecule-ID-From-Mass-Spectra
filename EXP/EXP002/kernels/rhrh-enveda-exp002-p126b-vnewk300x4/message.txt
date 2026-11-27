@@ -1,0 +1,1 @@
+exp002 PROBE P126B (D-2026-11-28-00): the 0.509 notebook's virtual tier, new candidates only (VT_RULE mode vnew), tier keeps K 300 survivors and re-orders the first 300 by the two neural scorers at weights 0.5 / 1.5 (published: K 50, first 40, 0.125 / 0.375); stratum molecules only, C elsewhere; read against VNEWO 0.020. Not a final pick.
