@@ -13,7 +13,7 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 ## 27 Nov 2026 ~08:20 Dhaka — Claude Code (worktree keep-working-gold-6615bf): readings, own tier prior v2 running
 
 Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-27-10 / -11 (numbered -10+ because a parallel session in
-worktree `gold-score-improvement-1d2a84` uses D-2026-11-27-01.. and child-122).
+worktree `gold-score-improvement-1d2a84` uses D-2026-11-27-00.. and child-122 / child-123).
 
 - **Scores (official CLI 00:45 UTC):** child-119 **0.507**, child-120 **0.507**, child-121 **0.509**. c1 off: Delta_a + Delta_b
   = 0 -> **c1 1.5 stays**. child-119 < 0.509 -> our v1 prior does not replace vt_lp_e1; the "no more prior variants" clause
@@ -29,13 +29,13 @@ worktree `gold-score-improvement-1d2a84` uses D-2026-11-27-01.. and child-122).
   parent NP-likeness / source / train flag / size) and writes `vt_lp_own.npy` + `qmap.json` (D-2026-11-26-01 method).
   Local smoke on a synthetic pool: 300/300 sampled routes verified against derive.py, every vt0 row covered, B2 runs end to
   end. Gates: G1 OOF AUC <= 0.995 (leak check), G2 >= 0.9537, G3 window Spearman with vt_lp_e1 >= 0.75. Pass ->
-  **child-123** = child-119 with the v2 kernel + knots (`EXP/EXP002/kernels/build_c123_ownlp2.py`; with child-119's own
+  **child-124** = child-119 with the v2 kernel + knots (`EXP/EXP002/kernels/build_c124_ownlp2.py`; with child-119's own
   knots it reproduces child-119's 25 code cells exactly). Reading: >= 0.511 compliant tier pick; 0.508-0.510 replaces
   child-119; <= 0.507 prior work closed.
 - **Running:** 8 A2 shards (gpu tool runs `E:\runs\enveda-vtlp\vtlp-route-s8-1127-0755-s0..7`, accounts 1 and 2, CPU, ~40
   min). Chain **`vtlp2`** (`scripts/vtlp2_chain.sh`, registered in `tmp/chains/managed.txt`, started by hand: the
   supervisor heartbeat was stale) pulls them, creates private dataset `rafiurrahman01/enveda-vtlp-routes`, runs B2 on
-  account 1, applies the gates, builds child-123, pushes it after 28 Nov 00:05 UTC and hands over to
+  account 1, applies the gates, builds child-124, pushes it after 28 Nov 00:05 UTC and hands over to
   `genchild_chain_wt.sh` (checks vs child-116's commit output, queues). Its log: `tmp/chains/vtlp2.log`.
 - **Parallel session's child-122** (0.509 notebook + MetFrag 0.5 in the tier re-order, rhrh) passed its commit checks and
   is in `reports/submit_queue.txt` for 27 Nov.

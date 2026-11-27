@@ -4,9 +4,9 @@
 #   2. assemble their routes / pos / par files + pool_h.npy into E:/runs/enveda-vtlp/_dataset_routes
 #   3. create the private dataset rafiurrahman01/enveda-vtlp-routes (account 1) and wait until it is ready
 #   4. run stage B2 (EXP/EXP002/vtlp/job_train2.yaml) on account 1 through the gpu tool; wait; pull
-#   5. gates G1-G3 (pre-registered) -> reports/val/c123/b2_gates.json; stop if any fails
-#   6. build child-123 (build_c123_ownlp2.py: child-119 + the v2 prior kernel + its knots)
-#   7. after 28 Nov 00:05 UTC (account-1 GPU reset) push child-123 with the official CLI, then hand over to
+#   5. gates G1-G3 (pre-registered) -> reports/val/c124/b2_gates.json; stop if any fails
+#   6. build child-124 (build_c124_ownlp2.py: child-119 + the v2 prior kernel + its knots)
+#   7. after 28 Nov 00:05 UTC (account-1 GPU reset) push child-124 with the official CLI, then hand over to
 #      genchild_chain_wt.sh (waits for the commit, checks the lists against child-116's commit output, queues). Never submits.
 set -u
 cd /c/Users/Rafi/Desktop/ENVEDA-CASMI || exit 1
@@ -19,8 +19,8 @@ R=E:/runs/enveda-vtlp
 A2=vtlp-route-s8-1127-0755
 DS=$R/_dataset_routes
 DSID=rafiurrahman01/enveda-vtlp-routes
-SLUG=enveda-exp002-c123-ownlp2
-VAL=$WT/reports/val/c123
+SLUG=enveda-exp002-c124-ownlp2
+VAL=$WT/reports/val/c124
 LOG=reports/post_reset_push.log
 mkdir -p "$VAL"
 say() { echo "$(date -u +%FT%TZ) vtlp2: $*" | tee -a "$LOG"; }
@@ -108,14 +108,14 @@ print(('PASS ' if g['pass'] else 'FAIL ') + json.dumps(g))
 EOF
 )
 say "gates: $g"
-case "$g" in PASS*) ;; *) say "child-123 not built"; exit 9 ;; esac
+case "$g" in PASS*) ;; *) say "child-124 not built"; exit 9 ;; esac
 
-# ---- 6. build child-123
+# ---- 6. build child-124
 cp "$B/outputs/qmap.json" "$VAL/qmap_v2.json"
-$PY "$WT/EXP/EXP002/kernels/build_c123_ownlp2.py" --qmap "$VAL/qmap_v2.json" --lp-kernel "$KB" >> tmp/chains/vtlp2.log 2>&1 \
-  || { say "child-123 build failed"; exit 10; }
+$PY "$WT/EXP/EXP002/kernels/build_c124_ownlp2.py" --qmap "$VAL/qmap_v2.json" --lp-kernel "$KB" >> tmp/chains/vtlp2.log 2>&1 \
+  || { say "child-124 build failed"; exit 10; }
 KD=$WT/EXP/EXP002/kernels/$SLUG
-say "child-123 built ($KB)"
+say "child-124 built ($KB)"
 
 # ---- 7. push after the account-1 GPU reset, then the standard check-and-queue chain
 until [ "$(date -u +%Y%m%d%H%M)" -ge 202611280005 ]; do sleep 300; done
@@ -127,4 +127,4 @@ if ! timeout 120 kaggle kernels status "rafiurrahman01/$SLUG" 2>&1 | grep -q "ha
     sleep 600
   done
 fi
-exec bash "$RWT/scripts/genchild_chain_wt.sh" "$SLUG" "$RWT/reports/val/g116" c123 g2m "$WT" 1
+exec bash "$RWT/scripts/genchild_chain_wt.sh" "$SLUG" "$RWT/reports/val/g116" c124 g2m "$WT" 1
