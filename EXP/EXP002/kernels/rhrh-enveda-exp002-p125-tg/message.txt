@@ -1,0 +1,1 @@
+exp002 PROBE P125-TG (D-2026-11-27-13): the 0.509 notebook's virtual tier, top-1 new candidate only, for molecules in the tier stratum: at rank 1 where the tier's rank-1 test passes at c1 0, else at rank 5 behind 4 alkane fillers; C elsewhere; xN = T_hi + 0.2 T_lo. Not a final pick.

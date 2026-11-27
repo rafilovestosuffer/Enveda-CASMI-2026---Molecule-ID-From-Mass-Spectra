@@ -1,0 +1,1 @@
+exp002 PROBE P125-C1Z (D-2026-11-27-13): the public 0.509 notebook unchanged except the virtual tier's rank-1 margin c1 1.5 -> 0.0 (the tier's top-1 new candidate takes rank 1 when its score beats the pipeline's rank 1 under the tier scorer). Not a final pick.

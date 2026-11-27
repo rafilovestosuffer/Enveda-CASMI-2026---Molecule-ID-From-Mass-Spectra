@@ -1,0 +1,10 @@
+{
+ "oof_auc": 0.9593304796333896,
+ "window_spearman": 0.735064627303764,
+ "top10_overlap": 0.4945762711864406,
+ "qmap_win_top_shift_s": -0.0457,
+ "G1": true,
+ "G2": true,
+ "G3": false,
+ "pass": false
+}
