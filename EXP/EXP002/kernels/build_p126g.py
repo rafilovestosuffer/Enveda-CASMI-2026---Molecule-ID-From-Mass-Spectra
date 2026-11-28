@@ -1,0 +1,173 @@
+"""28 Nov 2026 probe p126g (D-2026-11-28-01): the tier's new candidates re-ordered with a forward-model term.
+
+p126g = probe p126a (pinned 0.509 notebook, VT_RULE mode 'vnew': the tier's new candidates alone, ranks 1-25, stratum
+molecules only, 'C' elsewhere; tier keeps K 300 survivors, the first NEURAL_K 300 re-ordered by scorer v2 0.125 and
+x1full 0.375; LOUD) plus ONE more re-order term: GLACIER-E1 (our timsTOF fine-tune of the MassSpecGym GLACIER forward
+model, dataset rhrhrhrhrh/enveda-glacier-ft, runner gl_runner.py) scores the 300 survivors of every molecule (entropy
+similarity of the predicted spectrum to the query spectra, gl_ex_mean), and w * z(GLACIER) is added inside
+vt_core.neural_rerank (w = 1.0). Candidates without a GLACIER score get the molecule's mean (z = 0).
+Read against P126A (same notebook, same candidates, same order terms except GLACIER).
+
+Why: the tier's order (FPNet f.z + 0.25 learned prior + two bi-encoders) is weak inside the ~2,800-row windows (VNEWO
+0.020 = ~2.5 reciprocal-rank units, the merge realises ~0.5). Fragment-level forward models are the strongest published
+isomer rankers (MSG formula track ~44-50 % top-1 vs 10-17 % for fingerprint / contrastive models, notes
+research_notes/Enveda score levers after GPU reset/isomer_ranking_literature.md), and on the real test engine 1's
+ICE / GLACIER order beat r2b 2x on generated candidates (lean-DSWAP 0.042 vs lean-DSWAPR 0.022, 25 Oct). E1 itself:
+held-out same-formula MRR 0.694 -> 0.853 (fold-safe hold structures, expA31).
+
+GLACIER runs inside vt_runner after the tier scoring, with budget min(4800 s, the runner's BUDGET_S left - 300 s), so the
+overlay's session guard still holds. A smoke commit (max_mols) raises if GLACIER scored no molecule; in the scoring rerun
+a GLACIER failure keeps p126a's order (the probe then reads as a p126a copy; the commit check rules that out up front).
+usage: python build_p126g.py [--w 1.0] [--k 300] [--slug enveda-exp002-p126g-vnewglacier] [--tag P126G]
+"""
+import argparse
+import ast
+import base64
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ap = argparse.ArgumentParser()
+ap.add_argument('--w', type=float, default=1.0)
+ap.add_argument('--k', type=int, default=300)
+ap.add_argument('--budget', type=float, default=4800.0)
+ap.add_argument('--slug', default='enveda-exp002-p126g-vnewglacier')
+ap.add_argument('--tag', default='P126G')
+args = ap.parse_args()
+
+SRC509 = HERE / 'src_ishankarnick_0509_1124'
+OWNER = 'rhrhrhrhrh'
+GL_DATASETS = ['rhrhrhrhrh/enveda-glacier-ft', 'ahmedberatozer/casmi26-iceberg']
+
+RULE_OLD = "VT_RULE = {'mode': 'score', 'c': 1.0, 'c1': 1.5, 'pmin': 1, 'kmax': 10, 'strat': 'notrestpos', 'fill': [3, 8], 'cmp1': True}"
+RULE_VNEW = ("VT_RULE = {'mode': 'vnew', 'c': 1.0, 'c1': 1.5, 'pmin': 1, 'kmax': 10, 'strat': 'notrestpos', 'fill': [3, 8], 'cmp1': True}"
+             "   # probe D-2026-11-28-01: the tier's new candidates alone (stratum only, 'C' elsewhere)")
+CFG_OLD = ("VT_CFG = {'BUDGET_S': 6000, 'NEURAL': [['casmi26-scorer-v2-model/**/final_model.pt', 0.125], "
+           "['casmi-scorer-x1full/**/final_model.pt', 0.375]], 'W_TF': 0, 'W_NP': 0, 'W_LP': 0.25, 'LP': 'vt_lp_e1.npy'}")
+CFG_NEW = ("VT_CFG = {'LOUD': True, 'BUDGET_S': 6000, 'NEURAL': [['casmi26-scorer-v2-model/**/final_model.pt', 0.125], "
+           "['casmi-scorer-x1full/**/final_model.pt', 0.375]], 'W_TF': 0, 'W_NP': 0, 'W_LP': 0.25, "
+           f"'LP': 'vt_lp_e1.npy', 'K': 300, 'NEURAL_K': 300, 'GL': {{'w': {args.w}, 'k': {args.k}, 'budget': {args.budget}}}}}")
+# overlay: resolve the GLACIER package dir like the scorers (the cfg dict is passed to vt_runner as json)
+OVL_OLD = "        print('[vt] scorers', cfg['NEURAL'], flush=True)\n"
+OVL_NEW = (OVL_OLD +
+           "    if cfg.get('GL'):                          # probe D-2026-11-28-01: GLACIER-E1 term in the tier re-order\n"
+           "        cfg['GL'] = dict(cfg['GL'], pkg=os.path.dirname(_vt_find('enveda-glacier-ft/**/gl_runner.py')))\n"
+           "        print('[vt] glacier', cfg['GL'], flush=True)\n")
+
+# ---- vt_runner.py patches -----------------------------------------------------------------------------------------
+R_POP_OLD = "    NEURAL = CFG.pop('NEURAL', None) or []; NEURAL_K = int(CFG.pop('NEURAL_K', 40))\n"
+R_POP_NEW = R_POP_OLD + "    GL = CFG.pop('GL', None)                    # probe D-2026-11-28-01: GLACIER-E1 re-order term\n"
+R_NEU_OLD = "    if NEURAL and res:\n        try:\n            from vt_kit_model import SpectrumCandidateModel\n"
+R_GL_BLOCK = r'''    GLS = {}                                     # probe D-2026-11-28-01: {molecule: GLACIER-E1 score per kept candidate (first k)}
+    if GL and res:
+        try:
+            tg = time.time(); kg = int(GL.get('k', NEURAL_K))
+            glb = min(float(GL.get('budget', 3600)), BUDGET - (time.time() - T0) - 300)
+            if glb < 300:
+                raise RuntimeError(f'no time left for GLACIER ({glb:.0f} s)')
+            sys.path.insert(0, GL['pkg']); import gl_fuse
+            items = []
+            for mid, sub in groups:
+                d = res.get(str(mid))
+                if not d or not d['smiles']:
+                    continue
+                sp = []
+                for r in sub.itertuples():
+                    ce = r.collision_energy_ev
+                    sp.append(dict(mz=[float(x) for x in r.ms2_mzs], it=[float(x) for x in r.ms2_normalized_intensities],
+                                   prec=float(r.precursor_mz), adduct=str(r.adduct), mode=str(r.ionization_mode),
+                                   instrument=str(r.instrument_type),
+                                   ce_ev=[float(x) for x in np.atleast_1d(np.asarray(ce, dtype=float))] if ce is not None else [],
+                                   ce_orig=str(r.collision_energy_orig), ce_units=str(r.collision_energy_orig_units)))
+                items.append(dict(mid=str(mid), cands=list(d['smiles'][:kg]), spectra=sp[:16]))
+            print(f'glacier input {len(items)} molecules, {sum(len(x["cands"]) for x in items)} candidates, budget {glb:.0f}s', flush=True)
+            gout = gl_fuse.run_gl(GL['pkg'], items, workdir=os.path.join(os.path.dirname(os.path.abspath(OUT)), 'vt_gl_work'),
+                                  device='cuda', budget_s=glb, site='/tmp/ice_site', extra_args=['--any-rdkit'],
+                                  log=lambda x: print('[gl]', str(x)[-2500:], flush=True))
+            nsc = ncand = 0
+            for it_ in items:
+                sc = gout.get(it_['mid']) or {}
+                g = np.array([np.nan if sc.get(x) is None else float(sc.get(x)) for x in it_['cands']], np.float64)
+                ok = np.isfinite(g); ncand += len(g); nsc += int(ok.sum())
+                if ok.sum() >= 2:
+                    g[~ok] = float(g[ok].mean()); GLS[it_['mid']] = g
+            print(f'glacier scores for {len(GLS)}/{len(items)} molecules, {nsc}/{ncand} candidates, {time.time()-tg:.0f}s', flush=True)
+        except Exception:
+            import traceback; traceback.print_exc(); GLS = {}
+            print('GLACIER FAILED: no forward-model term', flush=True)
+        if MAXM and not GLS:
+            raise RuntimeError('smoke run: GLACIER scored no molecule')
+'''
+R_NEU_NEW = R_GL_BLOCK + R_NEU_OLD
+R_CALL_OLD = "                    vc.neural_rerank(d, scores, wts, NEURAL_K)\n                    nre += 1; top_moved += d['smiles'][0] != first\n"
+R_CALL_NEW = ("                    g = GLS.get(m)\n"
+              "                    if g is not None and scores:   # probe D-2026-11-28-01: + w * z(GLACIER) (missing -> molecule mean, z 0)\n"
+              "                        L = len(scores[0]); ga = np.full(L, float(np.mean(g))); ga[:min(L, len(g))] = g[:L]\n"
+              "                        scores.append(ga); wts = wts + [float(GL.get('w', 1.0))]; ngl += 1\n"
+              + R_CALL_OLD)
+R_CNT_OLD = "            nre = top_moved = 0\n"
+R_CNT_NEW = "            nre = top_moved = ngl = 0\n"
+R_PRINT_OLD = "            print(f'neural rerank {nre}/{len(res)} molecules, top-1 changed {top_moved}, {len(nets)} scorers, {time.time()-tn:.0f}s on {dev}', flush=True)\n"
+R_PRINT_NEW = R_PRINT_OLD + "            print(f'glacier term {ngl}/{len(res)} molecules (w {float(GL.get(\"w\", 1.0)) if GL else 0})', flush=True)\n"
+
+
+def rep(s, old, new, what):
+    assert s.count(old) == 1, (what, s.count(old))
+    return s.replace(old, new)
+
+
+nbf = next(SRC509.glob('*.ipynb'))
+raw = nbf.read_bytes()
+print(args.slug, 'source', nbf.name, hashlib.sha256(raw).hexdigest()[:16])
+nb = json.loads(raw.decode('utf-8'))
+src_of = lambda c: ''.join(c['source']) if isinstance(c['source'], list) else c['source']
+idx = [i for i, c in enumerate(nb['cells']) if c['cell_type'] == 'code' and RULE_OLD in src_of(c)]
+assert len(idx) == 1, idx
+c = nb['cells'][idx[0]]
+s = src_of(c)
+s = rep(s, RULE_OLD, RULE_VNEW, 'rule')
+s = rep(s, CFG_OLD, CFG_NEW, 'cfg')
+s = rep(s, OVL_OLD, OVL_NEW, 'overlay')
+lines = s.split('\n')
+k = [i for i, l in enumerate(lines) if l.startswith('_VT_FILES = ')]
+assert len(k) == 1
+files = ast.literal_eval(lines[k[0]][len('_VT_FILES = '):])
+r = base64.b64decode(files['vt_runner.py']).decode('utf-8')
+r = rep(r, R_POP_OLD, R_POP_NEW, 'runner pop')
+r = rep(r, R_NEU_OLD, R_NEU_NEW, 'runner glacier block')
+r = rep(r, R_CNT_OLD, R_CNT_NEW, 'runner counter')
+r = rep(r, R_CALL_OLD, R_CALL_NEW, 'runner call')
+r = rep(r, R_PRINT_OLD, R_PRINT_NEW, 'runner print')
+compile(r, 'vt_runner.py', 'exec')
+files['vt_runner.py'] = base64.b64encode(r.encode('utf-8')).decode('ascii')
+lines[k[0]] = '_VT_FILES = ' + repr(files)
+s = '\n'.join(lines)
+compile(s, 'vt_cell', 'exec')
+c['source'] = s if isinstance(c['source'], str) else s.splitlines(keepends=True)
+txt = json.dumps(nb, ensure_ascii=False, indent=1)
+dst = HERE / f'rhrh-{args.slug}'
+if dst.exists():
+    shutil.rmtree(dst)
+dst.mkdir()
+(dst / f'{args.slug}.ipynb').write_bytes((txt + chr(10)).encode('utf-8'))
+(dst / 'vt_runner_patched.py').write_text(r, encoding='utf-8')   # for review; not pushed (kernels push sends code_file only)
+meta = json.loads((SRC509 / 'kernel-metadata.json').read_text(encoding='utf-8'))
+meta.pop('id_no', None)
+meta['id'] = f'{OWNER}/{args.slug}'
+meta['title'] = args.slug.replace('-', ' ')
+meta['code_file'] = f'{args.slug}.ipynb'
+meta['is_private'] = True
+for d in GL_DATASETS:
+    if d not in meta['dataset_sources']:
+        meta['dataset_sources'].append(d)
+(dst / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
+msg = (f"exp002 PROBE {args.tag} (D-2026-11-28-01): probe P126A (the 0.509 notebook's virtual tier, new candidates only, "
+       f"VT_RULE mode vnew, tier K 300, the first 300 re-ordered by scorer v2 0.125 / x1full 0.375) plus a GLACIER-E1 "
+       f"forward-model term (our timsTOF fine-tune) in that re-order, weight {args.w} on z(GLACIER), first {args.k} "
+       f"candidates; stratum molecules only, C elsewhere; read against P126A. Not a final pick.")
+(dst / 'message.txt').write_text(msg + '\n', encoding='utf-8')
+size = (dst / f'{args.slug}.ipynb').stat().st_size
+print('written', dst.name, size, 'bytes')
+assert size < 1_048_576, 'notebook over the 1 MiB push limit'

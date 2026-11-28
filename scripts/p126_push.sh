@@ -64,9 +64,10 @@ for try in 1 2 3; do
   sleep 120
 done
 chk=$($PY - "$D" "$SLUG" <<'EOF'
-import json, sys, glob
+import json, sys, glob, os, re
 d, slug = sys.argv[1], sys.argv[2]
 bad = []
+pat = os.environ.get('EXTRA_PAT')   # D-2026-11-28-01: probe-specific line the commit log must contain (e.g. the GLACIER term)
 try:
     v = json.load(open(f'{d}/vt_lists.json'))
     n = [len(r.get('smiles') or []) for r in v.values()]
@@ -75,6 +76,7 @@ try:
     if not sn or max(sn) <= 40: bad.append(f'max re-ordered {max(sn) if sn else 0} <= 40 (NEURAL_K 300 not applied)')
     log = open(f'{d}/{slug}.log', encoding='utf-8', errors='replace').read()
     if 'neural rerank 12/12' not in log: bad.append('no "neural rerank 12/12" in the commit log')
+    if pat and not re.search(pat, log): bad.append(f'no match for {pat!r} in the commit log')
     info = f'molecules {len(n)}, kept max {max(n) if n else 0}, re-ordered max {max(sn) if sn else 0}'
 except Exception as e:
     bad.append(repr(e)[:200]); info = ''
