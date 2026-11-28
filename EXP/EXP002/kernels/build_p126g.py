@@ -179,7 +179,17 @@ c = nb['cells'][idx[0]]
 s = src_of(c)
 if not args.child:
     s = rep(s, RULE_OLD, RULE_VNEW, 'rule')
-s = rep(s, CFG_OLD, CFG_NEW, 'cfg')
+if args.child and CFG_OLD not in s:
+    # 28 Nov (D-2026-11-28-06): a source whose VT_CFG already differs from the published one (child-119's own prior:
+    # 'LP': 'vt_lp_own.npy' + 'LP_QMAP' knots) keeps all its keys; only K / NEURAL_K / GL are added, in the same order
+    _cl = [l for l in s.split('\n') if l.startswith('VT_CFG = ')]
+    assert len(_cl) == 1, len(_cl)
+    _cfg = ast.literal_eval(_cl[0][len('VT_CFG = '):])
+    assert not ({'K', 'NEURAL_K', 'GL', 'LOUD'} & set(_cfg)), sorted(_cfg)
+    _cfg.update({'K': args.K, 'NEURAL_K': args.nk, 'GL': {'w': args.w, 'k': args.k, 'budget': args.budget, 'min_cov': 0.5}})
+    s = rep(s, _cl[0], 'VT_CFG = ' + repr(_cfg), 'cfg (generic)')
+else:
+    s = rep(s, CFG_OLD, CFG_NEW, 'cfg')
 s = rep(s, OVL_OLD, OVL_NEW, 'overlay')
 lines = s.split('\n')
 k = [i for i, l in enumerate(lines) if l.startswith('_VT_FILES = ')]
