@@ -27,6 +27,16 @@ Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-28-07.
   corrected (746954). Do not tighten ppm windows or mass priors from the training band (truth median -2.0 ppm); the tier window
   (-3.0 / +4.6 in (target - m)/m) and V8 MASS (centre -1.5, free +-3) cover both cases.
 - **Compliance 762314:** still no host answer (Q4 x1full / scorer-v2, Q6 vt0 / vtlp, Q8 medals).
+- **2-GPU GLACIER (D-2026-11-29-01):** `build_p126g.py --gl-2gpu` splits GLACIER over both T4s (one runner per GPU via a
+  CUDA_VISIBLE_DEVICES wrapper; default builds byte-identical). Timing commit **P126GX** (`rhrhrhrhrh/enveda-exp002-p126gx-timing2gpu`,
+  never submitted) measures the speed-up against P126GT. **P126H** (k = K = NEURAL_K from that speed-up, <= 600) is pre-registered
+  and built only if P126G >= 0.029.
+- **Eligibility picture (for the final pair):** the 22 Nov host batch says the leaderboard reflects only eligible submissions
+  (medals too). By the research worktree's record (`research-score-improvement-915e07/reports/compliance/COMPLIANCE_PICKA_2026-11-25.md`)
+  every input of the own-prior line (child-119 / child-130) is covered by public code (vt0 regen 100 %, MassBank exact, ExtLib
+  99.46 %, scorer-v2 by recipe + expA191). vt_lp_e1 is not reproduced (own prior Spearman 0.70-0.74), so child-116 / -129 stay
+  Pick A only as the score pick; Pick B must be from the own-prior line. Open gap: x1full is listed as 'public code' via bgunshui's
+  training notebook, which 762314 reports as removed (403); only kit + shipped config remain (Q4). An own x1full retrain closes it.
 
 ## 28 Nov 2026 ~22:00 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): child-126 0.511, P126C 0.000, P126G submitted, gated children
 
