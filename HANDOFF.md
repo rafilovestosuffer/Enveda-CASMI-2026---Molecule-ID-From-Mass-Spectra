@@ -10,6 +10,24 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 29 Nov 2026 ~05:00 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): P126G void, chains stopped, P126GD pushed
+
+Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-29-03.
+
+- **P126G = 0.505 is no reading.** A vnew probe cannot score near the pipeline (P126A 0.021); the hidden rerun scored the
+  pipeline's own submission.csv because the tier overlay did not finish there. Submitted v2 bytes verified (pulled; tier cell sha
+  1894e638); its commit applied the overlay. Cause open (rerun logs invisible). Memory: `enveda-probe-void-scale`.
+- **c129 / c130 chains stopped by hand at 22:29 UTC** before they queued child-129 / child-130 on the raw 0.505 (their gate had
+  no scale check). Hold notes in `tmp/chains/c129.done`, `c130.done`. Queue empty. p126g2 declined correctly. Do not restart them.
+- **P126GD** (`rhrhrhrhrh/enveda-exp002-p126gd-vnewglacier`, pushed 22:44 UTC, chain `p126gd` via the supervisor): P126G's
+  reading config + GLACIER on the stratum only, split over 2 T4s, `--diag` failure bands. Read it by hand: **< 0.10** valid
+  reading vs P126A 0.021 (>= 0.029 pass -> child-131/132 = child-129/130 rebuilt with `--gl-strat --gl-2gpu`, own D-entries;
+  x1own K2 then runs); **0.10-0.40** GLACIER failed in the rerun -> closed; **>= 0.40** overlay failed / never ran -> no
+  GLACIER child, tier-only control first; ERROR -> closed this cycle.
+- **P126GX (timing, never submitted):** 2-GPU GLACIER 400/400 molecules in 1,675 s vs 3,271 s on one GPU (x 1.953; P126H k 450,
+  unbuilt until a pass).
+- **x1own K1 prep** (account 1, CPU) still RUNNING; K2 waits on a P126GD pass.
+
 ## 29 Nov 2026 ~00:15 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): GLACIER timing, stuck commits re-pushed, board
 
 Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-28-07.
