@@ -180,7 +180,7 @@ if __name__ == '__main__':
         print(f'neighbour term non-zero for {_nz}/{len(res)} molecules ({sum(1 for m in res if m in ANCH)} had anchors)', flush=True)
         if MAXM and ANCH:
             assert _nz >= 1, 'smoke run: no molecule got a neighbour term'
-    GLS = {}                                     # probe D-2026-11-28-01: {molecule: GLACIER-E1 score per kept candidate (first k)}
+    GLS = {}; nsc = ncand = 0                    # probe D-2026-11-28-01: {molecule: GLACIER-E1 score per kept candidate (first k)}
     if GL and res:
         try:
             tg = time.time(); kg = int(GL.get('k', NEURAL_K))
@@ -219,6 +219,9 @@ if __name__ == '__main__':
             print('GLACIER FAILED: no forward-model term', flush=True)
         if MAXM and not GLS:
             raise RuntimeError('smoke run: GLACIER scored no molecule')
+        mc = float(GL.get('min_cov') or 0)       # probe: a thin GLACIER run (molecules or candidates) would read as a P126A copy
+        if mc and (len(GLS) < mc * len(res) or nsc < mc * max(ncand, 1)):
+            raise SystemExit(f'GLACIER covered {len(GLS)}/{len(res)} molecules, {nsc}/{ncand} candidates < min_cov {mc}: probe void (LOUD)')
     if NEURAL and res:
         try:
             from vt_kit_model import SpectrumCandidateModel

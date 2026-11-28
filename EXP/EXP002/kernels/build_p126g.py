@@ -16,8 +16,9 @@ ICE / GLACIER order beat r2b 2x on generated candidates (lean-DSWAP 0.042 vs lea
 held-out same-formula MRR 0.694 -> 0.853 (fold-safe hold structures, expA31).
 
 GLACIER runs inside vt_runner after the tier scoring, with budget min(4800 s, the runner's BUDGET_S left - 300 s), so the
-overlay's session guard still holds. A smoke commit (max_mols) raises if GLACIER scored no molecule; in the scoring rerun
-a GLACIER failure keeps p126a's order (the probe then reads as a p126a copy; the commit check rules that out up front).
+overlay's session guard still holds. A smoke commit (max_mols) raises if GLACIER scored no molecule. In both runs the
+runner exits non-zero when GLACIER covered fewer than half of the tier's molecules (GL min_cov 0.5), so with LOUD a thin
+GLACIER run is a failed submission (no reading) instead of a P126A copy that would read as 'neutral'.
 usage: python build_p126g.py [--w 1.0] [--k 300] [--slug enveda-exp002-p126g-vnewglacier] [--tag P126G]
 """
 import argparse
@@ -48,7 +49,8 @@ CFG_OLD = ("VT_CFG = {'BUDGET_S': 6000, 'NEURAL': [['casmi26-scorer-v2-model/**/
            "['casmi-scorer-x1full/**/final_model.pt', 0.375]], 'W_TF': 0, 'W_NP': 0, 'W_LP': 0.25, 'LP': 'vt_lp_e1.npy'}")
 CFG_NEW = ("VT_CFG = {'LOUD': True, 'BUDGET_S': 6000, 'NEURAL': [['casmi26-scorer-v2-model/**/final_model.pt', 0.125], "
            "['casmi-scorer-x1full/**/final_model.pt', 0.375]], 'W_TF': 0, 'W_NP': 0, 'W_LP': 0.25, "
-           f"'LP': 'vt_lp_e1.npy', 'K': 300, 'NEURAL_K': 300, 'GL': {{'w': {args.w}, 'k': {args.k}, 'budget': {args.budget}}}}}")
+           f"'LP': 'vt_lp_e1.npy', 'K': 300, 'NEURAL_K': 300, 'GL': {{'w': {args.w}, 'k': {args.k}, 'budget': {args.budget}, "
+           "'min_cov': 0.5}}")
 # overlay: resolve the GLACIER package dir like the scorers (the cfg dict is passed to vt_runner as json)
 OVL_OLD = "        print('[vt] scorers', cfg['NEURAL'], flush=True)\n"
 OVL_NEW = (OVL_OLD +
@@ -60,7 +62,7 @@ OVL_NEW = (OVL_OLD +
 R_POP_OLD = "    NEURAL = CFG.pop('NEURAL', None) or []; NEURAL_K = int(CFG.pop('NEURAL_K', 40))\n"
 R_POP_NEW = R_POP_OLD + "    GL = CFG.pop('GL', None)                    # probe D-2026-11-28-01: GLACIER-E1 re-order term\n"
 R_NEU_OLD = "    if NEURAL and res:\n        try:\n            from vt_kit_model import SpectrumCandidateModel\n"
-R_GL_BLOCK = r'''    GLS = {}                                     # probe D-2026-11-28-01: {molecule: GLACIER-E1 score per kept candidate (first k)}
+R_GL_BLOCK = r'''    GLS = {}; nsc = ncand = 0                    # probe D-2026-11-28-01: {molecule: GLACIER-E1 score per kept candidate (first k)}
     if GL and res:
         try:
             tg = time.time(); kg = int(GL.get('k', NEURAL_K))
@@ -99,6 +101,9 @@ R_GL_BLOCK = r'''    GLS = {}                                     # probe D-2026
             print('GLACIER FAILED: no forward-model term', flush=True)
         if MAXM and not GLS:
             raise RuntimeError('smoke run: GLACIER scored no molecule')
+        mc = float(GL.get('min_cov') or 0)       # probe: a thin GLACIER run (molecules or candidates) would read as a P126A copy
+        if mc and (len(GLS) < mc * len(res) or nsc < mc * max(ncand, 1)):
+            raise SystemExit(f'GLACIER covered {len(GLS)}/{len(res)} molecules, {nsc}/{ncand} candidates < min_cov {mc}: probe void (LOUD)')
 '''
 R_NEU_NEW = R_GL_BLOCK + R_NEU_OLD
 R_CALL_OLD = "                    vc.neural_rerank(d, scores, wts, NEURAL_K)\n                    nre += 1; top_moved += d['smiles'][0] != first\n"
