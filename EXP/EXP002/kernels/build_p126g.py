@@ -20,6 +20,11 @@ overlay's session guard still holds. A smoke commit (max_mols) raises if GLACIER
 runner exits non-zero when GLACIER covered fewer than half of the tier's molecules (GL min_cov 0.5), so with LOUD a thin
 GLACIER run is a failed submission (no reading) instead of a P126A copy that would read as 'neutral'.
 usage: python build_p126g.py [--w 1.0] [--k 300] [--slug enveda-exp002-p126g-vnewglacier] [--tag P126G]
+Child mode (prepared for the D-2026-11-28-01 pass branch; a child still needs its own D-entry before any push):
+       python build_p126g.py --child N --src DIR --owner rafiurrahman01 --slug SLUG [--w W] [--K 300 --nk 300]
+       = the source notebook's tier with its own VT_RULE unchanged, no LOUD, tier K / NEURAL_K from --K / --nk, the same
+         GLACIER term; a thin GLACIER run (< 50 % of molecules or candidates) drops the term (published order) instead
+         of failing. The defaults rebuild probe p126g byte for byte.
 """
 import argparse
 import ast
@@ -36,11 +41,16 @@ ap.add_argument('--k', type=int, default=300)
 ap.add_argument('--budget', type=float, default=4800.0)
 ap.add_argument('--slug', default='enveda-exp002-p126g-vnewglacier')
 ap.add_argument('--tag', default='P126G')
+ap.add_argument('--child', default=None)
+ap.add_argument('--src', default='src_ishankarnick_0509_1124')
+ap.add_argument('--owner', default='rhrhrhrhrh')
+ap.add_argument('--K', type=int, default=300)
+ap.add_argument('--nk', type=int, default=300)
 args = ap.parse_args()
 
-SRC509 = HERE / 'src_ishankarnick_0509_1124'
-OWNER = 'rhrhrhrhrh'
-GL_DATASETS = ['rhrhrhrhrh/enveda-glacier-ft', 'ahmedberatozer/casmi26-iceberg']
+SRC509 = HERE / args.src
+OWNER = args.owner
+GL_DATASETS = [f'{OWNER}/enveda-glacier-ft', 'ahmedberatozer/casmi26-iceberg']
 
 RULE_OLD = "VT_RULE = {'mode': 'score', 'c': 1.0, 'c1': 1.5, 'pmin': 1, 'kmax': 10, 'strat': 'notrestpos', 'fill': [3, 8], 'cmp1': True}"
 RULE_VNEW = ("VT_RULE = {'mode': 'vnew', 'c': 1.0, 'c1': 1.5, 'pmin': 1, 'kmax': 10, 'strat': 'notrestpos', 'fill': [3, 8], 'cmp1': True}"
@@ -51,6 +61,11 @@ CFG_NEW = ("VT_CFG = {'LOUD': True, 'BUDGET_S': 6000, 'NEURAL': [['casmi26-score
            "['casmi-scorer-x1full/**/final_model.pt', 0.375]], 'W_TF': 0, 'W_NP': 0, 'W_LP': 0.25, "
            f"'LP': 'vt_lp_e1.npy', 'K': 300, 'NEURAL_K': 300, 'GL': {{'w': {args.w}, 'k': {args.k}, 'budget': {args.budget}, "
            "'min_cov': 0.5}}")
+if args.child:                                   # production child: no LOUD, K / NEURAL_K from the arguments
+    CFG_NEW = ("VT_CFG = {'BUDGET_S': 6000, 'NEURAL': [['casmi26-scorer-v2-model/**/final_model.pt', 0.125], "
+               "['casmi-scorer-x1full/**/final_model.pt', 0.375]], 'W_TF': 0, 'W_NP': 0, 'W_LP': 0.25, "
+               f"'LP': 'vt_lp_e1.npy', 'K': {args.K}, 'NEURAL_K': {args.nk}, 'GL': {{'w': {args.w}, 'k': {args.k}, "
+               f"'budget': {args.budget}, 'min_cov': 0.5}}}}")
 # overlay: resolve the GLACIER package dir like the scorers (the cfg dict is passed to vt_runner as json)
 OVL_OLD = "        print('[vt] scorers', cfg['NEURAL'], flush=True)\n"
 OVL_NEW = (OVL_OLD +
@@ -105,6 +120,13 @@ R_GL_BLOCK = r'''    GLS = {}; nsc = ncand = 0                    # probe D-2026
         if mc and (len(GLS) < mc * len(res) or nsc < mc * max(ncand, 1)):
             raise SystemExit(f'GLACIER covered {len(GLS)}/{len(res)} molecules, {nsc}/{ncand} candidates < min_cov {mc}: probe void (LOUD)')
 '''
+THIN_PROBE = ("            raise SystemExit(f'GLACIER covered {len(GLS)}/{len(res)} molecules, {nsc}/{ncand} candidates < "
+              "min_cov {mc}: probe void (LOUD)')")
+THIN_CHILD = ("            print(f'GLACIER covered {len(GLS)}/{len(res)} molecules, {nsc}/{ncand} candidates < "
+              "min_cov {mc}: term dropped, published order', flush=True); GLS = {}")
+if args.child:                                   # production: a thin GLACIER run keeps the published order
+    assert R_GL_BLOCK.count(THIN_PROBE) == 1
+    R_GL_BLOCK = R_GL_BLOCK.replace(THIN_PROBE, THIN_CHILD)
 R_NEU_NEW = R_GL_BLOCK + R_NEU_OLD
 R_CALL_OLD = "                    vc.neural_rerank(d, scores, wts, NEURAL_K)\n                    nre += 1; top_moved += d['smiles'][0] != first\n"
 R_CALL_NEW = ("                    g = GLS.get(m)\n"
@@ -128,11 +150,12 @@ raw = nbf.read_bytes()
 print(args.slug, 'source', nbf.name, hashlib.sha256(raw).hexdigest()[:16])
 nb = json.loads(raw.decode('utf-8'))
 src_of = lambda c: ''.join(c['source']) if isinstance(c['source'], list) else c['source']
-idx = [i for i, c in enumerate(nb['cells']) if c['cell_type'] == 'code' and RULE_OLD in src_of(c)]
+idx = [i for i, c in enumerate(nb['cells']) if c['cell_type'] == 'code' and '_VT_FILES = ' in src_of(c)]
 assert len(idx) == 1, idx
 c = nb['cells'][idx[0]]
 s = src_of(c)
-s = rep(s, RULE_OLD, RULE_VNEW, 'rule')
+if not args.child:
+    s = rep(s, RULE_OLD, RULE_VNEW, 'rule')
 s = rep(s, CFG_OLD, CFG_NEW, 'cfg')
 s = rep(s, OVL_OLD, OVL_NEW, 'overlay')
 lines = s.split('\n')
@@ -152,7 +175,7 @@ s = '\n'.join(lines)
 compile(s, 'vt_cell', 'exec')
 c['source'] = s if isinstance(c['source'], str) else s.splitlines(keepends=True)
 txt = json.dumps(nb, ensure_ascii=False, indent=1)
-dst = HERE / f'rhrh-{args.slug}'
+dst = HERE / (f'rhrh-{args.slug}' if OWNER == 'rhrhrhrhrh' else args.slug)
 if dst.exists():
     shutil.rmtree(dst)
 dst.mkdir()
@@ -172,6 +195,13 @@ msg = (f"exp002 PROBE {args.tag} (D-2026-11-28-01): probe P126A (the 0.509 noteb
        f"VT_RULE mode vnew, tier K 300, the first 300 re-ordered by scorer v2 0.125 / x1full 0.375) plus a GLACIER-E1 "
        f"forward-model term (our timsTOF fine-tune) in that re-order, weight {args.w} on z(GLACIER), first {args.k} "
        f"candidates; stratum molecules only, C elsewhere; read against P126A. Not a final pick.")
+if args.child:
+    base = (SRC509 / 'message.txt').read_text(encoding='utf-8').strip()
+    assert base.startswith('exp002 child-'), base[:40]
+    parent = base.split(' = ')[0][len('exp002 '):]
+    msg = (f"exp002 child-{args.child} = {parent} + a GLACIER-E1 forward-model term (our timsTOF fine-tune) in the virtual "
+           f"tier's re-order (weight {args.w} on z(GLACIER), tier K {args.K}, first {args.nk} re-ordered; a thin GLACIER run "
+           f"keeps the published order); " + base[len('exp002 '):])
 (dst / 'message.txt').write_text(msg + '\n', encoding='utf-8')
 size = (dst / f'{args.slug}.ipynb').stat().st_size
 print('written', dst.name, size, 'bytes')
