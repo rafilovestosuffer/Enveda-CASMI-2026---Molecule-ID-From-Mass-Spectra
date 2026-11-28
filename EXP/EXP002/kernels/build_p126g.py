@@ -48,7 +48,9 @@ ap.add_argument('--K', type=int, default=300)
 ap.add_argument('--nk', type=int, default=300)
 ap.add_argument('--gl-strat', action='store_true')   # GLACIER only on the VT_RULE stratum molecules (default off: old builds unchanged)
 ap.add_argument('--gl-2gpu', action='store_true')    # GLACIER split over both T4s (cuda:0 / cuda:1); one GPU visible -> old path
+ap.add_argument('--diag', action='store_true')       # D-2026-11-29-03: every rerun failure stage leaves its own score band
 args = ap.parse_args()
+assert not (args.diag and args.child), '--diag is for probes only'
 
 SRC509 = HERE / args.src
 OWNER = args.owner
@@ -225,6 +227,16 @@ if args.gl_strat:
 if args.child:                                  # production: a thin GLACIER run keeps the published order
     assert R_GL_BLOCK.count(THIN_PROBE) == 1
     R_GL_BLOCK = R_GL_BLOCK.replace(THIN_PROBE, THIN_CHILD)
+if args.diag:
+    # 29 Nov (--diag, D-2026-11-29-03): P126G's rerun scored 0.505 = a pipeline list, so the overlay's output never reached
+    # the scorer and the hidden-run log is not visible. A thin / failed GLACIER run no longer exits: the term is dropped and
+    # the runner writes vt_gl_status.json (ok = GLACIER scores reached the re-order on >= half of its molecules), which the
+    # overlay turns into a marker list; overlay-level failures leave the sentinel the overlay wrote first.
+    assert R_GL_BLOCK.count(THIN_PROBE) == 1
+    R_GL_BLOCK = R_GL_BLOCK.replace(THIN_PROBE, THIN_CHILD.replace('term dropped, published order', 'diag: term dropped'))
+    _D0 = "    GLS = {}; nsc = ncand = 0"
+    assert R_GL_BLOCK.count(_D0) == 1
+    R_GL_BLOCK = R_GL_BLOCK.replace(_D0, "    ngl = 0   # --diag: defined even if the re-order block never runs\n" + _D0)
 R_NEU_NEW = R_GL_BLOCK + R_NEU_OLD
 R_CALL_OLD = "                    vc.neural_rerank(d, scores, wts, NEURAL_K)\n                    nre += 1; top_moved += d['smiles'][0] != first\n"
 R_CALL_NEW = ("                    g = GLS.get(m)\n"
@@ -266,6 +278,38 @@ if args.child and CFG_OLD not in s:
 else:
     s = rep(s, CFG_OLD, CFG_NEW, 'cfg')
 s = rep(s, OVL_OLD, OVL_NEW, 'overlay')
+if args.diag:
+    # (a) sentinel first: submission.csv = pipeline rank 1 only; the runner reads the full pipeline lists from a copy
+    s = rep(s, "    assert list(sub.columns) == ['molecule_id', 'smiles'], list(sub.columns)\n",
+            "    assert list(sub.columns) == ['molecule_id', 'smiles'], list(sub.columns)\n"
+            "    _full = os.path.join(work, 'submission_pipeline_full.csv'); sub.to_csv(_full, index=False)   # --diag (D-2026-11-29-03)\n"
+            "    _r1 = sub.assign(smiles=[(x.split(';')[0] or 'C') for x in sub.smiles])   # sentinel: pipeline rank 1 only\n"
+            "    _r1.to_csv(sub_path + '.vt_tmp', index=False); os.replace(sub_path + '.vt_tmp', sub_path)\n"
+            "    print(f'[vt] diag sentinel written (rank 1 only, {len(_r1)} rows); the runner reads {_full}', flush=True)\n",
+            'diag sentinel')
+    s = rep(s, "json.dumps(cfg), sub_path] + (", "json.dumps(cfg), _full] + (", 'diag runner input')
+    # (b) GLACIER status -> marker list (pipeline rank 1 on molecules with an even md5 of the id, 'C' elsewhere)
+    s = rep(s, "    R = json.load(open(out))\n    assert R, 'vt_runner returned nothing'\n",
+            "    R = json.load(open(out))\n    assert R, 'vt_runner returned nothing'\n"
+            "    _gs = os.path.join(os.path.dirname(out), 'vt_gl_status.json')   # --diag: GLACIER thin / failed / not applied -> marker\n"
+            "    _gst = json.load(open(_gs)) if os.path.exists(_gs) else {'ok': False, 'why': 'no status file'}\n"
+            "    print('[vt] diag glacier status', _gst, flush=True)\n"
+            "    if not _gst.get('ok'):\n"
+            "        assert is_rerun, f'commit run: GLACIER status not ok {_gst}'\n"
+            "        import hashlib as _hl\n"
+            "        _mk = sub.assign(smiles=[((x.split(';')[0] or 'C') if int(_hl.md5(str(m).encode()).hexdigest(), 16) % 2 == 0 else 'C')\n"
+            "                                 for m, x in zip(sub.molecule_id, sub.smiles)])\n"
+            "        _mk.to_csv(sub_path + '.vt_tmp', index=False); os.replace(sub_path + '.vt_tmp', sub_path)\n"
+            "        print(f'VT DIAG MARKER: GLACIER not ok -> rank 1 on {int((_mk.smiles != \"C\").sum())} molecules (md5 even), C elsewhere', flush=True)\n"
+            "        return\n",
+            'diag glacier status')
+    # (c) a merge failure is an overlay failure (the vnew merge cannot fail on a sound record): leaves the sentinel
+    s = rep(s, "            if not is_rerun:\n                raise\n            print('[vt] merge failed'",
+            "            raise   # --diag: any merge failure leaves the sentinel\n            print('[vt] merge failed'", 'diag merge')
+    # (d) in the rerun an overlay exception no longer raises: the sentinel (rank 1 only) is the scored file
+    s = rep(s, "    if not _vt_rerun or VT_CFG.get('LOUD'):    # LOUD (probe notebooks): a failed overlay must be a failed submission, not a silent base copy\n",
+            "    if not _vt_rerun:    # --diag (D-2026-11-29-03): in the rerun a failed overlay leaves the sentinel (rank 1 only) as the scored file\n",
+            'diag top-level')
 lines = s.split('\n')
 k = [i for i, l in enumerate(lines) if l.startswith('_VT_FILES = ')]
 assert len(k) == 1
@@ -276,6 +320,13 @@ r = rep(r, R_NEU_OLD, R_NEU_NEW, 'runner glacier block')
 r = rep(r, R_CNT_OLD, R_CNT_NEW, 'runner counter')
 r = rep(r, R_CALL_OLD, R_CALL_NEW, 'runner call')
 r = rep(r, R_PRINT_OLD, R_PRINT_NEW, 'runner print')
+if args.diag:
+    r = rep(r, "    json.dump(res, open(OUT, 'w'))\n",
+            "    if GL:   # --diag (D-2026-11-29-03): did the GLACIER term reach the re-order? read by the overlay\n"
+            "        _st = dict(ok=bool(GLS) and ngl >= max(1, 0.5 * len(GLS)), gls=len(GLS), ngl=ngl, nsc=nsc, ncand=ncand)\n"
+            "        json.dump(_st, open(os.path.join(os.path.dirname(os.path.abspath(OUT)), 'vt_gl_status.json'), 'w'))\n"
+            "        print('glacier status', _st, flush=True)\n"
+            "    json.dump(res, open(OUT, 'w'))\n", 'runner diag status')
 compile(r, 'vt_runner.py', 'exec')
 files['vt_runner.py'] = base64.b64encode(r.encode('utf-8')).decode('ascii')
 lines[k[0]] = '_VT_FILES = ' + repr(files)
@@ -308,6 +359,11 @@ msg = (f"exp002 PROBE {args.tag} (D-2026-11-28-01): probe P126A (the 0.509 noteb
        f"VT_RULE mode vnew, tier K 300, the first 300 re-ordered by scorer v2 0.125 / x1full 0.375) plus a GLACIER-E1 "
        f"forward-model term (our timsTOF fine-tune) in that re-order, weight {args.w} on z(GLACIER), first {args.k} "
        f"candidates; stratum molecules only, C elsewhere; read against P126A. Not a final pick.")
+if args.diag:
+    msg = (f"exp002 PROBE {args.tag} (D-2026-11-29-03): P126G re-probe with failure bands (P126G's rerun scored a pipeline "
+           f"list, 0.505). Same reading config (vnew, K 300, scorers 0.125 / 0.375, + {args.w} z(GLACIER) on the first {args.k}), "
+           f"GLACIER on the stratum only, split over 2 T4s. <0.10 reading vs P126A; 0.10-0.40 GLACIER failed; >=0.40 overlay "
+           f"failed. Not a final pick.")
 if args.child:
     base = (SRC509 / 'message.txt').read_text(encoding='utf-8').strip()
     assert base.startswith('exp002 child-'), base[:40]

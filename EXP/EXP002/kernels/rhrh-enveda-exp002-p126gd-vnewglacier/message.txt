@@ -1,0 +1,1 @@
+exp002 PROBE P126GD (D-2026-11-29-03): P126G re-probe with failure bands (P126G's rerun scored a pipeline list, 0.505). Same reading config (vnew, K 300, scorers 0.125 / 0.375, + 1.0 z(GLACIER) on the first 300), GLACIER on the stratum only, split over 2 T4s. <0.10 reading vs P126A; 0.10-0.40 GLACIER failed; >=0.40 overlay failed. Not a final pick.

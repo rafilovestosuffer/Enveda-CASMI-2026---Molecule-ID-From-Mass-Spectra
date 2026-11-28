@@ -1,0 +1,148 @@
+[{"stream_name":"stderr","time":7.077577047,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.077623429,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.077630145,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.077634671,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.638091209,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.6381163149999995,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.638126974,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.638129892,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":10.052447816,"data":"8 modules and the pinned pipeline source ready (0.37 MB)\n"}
+,{"stream_name":"stdout","time":10.156179071,"data":"Fragment source: eeacdcf0afb1\n"}
+,{"stream_name":"stdout","time":17.225406657,"data":"BUNDLE FALLBACK candidates 1\n"}
+,{"stream_name":"stdout","time":17.228698715,"data":"в–¶ Official RDKit wheel\n"}
+,{"stream_name":"stdout","time":19.801294968,"data":"Official-metric RDKit: 2026.03.3\n"}
+,{"stream_name":"stdout","time":19.82270929,"data":"  done in 3 s\n"}
+,{"stream_name":"stdout","time":20.005687481,"data":"OURS BUNDLE READY: ['config.json', 'config_used.json', 'features.py', 'final_model.pt', 'model.py'] from /kaggle/input/notebooks/popwenman/casmi26-scorer-train-v80/casmi_spectrum_model_ours_v80\n"}
+,{"stream_name":"stdout","time":20.036856922,"data":"Fast commit: unique dummy SMILES written cleanly; scoring rerun runs full pipeline.\n"}
+,{"stream_name":"stdout","time":20.08551988,"data":"SUBMISSION READY: /kaggle/working/submission.csv rows 400 control sample (fast commit)\n"}
+,{"stream_name":"stdout","time":20.085539817,"data":"EXPERIMENT: {\"status\": \"skipped_fast_commit\"}\n"}
+,{"stream_name":"stdout","time":20.119977438,"data":"Public provenance-aware reranker: /kaggle/working/parallax_public_provenance.py\n"}
+,{"stream_name":"stdout","time":21.527484329,"data":"SUBMISSION READY: /kaggle/working/submission.csv molecules 400 provenance {'status': 'disabled in this experiment'}\n"}
+,{"stream_name":"stdout","time":21.565059108,"data":"V8 MASS | mass prior {\"status\": \"off: no pipeline answer in this run\"}\n"}
+,{"stream_name":"stdout","time":21.638050522,"data":"SUBMISSION READY: /kaggle/working/submission.csv molecules 400 MERGE {\"status\": \"skipped_fast_commit\"}\n"}
+,{"stream_name":"stdout","time":21.733858947999998,"data":"SUBMISSION READY: /kaggle/working/submission.csv molecules 400 | V8 MASS | mass lead {\"status\": \"off: no mass table\"} | RR {\"status\": \"off in this preset\"}\n"}
+,{"stream_name":"stdout","time":21.857171503,"data":"[n035net] {'version': 'L1-1.1.0', 'arm': 'D', 'lock1': True, 'lambda_value': 0.35, 'cap_s': 1800.0, 'status': 'fast commit: original bytes kept', 'elapsed_s': 1.6660000000001673e-05}\n"}
+,{"stream_name":"stdout","time":36.095153727,"data":"[apex-extlib] Loading Takumu Hata extlib from /kaggle/input/datasets/taeyangg4/casmi26-extlib-gnps-full/ext_meta.parquet...\n"}
+,{"stream_name":"stdout","time":36.248863903,"data":"[apex-extlib] dropped 117 NIST-derived rows\n"}
+,{"stream_name":"stdout","time":58.740082606,"data":"[apex-extlib] Loaded 198464 reference spectra from Source A.\n"}
+,{"stream_name":"stdout","time":61.326995927,"data":"[apex-extlib] Loading MassBank harmonized from /kaggle/input/datasets/samartalwar/casmi-2026-spectral-library-massbankharmonized/spectra.parquet...\n"}
+,{"stream_name":"stdout","time":64.184747118,"data":"[apex-extlib] Total references after Source B: 322624 spectra.\n"}
+,{"stream_name":"stdout","time":68.820695068,"data":"[apex-extlib] SUCCESS: 0 library matches (TAU=0.8, K=4), 0 Rank-1 promotions applied in 46.5s. tier2 hits 0, moved 0, mass rejected 0.\n"}
+,{"stream_name":"stdout","time":68.859273702,"data":"Fast commit: skipping layer audit plot.\n"}
+,{"stream_name":"stdout","time":334.356049773,"data":"[p5tail] {\"status\": \"fast commit: self-test and selection only, submission.csv unchanged\", \"rdkit\": \"2026.03.3\", \"fr3to25_status\": null, \"selftest\": \"passed\", \"rerun\": {\"molecules\": 12, \"new_rows\": 104, \"parents_changed\": 12, \"n_err\": 0, \"is_rerun\": false, \"dev\": \"cuda\", \"wall_s\": 260.4, \"timings\": {\"2\": 0.0, \"3\": 2.7, \"4\": 0.0, \"5\": 13.5, \"6\": 0.6, \"9\": 0.2, \"12\": 2.7, \"14\": 0.0, \"16\": 0.7, \"18\": 0.4, \"20\": 0.1, \"21\": 0.0, \"22\": 0.0, \"23\": 0.0, \"24\": 0.0, \"25\": 0.0, \"26\": 27.4, \"27\": 0.0, \"29\": 0.0, \"30\": 0.0, \"31\": 0.0, \"33\": 0.0, \"35\": 0.0, \"36\": 127.4, \"37\": 22.2, \"38\": 0.0, \"39\": 56.8}}, \"counts\": null, \"selection\": {\"molecules\": 12, \"with_rerun\": 12, \"new_rows\": 104, \"parents_changed\": 12, \"molecules_changed\": 10, \"inserted\": 49, \"inserted_rank3\": 0, \"inserted_rank4_10\": 13, \"inserted_rank11_25\": 36, \"max_inserted\": 11, \"identities\": 238}, \"total_s\": 265.4, \"exception\": null}\n"}
+,{"stream_name":"stdout","time":342.387221072,"data":"[fr3to25] {\"status\": \"fast commit: dry run only, submission.csv unchanged\", \"w\": 3.0, \"keep\": 2, \"n_models\": 1, \"counts\": null, \"dry_counts\": {\"feature_errors\": 0, \"scored\": 20, \"seconds\": 0.7}, \"total_s\": 7.9, \"exception\": null}\n"}
+,{"stream_name":"stdout","time":353.139194574,"data":"[aprior] commit dry run ok: {\"train_molecules\": 3000, \"label_rates\": [0.925, 0.377, 0.059, 0.057], \"engine\": \"lightgbm\", \"train_s\": 7.8} | 20 molecules scored | 10.7 s\n"}
+,{"stream_name":"stdout","time":380.265999394,"data":"[uniq] commit dry run ok: self-test passed | queries 400 | references for 292 of 300 keys | 100 pairs scored | 27.0 s\n"}
+,{"stream_name":"stdout","time":392.165330376,"data":"[uniq] fingerprint runner dry run ok: {'molecules': 6, 'no_logits': 0, 'no_window': 0, 'seconds': 5.0, 'models': 3, 'wall_s': 8.3}\n"}
+,{"stream_name":"stdout","time":412.116509764,"data":"[npx] commit dry run ok: {\"train\": 8000, \"auc_holdout\": 1.0, \"np_examples\": 250, \"np_examples_median_p\": 1.0, \"np_examples_share_p_gt_0_5\": 0.912, \"train_s\": 19.3, \"gate_ok\": true, \"table_keys\": 483105} | 19.9 s\n"}
+,{"stream_name":"stdout","time":413.887433838,"data":"[e180x] commit dry run ok: {\"e180\": 182941, \"other\": 95157, \"natural\": 483364, \"tier_a\": 182895, \"tier_b\": 66525, \"tables\": [\"pool_meta\", \"natural_products\"], \"sets_s\": 1.6} | 40 sample lists re-ordered | 1.7 s\n"}
+,{"stream_name":"stdout","time":422.493911293,"data":"[vt] scorers [['/kaggle/input/datasets/bgunshui/casmi26-scorer-v2-model/final_model.pt', 0.125], ['/kaggle/input/datasets/ishankarnick/casmi-scorer-x1full/final_model.pt', 0.375]]\n"}
+,{"stream_name":"stdout","time":425.667307987,"data":"[vt] glacier {'w': 1.0, 'k': 300, 'budget': 4800.0, 'min_cov': 0.5, 'pkg': '/kaggle/input/datasets/rhrhrhrhrh/enveda-glacier-ft'}\n"}
+,{"stream_name":"stdout","time":428.889100517,"data":"[vt] prior /kaggle/input/datasets/ishankarnick/casmi26-vtlp/vt_lp_e1.npy\n"}
+,{"stream_name":"stdout","time":428.890025703,"data":"[vt] session 0.12 h, overlay budget 6000 s\n"}
+,{"stream_name":"stdout","time":629.841293972,"data":"[vt] logits for 400 molecules 199s on cpu\n"}
+,{"stream_name":"stdout","time":747.56834815,"data":"[vt]   virtual tier 25/400 317s\n"}
+,{"stream_name":"stdout","time":893.737886592,"data":"[vt]   virtual tier 50/400 463s\n"}
+,{"stream_name":"stdout","time":997.383248262,"data":"[vt]   virtual tier 75/400 566s\n"}
+,{"stream_name":"stdout","time":1124.960570784,"data":"[vt]   virtual tier 100/400 694s\n"}
+,{"stream_name":"stdout","time":1223.891688063,"data":"[vt]   virtual tier 125/400 793s\n"}
+,{"stream_name":"stdout","time":1373.200828602,"data":"[vt]   virtual tier 150/400 942s\n"}
+,{"stream_name":"stdout","time":1499.869008331,"data":"[vt]   virtual tier 175/400 1069s\n"}
+,{"stream_name":"stdout","time":1638.063251661,"data":"[vt]   virtual tier 200/400 1207s\n"}
+,{"stream_name":"stdout","time":1746.359187464,"data":"[vt]   virtual tier 225/400 1315s\n"}
+,{"stream_name":"stdout","time":1852.394648822,"data":"[vt]   virtual tier 250/400 1421s\n"}
+,{"stream_name":"stdout","time":1989.09714651,"data":"[vt]   virtual tier 275/400 1558s\n"}
+,{"stream_name":"stdout","time":2099.834064935,"data":"[vt]   virtual tier 300/400 1669s\n"}
+,{"stream_name":"stdout","time":2229.065064234,"data":"[vt]   virtual tier 325/400 1798s\n"}
+,{"stream_name":"stdout","time":2371.07266862,"data":"[vt]   virtual tier 350/400 1940s\n"}
+,{"stream_name":"stdout","time":2519.093364981,"data":"[vt]   virtual tier 375/400 2088s\n"}
+,{"stream_name":"stdout","time":2639.364829491,"data":"[vt]   virtual tier 400/400 2208s\n"}
+,{"stream_name":"stdout","time":2641.085922918,"data":"[vt] glacier site /tmp/ice_site: ['einops-0.8.2-py3-none-any.whl', 'lightning_utilities-0.15.3-py3-none-any.whl', 'pytorch_lightning-2.6.6-py3-none-any.whl', 'torchmetrics-1.9.0-py3-none-any.whl'] rc 0 (python cp313; skipped ['rdkit-2025.3.6-cp312-cp312-manylinux_2_28_x86_64.whl.ice'])\n"}
+,{"stream_name":"stdout","time":2641.53650735,"data":"[vt] glacier input 400 molecules, 112442 candidates, budget 3492s\n"}
+,{"stream_name":"stdout","time":2641.794561843,"data":"[vt] glacier on 2 GPUs: 200 + 200 molecules, jobs 170858 + 170880, 2 CPU threads each\n"}
+,{"stream_name":"stdout","time":4277.544555406,"data":"[vt] [gl1] 00 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.545671784,"data":"[vt] [gl   428.0s] chunk: 3 mols 3300 jobs 31.4s (30/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.546623719,"data":"[vt] [gl   469.7s] chunk: 4 mols 3600 jobs 40.9s (34/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.54751918,"data":"[vt] [gl   500.5s] chunk: 4 mols 3600 jobs 30.0s (38/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.548357593,"data":"[vt] [gl   527.5s] chunk: 3 mols 3000 jobs 26.4s (41/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.549294907,"data":"[vt] [gl   553.7s] chunk: 3 mols 3000 jobs 25.6s (44/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.550185341,"data":"[vt] [gl   587.7s] chunk: 4 mols 3600 jobs 33.1s (48/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.55118849,"data":"[vt] [gl   621.2s] chunk: 4 mols 3600 jobs 32.5s (52/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.552380521,"data":"[vt] [gl   661.9s] chunk: 4 mols 3600 jobs 39.9s (56/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.553297424,"data":"[vt] [gl   692.1s] chunk: 4 mols 3600 jobs 29.4s (60/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.55415567,"data":"[vt] [gl   723.5s] chunk: 4 mols 3600 jobs 30.6s (64/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.555019351,"data":"[vt] [gl   761.4s] chunk: 4 mols 3387 jobs 37.2s (68/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.555958471,"data":"[vt] [gl   800.4s] chunk: 5 mols 3300 jobs 37.9s (73/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.556790107,"data":"[vt] [gl   838.8s] chunk: 5 mols 3300 jobs 37.4s (78/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.557649926,"data":"[vt] [gl   873.1s] chunk: 4 mols 3000 jobs 33.5s (82/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.558521902,"data":"[vt] [gl   901.6s] chunk: 5 mols 3300 jobs 27.6s (87/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.559423138,"data":"[vt] [gl   935.9s] chunk: 5 mols 3300 jobs 33.3s (92/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.560281813,"data":"[vt] [gl   965.6s] chunk: 4 mols 3300 jobs 29.0s (96/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.561518197,"data":"[vt] [gl  1005.4s] chunk: 4 mols 3000 jobs 38.9s (100/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.56242126,"data":"[vt] [gl  1040.7s] chunk: 5 mols 3600 jobs 34.2s (105/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.563340515,"data":"[vt] [gl  1082.2s] chunk: 5 mols 3600 jobs 40.5s (110/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.564270456,"data":"[vt] [gl  1116.1s] chunk: 6 mols 3400 jobs 33.0s (116/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.565223777,"data":"[vt] [gl  1154.1s] chunk: 6 mols 3000 jobs 36.8s (122/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.566192373,"data":"[vt] [gl  1198.9s] chunk: 6 mols 3300 jobs 43.4s (128/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.567096359,"data":"[vt] [gl  1254.5s] chunk: 6 mols 3300 jobs 54.2s (134/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.568080774,"data":"[vt] [gl  1301.4s] chunk: 6 mols 3300 jobs 45.6s (140/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.568951874,"data":"[vt] [gl  1354.8s] chunk: 6 mols 3300 jobs 52.0s (146/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.569884256,"data":"[vt] [gl  1404.2s] chunk: 6 mols 3000 jobs 48.2s (152/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.570750173,"data":"[vt] [gl  1446.1s] chunk: 6 mols 3220 jobs 40.7s (158/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.571674018,"data":"[vt] [gl  1481.6s] chunk: 8 mols 3142 jobs 34.4s (166/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.572570847,"data":"[vt] [gl  1540.1s] chunk: 10 mols 3000 jobs 56.3s (176/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.573530983,"data":"[vt] [gl  1597.8s] chunk: 10 mols 3000 jobs 55.6s (186/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.574428348,"data":"[vt] [gl  1632.0s] chunk: 14 mols 2444 jobs 32.9s (200/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4277.575507751,"data":"[vt] [gl  1632.1s] status ok {'n_mols': 200, 'n_mols_covered': 200, 'n_mols_scored': 200, 'n_cands': 56151, 'n_scored': 56149}\n"}
+,{"stream_name":"stdout","time":4277.576526167,"data":"[vt] \n"}
+,{"stream_name":"stdout","time":4277.579609728,"data":"[vt] [gl1] {'status': 'ok', 'n_mols': 200, 'n_mols_covered': 200, 'n_mols_scored': 200, 'n_cands': 56151, 'n_scored': 56149, 'seconds': 1632.0, 'pred_per_s': 88.65, 'device': 'cuda', 'rdkit': '2026.03.3', 'max_mem_gb': 0.35}\n"}
+,{"stream_name":"stdout","time":4314.451016977,"data":"[vt] [gl0] 0 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.452043357,"data":"[vt] [gl   476.1s] chunk: 4 mols 3900 jobs 36.2s (37/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.45290847,"data":"[vt] [gl   511.7s] chunk: 3 mols 3000 jobs 35.0s (40/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.453742483,"data":"[vt] [gl   543.8s] chunk: 4 mols 3600 jobs 31.4s (44/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.454506739,"data":"[vt] [gl   576.2s] chunk: 3 mols 3000 jobs 31.8s (47/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.455374965,"data":"[vt] [gl   616.5s] chunk: 4 mols 3900 jobs 39.6s (51/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.456064856,"data":"[vt] [gl   651.8s] chunk: 3 mols 3300 jobs 34.7s (54/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.456931458,"data":"[vt] [gl   682.5s] chunk: 3 mols 3000 jobs 30.1s (57/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.457746443,"data":"[vt] [gl   724.4s] chunk: 4 mols 3600 jobs 41.1s (61/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.458494128,"data":"[vt] [gl   752.4s] chunk: 4 mols 3600 jobs 27.3s (65/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.459166281,"data":"[vt] [gl   781.6s] chunk: 4 mols 3000 jobs 28.5s (69/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.45990246,"data":"[vt] [gl   825.8s] chunk: 4 mols 3300 jobs 43.3s (73/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.460669721,"data":"[vt] [gl   870.4s] chunk: 5 mols 3600 jobs 43.5s (78/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.461390266,"data":"[vt] [gl   913.0s] chunk: 4 mols 3000 jobs 41.7s (82/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.462124321,"data":"[vt] [gl   945.6s] chunk: 4 mols 3000 jobs 32.0s (86/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.462916231,"data":"[vt] [gl   978.7s] chunk: 5 mols 3300 jobs 32.1s (91/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.463790125,"data":"[vt] [gl  1021.0s] chunk: 5 mols 3300 jobs 41.2s (96/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.464525179,"data":"[vt] [gl  1062.0s] chunk: 5 mols 3300 jobs 39.9s (101/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.465301325,"data":"[vt] [gl  1099.4s] chunk: 4 mols 3000 jobs 36.5s (105/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.466100972,"data":"[vt] [gl  1134.4s] chunk: 4 mols 3000 jobs 34.1s (109/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.466856165,"data":"[vt] [gl  1164.3s] chunk: 5 mols 3397 jobs 29.2s (114/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.467666119,"data":"[vt] [gl  1203.7s] chunk: 5 mols 3000 jobs 38.3s (119/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.468404089,"data":"[vt] [gl  1243.8s] chunk: 6 mols 3300 jobs 38.7s (125/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.469144234,"data":"[vt] [gl  1291.2s] chunk: 6 mols 3300 jobs 46.1s (131/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.469904626,"data":"[vt] [gl  1335.7s] chunk: 6 mols 3300 jobs 43.2s (137/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.470675789,"data":"[vt] [gl  1371.6s] chunk: 5 mols 3000 jobs 34.9s (142/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.471402704,"data":"[vt] [gl  1411.9s] chunk: 6 mols 3000 jobs 39.1s (148/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.472072803,"data":"[vt] [gl  1451.3s] chunk: 5 mols 3000 jobs 38.3s (153/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.472904278,"data":"[vt] [gl  1496.6s] chunk: 6 mols 3154 jobs 44.1s (159/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.473696113,"data":"[vt] [gl  1534.9s] chunk: 9 mols 3079 jobs 37.1s (168/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.474436046,"data":"[vt] [gl  1589.7s] chunk: 10 mols 3000 jobs 52.8s (178/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.475172575,"data":"[vt] [gl  1646.3s] chunk: 10 mols 3000 jobs 54.6s (188/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.475946279,"data":"[vt] [gl  1669.1s] chunk: 12 mols 1903 jobs 22.1s (200/200 covered mols scored)\n"}
+,{"stream_name":"stdout","time":4314.476732223,"data":"[vt] [gl  1669.2s] status ok {'n_mols': 200, 'n_mols_covered': 200, 'n_mols_scored': 200, 'n_cands': 56291, 'n_scored': 56291}\n"}
+,{"stream_name":"stdout","time":4314.477512262,"data":"[vt] \n"}
+,{"stream_name":"stdout","time":4314.48947661,"data":"[vt] [gl0] {'status': 'ok', 'n_mols': 200, 'n_mols_covered': 200, 'n_mols_scored': 200, 'n_cands': 56291, 'n_scored': 56291, 'seconds': 1669.1, 'pred_per_s': 87.65, 'device': 'cuda', 'rdkit': '2026.03.3', 'max_mem_gb': 0.35}\n"}
+,{"stream_name":"stdout","time":4314.53401894,"data":"[vt] glacier scores for 400/400 molecules, 112440/112442 candidates, 1675s\n"}
+,{"stream_name":"stdout","time":4325.763000748,"data":"[vt] neural rerank 400/400 molecules, top-1 changed 280, 2 scorers, 11s on cpu\n"}
+,{"stream_name":"stdout","time":4325.763725984,"data":"[vt] glacier term 400/400 molecules (w 1.0)\n"}
+,{"stream_name":"stdout","time":4326.511188651,"data":"[vt] vt_runner done 400 failed 0 window median 1596 mean 2574 max 12102 3896s\n"}
+,{"stream_name":"stdout","time":4327.645486099,"data":"VT OVERLAY {'mode': 'vnew', 'c': 1.0, 'c1': 1.5, 'pmin': 1, 'kmax': 10, 'strat': 'notrestpos', 'fill': [3, 8], 'cmp1': True} molecules 400/400 merge failures 0 changed 400 | window median 1596 max 12102 | first insert at rank 1: 400, 2-5: 0, 6+: 0, none: 0 | 3914s\n"}
+,{"stream_name":"stderr","time":4332.315500682,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4332.315528137,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4332.453681808,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4332.453704031,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4333.21883428,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4333.342451291,"data":"[NbConvertApp] Writing 1050254 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4335.865010679,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4337.431065813,"data":"[NbConvertApp] Writing 2372017 bytes to __results__.html\n"}
+]
