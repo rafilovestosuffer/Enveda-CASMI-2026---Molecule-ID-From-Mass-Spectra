@@ -19,7 +19,7 @@ until [ "$(date -u +%Y%m%d%H%M)" -ge 202611280005 ]; do sleep 300; done
 
 if [ "$MODE" = child ]; then
   K=rafiurrahman01/$SLUG; KD=$WT/EXP/EXP002/kernels/$SLUG
-  Q="timeout 200 $PY scripts/gpu_quota.py"; W="kaggle"
+  Q="timeout 200 python scripts/gpu_quota.py"; W="kaggle"   # hermes-venv python (has kaggle); the project .venv has not
 else
   K=rhrhrhrhrh/$SLUG; KD=$WT/EXP/EXP002/kernels/rhrh-$SLUG
   Q="timeout 200 bash scripts/kg_rhrh.sh --py scripts/gpu_quota.py"; W="bash scripts/kg_rhrh.sh"
@@ -33,7 +33,14 @@ for i in $(seq 1 36); do
 done
 st=$(timeout 120 $W kernels status "$K" 2>&1 | tail -1)
 case "$st" in *RUNNING*|*QUEUED*|*COMPLETE*) say "already has a version: $st" ;;
-  *) out=$(PYTHONIOENCODING=utf-8 timeout 600 $W kernels push -p "$KD" 2>&1 | grep -v -i outdated | tail -1); say "push: $out" ;;
+  *) # 28 Nov: other projects' gpu-tool jobs can hold both GPU sessions of the account; retry every 3 min for up to 12 h
+     for t in $(seq 1 240); do
+       out=$(PYTHONIOENCODING=utf-8 timeout 600 $W kernels push -p "$KD" 2>&1 | grep -v -i outdated | tail -1)
+       case "$out" in *"successfully pushed"*) say "push: $out"; break ;; esac
+       [ $((t % 10)) -eq 1 ] && say "push refused (try $t): $out"
+       sleep 180
+     done
+     case "$out" in *"successfully pushed"*) ;; *) say "push never accepted in 12 h"; exit 5 ;; esac ;;
 esac
 
 if [ "$MODE" = child ]; then
