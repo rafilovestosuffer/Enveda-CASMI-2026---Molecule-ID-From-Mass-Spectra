@@ -10,6 +10,24 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 29 Nov 2026 ~00:15 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): GLACIER timing, stuck commits re-pushed, board
+
+Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-28-07.
+
+- **P126GT timing (never submitted):** tier 400/400 in 2,374 s on CPU, GLACIER 400/400 molecules in 3,271 s of its 3,326 s
+  budget (overlay 5,682 s of 6,000 s). child-129 / child-130 keep P126G's exact config; `--gl-strat` is for a deeper-k build.
+- **Stuck commits re-pushed (same bytes, fresh v1):** child-129 (account 1) and P126G2 (rhrh). Lesson again: a commit that stays
+  QUEUED while a later push on the same account runs will not start; delete and re-push. Chains c129 / c130 / p126g2 keep running.
+- **child-130 commit COMPLETE, checks OK** (lists_same 0.970, glacier term 12/12); it waits on P126G like child-129.
+- **P126G (ref 59058001, submitted 15:05 UTC) not scored at 17:40 UTC;** a GLACIER hidden run takes ~1.6 h on top of the pipeline.
+- **Board 17:40 UTC** (`tmp/lb_1740/`): 6,213 teams; gold (rank 22) **0.524**; rank 50 0.517, rank 100 0.513; ours 0.513 = rank 122;
+  92 teams >= 0.514; ~150 teams moved 0.509/0.510 -> 0.511 (public 0.511 forks: kozykappa, koushikrudra v80, easonyanyan v65,
+  jiyuhao1213 v167/v168, jiuci111 k511-*). No public notebook above 0.511.
+- **Ppm caution:** training positive-mode m/z carry +0.55 mDa (neutral-Na calibrant, thread 743395); the hidden rerun test was
+  corrected (746954). Do not tighten ppm windows or mass priors from the training band (truth median -2.0 ppm); the tier window
+  (-3.0 / +4.6 in (target - m)/m) and V8 MASS (centre -1.5, free +-3) cover both cases.
+- **Compliance 762314:** still no host answer (Q4 x1full / scorer-v2, Q6 vt0 / vtlp, Q8 medals).
+
 ## 28 Nov 2026 ~22:00 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): child-126 0.511, P126C 0.000, P126G submitted, gated children
 
 Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-28-03 .. -06.
