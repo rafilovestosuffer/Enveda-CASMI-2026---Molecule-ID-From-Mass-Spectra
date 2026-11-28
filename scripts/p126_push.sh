@@ -17,25 +17,28 @@ say() { echo "$(date -u +%FT%TZ) $TAG: $*" | tee -a "$LOG"; }
 
 until [ "$(date -u +%Y%m%d%H%M)" -ge 202611280005 ]; do sleep 300; done
 
+# 28 Nov: every Kaggle call goes through kpush_safe.sh (hard deadline + Windows process-tree kill): MSYS `timeout` does
+# not kill a hung native kaggle.exe / python.exe (p126g: a push hung 13 min, a status call 5+ min)
+KS=$WT/scripts/kpush_safe.sh
 if [ "$MODE" = child ]; then
   K=rafiurrahman01/$SLUG; KD=$WT/EXP/EXP002/kernels/$SLUG
-  Q="timeout 200 python scripts/gpu_quota.py"; W="kaggle"   # hermes-venv python (has kaggle); the project .venv has not
+  Q="python scripts/gpu_quota.py"; W="kaggle"   # hermes-venv python (has kaggle); the project .venv has not
 else
   K=rhrhrhrhrh/$SLUG; KD=$WT/EXP/EXP002/kernels/rhrh-$SLUG
-  Q="timeout 200 bash scripts/kg_rhrh.sh --py scripts/gpu_quota.py"; W="bash scripts/kg_rhrh.sh"
+  Q="bash scripts/kg_rhrh.sh --py scripts/gpu_quota.py"; W="bash scripts/kg_rhrh.sh"
 fi
 [ -s "$KD/kernel-metadata.json" ] || { say "kernel dir missing: $KD"; exit 1; }
 for i in $(seq 1 36); do
-  left=$($Q 2>/dev/null | awk '/gpu_quota HOURS/ {print $NF}')
+  left=$(KS_ALL=1 bash $KS 200 $Q 2>/dev/null | awk '/gpu_quota HOURS/ {print $NF}')
   $PY -c "import sys; sys.exit(0 if float('${left:-0}' or 0) >= 0.6 else 1)" && break
   say "GPU left ${left:-?} h; waiting"
   sleep 600
 done
-st=$(timeout 120 $W kernels status "$K" 2>&1 | tail -1)
+st=$(bash $KS 120 $W kernels status "$K" 2>&1 | tail -1)
 case "$st" in *RUNNING*|*QUEUED*|*COMPLETE*) say "already has a version: $st" ;;
   *) # 28 Nov: other projects' gpu-tool jobs can hold both GPU sessions of the account; retry every 3 min for up to 12 h
      for t in $(seq 1 240); do
-       out=$(PYTHONIOENCODING=utf-8 timeout 600 $W kernels push -p "$KD" 2>&1 | grep -v -i outdated | tail -1)
+       out=$(bash $KS 1200 $W kernels push -p "$KD" 2>&1 | tail -1)
        case "$out" in *"successfully pushed"*) say "push: $out"; break ;; esac
        [ $((t % 10)) -eq 1 ] && say "push refused (try $t): $out"
        sleep 180
@@ -48,9 +51,10 @@ if [ "$MODE" = child ]; then
 fi
 
 # probe: wait for the commit, check that the wide tier really ran, then the queue chain
+sleep 120   # 28 Nov: right after a re-push the status call can still return the previous version's ERROR
 s=""
 for i in $(seq 1 120); do   # up to 4 h
-  s=$(timeout 120 $W kernels status "$K" 2>&1 | tail -1)
+  s=$(bash $KS 120 $W kernels status "$K" 2>&1 | tail -1)
   case "$s" in *COMPLETE*|*ERROR*|*CANCEL*) break ;; esac
   sleep 120
 done
@@ -58,7 +62,7 @@ say "commit status: $s"
 case "$s" in *COMPLETE*) ;; *) say "commit not complete: NOT queued"; exit 3 ;; esac
 D=$WT/reports/val/$TAG; mkdir -p "$D"
 for try in 1 2 3; do
-  PYTHONUTF8=1 PYTHONIOENCODING=utf-8 timeout 600 $W kernels output "$K" -p "$D" \
+  PYTHONUTF8=1 bash $KS 900 $W kernels output "$K" -p "$D" \
     --file-pattern '(^vt_lists[.]json$|[.]log$)' -o >/dev/null 2>&1
   [ -s "$D/vt_lists.json" ] && break
   sleep 120

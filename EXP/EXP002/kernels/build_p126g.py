@@ -85,6 +85,29 @@ R_GL_BLOCK = r'''    GLS = {}; nsc = ncand = 0                    # probe D-2026
             if glb < 300:
                 raise RuntimeError(f'no time left for GLACIER ({glb:.0f} s)')
             sys.path.insert(0, GL['pkg']); import gl_fuse
+            # iceberg wheels: RDKit is cp312 only, this image is py3.13 -> fitting wheels + gl_runner's marker (v1 fix)
+            import glob as _g, shutil as _sh, subprocess as _sp
+            site = '/tmp/ice_site'
+            wd = sorted(_g.glob('/kaggle/input/**/casmi26-iceberg/**/wheels', recursive=True), key=len)
+            if not wd:
+                raise RuntimeError('casmi26-iceberg wheels not found')
+            src = sorted(_g.glob(os.path.join(wd[0], '*.whl.ice')) + _g.glob(os.path.join(wd[0], '*.whl')))
+            ptag = f'cp{sys.version_info.major}{sys.version_info.minor}'
+            fit = [w for w in src if '-py3-none-any' in os.path.basename(w) or f'-{ptag}-' in os.path.basename(w)]
+            tmpd = os.path.join(site, '.wheels'); os.makedirs(tmpd, exist_ok=True); whl = []
+            for w in fit:
+                dst = os.path.join(tmpd, os.path.basename(w)[:-4] if w.endswith('.ice') else os.path.basename(w))
+                _sh.copyfile(w, dst); whl.append(dst)
+            r_ = _sp.run([sys.executable, '-m', 'pip', 'install', '--no-index', '--no-deps', '--no-compile',
+                          '--disable-pip-version-check', '--upgrade', '--target', site] + whl,
+                         stdout=_sp.PIPE, stderr=_sp.STDOUT, text=True)
+            print(f'glacier site {site}: {[os.path.basename(w) for w in whl]} rc {r_.returncode} (python {ptag}; '
+                  f'skipped {[os.path.basename(w) for w in src if w not in fit]})', flush=True)
+            if r_.returncode != 0:
+                raise RuntimeError('glacier site install failed: ' + r_.stdout[-800:])
+            _sh.rmtree(tmpd, ignore_errors=True)
+            with open(os.path.join(site, '.ice_site_ok'), 'w') as _f:
+                _f.write('\n'.join(os.path.basename(w) for w in src))
             items = []
             for mid, sub in groups:
                 d = res.get(str(mid))
@@ -174,6 +197,11 @@ lines[k[0]] = '_VT_FILES = ' + repr(files)
 s = '\n'.join(lines)
 compile(s, 'vt_cell', 'exec')
 c['source'] = s if isinstance(c['source'], str) else s.splitlines(keepends=True)
+# push limit 1 MiB: the source's markdown cells (~63 KB, no effect on execution) are replaced by one short header
+nb['cells'] = [dict(cell_type='markdown', metadata={}, source=[
+    f"{args.slug}: built by EXP/EXP002/kernels/build_p126g.py (D-2026-11-28-01) from {args.src} "
+    f"({nbf.name}, sha256 {hashlib.sha256(raw).hexdigest()[:16]}); only the virtual-tier cell differs, markdown dropped."])] + \
+    [x for x in nb['cells'] if x['cell_type'] != 'markdown']
 txt = json.dumps(nb, ensure_ascii=False, indent=1)
 dst = HERE / (f'rhrh-{args.slug}' if OWNER == 'rhrhrhrhrh' else args.slug)
 if dst.exists():
