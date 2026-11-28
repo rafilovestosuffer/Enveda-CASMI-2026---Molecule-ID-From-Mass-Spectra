@@ -10,6 +10,31 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 28 Nov 2026 ~19:15 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): child-129 pushed early, board, compliance thread
+
+Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-28-02.
+
+- **Waiting (13:01 UTC):** child-126 and P126C still PENDING (scoring reruns sit in the Kaggle GPU queue after the weekly
+  reset); both p126g copies (rhrh since 09:32, account-1 twin since 10:30) QUEUED; `scripts/p126g_race.sh` (pid arg 2480)
+  takes whichever completes first.
+- **child-129** (D-2026-11-28-02) = child-116 + p126g's GLACIER-E1 term (w 1.0, tier K / NEURAL_K 300, thin run -> published
+  order). Commit pushed on account 1 at 12:55 UTC so the queue does not delay it; chain `c129` (`scripts/c129_chain.sh`,
+  supervisor-managed) checks the commit (genchild checks vs child-116's commit + 'glacier term >= 10/12') and queues it only
+  when P126G >= 0.029. If child-126 reads >= 0.514 first, swap in `enveda-exp002-c129-gl-c126-genmf-kmax1` (built, not pushed).
+- **P126G2** (w 2.0, for the +0.004..+0.007 branch) is built (`EXP/EXP002/kernels/rhrh-enveda-exp002-p126g2-vnewglacier`), not pushed.
+- **Board 12:49 UTC** (`tmp/lb_1250/`): 6,193 teams; gold line (rank 22) **0.524**; ours 0.513 rank ~90; 754 teams at 0.509;
+  ~52 teams moved to 0.514-0.518 right after the 00:00 UTC reset (independent teams, no shared public source). Public frontier
+  **0.511**: junlaii casmi26-v35-kmax1 (0.510 stack + v1/v80 dual scorer 50/50 z + dual-mode neutral-mass sync on ranks 2-25 +
+  adduct-aware ExtLib overlay). alexchilton's 77-arm table (`tmp/pub_1128/`): one-knob arms on public stacks move at most
+  +0.006; the dual-neural ensemble, `_AP_LAM` 0.53 and `NPX_LAM` 0.38 add nothing on top of the tier; kmax 2 / c1 1.25 tie.
+- **Compliance (open, affects final picks):** discussion 762314 (27 Nov, no host answer yet) asks per-file eligibility of the
+  0.509 notebook's inputs; Q6: are ishankarnick/casmi26-vt0 + casmi26-vtlp ineligible unless rebuilt by the team's own code
+  (756893); Q8: does the compliance filter apply to medal positions. child-116 / -126 / -129 read vt_lp_e1 (no generating
+  code); our vt0 regeneration covers all 47.7M rows, but our own vtlp costs -0.006 on public (child-119 0.507) and v2 failed
+  its agreement gate. Before 14 Dec the final Pick A needs a twin with our own vtlp (and our scorer-v2 retrain) unless the host
+  clears vtlp. If the host rules vt0 / vtlp ineligible, the 754 teams at 0.509 leave the medal board, and an eligible pick matters
+  more than +0.001 on public.
+
 ## 28 Nov 2026 ~14:30 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): P126A/B read, GLACIER-in-tier probe p126g
 
 Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-28-01.
@@ -273,7 +298,8 @@ Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-25-01.
   filter; stage A's per-parent counts (`par*.npz`) are there to find it.
 - **25 Nov ~20:40 Dhaka update:** stage A done (8/8 shards; 615,593 (parent, transform, product) pool hits, ~470k unique
   positives) -> private dataset `rafiurrahman01/enveda-vtlp-pos`; **stage B running** on account 1 as run
-  `E:uns\enveda-vtlptlp-train-1125-2025-s0` (kernel name in its run.json). vt0's unstated filter = a product-mass
+  `E:
+uns\enveda-vtlptlp-train-1125-2025-s0` (kernel name in its run.json). vt0's unstated filter = a product-mass
   window (D-2026-11-25-03 point 5). The GPT agent's 25 Nov research (main checkout reports/GOLD_WORKFLOW_2026-11-25.md,
   SCORE_RESEARCH_2026-11-25.md) checked: no new lever (expA228 hold, expA229 ceiling +0.0044), D-2026-11-25-03.
 - **Own vtlp (in progress):** stage A `EXP/EXP002/vtlp/vtlp_pos_shard.py` (8 CPU shards, accounts 14 / 10, runs
