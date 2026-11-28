@@ -47,6 +47,7 @@ ap.add_argument('--owner', default='rhrhrhrhrh')
 ap.add_argument('--K', type=int, default=300)
 ap.add_argument('--nk', type=int, default=300)
 ap.add_argument('--gl-strat', action='store_true')   # GLACIER only on the VT_RULE stratum molecules (default off: old builds unchanged)
+ap.add_argument('--gl-2gpu', action='store_true')    # GLACIER split over both T4s (cuda:0 / cuda:1); one GPU visible -> old path
 args = ap.parse_args()
 
 SRC509 = HERE / args.src
@@ -175,6 +176,44 @@ if args.gl_strat:
     R_GL_BLOCK = R_GL_BLOCK.replace(_G2, "        if mc and (len(GLS) < mc * ntg or nsc < mc * max(ncand, 1)):\n")
     R_GL_BLOCK = R_GL_BLOCK.replace("raise SystemExit(f'GLACIER covered {len(GLS)}/{len(res)} molecules",
                                     "raise SystemExit(f'GLACIER covered {len(GLS)}/{ntg} molecules")
+if args.gl_2gpu:
+    # 29 Nov (--gl-2gpu): the Kaggle T4 shape has two GPUs and GLACIER used one (0.35 GB, 87 pred/s; P126GT: 3,271 s for
+    # 400 molecules at k 300). The molecules are split into two halves balanced by candidates x spectra and scored by two
+    # gl_runner processes in parallel (cuda:0 / cuda:1, own workdirs, the same budget, half the CPU threads each); the
+    # outputs are merged. With fewer than two visible GPUs the call is the old single-GPU one.
+    _C0 = ("            gout = gl_fuse.run_gl(GL['pkg'], items, workdir=os.path.join(os.path.dirname(os.path.abspath(OUT)), 'vt_gl_work'),\n"
+           "                                  device='cuda', budget_s=glb, site='/tmp/ice_site', extra_args=['--any-rdkit'],\n"
+           "                                  log=lambda x: print('[gl]', str(x)[-2500:], flush=True))\n")
+    assert R_GL_BLOCK.count(_C0) == 1
+    _C1 = (
+        "            _ng = torch.cuda.device_count() if torch.cuda.is_available() else 0   # --gl-2gpu\n"
+        "            if _ng >= 2 and len(items) >= 2:\n"
+        "                _parts, _load = [[], []], [0, 0]\n"
+        "                for _x in sorted(items, key=lambda x: -len(x['cands']) * max(1, len(x['spectra']))):\n"
+        "                    _j = 0 if _load[0] <= _load[1] else 1\n"
+        "                    _parts[_j].append(_x); _load[_j] += len(_x['cands']) * max(1, len(_x['spectra']))\n"
+        "                _thr = str(max(1, (os.cpu_count() or 2) // 2))\n"
+        "                _wd = os.path.join(os.path.dirname(os.path.abspath(OUT)), 'vt_gl_work')\n"
+        "                def _glrun(j):   # each runner sees one GPU as 'cuda' (CUDA_VISIBLE_DEVICES via an interpreter wrapper)\n"
+        "                    _w = f'/tmp/gl_py{j}.sh'\n"
+        "                    with open(_w, 'w') as _f:\n"
+        "                        _f.write(f'#!/bin/sh\\nCUDA_VISIBLE_DEVICES={j} exec {sys.executable} \"$@\"\\n')\n"
+        "                    os.chmod(_w, 0o755)\n"
+        "                    return gl_fuse.run_gl(GL['pkg'], _parts[j], workdir=f'{_wd}{j}', device='cuda', budget_s=glb, python=_w,\n"
+        "                                          site='/tmp/ice_site', extra_args=['--any-rdkit', '--threads', _thr],\n"
+        "                                          log=lambda x, j=j: print(f'[gl{j}]', str(x)[-2500:], flush=True))\n"
+        "                print(f'glacier on 2 GPUs: {len(_parts[0])} + {len(_parts[1])} molecules, jobs {_load[0]} + {_load[1]}, '\n"
+        "                      f'{_thr} CPU threads each', flush=True)\n"
+        "                from concurrent.futures import ThreadPoolExecutor as _TPE\n"
+        "                with _TPE(2) as _ex:\n"
+        "                    _outs = list(_ex.map(_glrun, [0, 1]))\n"
+        "                gout = {}\n"
+        "                for _o in _outs:\n"
+        "                    gout.update(_o or {})\n"
+        "            else:\n"
+        "                print(f'glacier on 1 GPU ({_ng} visible)', flush=True)\n"
+        + _C0.replace('\n            ', '\n                ').replace('            gout =', '                gout =', 1))
+    R_GL_BLOCK = R_GL_BLOCK.replace(_C0, _C1)
 THIN_PROBE = ("            raise SystemExit(f'GLACIER covered {len(GLS)}/{len(res)} molecules, {nsc}/{ncand} candidates < "
               "min_cov {mc}: probe void (LOUD)')")
 if args.gl_strat:
