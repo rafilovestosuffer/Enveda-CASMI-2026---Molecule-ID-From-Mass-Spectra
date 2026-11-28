@@ -1,0 +1,22 @@
+{
+  "id": "rafiurrahman01/enveda-x1own-train",
+  "title": "enveda x1own train",
+  "code_file": "enveda_x1own_train.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [
+    "sanpier/casmi-spectrum-model-v1",
+    "ishankarnick/casmi-scorer-x1full"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "rafiurrahman01/enveda-x1own-prep"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:9a6bcfda6d03b2cd9aa347ee8c1bae62043328ed0f4afe9bda014e4f8bbf9435",
+  "machine_shape": "NvidiaTeslaT4"
+}
