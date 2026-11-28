@@ -10,6 +10,23 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 28 Nov 2026 ~14:30 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): P126A/B read, GLACIER-in-tier probe p126g
+
+Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-28-01.
+
+- **Readings:** P126A **0.021** (K 300 / NEURAL_K 300, published weights) = VNEWO 0.020; P126B **0.005** (weights x4).
+  Wide neural re-order not adopted (no child-127); the two bi-encoders push tier truths down when weighted up, so their
+  published weights stay. child-126 and P126C were submitted only at 08:08 UTC (laptop asleep 02:05-08:05 UTC); scores
+  ~14:00 UTC, read by D-2026-11-28-00 unchanged.
+- **Board:** gold line (rank 22) 0.523 at 02:05 UTC, 0.526 at 08:07 (watch); ours 0.513 rank ~108. Best public notebook
+  team 0.511 (koushikrudra v80 = kmax-1 notebook + v80 'ours' bundle as a third tier scorer, w 0.15; +0.001).
+- **New lever under test: probe p126g** (`EXP/EXP002/kernels/build_p126g.py`, rhrh, chain `p126g` via
+  `scripts/p126g_push.sh`): P126A + GLACIER-E1 (our timsTOF forward-model fine-tune) scoring the 300 tier survivors,
+  1.0 * z(GLACIER) added in `vt_core.neural_rerank`. Read vs P126A 0.021: >= +0.008 -> design a Pick A child with the
+  term; +0.004..+0.007 -> probe w 2.0 first; within +-0.003 neutral; <= -0.004 closed. Uses the 5th 28 Nov slot.
+  GLACIER is budgeted inside the runner (min(4800 s, BUDGET_S left - 300 s)); hidden-run time ~+45-70 min.
+- `scripts/p126_push.sh` now takes env `EXTRA_PAT` (regex the commit log must match before queueing).
+
 ## 28 Nov 2026 ~02:30 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): tier readings, 4 builds for 28 Nov
 
 Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-28-00.
