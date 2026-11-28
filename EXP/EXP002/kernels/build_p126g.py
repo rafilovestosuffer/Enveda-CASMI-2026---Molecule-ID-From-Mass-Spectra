@@ -46,6 +46,7 @@ ap.add_argument('--src', default='src_ishankarnick_0509_1124')
 ap.add_argument('--owner', default='rhrhrhrhrh')
 ap.add_argument('--K', type=int, default=300)
 ap.add_argument('--nk', type=int, default=300)
+ap.add_argument('--gl-strat', action='store_true')   # GLACIER only on the VT_RULE stratum molecules (default off: old builds unchanged)
 args = ap.parse_args()
 
 SRC509 = HERE / args.src
@@ -143,11 +144,46 @@ R_GL_BLOCK = r'''    GLS = {}; nsc = ncand = 0                    # probe D-2026
         if mc and (len(GLS) < mc * len(res) or nsc < mc * max(ncand, 1)):
             raise SystemExit(f'GLACIER covered {len(GLS)}/{len(res)} molecules, {nsc}/{ncand} candidates < min_cov {mc}: probe void (LOUD)')
 '''
+if args.gl_strat:
+    # 28 Nov (--gl-strat): GLACIER only scores the molecules the merge can use (the VT_RULE stratum, computed in the overlay
+    # exactly like the tier cell does after the runner), so its budget is not spent on molecules whose lists never change
+    OVL_NEW = OVL_NEW + r'''        _ev, _pre = os.path.join(work, 'frozen_candidate_evidence.parquet'), os.path.join(work, 'submission_pre_apex_extlib.csv')
+        if VT_RULE.get('strat') and os.path.exists(_ev) and (os.path.exists(_pre) or VT_RULE.get('noext')):   # --gl-strat: GLACIER only on the rule's stratum
+            _lm = pd.read_parquet(_ev, columns=['molecule_id', 'library_max']).groupby('molecule_id').library_max.max().to_dict()
+            _pr = dict(pd.read_csv(_pre, dtype=str, keep_default_na=False).values) if os.path.exists(_pre) else {}
+            _te = pd.read_parquet(test, columns=['molecule_id', 'ionization_mode'])
+            _po = _te.assign(p=_te.ionization_mode.astype(str).str.lower().str.startswith('pos')).groupby('molecule_id').p.all().to_dict()
+            _same = (lambda a, b: a.split(';')[0] == b.split(';')[0]) if VT_RULE.get('cmp1') else (lambda a, b: a == b)
+            _pu = os.path.join(work, 'submission_pre_uniq.csv')
+            _cur = dict(pd.read_csv(_pu, dtype=str, keep_default_na=False).values) if (VT_RULE.get('cmp1') and os.path.exists(_pu)) else {}
+            _st = {str(m) for m, x in zip(sub.molecule_id, sub.smiles) if not _lm.get(m, 0.0) >= 0.825 and _same(_pr.get(m, x), _cur.get(m, x)) and bool(_po.get(m, False))}
+            if VT_RULE['strat'] == 'notrestpos':
+                _st = {str(m) for m in sub.molecule_id} - _st
+            cfg['GL']['mids'] = sorted(_st)
+            print(f"[vt] glacier restricted to the {VT_RULE['strat']} stratum: {len(_st)} of {len(sub)} molecules", flush=True)
+'''
+    _G0 = "    GLS = {}; nsc = ncand = 0                    # probe D-2026-11-28-01: {molecule: GLACIER-E1 score per kept candidate (first k)}\n"
+    assert R_GL_BLOCK.count(_G0) == 1
+    R_GL_BLOCK = R_GL_BLOCK.replace(_G0, _G0 + (
+        "    GLM = set(GL['mids']) if GL and GL.get('mids') is not None else None   # --gl-strat: stratum molecules only\n"
+        "    ntg = sum(1 for m in res if GLM is None or m in GLM)\n"))
+    _G1 = "                if not d or not d['smiles']:\n                    continue\n"
+    assert R_GL_BLOCK.count(_G1) == 1
+    R_GL_BLOCK = R_GL_BLOCK.replace(_G1, _G1 + "                if GLM is not None and str(mid) not in GLM:\n                    continue\n")
+    _G2 = "        if mc and (len(GLS) < mc * len(res) or nsc < mc * max(ncand, 1)):\n"
+    assert R_GL_BLOCK.count(_G2) == 1
+    R_GL_BLOCK = R_GL_BLOCK.replace(_G2, "        if mc and (len(GLS) < mc * ntg or nsc < mc * max(ncand, 1)):\n")
+    R_GL_BLOCK = R_GL_BLOCK.replace("raise SystemExit(f'GLACIER covered {len(GLS)}/{len(res)} molecules",
+                                    "raise SystemExit(f'GLACIER covered {len(GLS)}/{ntg} molecules")
 THIN_PROBE = ("            raise SystemExit(f'GLACIER covered {len(GLS)}/{len(res)} molecules, {nsc}/{ncand} candidates < "
               "min_cov {mc}: probe void (LOUD)')")
+if args.gl_strat:
+    THIN_PROBE = THIN_PROBE.replace('{len(GLS)}/{len(res)}', '{len(GLS)}/{ntg}')
 THIN_CHILD = ("            print(f'GLACIER covered {len(GLS)}/{len(res)} molecules, {nsc}/{ncand} candidates < "
               "min_cov {mc}: term dropped, published order', flush=True); GLS = {}")
-if args.child:                                   # production: a thin GLACIER run keeps the published order
+if args.gl_strat:
+    THIN_CHILD = THIN_CHILD.replace('{len(GLS)}/{len(res)}', '{len(GLS)}/{ntg}')
+if args.child:                                  # production: a thin GLACIER run keeps the published order
     assert R_GL_BLOCK.count(THIN_PROBE) == 1
     R_GL_BLOCK = R_GL_BLOCK.replace(THIN_PROBE, THIN_CHILD)
 R_NEU_NEW = R_GL_BLOCK + R_NEU_OLD
