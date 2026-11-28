@@ -10,6 +10,21 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 28 Nov 2026 ~22:00 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): child-126 0.511, P126C 0.000, P126G submitted, gated children
+
+Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-28-03 .. -06.
+
+- **Readings:** child-126 **0.511** -> kmax 1 closed, child-116 (0.513) stays Pick A. P126C **0.000** -> weak-group tier closed
+  (the tier only pays in the strong group, P126A 0.021). child-128 (weak fill) not queued, its commit deleted.
+- **P126G submitted 15:05 UTC** (5th 28 Nov slot; commit: GLACIER 12/12 molecules, 3,538/3,540 candidates, 82.9 pred/s on GPU).
+  Everything below waits on its score (reading rule D-2026-11-28-01):
+  - `c129` chain: child-129 (child-116 + GLACIER term, account 1, commit queued) -> queued if P126G >= 0.029.
+  - `c130` chain: child-130 (child-119 own prior + GLACIER term = the eligible twin, account 1, commit queued) -> same gate.
+  - `p126g2` gate: P126G2 (w 2.0, rhrh, commit queued) -> to `p126_push.sh` only if 0.025 <= P126G <= 0.028.
+  All three are supervisor-managed (`tmp/chains/managed.txt`); none submits; `scripts/daily_submit.sh` submits the queue.
+- `build_p126g.py` child mode now also takes a source whose VT_CFG differs from the published one (generic ast edit);
+  rebuilt child-129 / p126g notebooks are byte-identical to the pushed ones.
+
 ## 28 Nov 2026 ~19:15 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): child-129 pushed early, board, compliance thread
 
 Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-28-02.
