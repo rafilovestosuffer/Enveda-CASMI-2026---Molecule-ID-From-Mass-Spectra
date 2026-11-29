@@ -56,7 +56,6 @@ args = ap.parse_args()
 assert not (args.diag and args.child), '--diag is for probes only'
 assert not args.why or args.diag, '--why needs --diag'
 assert not (args.nl and (args.gl_strat or args.gl_2gpu or args.gl_extra or args.why)), '--nl replaces GLACIER: no GLACIER options'
-assert not (args.nl and args.child), '--nl: production child message not written yet (own D-entry first)'
 
 SRC509 = HERE / args.src
 OWNER = args.owner
@@ -504,6 +503,11 @@ if args.child:
         _how = ' and '.join(x for x, f in (('GLACIER on the stratum molecules only', args.gl_strat),
                                              ('split over 2 T4s', args.gl_2gpu)) if f)
         msg = msg.replace(' in the virtual tier', f' ({_how}) in the virtual tier', 1)
+    if args.nl:                                    # D-2026-11-29-06 pass branch: the neutral-loss term in place of GLACIER
+        msg = (f"exp002 child-{args.child} = {parent} + a transform neutral-loss term in the virtual tier's re-order (+1 / -1 / 0: "
+               f"the parent ion at precursor - loss of the candidate's cleavable transform is / is not in the spectra; weight "
+               f"{args.w} on z(term), tier K {args.K}, first {args.nk} re-ordered; a failed term keeps the published order); "
+               + base[len('exp002 '):])
 (dst / 'message.txt').write_text(msg + '\n', encoding='utf-8')
 size = (dst / f'{args.slug}.ipynb').stat().st_size
 print('written', dst.name, size, 'bytes')
