@@ -10,6 +10,35 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 29 Nov 2026 ~22:15 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): P126NL submitted (neutral-loss term), board diagnosis, two checks closed
+
+Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-29-06 / -07.
+
+- **Why teams sit at 0.514-0.525:** public-LB selection on the shared stack. Median submissions per band rise with the band
+  (0.509-0.513: 33; 0.514-0.518: 93; 0.518-0.526: 132; 0.526-0.540: 206; >= 0.540: 239); our near-identical children
+  spread SD 0.003, so best-of-200 by public is about +0.008. The gold zone (>= 0.526, rank 22 of 6,257) needs real gains,
+  and the gap is class 3 (our final list scores about 2 of ~65 public class-3 molecules).
+- **Leave-one-out reachability** (stage A of our own prior, `E:\runs\enveda-vtlp\vtlp-pos-*`): 35.8 % of the 710,701 pool
+  structures are one tier transform from another pool structure (src 2 with np_likeness > 2: 60 %). The tier often holds the
+  answer but orders it by z(f.z) + 0.25 prior + scorers, never checking the transform against the spectrum.
+- **Closed checks:** tautomer / scorer-key duplicate slots = **0** in all four expA215 replay files (226 molecules each; the
+  pipeline dedups by the scorer's key), so no wasted slots. The "sovereign 0.520 CE fix" is not in our lineage and its
+  author's best is 0.509.
+- **P126NL** (`rhrhrhrhrh/enveda-exp002-p126nl-vnewnl`, D-2026-11-29-06) = P126A + a transform neutral-loss term in the
+  tier re-order (+1 if a cleavable transform's parent ion precursor - loss is seen, -1 if not, w 0.5). The commit ran
+  (12/12, sentinel, status ok) but 0 matched, because the visible test is enveda-180, which has **0 sugar-bearing molecules
+  among 105,976** (precursor > 350). D-2026-11-29-07 (post-hoc, before any reading) replaced that smoke item with an offline
+  check: on np-examples the rule fires for 9/17 O-hexosides vs 6/91 sugar-free molecules (positive mode, LR+ 8.0;
+  `scripts/nl_signal_check.py`, `reports/val/p126nl/nl_signal.txt`). **Submitted 16:05 UTC, ref 59111733.** Read band
+  first: >= 0.42 overlay failed; 0.20-0.32 term failed, closed; 0.07-0.20 / 0.32-0.42 no reading; **< 0.07 vs P126A 0.021:
+  >= 0.029 pass** -> push child-134 / child-135 after their own D-entries; 0.022-0.028 weak -> one w 1.0 probe; <= 0.021
+  closed.
+- **Pass branch is pre-built (files only, not committed):** child-134 `EXP/EXP002/kernels/enveda-exp002-c134-nl-v509-genmf-rank3`
+  (child-116 + term, sha256 6386201720e2cb04) and child-135 `enveda-exp002-c135-nl-ownq` (child-119 + term, 0e6146275b9218bf);
+  each differs from its GLACIER sibling (child-129 / child-132) only in the header and tier cells, no GLACIER datasets; a
+  failed term keeps the published order. child-133 is reserved for x1own (D-2026-11-29-02).
+- **P126GE** (ref 59094959, submitted 09:04 UTC) still PENDING at 16:10 UTC; read per D-2026-11-29-05.
+
 ## 29 Nov 2026 ~13:45 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): P126GD = 0.259 (GLACIER failed in the rerun), P126GE pushed
 
 Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-29-05.
