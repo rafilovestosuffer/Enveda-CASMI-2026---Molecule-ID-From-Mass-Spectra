@@ -37,7 +37,11 @@ Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-29-06 / -07.
   (child-116 + term, sha256 6386201720e2cb04) and child-135 `enveda-exp002-c135-nl-ownq` (child-119 + term, 0e6146275b9218bf);
   each differs from its GLACIER sibling (child-129 / child-132) only in the header and tier cells, no GLACIER datasets; a
   failed term keeps the published order. child-133 is reserved for x1own (D-2026-11-29-02).
-- **P126GE** (ref 59094959, submitted 09:04 UTC) still PENDING at 16:10 UTC; read per D-2026-11-29-05.
+- **P126GE = 0.025** (ref 59094959, 17:19 UTC): valid band, so GLACIER ran in the hidden rerun with its own extra time
+  (P126GD's 0.259 was a time failure). +0.004 vs P126A = weak -> D-2026-11-29-08: one follow-up probe **P126GE2** (w 2.0,
+  `rhrhrhrhrh/enveda-exp002-p126ge2-vnewglacier`, chain `p126ge2` via the supervisor). Reading vs P126A 0.021: >= 0.029
+  pass -> GLACIER children on child-116 / child-119 (`--gl-extra`, own D-entries); 0.025-0.028 weak again -> not adopted;
+  <= 0.024 closed. No child from P126GE alone.
 
 ## 29 Nov 2026 ~13:45 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): P126GD = 0.259 (GLACIER failed in the rerun), P126GE pushed
 
