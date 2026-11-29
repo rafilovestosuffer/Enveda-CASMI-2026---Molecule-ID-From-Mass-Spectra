@@ -49,8 +49,11 @@ ap.add_argument('--nk', type=int, default=300)
 ap.add_argument('--gl-strat', action='store_true')   # GLACIER only on the VT_RULE stratum molecules (default off: old builds unchanged)
 ap.add_argument('--gl-2gpu', action='store_true')    # GLACIER split over both T4s (cuda:0 / cuda:1); one GPU visible -> old path
 ap.add_argument('--diag', action='store_true')       # D-2026-11-29-03: every rerun failure stage leaves its own score band
+ap.add_argument('--gl-extra', action='store_true')   # D-2026-11-29-05: GLACIER gets its own time after the tier's budget (session guard holds)
+ap.add_argument('--why', action='store_true')        # D-2026-11-29-05 (with --diag): marker = md5 % 4 == 0 if GLACIER ran out of time, else md5 even
 args = ap.parse_args()
 assert not (args.diag and args.child), '--diag is for probes only'
+assert not args.why or args.diag, '--why needs --diag'
 
 SRC509 = HERE / args.src
 OWNER = args.owner
@@ -237,6 +240,29 @@ if args.diag:
     _D0 = "    GLS = {}; nsc = ncand = 0"
     assert R_GL_BLOCK.count(_D0) == 1
     R_GL_BLOCK = R_GL_BLOCK.replace(_D0, "    ngl = 0   # --diag: defined even if the re-order block never runs\n" + _D0)
+if args.gl_extra:
+    # 29 Nov (--gl-extra, D-2026-11-29-05): P126GD read 0.259 = GLACIER failed in the hidden rerun while the tier worked. The
+    # tier and GLACIER share the runner's BUDGET_S (6,000 s); on the hidden natural products the tier may use it all. The
+    # overlay now gives GLACIER GL['extra'] = min(4800, session left - BUDGET_S) on top; the tier loop keeps BUDGET_S, so the
+    # tier's lists stay those P126A read.
+    _GB = "            glb = min(float(GL.get('budget', 3600)), BUDGET - (time.time() - T0) - 300)\n"
+    assert R_GL_BLOCK.count(_GB) == 1
+    R_GL_BLOCK = R_GL_BLOCK.replace(_GB, "            glb = min(float(GL.get('budget', 3600)), BUDGET + float(GL.get('extra', 0)) - (time.time() - T0) - 300)   # --gl-extra\n")
+if args.why:
+    # (--why, D-2026-11-29-05): the runner records GLACIER's budget, seconds used and error tail; the diag status says
+    # why = 'time' (no time left, or a thin run that used >= 85 % of its budget) or 'other'
+    _GBn = [l for l in R_GL_BLOCK.split('\n') if l.startswith('            glb = min(')]
+    assert len(_GBn) == 1
+    R_GL_BLOCK = R_GL_BLOCK.replace(_GBn[0] + '\n', _GBn[0] + '\n            _glb = glb   # --why\n', 1)
+    _E0 = "        except Exception:\n            import traceback; traceback.print_exc(); GLS = {}\n"
+    assert R_GL_BLOCK.count(_E0) == 1
+    R_GL_BLOCK = R_GL_BLOCK.replace(_E0, _E0 + "            _gle = traceback.format_exc()[-400:]   # --why\n")
+    _P0 = "            print(f'glacier scores for {len(GLS)}/{len(items)} molecules, {nsc}/{ncand} candidates, {time.time()-tg:.0f}s', flush=True)\n"
+    assert R_GL_BLOCK.count(_P0) == 1
+    R_GL_BLOCK = R_GL_BLOCK.replace(_P0, _P0 + "            _glt = time.time() - tg   # --why\n")
+    _N0 = "    ngl = 0   # --diag: defined even if the re-order block never runs\n"
+    assert R_GL_BLOCK.count(_N0) == 1
+    R_GL_BLOCK = R_GL_BLOCK.replace(_N0, _N0 + "    _glb = _glt = 0.0; _gle = ''   # --why: GLACIER budget, seconds used, error tail\n")
 R_NEU_NEW = R_GL_BLOCK + R_NEU_OLD
 R_CALL_OLD = "                    vc.neural_rerank(d, scores, wts, NEURAL_K)\n                    nre += 1; top_moved += d['smiles'][0] != first\n"
 R_CALL_NEW = ("                    g = GLS.get(m)\n"
@@ -310,6 +336,19 @@ if args.diag:
     s = rep(s, "    if not _vt_rerun or VT_CFG.get('LOUD'):    # LOUD (probe notebooks): a failed overlay must be a failed submission, not a silent base copy\n",
             "    if not _vt_rerun:    # --diag (D-2026-11-29-03): in the rerun a failed overlay leaves the sentinel (rank 1 only) as the scored file\n",
             'diag top-level')
+if args.gl_extra:   # D-2026-11-29-05: GLACIER's own time, inside the session guard (_left already keeps the 900 s margin)
+    s = rep(s, "        cfg['BUDGET_S'] = min(float(cfg.get('BUDGET_S', 6000)), _left)\n",
+            "        cfg['BUDGET_S'] = min(float(cfg.get('BUDGET_S', 6000)), _left)\n"
+            "        if cfg.get('GL'):   # --gl-extra (D-2026-11-29-05): GLACIER's own time after the tier's budget\n"
+            "            cfg['GL']['extra'] = max(0.0, min(4800.0, _left - cfg['BUDGET_S']))\n"
+            "            print(f\"[vt] glacier extra time {cfg['GL']['extra']:.0f} s\", flush=True)\n",
+            'gl extra')
+if args.why:        # D-2026-11-29-05: a time failure leaves md5 % 4 == 0 (about half of P126GD's 0.259), any other failure md5 even
+    s = rep(s, "        _mk = sub.assign(smiles=[((x.split(';')[0] or 'C') if int(_hl.md5(str(m).encode()).hexdigest(), 16) % 2 == 0 else 'C')\n",
+            "        _mm = 4 if _gst.get('why') == 'time' else 2   # --why\n"
+            "        _mk = sub.assign(smiles=[((x.split(';')[0] or 'C') if int(_hl.md5(str(m).encode()).hexdigest(), 16) % _mm == 0 else 'C')\n",
+            'why marker')
+    s = rep(s, "molecules (md5 even), C elsewhere'", "molecules (md5 % {_mm} == 0, why {_gst.get(\"why\")}), C elsewhere'", 'why marker print')
 lines = s.split('\n')
 k = [i for i, l in enumerate(lines) if l.startswith('_VT_FILES = ')]
 assert len(k) == 1
@@ -327,6 +366,12 @@ if args.diag:
             "        json.dump(_st, open(os.path.join(os.path.dirname(os.path.abspath(OUT)), 'vt_gl_status.json'), 'w'))\n"
             "        print('glacier status', _st, flush=True)\n"
             "    json.dump(res, open(OUT, 'w'))\n", 'runner diag status')
+if args.why:
+    _S0 = "        _st = dict(ok=bool(GLS) and ngl >= max(1, 0.5 * len(GLS)), gls=len(GLS), ngl=ngl, nsc=nsc, ncand=ncand)\n"
+    r = rep(r, _S0, _S0 +
+            "        _st.update(why='ok' if _st['ok'] else ('time' if ('no time left' in _gle or (not _gle and _glb > 0 and _glt >= 0.85 * _glb))\n"
+            "                                               else 'other'), glb=round(_glb), glt=round(_glt), err=_gle[-200:])   # --why\n",
+            'runner why')
 compile(r, 'vt_runner.py', 'exec')
 files['vt_runner.py'] = base64.b64encode(r.encode('utf-8')).decode('ascii')
 lines[k[0]] = '_VT_FILES = ' + repr(files)
@@ -364,6 +409,11 @@ if args.diag:
            f"list, 0.505). Same reading config (vnew, K 300, scorers 0.125 / 0.375, + {args.w} z(GLACIER) on the first {args.k}), "
            f"GLACIER on the stratum only, split over 2 T4s. <0.10 reading vs P126A; 0.10-0.40 GLACIER failed; >=0.40 overlay "
            f"failed. Not a final pick.")
+if args.why:
+    msg = (f"exp002 PROBE {args.tag} (D-2026-11-29-05): P126GD (0.259 = GLACIER failed in the hidden rerun) + GLACIER's own "
+           f"time after the tier's 6,000 s{' (inside the session guard)' if args.gl_extra else ''} + a failure code. Same reading "
+           f"config (vnew, K 300, scorers 0.125 / 0.375, + {args.w} z(GLACIER) on the first {args.k}, stratum, 2 T4s). <0.07 "
+           f"reading vs P126A; 0.07-0.20 GLACIER out of time; 0.20-0.32 other GLACIER failure; >=0.42 overlay failed. Not a final pick.")
 if args.child:
     base = (SRC509 / 'message.txt').read_text(encoding='utf-8').strip()
     assert base.startswith('exp002 child-'), base[:40]

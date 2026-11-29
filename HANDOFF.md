@@ -10,6 +10,21 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 29 Nov 2026 ~13:45 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): P126GD = 0.259 (GLACIER failed in the rerun), P126GE pushed
+
+Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-29-05.
+
+- **P126GD = 0.259** (ref 59074681, rhrh) is the marker band: in the hidden rerun the tier worked but the GLACIER term did not
+  reach the re-order. **child-131 / child-132 are NOT pushed** (files only); x1own K2 and P126H stay off. Best public is still
+  child-116 at 0.513 (Pick A); Pick B is still the own-prior line (child-119 0.507) or child-113.
+- Reading the code ruled out GPU memory held by the notebook, a site clash and (on 400 visible molecules) the time budget. Still
+  open: the tier on the hidden natural products may eat the shared 6,000 s, or GLACIER errors on hidden data.
+- **P126GE** (`rhrhrhrhrh/enveda-exp002-p126ge-vnewglacier`, chain `p126ge` via the supervisor, `scripts/p126ge_push.sh`):
+  P126GD + GLACIER's own time after the tier's budget (`--gl-extra`) + a failure code (`--why`). Read it by hand, band first:
+  **< 0.07** reading vs P126A 0.021 (>= 0.029 pass -> child-131/132 rebuilt with `--gl-extra`, own D-entries); **0.07-0.20**
+  out of time -> closed; **0.20-0.32** other failure -> closed; **0.32-0.42** no reading; **>= 0.42** overlay failed. No more
+  GLACIER-in-tier diagnostics after it.
+
 ## 29 Nov 2026 ~06:20 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): P126GD submitted, x1own K1 done, child-131/132 pre-built
 
 Gold is not won. `splits/FROZEN` untouched. No new decision; D-2026-11-29-03 governs.
