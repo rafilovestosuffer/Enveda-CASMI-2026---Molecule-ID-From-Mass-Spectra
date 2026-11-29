@@ -51,13 +51,16 @@ ap.add_argument('--gl-2gpu', action='store_true')    # GLACIER split over both T
 ap.add_argument('--diag', action='store_true')       # D-2026-11-29-03: every rerun failure stage leaves its own score band
 ap.add_argument('--gl-extra', action='store_true')   # D-2026-11-29-05: GLACIER gets its own time after the tier's budget (session guard holds)
 ap.add_argument('--why', action='store_true')        # D-2026-11-29-05 (with --diag): marker = md5 % 4 == 0 if GLACIER ran out of time, else md5 even
+ap.add_argument('--nl', action='store_true')         # D-2026-11-29-06: transform neutral-loss term in place of GLACIER (no GLACIER datasets)
 args = ap.parse_args()
 assert not (args.diag and args.child), '--diag is for probes only'
 assert not args.why or args.diag, '--why needs --diag'
+assert not (args.nl and (args.gl_strat or args.gl_2gpu or args.gl_extra or args.why)), '--nl replaces GLACIER: no GLACIER options'
+assert not (args.nl and args.child), '--nl: production child message not written yet (own D-entry first)'
 
 SRC509 = HERE / args.src
 OWNER = args.owner
-GL_DATASETS = [f'{OWNER}/enveda-glacier-ft', 'ahmedberatozer/casmi26-iceberg']
+GL_DATASETS = [] if args.nl else [f'{OWNER}/enveda-glacier-ft', 'ahmedberatozer/casmi26-iceberg']
 
 RULE_OLD = "VT_RULE = {'mode': 'score', 'c': 1.0, 'c1': 1.5, 'pmin': 1, 'kmax': 10, 'strat': 'notrestpos', 'fill': [3, 8], 'cmp1': True}"
 RULE_VNEW = ("VT_RULE = {'mode': 'vnew', 'c': 1.0, 'c1': 1.5, 'pmin': 1, 'kmax': 10, 'strat': 'notrestpos', 'fill': [3, 8], 'cmp1': True}"
@@ -79,6 +82,10 @@ OVL_NEW = (OVL_OLD +
            "    if cfg.get('GL'):                          # probe D-2026-11-28-01: GLACIER-E1 term in the tier re-order\n"
            "        cfg['GL'] = dict(cfg['GL'], pkg=os.path.dirname(_vt_find('enveda-glacier-ft/**/gl_runner.py')))\n"
            "        print('[vt] glacier', cfg['GL'], flush=True)\n")
+if args.nl:                                      # --nl: the GL dict carries the term's weight / k / min_cov; no GLACIER package
+    OVL_NEW = (OVL_OLD +
+               "    if cfg.get('GL'):                          # probe D-2026-11-29-06: transform neutral-loss term in the tier re-order\n"
+               "        print('[vt] neutral-loss term', cfg['GL'], flush=True)\n")
 
 # ---- vt_runner.py patches -----------------------------------------------------------------------------------------
 R_POP_OLD = "    NEURAL = CFG.pop('NEURAL', None) or []; NEURAL_K = int(CFG.pop('NEURAL_K', 40))\n"
@@ -147,6 +154,57 @@ R_GL_BLOCK = r'''    GLS = {}; nsc = ncand = 0                    # probe D-2026
         if MAXM and not GLS:
             raise RuntimeError('smoke run: GLACIER scored no molecule')
         mc = float(GL.get('min_cov') or 0)       # probe: a thin GLACIER run (molecules or candidates) would read as a P126A copy
+        if mc and (len(GLS) < mc * len(res) or nsc < mc * max(ncand, 1)):
+            raise SystemExit(f'GLACIER covered {len(GLS)}/{len(res)} molecules, {nsc}/{ncand} candidates < min_cov {mc}: probe void (LOUD)')
+'''
+if args.nl:
+    # 29 Nov (--nl, D-2026-11-29-06): the tier knows the transform that made each derivative (vt_tfmask) but never checked the
+    # query spectrum for it. A candidate made by a cleavable addition (O-glycoside, ester, sulfate, prenyl ether, C-glycoside
+    # cross-ring) should show the parent ion at precursor - neutral loss. Per kept candidate (first k): +1 if a peak >= 1 % of
+    # the base peak lies within max(0.005 Da, 15 ppm) of precursor - loss in any spectrum of the molecule, -1 if it carries
+    # such a transform and no spectrum shows it, 0 otherwise; added as w * z(term) in the same re-order as the GLACIER term.
+    # nsc / ncand = candidates with a transform mask / kept candidates (the min_cov check then tests that vt_tfmask was read).
+    R_GL_BLOCK = r'''    GLS = {}; nsc = ncand = 0                    # probe D-2026-11-29-06 (--nl): {molecule: neutral-loss evidence per kept candidate (first k)}
+    if GL and res:
+        try:
+            tg = time.time(); kg = int(GL.get('k', NEURAL_K)); ntf = nmt = nmol = 0
+            _LOSS = {'acetyl_O': (42.010565, 60.021129), 'malonyl_O': (86.000394,), 'hexose_O': (162.052824,),
+                     'pentose_O': (132.042259,), 'deoxyhexose_O': (146.057909,), 'glucuronyl_O': (176.032088,),
+                     'hexose_C': (120.042259, 90.031694), 'sulfate_O': (79.956815,), 'prenyl_O': (68.0626,),
+                     'coumaroyl_O': (146.036779,), 'feruloyl_O': (176.047344,), 'caffeoyl_O': (162.031694,),
+                     'galloyl_O': (152.010959,), 'benzoyl_O': (104.026215,)}
+            _lb = {i: _LOSS[x] for i, x in enumerate(names) if x in _LOSS}
+            assert len(_lb) == len(_LOSS), sorted(set(_LOSS) - set(names))
+            for mid, sub in groups:
+                d = res.get(str(mid))
+                if not d or not d['smiles']:
+                    continue
+                n_ = min(kg, len(d['smiles'])); tf = [int(x) for x in (d.get('tf') or [])[:n_]]
+                pk = []
+                for r in sub.itertuples():
+                    mz = np.asarray(r.ms2_mzs, np.float64); it = np.asarray(r.ms2_normalized_intensities, np.float64)
+                    if len(mz) and len(mz) == len(it) and np.isfinite(it).any() and np.nanmax(it) > 0:
+                        pk.append((float(r.precursor_mz), mz[np.nan_to_num(it) >= 0.01 * np.nanmax(it)]))
+                g = np.zeros(n_, np.float64)
+                for i, m_ in enumerate(tf):
+                    ls = [x for b, v in _lb.items() if (m_ >> b) & 1 for x in v]
+                    if not ls:
+                        continue
+                    ntf += 1
+                    hit = any(np.any(np.abs(mz - (prec - x)) <= max(0.005, 15e-6 * prec)) for prec, mz in pk for x in ls)
+                    g[i] = 1.0 if hit else -1.0; nmt += int(hit)
+                ncand += n_; nsc += len(tf); nmol += int(np.any(g != 0))
+                GLS[str(mid)] = g; d['nl'] = [float(x) for x in g]
+            print(f'neutral-loss term: {len(GLS)} molecules, {ncand} candidates ({nsc} with a transform mask), {ntf} with a '
+                  f'cleavable transform, {nmt} matched, {nmol} molecules with evidence, {time.time()-tg:.0f}s', flush=True)
+            if not ntf:
+                raise RuntimeError('no kept candidate carries a cleavable transform (vt_tfmask not read?)')
+        except Exception:
+            import traceback; traceback.print_exc(); GLS = {}
+            print('NEUTRAL-LOSS TERM FAILED: no term', flush=True)
+        if MAXM and not GLS:
+            raise RuntimeError('smoke run: the neutral-loss term scored no molecule')
+        mc = float(GL.get('min_cov') or 0)       # probe: a thin run (molecules or candidates) would read as a P126A copy
         if mc and (len(GLS) < mc * len(res) or nsc < mc * max(ncand, 1)):
             raise SystemExit(f'GLACIER covered {len(GLS)}/{len(res)} molecules, {nsc}/{ncand} candidates < min_cov {mc}: probe void (LOUD)')
 '''
@@ -374,6 +432,21 @@ if args.why:
             'runner why')
 compile(r, 'vt_runner.py', 'exec')
 files['vt_runner.py'] = base64.b64encode(r.encode('utf-8')).decode('ascii')
+if args.nl:   # --nl: score_one also returns each kept candidate's transform mask; the re-order keeps it (and the term) aligned
+    v = base64.b64decode(files['vt_core.py']).decode('utf-8')
+    v = rep(v, "out = dict(smiles=[], keys=[], fz=[], prior=[], s=[], pc=[], nb=[], n_window=n,",
+            "out = dict(smiles=[], keys=[], fz=[], prior=[], s=[], pc=[], nb=[], tf=[], n_window=n,", 'core out tf')
+    _P0 = ("        prior = route_prior(parts); pcf = np.concatenate([np.asarray(t['pc'][a:b]) if t['pc'] is not None else "
+           "np.ones(b - a, np.int8) for t, a, b in parts])\n")
+    v = rep(v, _P0, _P0 + "        tfc = np.concatenate([np.asarray(t['tfmask'][a:b]).astype(np.int64) if t['tfmask'] is not None else "
+                         "np.zeros(b - a, np.int64) for t, a, b in parts])   # --nl (D-2026-11-29-06)\n", 'core tfc')
+    v = rep(v, "out['pc'].append(int(pcf[o])); out['nb'].append(float(nbv[o]))\n",
+            "out['pc'].append(int(pcf[o])); out['nb'].append(float(nbv[o])); out['tf'].append(int(tfc[o]))\n", 'core tf append')
+    v = rep(v, "    for k in ('smiles', 'keys', 'fz', 'prior', 'pc', 's', 'nb'):\n        if len(d.get(k) or []) >= n:\n",
+            "    for k in ('smiles', 'keys', 'fz', 'prior', 'pc', 's', 'nb', 'tf', 'nl'):\n        if len(d.get(k) or []) >= n:\n",
+            'core rerank keys')
+    compile(v, 'vt_core.py', 'exec')
+    files['vt_core.py'] = base64.b64encode(v.encode('utf-8')).decode('ascii')
 lines[k[0]] = '_VT_FILES = ' + repr(files)
 s = '\n'.join(lines)
 compile(s, 'vt_cell', 'exec')
@@ -414,6 +487,12 @@ if args.why:
            f"time after the tier's 6,000 s{' (inside the session guard)' if args.gl_extra else ''} + a failure code. Same reading "
            f"config (vnew, K 300, scorers 0.125 / 0.375, + {args.w} z(GLACIER) on the first {args.k}, stratum, 2 T4s). <0.07 "
            f"reading vs P126A; 0.07-0.20 GLACIER out of time; 0.20-0.32 other GLACIER failure; >=0.42 overlay failed. Not a final pick.")
+if args.nl:
+    msg = (f"exp002 PROBE {args.tag} (D-2026-11-29-06): probe P126A (the 0.509 notebook's virtual tier, new candidates only, "
+           f"VT_RULE mode vnew, tier K 300, the first 300 re-ordered by scorer v2 0.125 / x1full 0.375) plus a transform "
+           f"neutral-loss term in that re-order (+1 / -1 / 0: the parent ion at precursor - loss of the candidate's cleavable "
+           f"transform is / is not in the spectra), weight {args.w} on z(term), first {args.k} candidates; read against P126A "
+           f"0.021.{' <0.07 reading; 0.20-0.32 term failed; >=0.42 overlay failed.' if args.diag else ''} Not a final pick.")
 if args.child:
     base = (SRC509 / 'message.txt').read_text(encoding='utf-8').strip()
     assert base.startswith('exp002 child-'), base[:40]
