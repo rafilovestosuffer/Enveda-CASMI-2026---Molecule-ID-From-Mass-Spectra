@@ -371,6 +371,10 @@ if args.child:
     msg = (f"exp002 child-{args.child} = {parent} + a GLACIER-E1 forward-model term (our timsTOF fine-tune) in the virtual "
            f"tier's re-order (weight {args.w} on z(GLACIER), tier K {args.K}, first {args.nk} re-ordered; a thin GLACIER run "
            f"keeps the published order); " + base[len('exp002 '):])
+    if args.gl_strat or args.gl_2gpu:              # child-131 / -132 (D-2026-11-29-03 (4)); child-129 / -130 messages unchanged
+        _how = ' and '.join(x for x, f in (('GLACIER on the stratum molecules only', args.gl_strat),
+                                             ('split over 2 T4s', args.gl_2gpu)) if f)
+        msg = msg.replace(' in the virtual tier', f' ({_how}) in the virtual tier', 1)
 (dst / 'message.txt').write_text(msg + '\n', encoding='utf-8')
 size = (dst / f'{args.slug}.ipynb').stat().st_size
 print('written', dst.name, size, 'bytes')

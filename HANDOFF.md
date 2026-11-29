@@ -10,6 +10,27 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 29 Nov 2026 ~06:20 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): P126GD submitted, x1own K1 done, child-131/132 pre-built
+
+Gold is not won. `splits/FROZEN` untouched. No new decision; D-2026-11-29-03 governs.
+
+- **P126GD submitted 00:01:31 UTC 29 Nov** by the hourly submitter (ref **59074681**, 4 slots left today). Score expected
+  ~07:00-09:00 UTC. Read it by band first (D-2026-11-29-03 (3)); the c129 / c130 chains stay stopped.
+- **x1own K1 COMPLETE** (`rafiurrahman01/enveda-x1own-prep`): 2,430,328 spectra, 273,833 molecules, one source (competition
+  train), 0 external-only identities; seed / fp_bits / max_peaks / min_peaks / val_fraction equal x1full's config. K2 still
+  waits on a P126GD pass (D-2026-11-29-02 / -03).
+- **child-131 / child-132 pre-built, not pushed** (`EXP/EXP002/kernels/enveda-exp002-c131-gl2-v509-genmf-rank3`,
+  `enveda-exp002-c132-gl2-ownq`): child-129 / child-130 builds + `--gl-strat --gl-2gpu` (child-116 / -119 VT_RULE has strat
+  notrestpos, so the stratum restriction applies). The tier cell differs from child-129 / -130 only in the GLACIER stratum block
+  and the 2-GPU split; a child-129 rebuild without the flags differs from the pushed notebook only in the slug header.
+  `build_p126g.py` child messages now name the two flags when set (child-129 / -130 messages unchanged). Each child still needs
+  its own D-entry before a push, and only on a P126GD pass (< 0.10 band and >= 0.029).
+- **Board 00:05 UTC** (`kaggle competitions leaderboard -d`): 6,231 teams; gold (rank 22) **0.524**, rank 10 0.536, leader
+  0.562; ours 0.513 = rank 127; 97 teams >= 0.514. No public notebook above 0.511 by the API's score order.
+- **alexchilton 'What Moved the Board: 77 Arms' (0.511, read 29 Nov):** 205 of their submissions; of 77 one-knob arms on
+  fixed bases 5 gained > +0.002 (largest +0.006, ExtLib TAU 0.85 -> 0.80), 42 fell; their climb came from copying new public
+  notebooks. Tier knobs `c` 0.75 / 1.25, `kmax` 2, `c1` 1.25 all tied or lost. Nothing new for our lineage.
+
 ## 29 Nov 2026 ~05:00 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): P126G void, chains stopped, P126GD pushed
 
 Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-29-03.
