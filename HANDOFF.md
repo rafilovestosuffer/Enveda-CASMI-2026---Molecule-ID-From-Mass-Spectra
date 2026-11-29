@@ -24,6 +24,13 @@ Gold is not won. `splits/FROZEN` untouched. Decision D-2026-11-29-05.
   **< 0.07** reading vs P126A 0.021 (>= 0.029 pass -> child-131/132 rebuilt with `--gl-extra`, own D-entries); **0.07-0.20**
   out of time -> closed; **0.20-0.32** other failure -> closed; **0.32-0.42** no reading; **>= 0.42** overlay failed. No more
   GLACIER-in-tier diagnostics after it.
+- **15:00 Dhaka update:** P126GE commit COMPLETE 08:52 UTC: GLACIER extra time 4,800 s, status ok 12/12 molecules in 103 s
+  (`reports/val/p126ge/vt_gl_status.json`); checks OK and queued 08:53 UTC for the hourly submitter (rhrh).
+- **Public frontier check 08:57 UTC (board 6,257 teams, gold rank 22 = 0.526, ours 0.513 rank 137):** the new notebooks titled
+  0.515-0.520 ("sovereign 0.520 CE fix", "Rajrajak99 0.518 route", "Apex 515", "vt520 route", "Adduct Gated VNPs 518") are
+  overclaims: their authors' team bests are ADITYA RAJ 0.509, Raja Rajak 0.509, JK #2 0.508, JuniorParadox 0.495, HBnothave /
+  gengsr / jiyuhao1213 0.511, e3k 0.509; gengsr's 0.520 page shows no public score. Public frontier stays **0.511**; child-116
+  (0.513) is above every public notebook. Nothing to fork.
 
 ## 29 Nov 2026 ~06:20 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): P126GD submitted, x1own K1 done, child-131/132 pre-built
 
