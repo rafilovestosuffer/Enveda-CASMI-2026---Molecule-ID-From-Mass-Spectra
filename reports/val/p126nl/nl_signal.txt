@@ -1,0 +1,10 @@
+rows 557245 80
+hits done 213
+== enveda-np-examples spectra 713 mols 131
+  positive per-molecule any-spectrum hit (n, rate): {'hex': (17, np.float64(0.529)), 'sugar_other': (12, np.float64(0.333)), 'none': (91, np.float64(0.066))}  per-spectrum: {'hex': 0.279, 'none': 0.035, 'sugar_other': 0.204}
+  negative per-molecule any-spectrum hit (n, rate): {'hex': (14, np.float64(0.286)), 'sugar_other': (10, np.float64(0.1)), 'none': (61, np.float64(0.049))}  per-spectrum: {'hex': 0.204, 'none': 0.053, 'sugar_other': 0.067}
+== enveda-180 spectra 556532 mols 105976
+  positive per-molecule any-spectrum hit (n, rate): {'hex': (0, nan), 'sugar_other': (0, nan), 'none': (95277, np.float64(0.005))}  per-spectrum: {'none': 0.002}
+  negative per-molecule any-spectrum hit (n, rate): {'hex': (0, nan), 'sugar_other': (0, nan), 'none': (36570, np.float64(0.006))}  per-spectrum: {'none': 0.003}
+
+[exited with code 0]
