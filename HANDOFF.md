@@ -10,6 +10,24 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 1 Dec 2026 ~02:30 Dhaka — update 6: board 19:49 UTC, forum, MS2Forge lead closed
+
+- **Board 19:49 UTC 30 Nov (6,383 teams):** leader 0.569; gold (rank 22) 0.529; rank 50 0.520; rank 100 0.515; silver (rank 318)
+  0.512; bronze (rank 637) 0.511. **Ours 0.513 = rank 160.** 160 teams >= 0.513, 387 >= 0.512, 978 >= 0.511. Public is ~130
+  molecules, so one rank-1 molecule = 0.0077: top 50 is +1 molecule over us, gold +2.
+- **New public notebooks 30 Nov:** none above 0.512. jtheyogi's "0524 / 0525" titles are claims (team 'JK #2' best 0.509);
+  easonyanyan 0.511, adityaraj0612 0.511, listenj 0.511, goodpjw2008 0.512, mathleteutd 0.512. New datasets (b4plus ChEBI / LMSD /
+  PubChemLite banks, bio-hybrid weights, scorer-own-model, forensic priors, ranker rows) all come from teams at 0.488-0.511.
+- **Forum:** 762314 (per-file eligibility of the 0.509 notebook inputs, Q8 asks whether compliance removals also re-rank medal
+  positions): no host answer yet, so the eligible-line hedge (Pick B = child-137 line) stays. 762779 (noise post) and 762928
+  (licence of trained weights) have no new facts. **763139: MS2Forge checkpoints were taken down on 29 Nov.** MS2Forge
+  (github huaqiyao/MS2forge, MIT, BFN de novo generator + reranker, MassSpecGym/NPLIB1) has no paper and no weights now, and its
+  training recipe is 500k updates on 8 GPUs (graph2mol teacher + ms2mol + align encoder): **closed** (not reproducible in 13 days).
+  Some 27-30 Nov jumpers may have used it while it was public; no Kaggle mirror exists (datasets / models search).
+- **Own-model history checked for an unused lever:** our r2b DreamsFP PubChem ordering was read on public 24 Oct (c062b 0.463 vs
+  0.464, neutral) and is not in the current lines; engine 1's own generated-candidate ranker has not been tried on tier
+  candidates (idea only, expected effect <= 1 molecule, not pre-registered).
+
 ## 1 Dec 2026 ~00:15 Dhaka — update 5: child-138 read, three ideas closed, 1 Dec queue (D-2026-11-30-08 / -09)
 
 - **child-138 0.512** (D138 = 0.000, neutral). child-143 (child-138 + i1d) was auto-queued. The 1 Dec queue in the main
