@@ -42,6 +42,7 @@ ap.add_argument('--owner', default='rafiurrahman01')
 ap.add_argument('--edits', choices=['i1', 'derive'], required=True,
                 help="derive (D-2026-11-30-05): the cell's 16-edit table -> the virtual tier's derive.py table (46 one-step SMARTS, "
                      "pinned in i1_src/derive_edits.json from casmi/derive.py sha256 7c1e8c3a...), in table order; nothing else changes")
+ap.add_argument('--did', default='D-2026-11-30-05', help='decision id named in the kernel message (the edit table stays D-2026-11-30-05)')
 ap.add_argument('--trim-meta', action='store_true',
                 help="drop notebook metadata 'casmi' / 'papermill' / 'kaggle' (no cell reads them) when the CLI upload is over 1 MiB")
 args = ap.parse_args()
@@ -134,7 +135,7 @@ src_child = {'enveda-exp002-c136-ps-v509-genmf-rank3': 'child-136', 'enveda-exp0
 etxt = ('with the virtual tier\'s 46 derive.py transforms as its edit table' if args.edits == 'derive' else 'unchanged')
 msg = (f'exp002 child-{args.child} = {src_child} + the public linked-neighbour analogue cell (mathleteutd, i1: edits of a '
        f'library-confident spectral neighbour\'s answer at rank 3, max 2, ranks 1-2 unchanged) appended last, {etxt} '
-       f'(D-2026-11-30-05); {msg0[len("exp002 "):] if msg0.startswith("exp002 ") else msg0}')
+       f'({args.did}); {msg0[len("exp002 "):] if msg0.startswith("exp002 ") else msg0}')
 (DST / 'message.txt').write_text(msg + '\n', encoding='utf-8')
 size = (DST / f'{args.slug}.ipynb').stat().st_size
 print('written', DST, size, 'bytes; sha256', hashlib.sha256((DST / f'{args.slug}.ipynb').read_bytes()).hexdigest())
