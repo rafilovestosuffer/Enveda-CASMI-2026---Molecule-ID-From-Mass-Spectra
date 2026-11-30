@@ -1,0 +1,1 @@
+exp002 PROBE P136W (D-2026-11-30-03): P136P + within-test parents: each test molecule's own query spectrum stands for its pipeline rank-1 structure, so tier rows derived from another test molecule's rank 1 get the modified cosine against that molecule's spectrum (best of library and within-test parent spectra; never itself); read against P136P. Not a final pick.

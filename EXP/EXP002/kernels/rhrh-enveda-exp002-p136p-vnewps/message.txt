@@ -1,0 +1,1 @@
+exp002 PROBE P136P (D-2026-11-30-03): VNEWO (the 0.509 notebook's virtual tier, new candidates only, VT_RULE mode vnew, stratum molecules, C elsewhere; public 0.020) + the public 0.512 notebook's parent-spectrum evidence in the tier order (PS w 1.0, minm 4); replicates ishankarnick's 'two scorers + PS' tier-only probe (0.023). Not a final pick.
