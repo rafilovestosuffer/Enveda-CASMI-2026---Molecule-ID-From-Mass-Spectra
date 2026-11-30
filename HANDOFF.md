@@ -10,6 +10,21 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 30 Nov 2026 ~15:35 Dhaka — update 2 (same session)
+
+- **P136W submitted** 09:19 UTC (by hand, gate PASS). Its commit (like every commit of ours) is a *fast commit*: the pipeline writes
+  the dummy list CO;CCO;... so the within-test path only saw methanol as every rank 1 (1 pid). The real-SMILES path was checked offline
+  (pool keys = the metric's score_key on real structures, 400/400 distinct pids). **1 slot left today: child-138.**
+- **New public notebook** mathleteutd/casmi26-virtual-nps-neighbour-analogues (07:44 UTC): the 0.512 notebook + edits of a library-
+  confident spectral neighbour's answer at rank 3 (our within-test idea, public). **D-2026-11-30-05:** child-141 (= child-136 + that
+  cell with the tier's 46 derive.py transforms as edit table; oracle 19 vs 14 truths in the 2 inserts) and child-142 (= child-137 + same).
+  child-141 commit RUNNING (account 1); child-142 waits for a free account-1 GPU session (`scripts/watch_c138_c141_c142.sh` pushes it).
+  Submit both on 1 Dec; paired reading vs child-136 / child-137.
+- **Push-size lesson:** Kaggle's 1 MiB limit is on what the CLI uploads (`json.dumps`, ASCII-escaped, sources joined), not the file;
+  over it the push fails with a bare "400 Bad Request" at SaveKernel. `build_i1.py` asserts the CLI size; `--trim-meta` drops unused
+  notebook metadata.
+- **child-138 check when COMPLETE:** `python scripts/genchild_check.py reports/val/c138 reports/val/c136 c138 g2m enveda-exp002-c138-ps512-genmf-rank3 auto --lists-advisory`.
+
 ## 30 Nov 2026 ~15:15 Dhaka — update (same session)
 
 - **Submitted:** child-136 (ref 59148300), child-137 (59148318), P136P (59149782, by hand 08:58 UTC: the 07:56 UTC hourly run hung on

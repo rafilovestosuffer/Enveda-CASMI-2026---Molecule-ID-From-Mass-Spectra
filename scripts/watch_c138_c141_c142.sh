@@ -8,7 +8,7 @@ declare -A last=()
 for i in $(seq 1 200); do
   done_n=0
   for s in enveda-exp002-c138-ps512-genmf-rank3 enveda-exp002-c141-i1d-c136 enveda-exp002-c142-i1d-c137; do
-    st=$(kaggle kernels status rafiurrahman01/$s 2>&1 | tail -1); st=${st##*KernelWorkerStatus.}; st=${st%\"}
+    st=$(kaggle kernels status rafiurrahman01/$s 2>&1 | grep -v -i "outdated" | tail -1); st=${st##*KernelWorkerStatus.}; st=${st%\"}
     case "$st" in *404*|*"Not Found"*|*rror*Not*) st=NOT_PUSHED ;; esac
     if [ "$s" = enveda-exp002-c142-i1d-c137 ] && [ "$st" = NOT_PUSHED ]; then
       r=$(kaggle kernels push -p $K/$s 2>&1 | grep -v -i outdated | tail -1)
