@@ -10,6 +10,34 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 30 Nov 2026 ~14:45 Dhaka — Claude Code (worktree deep-research-scoring-analysis-cffa37): new public 0.512 lever ported (child-136 / -137 submitted), child-138 + paired probes P136P / P136W, gap analysis
+
+Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-30-01 / -02 / -03. Full analysis: `reports/GAP_ANALYSIS_2026-11-30.md`.
+
+- **Readings:** P126NL **0.016**, P126GE2 **0.019** -> neutral-loss term and GLACIER-in-tier closed; child-131/132/134/135 never pushed.
+- **Board 07:20 UTC:** 6,331 teams, leader 0.569, gold (rank 22) **0.527**, ours 0.513 = rank 147. New public notebook
+  `ishankarnick/casmi26-lb-0-512-parent-spectrum-evidence` (0.512): the virtual tier + **parent-spectrum evidence (PS)** = modified
+  cosine of the query vs the train spectra of each tier row's pool parent (new dataset `ishankarnick/casmi26-vtpid`), added to the tier
+  ORDER only (gate off). Tier-only +0.003 / +0.004 in two pairs; full pipeline +0.001.
+- **Submitted 08:23 UTC (official CLI via daily_submit.sh):** child-136 = child-116 + PS (`rafiurrahman01/enveda-exp002-c136-ps-v509-genmf-rank3`)
+  and child-137 = child-119 + PS (`enveda-exp002-c137-ps-ownq`, the eligible line). Commit logs: parent spectra 6,068 / 8,319 parents,
+  evidence non-zero 12/12; genchild checks OK (lists_same 0.97). Reading D-2026-11-30-01 (paired: D136 + D137 >= 0 and min >= -0.002 -> PS
+  in both final lines). Builder `EXP/EXP002/kernels/build_c136_ps.py` (pinned public tier cell `ps512_src/tier_cell_ps512.py`, LF only:
+  a CRLF copy once leaked CRs into a build; the builder now asserts none).
+- **child-138** (`enveda-exp002-c138-ps512-genmf-rank3`, acct 1, commit pushed) = the public 0.512 notebook unchanged + child-116's g2m
+  cell; reading D-2026-11-30-02 vs 0.512. Its supervisor chain is marked done: queue it by hand after the commit (lists_same advisory).
+- **P136P / P136W** (rhrh, commits pushed): tier-only pair on our VNEWO base (0.020). P136W adds **within-test parents** (each test
+  molecule's own query spectrum stands for its pipeline rank 1; `EXP/EXP002/kernels/p136_src/`). Why: 51 of 250 np-examples (20.4 %) are one
+  derive.py transform from another np-example, 0 % in control sets; PS on those pairs median 0.61 vs 0.05 random
+  (`scripts/within_set_transform_check.py`). Pass P136W - P136P >= +0.004 -> child-139 (= child-136 + wt) and its child-137 twin.
+- **Why the top is higher (I):** the top teams were already 0.03-0.04 above the public frontier on 25 Oct; at the 24 Nov virtual-tier
+  release pjmathematician +0.036, Johnny Lee +0.024, Legends +0.021 while the public notebook and we gained +0.004. They convert the
+  class-3 candidate source far better. 0.514-0.525 is mostly best-of-many selection (median submissions rise 39 -> 244 by band), but
+  four teams reached >= 0.520 with <= 60 submissions.
+- **Ops:** the laptop is heavily loaded (process start 30-40 s); the chains' `timeout 120 kaggle kernels status` calls kept expiring, so
+  c136/c137 were checked and queued by hand (`tmp/chains/c13{6,7,8}.done` notes). `scripts/watch_c138_p136.sh` watches the three commits
+  without MSYS timeout. Open compliance follow-up if PS enters Pick B: regenerate vt_pid.npy from our route shards (vtlp_route_shard.py).
+
 ## 29 Nov 2026 ~22:15 Dhaka — Claude Code (worktree gold-score-improvement-1d2a84): P126NL submitted (neutral-loss term), board diagnosis, two checks closed
 
 Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-29-06 / -07.
