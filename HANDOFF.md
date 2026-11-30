@@ -10,6 +10,23 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 30 Nov 2026 ~22:10 Dhaka — update 4: readings (D-2026-11-30-07)
+
+- **child-136 0.511, child-137 0.509** (D-2026-11-30-01). D136 = -0.002 and D137 = +0.002, so branch (a) applies, but only at its
+  bounds. **PS is in both final lines**: Pick A score pick = child-136 unless child-138 takes it; the eligible line = child-137
+  (replaces child-119). Read it as "PS does not hurt", not as a gain.
+- **P136P 0.023 = P136W 0.023** (D-2026-11-30-03): within-test parents in the tier order are **closed**. child-139 / -140 stay
+  unpushed and the WTG block stays unbuilt. The i1 rank-3 cell is a separate mechanism (child-141 / -142 / -143).
+- **Pending:** child-138 (submitted 09:49 UTC; our reruns take ~7-8 h). child-143's commit is COMPLETE; run
+  `scripts/i1_commit_check.py reports/val/c143/submission.csv reports/val/c138/submission.csv reports/val/c143/<log> reports/val/c143/c143_check.json`,
+  then queue it for 1 Dec if child-138 > 0.45.
+- **Medal logic (I):** we hold rank ~154 (silver zone, rank <= ~317 of 6,348). Many teams submit the same public notebook, and those
+  teams tie on private. If our pick's private score is below that notebook's, we drop behind the whole block (rank ~900). So Pick A
+  should be "most-copied public notebook + an own gain": child-138 (= the 0.512 notebook + g2m) fits, if it scores validly.
+- **Ops:** the laptop restart at ~15:35 UTC killed this session's watchers (fork: resource unavailable). The supervisor restarted
+  the old chains: `submit_loop.sh` (hourly gated submitter; it will send child-141 / -142 after 00:00 UTC), `watch_public.sh`, and
+  `acct1_pusher.sh` (its order file is empty, so it pushes nothing).
+
 ## 30 Nov 2026 ~17:50 Dhaka — update 3 (same session)
 
 - **Scores:** all five 30 Nov submissions still PENDING at 10:55 UTC. Our reruns take ~7-8 h, so expect child-136 / -137 around
