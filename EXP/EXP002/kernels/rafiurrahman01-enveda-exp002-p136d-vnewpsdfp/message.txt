@@ -1,0 +1,1 @@
+exp002 PROBE P136D (D-2026-12-01-01): P136P (VNEWO + public parent-spectrum evidence, tier-only, public 0.023) with our DreamsFP-v2 r2b in the virtual tier's molecule logits, z = (2 z_FPNet-bank + z_r2b) / 3; everything else unchanged. Read against P136P. Not a final pick.
