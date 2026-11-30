@@ -10,6 +10,21 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 1 Dec 2026 ~03:25 Dhaka — update 7: own r2b in the tier, probes P136D / P136R queued (D-2026-12-01-01 / -02)
+
+- **Idea (own, fame-free):** the virtual tier ranks its ~2,800-row windows by FPNet-bank logits (A + B + fold0) + prior + PS
+  before the K cut; no popularity term. Our DreamsFP-v2 r2b beat A+B fingerprint-only by +0.066 MRR (72 W / 11 L) but was
+  neutral in the PubChem order because popularity decides there. Never tried in the tier.
+- **Probes** (account 1, tier-only, read against P136P 0.023): P136D z = (2 z_bank + z_r2b) / 3
+  (`rafiurrahman01/enveda-exp002-p136d-vnewpsdfp`), P136R z = z_r2b (`...-p136r-vnewpsdfp1`). Builder
+  `EXP/EXP002/kernels/build_p136d.py`, runner patch `p136d_src/` (r2b on cuda, CPU fallback, LOUD: > 20 % missing -> pipeline
+  list = void band). Commits COMPLETE, `scripts/p136dr_commit_check.py` ALL OK (r2b 12/12 on cuda; tier top-25 overlap vs P136P
+  0.86 / 0.71). **Queued as 1 Dec slots 4-5** after child-141 / -142 / -143.
+- **Joint reading (D-2026-12-01-02):** best valid arm >= 0.027 -> child-146 = child-138 + that change, child-147 = child-137 + the
+  same (own D-entries first; `EXP/EXP002/kernels/build_dfz.py`, child-137 line needs `--drop-md --trim-meta`, 614 B under the
+  limit; a child-142 base is 6 KB over and needs a slimmer runner); both <= 0.021 -> closed; >= 0.4 -> void.
+- **Loop:** this session self-paces (Rafi 1 Dec: "keep working full time"); `wait_scores.sh 1140 2026-12-01` wakes it.
+
 ## 1 Dec 2026 ~02:30 Dhaka — update 6: board 19:49 UTC, forum, MS2Forge lead closed
 
 - **Board 19:49 UTC 30 Nov (6,383 teams):** leader 0.569; gold (rank 22) 0.529; rank 50 0.520; rank 100 0.515; silver (rank 318)
