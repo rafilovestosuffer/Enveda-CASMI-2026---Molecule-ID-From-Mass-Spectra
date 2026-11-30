@@ -42,6 +42,8 @@ ap.add_argument('--owner', default='rafiurrahman01')
 ap.add_argument('--edits', choices=['i1', 'derive'], required=True,
                 help="derive (D-2026-11-30-05): the cell's 16-edit table -> the virtual tier's derive.py table (46 one-step SMARTS, "
                      "pinned in i1_src/derive_edits.json from casmi/derive.py sha256 7c1e8c3a...), in table order; nothing else changes")
+ap.add_argument('--trim-meta', action='store_true',
+                help="drop notebook metadata 'casmi' / 'papermill' / 'kaggle' (no cell reads them) when the CLI upload is over 1 MiB")
 args = ap.parse_args()
 
 raw_cell = CELL.read_bytes()
@@ -98,6 +100,22 @@ nb0 = json.loads(raw.decode('utf-8'))
 assert len(nb['cells']) == len(nb0['cells']) + 1
 for j, (a, b) in enumerate(zip(nb0['cells'], nb['cells'])):
     assert a == b, j
+if args.trim_meta:   # notebook-level metadata no cell reads: provenance record, papermill run record, stale Kaggle UI block
+    for k in ('casmi', 'papermill', 'kaggle'):
+        nb['metadata'].pop(k, None)
+    assert set(nb['metadata']) <= {'kernelspec', 'language_info'}, sorted(nb['metadata'])
+
+
+def cli_size(n):
+    """What the Kaggle CLI uploads (kernels_push: code outputs cleared, sources joined, json.dumps ASCII-escaped)."""
+    n = json.loads(json.dumps(n))
+    for c in n['cells']:
+        if c['cell_type'] == 'code' and 'outputs' in c:
+            c['outputs'] = []
+        if isinstance(c.get('source'), list):
+            c['source'] = ''.join(c['source'])
+    return len(json.dumps(n))
+
 
 DST = HERE / args.slug
 if DST.exists():
@@ -121,4 +139,6 @@ msg = (f'exp002 child-{args.child} = {src_child} + the public linked-neighbour a
 size = (DST / f'{args.slug}.ipynb').stat().st_size
 print('written', DST, size, 'bytes; sha256', hashlib.sha256((DST / f'{args.slug}.ipynb').read_bytes()).hexdigest())
 print('message:', msg[:300])
-assert size < LIMIT, 'notebook over the 1 MiB push limit'
+cs = cli_size(nb)
+print('CLI upload size', cs, '(limit', LIMIT, ')')
+assert cs < LIMIT, 'CLI upload over the 1 MiB push limit (400 Bad Request at SaveKernel)'
