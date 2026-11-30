@@ -37,7 +37,12 @@ ap.add_argument('--child', type=int, required=True)
 ap.add_argument('--src', required=True, choices=sorted(SRC_SHA))
 ap.add_argument('--slug', required=True)
 ap.add_argument('--owner', default='rafiurrahman01')
+ap.add_argument('--wt', action='store_true', help='D-2026-11-30-03 pass branch: + within-test parents (p136_src files, PS wt True)')
 args = ap.parse_args()
+WT_SHA = {'vt_core.py': '08aa58da0d866cc13e8066f665f6036ec9accb1f104bdf23a08528492398c17b',
+          'vt_runner.py': '81e5fcd60e9c86939010f5a32068462b529325411773c672a8b7b983de4dc2e1'}
+if args.wt:
+    PS_CFG = "'PS': {'w': 1.0, 'minm': 4, 'gate': False, 'wt': True}"
 
 ps_raw = PS_CELL.read_bytes()
 assert hashlib.sha256(ps_raw).hexdigest() == PS_SHA, 'ps512 tier cell changed'
@@ -63,6 +68,13 @@ def one_line(s, prefix):
 
 
 PS_FILES = vt_files(ps)
+PS_FILES_LINE = vt_files_line(ps)
+if args.wt:
+    for k, h in WT_SHA.items():
+        b = (HERE / 'p136_src' / k).read_bytes()
+        assert hashlib.sha256(b).hexdigest() == h and b'\r' not in b, k
+        PS_FILES[k] = b
+    PS_FILES_LINE = '_VT_FILES = ' + repr({k: base64.b64encode(v).decode('ascii') for k, v in PS_FILES.items()})
 PS_NEURAL = one_line(ps, "        cfg['NEURAL'] = ")
 i0 = ps.index("    if cfg.get('PS'):")
 i1 = ps.index("    if cfg.get('EXTRA'):")
@@ -85,7 +97,7 @@ for k in ('vt_kit_features.py', 'vt_kit_model.py'):
     assert old[k] == PS_FILES[k], k
 for k in ('vt_core.py', 'vt_runner.py'):
     assert old[k] != PS_FILES[k] and len(PS_FILES[k]) > len(old[k]), k
-s = s0.replace(vt_files_line(s0), vt_files_line(ps), 1)
+s = s0.replace(vt_files_line(s0), PS_FILES_LINE, 1)
 # 2. NEURAL path line
 OLD_NEURAL = "        cfg['NEURAL'] = [[_vt_find(pat), w] for pat, w in cfg['NEURAL']]"
 assert s.count(OLD_NEURAL) == 1
@@ -102,7 +114,7 @@ s = s.replace(cfg_line, new_cfg, 1)
 rule_old, rule_new = one_line(s0, 'VT_RULE = '), one_line(s, 'VT_RULE = ')
 assert rule_old == rule_new and "'kmax': 10" in rule_new, rule_new
 cfg_eval = ast.literal_eval(new_cfg[len('VT_CFG = '):])
-assert cfg_eval['PS'] == {'w': 1.0, 'minm': 4, 'gate': False} and len(cfg_eval['NEURAL']) == 2, cfg_eval['NEURAL']
+assert cfg_eval['PS'] == dict({'w': 1.0, 'minm': 4, 'gate': False}, **({'wt': True} if args.wt else {})) and len(cfg_eval['NEURAL']) == 2, cfg_eval['NEURAL']
 compile(s, 'vt_cell', 'exec')
 assert '\r' not in s
 c['source'] = s if isinstance(c['source'], str) else s.splitlines(keepends=True)
@@ -128,7 +140,9 @@ meta['dataset_sources'] = sorted(meta['dataset_sources'] + ['ishankarnick/casmi2
 (DST / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
 msg0 = (SRC / 'message.txt').read_text(encoding='utf-8').strip()
 src_child = 'child-116' if args.src == 'enveda-exp002-v509-genmf-rank3' else 'child-119'
-msg = (f'exp002 child-{args.child} = {src_child} + parent-spectrum evidence (public ishankarnick 0.512 notebook, casmi26-vtpid) '
+wt_txt = (' + within-test parents (each test molecule\'s own query spectrum stands for its pipeline rank 1; P136W pass, '
+          'D-2026-11-30-03)') if args.wt else ''
+msg = (f'exp002 child-{args.child} = {src_child} + parent-spectrum evidence (public ishankarnick 0.512 notebook, casmi26-vtpid){wt_txt} '
        f'in the virtual tier ORDER only (PS w 1.0, minm 4, gate off; kmax 10 and both scorers unchanged; D-2026-11-30-01); '
        f'{msg0[len("exp002 "):] if msg0.startswith("exp002 ") else msg0}')
 (DST / 'message.txt').write_text(msg + '\n', encoding='utf-8')

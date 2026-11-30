@@ -1,0 +1,13 @@
+project: enveda-vtlp      # results go to E:\runs\enveda-vtlp\
+name: vtpid-regen         # 30 Nov (D-2026-11-30-01 compliance follow-up): reproduce ishankarnick/casmi26-vtpid from our route enumeration
+entry: vtpid_regen.py
+args: ""
+code: .
+gpu: false                # CPU job, no GPU quota
+hours: 2
+internet: false
+pip: []
+kaggle_datasets: [ishankarnick/casmi26-vtpid, ahmedberatozer/casmi26-v2-pool, dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets, rafiurrahman01/enveda-vtlp-routes]
+competitions: []
+models: []
+download: [metrics.json]
