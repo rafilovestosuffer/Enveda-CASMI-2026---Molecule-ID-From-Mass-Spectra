@@ -1,0 +1,14 @@
+{
+ "rows": 400,
+ "same_ids": true,
+ "changed_rows": 0,
+ "inserted": 0,
+ "bad": [],
+ "n_bad": 0,
+ "selftest": "[i1] self-test: 120 products of quercetin\\n",
+ "audit": "[i1] linked-neighbour analogues: {'molecules': 400, 'edges': 109, 'confident': 12, 'offered': 0, 'lists_changed': 0, 'new_structures': 0, 'moved_up': 0, 'evidence_file': True, 'seconds': 94}\\n",
+ "traceback": false,
+ "visible_mrr_child": 0.0001,
+ "visible_mrr_parent": 0.0001,
+ "ok": true
+}
