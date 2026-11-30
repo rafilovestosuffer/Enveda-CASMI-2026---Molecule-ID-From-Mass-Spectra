@@ -10,6 +10,27 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 1 Dec 2026 ~00:15 Dhaka — update 5: child-138 read, three ideas closed, 1 Dec queue (D-2026-11-30-08 / -09)
+
+- **child-138 0.512** (D138 = 0.000, neutral). child-143 (child-138 + i1d) was auto-queued. The 1 Dec queue in the main
+  checkout's `reports/submit_queue.txt` holds child-141, child-142 and child-143. `submit_loop.sh` (PID 2294 at 17:42 UTC) sends
+  them after 00:00 UTC. Read them by D-2026-11-30-05: D141 = c141 - 0.511, D142 = c142 - 0.509; adopt if the sum is >= +0.003
+  and the min is >= -0.001; closed if the sum is <= -0.003. Read child-143 by D-2026-11-30-06: D143 = c143 - 0.512, report only.
+  Watcher: `scripts/wait_scores.sh 1140 2026-12-01` (now takes a day argument); it exits on the first 1 Dec score.
+- **Closed offline, nothing pushed:**
+  - i1 at rank 1 or 2 (24 % insert precision).
+  - MULTIPLEX: already in Source A.
+  - Fine-tuned MIST as a tier scorer: every public added tier scorer lost, and FPNet already uses a ranking loss.
+  - A final metric-key dedup: the lineage already dedups on the exact key, and we found 0 duplicates.
+- **Forum (the app browser renders threads if you open the list page first, then click the thread):**
+  - The host allows the derivative table.
+  - Class 3 = not in PubChem / COCONUT.
+  - The metric = stereo stripped, then RDKit TautomerEnumerator, then InChIKey[:14] (RDKit 2026.03.3).
+- **Board 17:27 UTC:** gold 0.529, silver 0.512 (rank 318), bronze 0.511; **ours 0.513, rank 158**. No public lever above 0.512.
+- **Medal logic (I), unchanged:** gold is out of reach of any lever we have. Protect silver: both final picks = block + own
+  non-negative deltas (child-138 line for Pick A, child-137 line for Pick B); never a byte-equal fork of a public notebook.
+- **Two 1 Dec slots are free.** Use them only for a pre-registered lever (or a new public frontier notebook + g2m).
+
 ## 30 Nov 2026 ~22:10 Dhaka — update 4: readings (D-2026-11-30-07)
 
 - **child-136 0.511, child-137 0.509** (D-2026-11-30-01). D136 = -0.002 and D137 = +0.002, so branch (a) applies, but only at its
