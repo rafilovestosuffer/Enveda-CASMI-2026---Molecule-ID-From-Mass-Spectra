@@ -1,0 +1,86 @@
+[
+ {
+  "set": "enveda-np-examples",
+  "structures": 250,
+  "spectra": 56783,
+  "directed_edges": 56,
+  "related_structures": 51,
+  "related_share": 0.204,
+  "edge_ps_median": 0.611,
+  "edge_ps_gt0": 0.929,
+  "random_ps_median": 0.045,
+  "random_ps_gt0": 0.695,
+  "transforms": {
+   "dedeoxyhexose": 8,
+   "depentose": 8,
+   "dehexose": 7,
+   "dehexose2": 7,
+   "dehydroxyl_aliph": 6,
+   "hydroxyl_aliph": 5,
+   "hexose_O": 5,
+   "demethyl_O": 4,
+   "dehydrogenate": 4,
+   "dehydroxyl_arom": 4,
+   "methyl_O": 4,
+   "hydroxyl_arom": 4
+  },
+  "instruments": {
+   "Orbitrap": 19695,
+   "LC-ESI-QTOF": 8355,
+   "QTOF": 8017
+  }
+ },
+ {
+  "set": "enveda-180 sample",
+  "structures": 250,
+  "spectra": 1543,
+  "directed_edges": 0,
+  "related_structures": 0,
+  "related_share": 0.0,
+  "edge_ps_median": null,
+  "edge_ps_gt0": null,
+  "random_ps_median": 0.072,
+  "random_ps_gt0": 0.775,
+  "transforms": {},
+  "instruments": {
+   "timsTOF": 1522,
+   "Orbitrap": 21
+  }
+ },
+ {
+  "set": "random other libs seed 0",
+  "structures": 250,
+  "spectra": 3782,
+  "directed_edges": 0,
+  "related_structures": 0,
+  "related_share": 0.0,
+  "edge_ps_median": null,
+  "edge_ps_gt0": null,
+  "random_ps_median": 0.0,
+  "random_ps_gt0": 0.375,
+  "transforms": {},
+  "instruments": {
+   "Orbitrap": 2069,
+   "LC-ESI-QTOF": 271,
+   "ESI-QFT": 265
+  }
+ },
+ {
+  "set": "random other libs seed 1",
+  "structures": 250,
+  "spectra": 3652,
+  "directed_edges": 0,
+  "related_structures": 0,
+  "related_share": 0.0,
+  "edge_ps_median": null,
+  "edge_ps_gt0": null,
+  "random_ps_median": 0.0,
+  "random_ps_gt0": 0.347,
+  "transforms": {},
+  "instruments": {
+   "Orbitrap": 1883,
+   "QTOF": 425,
+   "ESI-QFT": 303
+  }
+ }
+]
