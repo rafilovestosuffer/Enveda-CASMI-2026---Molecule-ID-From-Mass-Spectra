@@ -23,7 +23,11 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 - **Push-size lesson:** Kaggle's 1 MiB limit is on what the CLI uploads (`json.dumps`, ASCII-escaped, sources joined), not the file;
   over it the push fails with a bare "400 Bad Request" at SaveKernel. `build_i1.py` asserts the CLI size; `--trim-meta` drops unused
   notebook metadata.
-- **child-138 check when COMPLETE:** `python scripts/genchild_check.py reports/val/c138 reports/val/c136 c138 g2m enveda-exp002-c138-ps512-genmf-rank3 auto --lists-advisory`.
+- **child-138 submitted** 09:49 UTC (checks OK; its commit ran the full pipeline, unlike our lineage's fast commits). **All 5 slots of
+  30 Nov used:** child-136, child-137, P136P, P136W, child-138 (readings D-2026-11-30-01 / -02 / -03).
+- **child-141 queued** (`reports/submit_queue.txt`, commit checks OK: self-test, audit line, file = child-136's commit) for the first
+  hourly submit after 00:00 UTC. **child-142** commit running (pushed 09:40); queue it when its checks pass (same items, vs child-137).
+  The pipeline writes `frozen_candidate_evidence.parquet` (library_max) into /kaggle/working, so i1 sees confidences in the rerun.
 
 ## 30 Nov 2026 ~15:15 Dhaka — update (same session)
 
