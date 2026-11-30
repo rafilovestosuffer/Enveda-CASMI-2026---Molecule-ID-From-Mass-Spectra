@@ -42,6 +42,8 @@ ap.add_argument('--owner', default='rafiurrahman01')
 ap.add_argument('--edits', choices=['i1', 'derive'], required=True,
                 help="derive (D-2026-11-30-05): the cell's 16-edit table -> the virtual tier's derive.py table (46 one-step SMARTS, "
                      "pinned in i1_src/derive_edits.json from casmi/derive.py sha256 7c1e8c3a...), in table order; nothing else changes")
+ap.add_argument('--rank', type=int, default=3, choices=[1, 2, 3], help='insert rank (I1_CFG rank); 3 = the public cell')
+ap.add_argument('--maxper', type=int, default=2, choices=[1, 2], help='I1_CFG max_per_molecule; 2 = the public cell')
 ap.add_argument('--did', default='D-2026-11-30-05', help='decision id named in the kernel message (the edit table stays D-2026-11-30-05)')
 ap.add_argument('--trim-meta', action='store_true',
                 help="drop notebook metadata 'casmi' / 'papermill' / 'kaggle' (no cell reads them) when the CLI upload is over 1 MiB")
@@ -68,6 +70,18 @@ if args.edits == 'derive':
     raw_cell = cell_src.encode('utf-8')
     CELL_SHA = hashlib.sha256(raw_cell).hexdigest()
     print('derive edit table in; modified cell sha256', CELL_SHA)
+CFG0 = "I1_CFG = {'tau': 0.6, 'min_peaks': 6, 'lib_conf': 0.825, 'ppm': 10.0, 'rank': 3, 'max_per_molecule': 2}"
+if (args.rank, args.maxper) != (3, 2):   # D-2026-11-30-08: placement variants; only the rank / max_per_molecule values change
+    cell_src = raw_cell.decode('utf-8')
+    assert cell_src.count(CFG0) == 1
+    cell_src = cell_src.replace(CFG0, CFG0.replace("'rank': 3", f"'rank': {args.rank}").replace("'max_per_molecule': 2", f"'max_per_molecule': {args.maxper}"))
+    ns = {}
+    exec(compile(cell_src[:cell_src.index('def _i1_chem')], 'i1_head', 'exec'), ns)
+    assert ns['I1_CFG'] == {'tau': 0.6, 'min_peaks': 6, 'lib_conf': 0.825, 'ppm': 10.0, 'rank': args.rank,
+                            'max_per_molecule': args.maxper}
+    raw_cell = cell_src.encode('utf-8')
+    CELL_SHA = hashlib.sha256(raw_cell).hexdigest()
+    print('placement rank', args.rank, 'max', args.maxper, '; modified cell sha256', CELL_SHA)
 blob = base64.b64encode(zlib.compress(raw_cell, 9)).decode('ascii')
 assert zlib.decompress(base64.b64decode(blob)) == raw_cell
 
@@ -85,6 +99,8 @@ wrapper = (
     "# ---- linked-neighbour analogues (i1): last cell of mathleteutd/casmi26-virtual-nps-neighbour-analogues (Apache 2.0),\n"
     + ("# its 16 edits -> the tier's 46 derive.py transforms (ours, D-2026-11-30-05); nothing else changed.\n"
        if args.edits == 'derive' else "# unchanged.\n") +
+    (f"# placement (ours, {args.did}): rank {args.rank}, at most {args.maxper} per molecule (public cell: rank 3, at most 2).\n"
+     if (args.rank, args.maxper) != (3, 2) else '') +
     "# zlib+base64 (1 MiB limit), sha256-checked, run in the notebook globals (ROOT, IS_RERUN) as in the public notebook.\n"
     "import base64 as _i1b, hashlib as _i1h, zlib as _i1z\n"
     f"_I1W = _i1z.decompress(_i1b.b64decode('{blob}')).decode('utf-8')\n"
@@ -133,6 +149,8 @@ msg0 = (SRC / 'message.txt').read_text(encoding='utf-8').strip()
 src_child = {'enveda-exp002-c136-ps-v509-genmf-rank3': 'child-136', 'enveda-exp002-c137-ps-ownq': 'child-137',
              'enveda-exp002-c138-ps512-genmf-rank3': 'child-138'}[args.src]
 etxt = ('with the virtual tier\'s 46 derive.py transforms as its edit table' if args.edits == 'derive' else 'unchanged')
+if (args.rank, args.maxper) != (3, 2):
+    etxt += f', inserts at rank {args.rank} (at most {args.maxper} per molecule) instead of rank 3 (at most 2)'
 msg = (f'exp002 child-{args.child} = {src_child} + the public linked-neighbour analogue cell (mathleteutd, i1: edits of a '
        f'library-confident spectral neighbour\'s answer at rank 3, max 2, ranks 1-2 unchanged) appended last, {etxt} '
        f'({args.did}); {msg0[len("exp002 "):] if msg0.startswith("exp002 ") else msg0}')

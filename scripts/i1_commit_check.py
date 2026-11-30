@@ -4,8 +4,8 @@ usage: python scripts/i1_commit_check.py CHILD_SUBMISSION PARENT_SUBMISSION CHIL
 
 Required (exit 1 otherwise):
   - same molecule_id set;
-  - ranks 1-2 identical for every molecule;
-  - every row equals parent[:2] + up to 2 inserted structures + the parent's ranks >= 3 without the inserted ones, in order
+  - ranks above --rank (default 3) identical for every molecule;
+  - every row equals parent[:rank-1] + up to --maxper inserted structures + the parent's later ranks without the inserted ones, in order
     (cut to the child's length);
   - the log has '[i1] self-test:' with a product count and '[i1] linked-neighbour analogues:', and no 'Traceback'.
 Advisory: visible-test MRR@25 of both files on the dummy truths (InChIKey-14 of the metric's RDKit), rows changed, inserts.
@@ -20,6 +20,8 @@ import pandas as pd
 ap = argparse.ArgumentParser()
 ap.add_argument('child'); ap.add_argument('parent'); ap.add_argument('log'); ap.add_argument('out')
 ap.add_argument('--truth', default='C:/Users/Rafi/Desktop/ENVEDA-CASMI/tmp/dummy_truth.parquet')
+ap.add_argument('--rank', type=int, default=3, help='insert rank of the variant (D-2026-11-30-08)')
+ap.add_argument('--maxper', type=int, default=2)
 a = ap.parse_args()
 
 c = pd.read_csv(a.child, dtype=str).set_index('molecule_id').smiles.fillna('')
@@ -31,13 +33,14 @@ for m in p.index:
     if lc == lp:
         continue
     changed += 1
-    if lc[:2] != lp[:2]:
-        bad.append((m, 'rank 1-2 changed')); continue
+    r0 = a.rank - 1
+    if lc[:r0] != lp[:r0]:
+        bad.append((m, f'ranks above {a.rank} changed')); continue
     ok = False
-    for k in (1, 2):
-        ins = lc[2:2 + k]
-        rest = [x for x in lp[2:] if x not in ins]
-        if lc[2 + k:] == rest[:len(lc) - 2 - k]:
+    for k in range(1, a.maxper + 1):
+        ins = lc[r0:r0 + k]
+        rest = [x for x in lp[r0:] if x not in ins]
+        if lc[r0 + k:] == rest[:len(lc) - r0 - k]:
             ok = True; n_ins += k; break
     if not ok:
         bad.append((m, 'not an i1 insert'))

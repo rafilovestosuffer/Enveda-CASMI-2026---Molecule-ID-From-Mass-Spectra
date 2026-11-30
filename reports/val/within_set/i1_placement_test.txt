@@ -1,0 +1,2 @@
+enveda-exp002-c143-i1d-c138.ipynb cfg {'rank': 3, 'max_per_molecule': 2} stats {'molecules': 250, 'edges': 216, 'confident': 129, 'offered': 21, 'lists_changed': 21, 'new_structures': 40, 'moved_up': 0}
+   receivers with an insert 21; truth = first insert 5 (24%); truth among inserts 7 (33%); ranks above 3 unchanged for all
