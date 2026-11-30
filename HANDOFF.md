@@ -10,6 +10,16 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 30 Nov 2026 ~15:15 Dhaka — update (same session)
+
+- **Submitted:** child-136 (ref 59148300), child-137 (59148318), P136P (59149782, by hand 08:58 UTC: the 07:56 UTC hourly run hung on
+  a CLI call and held `reports/.daily_submit.lock`). All PENDING at 09:05 UTC. **2 slots left today (UTC)**: meant for child-138 and P136W.
+- **child-138 / P136W re-pushed as v1** at 09:02 / 09:03 UTC (stuck-queue trap: QUEUED while later pushes on the same account ran).
+  When COMPLETE: run the genchild checks (child-138) / the P136 commit checks, then queue (`reports/submit_queue.txt`).
+- **vt_pid reproduced** (D-2026-11-30-04): our route shards + "min pid" = 99.9993 % of ishankarnick/casmi26-vtpid; PS has generating code.
+- **WTG oracle block test** (not pre-registered): with true parents, 41 / 250 np-examples get their truth among median-5 WTG candidates
+  (rank 1: 7). Wait for P136W - P136P before any WTG probe.
+
 ## 30 Nov 2026 ~14:45 Dhaka — Claude Code (worktree deep-research-scoring-analysis-cffa37): new public 0.512 lever ported (child-136 / -137 submitted), child-138 + paired probes P136P / P136W, gap analysis
 
 Gold is not won. `splits/FROZEN` untouched. Decisions D-2026-11-30-01 / -02 / -03. Full analysis: `reports/GAP_ANALYSIS_2026-11-30.md`.

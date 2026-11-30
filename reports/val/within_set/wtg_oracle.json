@@ -1,0 +1,68 @@
+[
+ {
+  "tau": 0.0,
+  "molecules": 250,
+  "with_candidates": 107,
+  "truth_in_candidates": 39,
+  "cand_median": 6.0,
+  "cand_mean": 4.388,
+  "truth_rank_median": 3.0,
+  "truth_rank1_share": 0.15384615384615385,
+  "mrr_if_listed": 0.06715913268018531
+ },
+ {
+  "tau": 0.1,
+  "molecules": 250,
+  "with_candidates": 96,
+  "truth_in_candidates": 39,
+  "cand_median": 5.5,
+  "cand_mean": 3.804,
+  "truth_rank_median": 3.0,
+  "truth_rank1_share": 0.15384615384615385,
+  "mrr_if_listed": 0.06715913268018531
+ },
+ {
+  "tau": 0.2,
+  "molecules": 250,
+  "with_candidates": 92,
+  "truth_in_candidates": 39,
+  "cand_median": 5.0,
+  "cand_mean": 3.372,
+  "truth_rank_median": 3.0,
+  "truth_rank1_share": 0.15384615384615385,
+  "mrr_if_listed": 0.06715913268018531
+ },
+ {
+  "tau": 0.3,
+  "molecules": 250,
+  "with_candidates": 84,
+  "truth_in_candidates": 36,
+  "cand_median": 5.0,
+  "cand_mean": 2.672,
+  "truth_rank_median": 2.75,
+  "truth_rank1_share": 0.16666666666666666,
+  "mrr_if_listed": 0.0635496088706615
+ },
+ {
+  "tau": 0.4,
+  "molecules": 250,
+  "with_candidates": 79,
+  "truth_in_candidates": 35,
+  "cand_median": 5.0,
+  "cand_mean": 2.26,
+  "truth_rank_median": 2.5,
+  "truth_rank1_share": 0.17142857142857143,
+  "mrr_if_listed": 0.0630496088706615
+ },
+ {
+  "tau": 0.5,
+  "molecules": 250,
+  "with_candidates": 71,
+  "truth_in_candidates": 33,
+  "cand_median": 5.0,
+  "cand_mean": 1.976,
+  "truth_rank_median": 2.5,
+  "truth_rank1_share": 0.18181818181818182,
+  "mrr_if_listed": 0.06071627553732817
+ }
+]
