@@ -27,6 +27,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--base', required=True); ap.add_argument('--base-sha', required=True); ap.add_argument('--slug', required=True)
 ap.add_argument('--w', type=float, required=True); ap.add_argument('--did', required=True)
 ap.add_argument('--drop-md', action='store_true', help='replace the markdown cells by one short header (push limit; no effect on execution)')
+ap.add_argument('--trim-meta', action='store_true', help='drop notebook-level metadata no cell reads (as build_i1.py)')
 a = ap.parse_args()
 assert 0.0 < a.w <= 1.0
 
@@ -66,6 +67,10 @@ if a.drop_md:
     nb['cells'] = [dict(cell_type='markdown', metadata={}, source=[f'{a.slug}: built by EXP/EXP002/kernels/build_dfz.py ({a.did}) from {a.base} '
                                                               f'(sha256 {a.base_sha[:16]}); only the virtual-tier cell differs; markdown dropped.'])] + code0
     assert [x for x in nb['cells'] if x['cell_type'] == 'code'] == code0
+if a.trim_meta:   # notebook-level metadata no cell reads: provenance record, papermill run record, stale Kaggle UI block
+    for k in ('casmi', 'papermill', 'kaggle'):
+        nb['metadata'].pop(k, None)
+    assert set(nb['metadata']) <= {'kernelspec', 'language_info'}, sorted(nb['metadata'])
 DST = HERE / a.slug
 if DST.exists():
     shutil.rmtree(DST)
@@ -80,6 +85,17 @@ base_msg = (SRC / 'message.txt').read_text(encoding='utf-8').strip()
 msg = (f"exp002 {a.slug} ({a.did}) = {a.base} + our DreamsFP-v2 r2b in the virtual tier's molecule logits (w {a.w:.4f}). Base: " + base_msg)[:1000]
 (DST / 'message.txt').write_text(msg + '\n', encoding='utf-8')
 size = (DST / f'{a.slug}.ipynb').stat().st_size
-cli = len(json.dumps(json.loads((DST / f'{a.slug}.ipynb').read_text(encoding='utf-8'))))
+def cli_size(n):
+    """What the Kaggle CLI uploads (as build_i1.py: code outputs cleared, sources joined, json.dumps ASCII-escaped)."""
+    n = json.loads(json.dumps(n))
+    for x in n['cells']:
+        if x['cell_type'] == 'code' and 'outputs' in x:
+            x['outputs'] = []
+        if isinstance(x.get('source'), list):
+            x['source'] = ''.join(x['source'])
+    return len(json.dumps(n))
+
+
+cli = cli_size(json.loads((DST / f'{a.slug}.ipynb').read_text(encoding='utf-8')))
 print('written', DST, size, 'bytes; CLI json', cli, '; sha256', hashlib.sha256((DST / f'{a.slug}.ipynb').read_bytes()).hexdigest())
-assert cli < 1_048_576, 'over the push limit'
+assert cli < 1_048_576, f'over the push limit: {cli}'
