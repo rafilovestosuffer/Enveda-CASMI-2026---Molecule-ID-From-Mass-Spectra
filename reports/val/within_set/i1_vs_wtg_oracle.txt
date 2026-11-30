@@ -1,0 +1,5 @@
+{"tau": 0.6, "min_peaks": 6, "molecules": 250, "with_spectra": 234, "edges": 216, "offered": 54, "truth_in_offers": 30, "truth_in_first2": 14, "offers_median": 4, "seconds": 101}
+{"tau": 0.2, "min_peaks": 4, "molecules": 250, "with_spectra": 234, "edges": 5116, "offered": 81, "truth_in_offers": 36, "truth_in_first2": 16, "offers_median": 5, "seconds": 204}
+mode derive edits 46
+{"mode": "derive", "tau": 0.6, "min_peaks": 6, "molecules": 250, "with_spectra": 234, "edges": 216, "offered": 60, "truth_in_offers": 31, "truth_in_first2": 19, "offers_median": 4, "seconds": 108}
+{"mode": "derive", "tau": 0.2, "min_peaks": 4, "molecules": 250, "with_spectra": 234, "edges": 5116, "offered": 97, "truth_in_offers": 39, "truth_in_first2": 22, "offers_median": 6, "seconds": 237}
