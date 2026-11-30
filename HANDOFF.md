@@ -10,6 +10,25 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 30 Nov 2026 ~17:50 Dhaka — update 3 (same session)
+
+- **Scores:** all five 30 Nov submissions still PENDING at 10:55 UTC. Our reruns take ~7-8 h, so expect child-136 / -137 around
+  15:30-16:30 UTC and child-138 around 17:30 UTC. Watcher `scripts/wait_scores.sh` is running.
+- **child-143 pre-registered (D-2026-11-30-06) and pushed** (`rafiurrahman01/enveda-exp002-c143-i1d-c138`, v1 11:03 UTC, sha256
+  09dfadc2): child-138 + the same i1d cell as child-141 / -142. It is the child-138 line's i1 twin, in case child-138 becomes the
+  Pick A base, and a third paired i1 observation. Check: `scripts/i1_commit_check.py CHILD PARENT LOG OUT` (ranks 1-2 equal to
+  child-138's commit, changes only i1 inserts, self-test and audit lines). Submit 1 Dec only if child-138 is valid (> 0.45).
+  `build_i1.py --did` names the decision in the message only (child-141 rebuild byte-identical).
+- **Correction:** child-138's commit was NOT a full-pipeline run. 388 / 400 rows are the dummy 'CCO'; real lists exist only for
+  the 12 visible smoke molecules. No commit of ours or of the 0.512 lineage shows i1 on real lists.
+- **Board 10:57 UTC:** 6,348 teams; leader 0.569, gold (rank 22) **0.527**, rank 50 0.519, rank 100 0.515; ours 0.513 = rank 154;
+  199 teams >= 0.512. **No public notebook above 0.512:**
+  - Orange "Dual Evidence" = the 0.512 notebook minus PS, with its own third scorer.
+  - dennis6886 "0.468" = the 0.512 notebook with the rank-1 replacement threshold c1 1.5 -> 1.68.
+  - orel1986 and mizeroluckygall are explainers.
+  - mathleteutd's neighbour-analogue notebook (i1) has no public score yet.
+- **GPU:** account 1 has 23.9 GPU h left until 5 Dec 00:00 UTC.
+
 ## 30 Nov 2026 ~15:35 Dhaka — update 2 (same session)
 
 - **P136W submitted** 09:19 UTC (by hand, gate PASS). Its commit (like every commit of ours) is a *fast commit*: the pipeline writes
@@ -23,7 +42,7 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 - **Push-size lesson:** Kaggle's 1 MiB limit is on what the CLI uploads (`json.dumps`, ASCII-escaped, sources joined), not the file;
   over it the push fails with a bare "400 Bad Request" at SaveKernel. `build_i1.py` asserts the CLI size; `--trim-meta` drops unused
   notebook metadata.
-- **child-138 submitted** 09:49 UTC (checks OK; its commit ran the full pipeline, unlike our lineage's fast commits). **All 5 slots of
+- **child-138 submitted** 09:49 UTC (checks OK; its commit is a commit-mode run too: 388 / 400 rows are the dummy 'CCO', real lists only for the 12 smoke molecules). **All 5 slots of
   30 Nov used:** child-136, child-137, P136P, P136W, child-138 (readings D-2026-11-30-01 / -02 / -03).
 - **child-141 queued** (`reports/submit_queue.txt`, commit checks OK: self-test, audit line, file = child-136's commit) for the first
   hourly submit after 00:00 UTC. **child-142** commit running (pushed 09:40); queue it when its checks pass (same items, vs child-137).
