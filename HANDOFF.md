@@ -10,6 +10,20 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 1 Dec 2026 ~18:05 Dhaka — update 10: expA231 FAIL, two-step tier closed (D-2026-12-01-08)
+
+- **expA231 complete** (250 / 250, Kaggle CPU account 2, 8,497 s): one step reaches **88.4 %** of np-examples from the pool minus
+  themselves; two steps add **1.6 %** (4 molecules, none capped). W2 / W1 = 18.5. FAIL under both parts of the rule -> closed.
+  `reports/expA231/metrics.json`; `rows.csv` stays in the run folder (structure keys).
+- **Parallel session (main checkout, uncommitted there):** expA232 (COCONUT annotation-level swap of ranks 1-2: NPX dbdrop
+  +0.034 [+0.018, +0.052] but lib -0.010 and external c106 +0.002 with CI across 0 -> fails its own advance rule; same fame-bias
+  pattern as before) and expA233 (aromatic substituent-move recovery: oracle rank-3 ceiling 0.0027 dbdrop -> small). Ids expA232 /
+  expA233 are taken; the next own lab is expA234.
+
+## 1 December · Independent check of the two-step reachability gate
+
+Local replay reproduced one-step products for at least **213 of 250** organizer identities using the lab's formula condition and 32-product cap, after excluding every organizer query identity as a parent. At most 37 additional queries can be reached in two steps. The registered full-panel relative gate requires at least 107. An early completion-ordered subset can give a different reading. Keep the original registration and interpret its full-cohort result against this ceiling. The bound concerns this panel and gate. See the [independent evidence and score strategy](../../../reports/GOLD_RESEARCH_2026-12-01.md).
+
 ## 1 Dec 2026 ~16:10 Dhaka — update 9: research pass; two-step tier reachability lab running (D-2026-12-01-05..07)
 
 - **Closed today:** TIMA taxonomy (expA230 FAIL, D-2026-12-01-05); r2b in the tier (P136R 0.021, neutral, D-2026-12-01-06).

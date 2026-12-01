@@ -1,0 +1,38 @@
+{
+ "rdkit": "2026.03.3",
+ "derive_used": "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v3-models/code/casmi/derive.py",
+ "n_transforms": 45,
+ "pool_rows": 710701,
+ "pool_formulas": 115759,
+ "n": 250,
+ "seconds": 8496,
+ "final": true,
+ "R1": 0.884,
+ "R2": 0.9,
+ "R2new": 0.016,
+ "W1_med": 1547.5,
+ "W2_med": 28583.5,
+ "W1_med_reached": 1845.0,
+ "W2_med_new": 21572.0,
+ "capped": 55,
+ "path1_top": {
+  "hydroxyl_arom": 49,
+  "hydroxyl_aliph": 48,
+  "methyl_O": 30,
+  "hydrogenate_CC": 18,
+  "hydroxyl_ch": 15,
+  "dehydroxyl_aliph": 13,
+  "dehydrogenate": 10,
+  "methyl_N": 7,
+  "demethyl_O": 5,
+  "hydrogenate_CO": 4
+ },
+ "path2_top": {
+  "demethyl_N>dehydrogenate": 1,
+  "hydroxyl_aliph>oxidize_CHOH": 1,
+  "methyl_O>methyl_O": 1,
+  "decarboxyl>depentose": 1
+ },
+ "W_ratio": 18.47075928917609,
+ "verdict": "FAIL"
+}
