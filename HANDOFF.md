@@ -23,6 +23,13 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 - **Watcher `scripts/wait_c149.sh`** (output `reports/val/wait_c149.out`): pushes both when the c147 / c148 v2 commits free
   account 1's slots, runs the commit gates, writes `reports/val/c149/READY` / `c150/READY` (the queue line) on pass. No queueing.
 - **Not started (waits for the c147 public reading):** a second E1 seed / longer E1 fine-tune on account 2 (4.5-8 GPU h).
+- **expA236 FAIL (D-2026-12-01-19):** E1-big (expA74) / E1 ensembles in the W30 fusion: dev +0.005, 'hold' +0.002 [-0.003, +0.007],
+  14 W / 14 L -> the deployed E1 stays; no larger E1 fine-tune (checkpoint scale is not the lever, the weight is).
+- **October context for the reading:** an E1-on-every-molecule final-list rerank in the c027 lineage lost ~3 public rank-1
+  molecules (probe top-1 0.393 vs 0.417, D-2026-10-18-11; choice rule tuned on leaky panels). HOLD-180 is leak-free, but
+  that is the failure mode the 2 Dec reading screens for.
+- **Board 14:40 UTC** (`tmp/lb_1201c/`, 6,430 teams): gold (rank 22) 0.531, 349 teams >= 0.514 (silver line rank 318 =
+  0.514), 399 >= 0.513, bronze (rank 637) 0.512. Ours 0.513 is just outside silver.
 - **Changed (D-2026-12-01-17, before any number):** child-149 replaces P144B in the **2 Dec** queue once `reports/val/c149/READY`
   exists (`scripts/swap_p144b_c149.sh`, output `reports/val/swap_c149.out`; gives up at 23:55 UTC, then P144B stays). Queue:
   c146, c147 v2, c149, c145, c148 v2. Rules: E1 line alive iff max(c147, c149) - c146 >= -0.003; alive -> Pick A = child-149 if
