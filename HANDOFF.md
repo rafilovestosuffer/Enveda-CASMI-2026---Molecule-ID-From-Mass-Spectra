@@ -37,7 +37,7 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 - **Board 14:40 UTC** (`tmp/lb_1201c/`, 6,430 teams): gold (rank 22) 0.531, 349 teams >= 0.514 (silver line rank 318 =
   0.514), 399 >= 0.513, bronze (rank 637) 0.512. Ours 0.513 is just outside silver.
 - **Changed (D-2026-12-01-17, before any number):** child-149 (now v2) replaces P144B in the **2 Dec** queue once `reports/val/c149v2/READY`
-  exists (`scripts/swap_p144b_c149.sh`, output `reports/val/swap_c149.out`; gives up at 23:55 UTC, then P144B stays). Queue:
+  exists (done by `scripts/wait_c149v2.sh`; gives up at 23:55 UTC, then P144B stays). Queue:
   c146, c147 v2, c149, c145, c148 v2. Rules: E1 line alive iff max(c147, c149) - c146 >= -0.003; alive -> Pick A = child-149 if
   c149 - c147 >= -0.003 else child-147; D146 reference = 0.514 (source notebook's published score). child-150 -> 3 Dec queue
   iff alive and Pick A = child-149.
