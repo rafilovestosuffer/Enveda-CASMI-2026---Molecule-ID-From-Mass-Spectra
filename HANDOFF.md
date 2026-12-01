@@ -10,6 +10,20 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 1 Dec 2026 ~21:00 Dhaka — update 14: expA235 PASS (E1 weight 3.0); child-149 / -150 staged for 3 Dec (D-2026-12-01-15 / -16)
+
+- **expA235** (`reports/expA235/metrics.json`, local CPU 76 s, same panels / lists as expA234): MRR rises with the E1 weight;
+  **W30 = ice / gl / e1 0.5 / 0.5 / 3.0** beats E5 (child-147's 0.5 / 0.5 / 0.5) by **+0.061 [+0.052, +0.071]** on 'hold'
+  (second use), rank-1 116 W / 3 L. E1 alone with base weight 1 (O10) is -0.020: the base still matters. Dev split
+  (descriptive): W30 - E5 +0.070 on positive-only molecules, +0.066 on molecules with [M+H]+, +0.153 negative-only.
+- **Transfer risk:** HOLD base top-1 is 0.30-0.34; the real pipeline's is ~0.47, so the test optimum is likely a lower E1
+  share. W30 moves 17 % of rank 1s (ICESWAP pattern). Hence staged: **child-149** (`...-c149-icegl514-e1w3`, = child-147 v2
+  with W30) and **child-150** (`...-c150-icegl514-e1w3-ownq`, = child-148 v2 with W30) go to the 3 Dec queue **only if
+  D147 = c147 - c146 >= +0.000**. Then D149 = c149 - c147 >= -0.003 -> Pick A = child-149 (same for D150 / Pick B).
+- **Watcher `scripts/wait_c149.sh`** (output `reports/val/wait_c149.out`): pushes both when the c147 / c148 v2 commits free
+  account 1's slots, runs the commit gates, writes `reports/val/c149/READY` / `c150/READY` (the queue line) on pass. No queueing.
+- **Not started (waits for the c147 public reading):** a second E1 seed / longer E1 fine-tune on account 2 (4.5-8 GPU h).
+
 ## 1 Dec 2026 ~20:20 Dhaka — update 13: commits all COMPLETE; child-147 / -148 v2 with a guard fallback (D-2026-12-01-14)
 
 - **Commits (account 1):** child-146 COMPLETE 13:53 UTC (fusion line, g2m inserted 11, check OK); child-145 12:36 UTC (own prior
