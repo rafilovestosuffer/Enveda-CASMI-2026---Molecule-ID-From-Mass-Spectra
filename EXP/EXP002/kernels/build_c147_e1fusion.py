@@ -13,6 +13,9 @@ Changes to the fusion cell only (exact-string patches, each asserted once):
      library_max >= 0.8 (frozen_candidate_evidence.parquet, as g2m's gate reads it) or whose rank 1 was set by the external-
      library overlay (rank 1 of submission_pre_apex_extlib.csv != rank 1 of submission_pre_aprior.csv; the cells between
      touch ranks 3-25 only); if either file cannot be read, E1 is left out for every molecule
+  3c. (D-2026-12-01-14, v2) submission_pre_aprior.csv exists only when the aprior cell changed a list; when it is missing,
+     the reference is the submission as the fusion cell reads it (every rank 1 changed since the external-library cell is
+     guarded: a superset, never fewer guarded molecules). The evidence file and submission_pre_apex_extlib.csv stay required.
   4. the commit-only cleanup also removes e1_work
   5. for the push limit the fusion cell's comments are stripped (AST-checked against the patched cell); if still within
      2.5 KB of the limit, also the NNET and UNIQ cells' comments (AST-checked)
@@ -35,7 +38,7 @@ BASES = {'enveda-exp002-c146-icegl514-g2mpre': ('d486b90c91b2af95b931c749fc625a5
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--lams', nargs=3, type=float, required=True)
-ap.add_argument('--did', default='D-2026-12-01-13')
+ap.add_argument('--did', default='D-2026-12-01-14')
 a = ap.parse_args()
 L = [round(x, 4) for x in a.lams]
 
@@ -71,13 +74,14 @@ P25_NEW = """            _e1_guard = set()
                 _e1_guard |= {str(m) for m, v in _ev.groupby('molecule_id', sort=False)['library_max'].max().items() if float(v) >= 0.8}
                 _n_lib = len(_e1_guard)
                 _pa = pd.read_csv(Path(ROOT) / 'submission_pre_apex_extlib.csv', dtype=str, keep_default_na=False)
-                _pb = pd.read_csv(Path(ROOT) / 'submission_pre_aprior.csv', dtype=str, keep_default_na=False)
+                _pbp = Path(ROOT) / 'submission_pre_aprior.csv'
+                _pb = pd.read_csv(_pbp, dtype=str, keep_default_na=False) if _pbp.exists() else _sub_df
                 _ca, _cb = ('smiles' if 'smiles' in _pa.columns else 'predicted_smiles'), ('smiles' if 'smiles' in _pb.columns else 'predicted_smiles')
                 _ra = {str(m): re.split('[; ]', s)[0] for m, s in zip(_pa.molecule_id, _pa[_ca])}
                 _rb = {str(m): re.split('[; ]', s)[0] for m, s in zip(_pb.molecule_id, _pb[_cb])}
                 assert len(_ra) == len(_rb) == len(_sub_df)
                 _e1_guard |= {m for m in _rb if _ra.get(m) != _rb[m]}
-                _FW['e1_guard'] = dict(library=_n_lib, total=len(_e1_guard))
+                _FW['e1_guard'] = dict(library=_n_lib, total=len(_e1_guard), ref='pre_aprior' if _pbp.exists() else 'current')
             except Exception as _e:
                 _e1_guard, _FW['e1_guard'] = None, f'unavailable ({type(_e).__name__}): E1 off for every molecule'
             _n_e1_used = 0

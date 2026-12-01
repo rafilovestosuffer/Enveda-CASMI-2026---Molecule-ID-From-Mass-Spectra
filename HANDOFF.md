@@ -10,6 +10,19 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 1 Dec 2026 ~20:20 Dhaka — update 13: commits all COMPLETE; child-147 / -148 v2 with a guard fallback (D-2026-12-01-14)
+
+- **Commits (account 1):** child-146 COMPLETE 13:53 UTC (fusion line, g2m inserted 11, check OK); child-145 12:36 UTC (own prior
+  qmap 335 knots, g2m 10, OK); child-147 v1 13:56 and child-148 v1 14:09 UTC (E1 finished e1=12 scored 12, [icegl2] ok, check
+  OK, gate PASS). All five are in the main queue for 2 Dec: P144B, c146, c145, c147 v1, c148 v1.
+- **Guard bug found in the v1 logs:** the E1 library guard needs `submission_pre_aprior.csv`, which the aprior cell writes only
+  when it changes a list (and not when its time guard skips it). Missing -> E1 off for every molecule -> child-147 = child-146
+  (void). **v2** (pushed 14:16 UTC, both kernels): when that file is missing, the guard compares against the current submission
+  (superset of guarded molecules). Diff v1 -> v2 = 2 guard lines; mock test of the extracted guard passes in both notebooks.
+- **Watcher `scripts/wait_c147v2.sh`** (output `reports/val/wait_c147v2.out`, outputs `reports/val/c147v2`, `c148v2`): on
+  pass it replaces the v1 queue line by a v2 line in place (backup `submit_queue.txt.bak_*_v2swap`); on fail v1 stays queued.
+- Reading rules unchanged (D-2026-12-01-13).
+
 ## 1 Dec 2026 ~19:45 Dhaka — update 12: expA234 PASS, E1 in the block fusion; child-147 / -148 (D-2026-12-01-12 / -13)
 
 - **expA234 PASS** (`reports/expA234/metrics.json`, CPU on the HOLD-180 fwd_hold panels, `tmp/holdpanel_hf/`): adding E1 (our
