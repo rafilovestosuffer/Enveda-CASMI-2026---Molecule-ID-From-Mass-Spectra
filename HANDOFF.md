@@ -10,6 +10,21 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 1 Dec 2026 ~19:45 Dhaka — update 12: expA234 PASS, E1 in the block fusion; child-147 / -148 (D-2026-12-01-12 / -13)
+
+- **expA234 PASS** (`reports/expA234/metrics.json`, CPU on the HOLD-180 fwd_hold panels, `tmp/holdpanel_hf/`): adding E1 (our
+  timsTOF GLACIER fine-tune, `rafiurrahman01/enveda-glacier-ft`) at lams 0.5 / 0.5 / 0.5 to the block's ICE + GL
+  `rerank_multi` (rank base 1/(i+1), top 25) beats the block's own fusion by **+0.047 [+0.039, +0.055]** on the unseen half,
+  rank-1 86 W / 0 L. The block fusion itself is +0.07 over the base there. E1 also scores negative-mode spectra.
+- **child-147** (`...-c147-icegl514-e1`, pushed 13:39 UTC) = child-146 + E1 third re-scorer with a **library guard** (E1 off where
+  pipeline library_max >= 0.8 or the external-library overlay set rank 1), because ICESWAP-style rank-1 overrides lost -0.035
+  on public. **child-148** = child-145 + the same (pushed by `scripts/wait_c147.sh` when an account-1 slot frees).
+- **2 Dec queue plan:** P144B, child-146, child-145, child-147, child-148 (watchers `wait_c146.sh`, `wait_c147.sh` append
+  each one that passes its commit gate). child-144 was removed from the queue (superseded by child-146).
+- **child-146 was stuck QUEUED** 1h13m after child-145 completed -> deleted and re-pushed as v1 at 13:37 UTC (bytes unchanged).
+- **Reading:** Pick A = child-147 if c147 - c146 >= -0.003; <= -0.004 kills E1-in-fusion. Pick B = child-148 if
+  c148 - c145 >= -0.003 and c148 >= 0.510.
+
 ## 1 Dec 2026 ~19:30 Dhaka — update 11: board moved to a 0.514 block; child-144 / P144B / child-145 (D-2026-12-01-09 / -10)
 
 - **Board 11:52 UTC** (`tmp/lb_1201b/`, 6,420 teams): 285 teams >= 0.514, 327 >= 0.513, 692 >= 0.512. **Silver line (rank 318)
