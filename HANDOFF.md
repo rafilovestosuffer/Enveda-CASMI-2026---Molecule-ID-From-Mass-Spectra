@@ -10,37 +10,35 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
-## 1 Dec 2026 ~20:30 Dhaka — update 14: expA235 PASS (E1 weight 3.0); child-149 / -150 staged for 3 Dec (D-2026-12-01-15 / -16)
+## 1 Dec 2026 ~21:10 Dhaka — update 14: E1 weight 3.0 (expA235 PASS); 2 Dec queue; stuck-QUEUED reset (D-2026-12-01-14..20)
 
-- **expA235** (`reports/expA235/metrics.json`, local CPU 76 s, same panels / lists as expA234): MRR rises with the E1 weight;
-  **W30 = ice / gl / e1 0.5 / 0.5 / 3.0** beats E5 (child-147's 0.5 / 0.5 / 0.5) by **+0.061 [+0.052, +0.071]** on 'hold'
-  (second use), rank-1 116 W / 3 L. E1 alone with base weight 1 (O10) is -0.020: the base still matters. Dev split
-  (descriptive): W30 - E5 +0.070 on positive-only molecules, +0.066 on molecules with [M+H]+, +0.153 negative-only.
-- **Transfer risk:** HOLD base top-1 is 0.30-0.34; the real pipeline's is ~0.47, so the test optimum is likely a lower E1
-  share. W30 moves 17 % of rank 1s (ICESWAP pattern). Hence staged: **child-149** (`...-c149-icegl514-e1w3`, = child-147 v2
-  with W30) and **child-150** (`...-c150-icegl514-e1w3-ownq`, = child-148 v2 with W30) go to the 3 Dec queue **only if
-  D147 = c147 - c146 >= +0.000**. Then D149 = c149 - c147 >= -0.003 -> Pick A = child-149 (same for D150 / Pick B).
-- **Watcher `scripts/wait_c149.sh`** (output `reports/val/wait_c149.out`): pushes both when the c147 / c148 v2 commits free
-  account 1's slots, runs the commit gates, writes `reports/val/c149/READY` / `c150/READY` (the queue line) on pass. No queueing.
-- **Not started (waits for the c147 public reading):** a second E1 seed / longer E1 fine-tune on account 2 (4.5-8 GPU h).
-- **child-149 / -150 v2 (D-2026-12-01-20): E1 runs before ICE / GL** (the fusion cell runs last; each model gets min(1,500 s,
-  session left) under the 8.75 h guard, and the hidden reruns took up to 7.4 h with the tier using up to 6,000 s, so the third
-  model could be cut). v1 of both were committed (ICE, GL, E1 order) but are not queued. Watcher `scripts/wait_c149v2.sh`
-  (output `reports/val/wait_c149v2.out`, outputs `reports/val/c149v2`, `c150v2`) pushes v2, checks (also ICE and GL > 0 after
-  E1), writes READY, and swaps child-149 v2 for P144B in the main queue before 23:55 UTC. `wait_c149.sh` / `swap_p144b_c149.sh`
-  were stopped (superseded).
-- **expA236 FAIL (D-2026-12-01-19):** E1-big (expA74) / E1 ensembles in the W30 fusion: dev +0.005, 'hold' +0.002 [-0.003, +0.007],
-  14 W / 14 L -> the deployed E1 stays; no larger E1 fine-tune (checkpoint scale is not the lever, the weight is).
-- **October context for the reading:** an E1-on-every-molecule final-list rerank in the c027 lineage lost ~3 public rank-1
-  molecules (probe top-1 0.393 vs 0.417, D-2026-10-18-11; choice rule tuned on leaky panels). HOLD-180 is leak-free, but
-  that is the failure mode the 2 Dec reading screens for.
-- **Board 14:40 UTC** (`tmp/lb_1201c/`, 6,430 teams): gold (rank 22) 0.531, 349 teams >= 0.514 (silver line rank 318 =
-  0.514), 399 >= 0.513, bronze (rank 637) 0.512. Ours 0.513 is just outside silver.
-- **Changed (D-2026-12-01-17, before any number):** child-149 (now v2) replaces P144B in the **2 Dec** queue once `reports/val/c149v2/READY`
-  exists (done by `scripts/wait_c149v2.sh`; gives up at 23:55 UTC, then P144B stays). Queue:
-  c146, c147 v2, c149, c145, c148 v2. Rules: E1 line alive iff max(c147, c149) - c146 >= -0.003; alive -> Pick A = child-149 if
-  c149 - c147 >= -0.003 else child-147; D146 reference = 0.514 (source notebook's published score). child-150 -> 3 Dec queue
-  iff alive and Pick A = child-149.
+- **E1 in the block fusion is the live lever.** expA234 (E5 = ice / gl / e1 0.5 each) +0.047 over the block fusion on HOLD;
+  **expA235** (`reports/expA235/metrics.json`): MRR rises with the E1 weight, **W30 = 0.5 / 0.5 / 3.0** +0.061 [+0.052, +0.071]
+  over E5 on 'hold' (second use), rank-1 116 W / 3 L; +0.070 on positive-only molecules, +0.066 with [M+H]+ (dev, descriptive).
+  E1 alone at base weight 1 is -0.020 (base still matters). **expA236 FAIL**: E1-big / E1 ensembles add +0.002 [-0.003, +0.007]
+  on 'hold' -> deployed E1 stays, no new E1 fine-tune.
+- **Transfer risks (stated before any number):** HOLD base top-1 0.30-0.34 vs ~0.47 for the real pipeline (but library-matched
+  molecules, where the pipeline is strong, are guarded); W30 moves 17 % of rank 1s (ICESWAP pattern, -0.035); in October an
+  E1-on-every-molecule rerank (c027 lineage, leaky-panel choice rule) lost ~3 public rank-1 molecules (D-2026-10-18-11).
+- **Builds** (`EXP/EXP002/kernels/build_c147_e1fusion.py`): child-147 = child-146 + E1 (E5, library guard with the v2
+  fallback for a missing `submission_pre_aprior.csv`, D-14); child-148 = child-145 + the same; **child-149 / -150** = the same
+  with W30 and **E1 run before ICE / GL** (D-20: the fusion cell runs last under the 8.75 h guard; hidden reruns took up to
+  7.4 h, the tier may use 6,000 s, so the third model could be cut).
+- **Stuck QUEUED (15:00 UTC):** child-147 v2 sat QUEUED from 14:16 while child-148 v2 and child-149 v1 ran; child-150 v1 queued
+  behind it. Both kernels were **deleted and re-pushed as fresh v1** (child-147 = guard-fallback build 9d7d1dbf at 15:03;
+  child-150 = E1-first build bd7cae70, pushed by the watcher when a slot frees); child-149 v2 (E1 first, f0b0de18) pushed 15:03.
+- **Watcher `scripts/wait_final1201.sh`** (output `reports/val/wait_final1201.out`; outputs `reports/val/c147n`, `c149v2`,
+  `c150n`): child-147 pass -> its queue line is rewritten (v1, new file / message), fail or not done by 23:50 UTC -> line removed;
+  child-149 v2 pass -> replaces P144B (after child-147) before 23:55 UTC; child-150 -> `c150n/READY` only. Earlier watchers
+  (`wait_c147v2.sh`, `wait_c149.sh`, `wait_c149v2.sh`, `swap_p144b_c149.sh`) were stopped; their PIDs were killed.
+- **Queue now** (main checkout, 15:05 UTC): P144B, c146 v1, c145 v1, c147 v1 (line to be rewritten), c148 **v2** (checked by
+  hand: E1 line, ICE+GL 12 / 12, genchild_check OK, gate PASS). Target for 2 Dec: c146, c147, c149 v2, c145, c148 v2.
+- **Reading (D-2026-12-01-17), `scripts/read_1202.py`:** E1 line alive iff max(c147, c149) - c146 >= -0.003; alive -> Pick A =
+  child-149 if c149 - c147 >= -0.003, else child-147; dead -> Pick A per D-2026-12-01-11 (D146 vs the block's 0.514). Pick B =
+  child-148 if c148 - c145 >= -0.003 and c148 >= 0.510. child-150 -> 3 Dec queue iff alive and Pick A = child-149.
+- **Board 14:40 UTC** (`tmp/lb_1201c/`, 6,430 teams): gold (rank 22) 0.531; silver line (rank 318) 0.514 (349 teams);
+  bronze (rank 637) 0.512; ours 0.513 is just outside silver. No public notebook above 0.515 (dennis6886).
+- **GPU left this week** (reset Sat 5 Dec 00:00 UTC): account 1 21.4 h, account 2 22.0 h (14:30 UTC, before the commits).
 
 ## 1 Dec 2026 ~20:20 Dhaka — update 13: commits all COMPLETE; child-147 / -148 v2 with a guard fallback (D-2026-12-01-14)
 
@@ -116,7 +114,8 @@ Local replay reproduced one-step products for at least **213 of 250** organizer 
     held-out structures: MRR 0.725, top-1 0.627 -> the tier's limit is reachability.
   - The PubChem channel (frozen 0.465 engine) keeps the top 25 of all 10 ppm PubChem compounds by FPNet f.z (PC_N1 5000 first pass).
   - Top-20 teams publish no notebooks; yangxiao1999's only public one (19 Nov) scored 0.496.
-- **Running:** expA231 (`EXP/EXP002/reach2/expA231/`, Kaggle CPU account 2, run `E:uns\enveda-reach231\expa231-reach2-1201-1523-s0`):
+- **Running:** expA231 (`EXP/EXP002/reach2/expA231/`, Kaggle CPU account 2, run `E:
+uns\enveda-reach231\expa231-reach2-1201-1523-s0`):
   one-step vs two-step reachability of the 250 np-examples from the pool minus themselves. PASS (R2new >= 0.5 x R1, >= 0.10,
   W2/W1 <= 30) -> a scored two-step experiment; FAIL -> two-step tier closed. Local run needs `LAB_SERIAL=1` (Windows has no fork).
 
