@@ -10,6 +10,23 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 1 Dec 2026 ~19:30 Dhaka — update 11: board moved to a 0.514 block; child-144 / P144B / child-145 (D-2026-12-01-09 / -10)
+
+- **Board 11:52 UTC** (`tmp/lb_1201b/`, 6,420 teams): 285 teams >= 0.514, 327 >= 0.513, 692 >= 0.512. **Silver line (rank 318)
+  is now 0.513, bronze (637) 0.512. Ours 0.513 = rank 324, just outside silver.** Gold (rank 22) 0.530.
+- **New public block (0.514):** the 0.511 "bedrock" (= ishankarnick's 0.509 notebook + new pinned sources / NPF / kmax-1 tier)
+  + an ICEBERG 2.1 + GLACIER re-rank of same-formula groups in the final top 25 (`gl_fuse.rerank_multi`, lams 0.5 / 0.5).
+  Origin adityaraj0612 exp355 (= alexchilton 0.514, 109 / 97 votes); hardened v2 = kozykappa exp355 = ozertuu's updated
+  0.511+ notebook (code identical). dennis6886 0.515 adds NLC + bounded shortlist rerankers. Notebooks in `tmp/nb1201b/`.
+  ICE / GL weights = ms-pred MassSpecGym releases (MIT), no NIST.
+- **In flight (account 1, pushed 12:04 UTC):** P144B `rafiurrahman01/enveda-exp002-p144b-icegl514` (base unchanged, probe)
+  and child-144 `rafiurrahman01/enveda-exp002-c144-icegl514-g2m` (base + g2m last). Watcher task `scripts/wait_c144.sh`
+  (output `reports/val/wait_c144.out`, checks into `reports/val/p144b`, `reports/val/c144`). Then: `submit_gate.py`, append
+  both to the main checkout's `reports/submit_queue.txt` for 2 Dec. child-145 (`EXP/EXP002/kernels/enveda-exp002-c145-icegl514-ownq`,
+  own tier prior, eligible twin) is built and must be pushed on account 1 when a GPU slot frees (2-session cap).
+- **Reading rules:** D144 = c144 - P144B (>= 0 -> Pick A = child-144; -0.001 / -0.002 neutral; <= -0.003 g2m closed on this
+  base). c145 >= 0.510 -> Pick B = child-145, else child-137 stays.
+
 ## 1 Dec 2026 ~18:05 Dhaka — update 10: expA231 FAIL, two-step tier closed (D-2026-12-01-08)
 
 - **expA231 complete** (250 / 250, Kaggle CPU account 2, 8,497 s): one step reaches **88.4 %** of np-examples from the pool minus
