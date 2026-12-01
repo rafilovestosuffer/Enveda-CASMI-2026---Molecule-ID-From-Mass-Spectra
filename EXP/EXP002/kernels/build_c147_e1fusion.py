@@ -39,8 +39,12 @@ BASES = {'enveda-exp002-c146-icegl514-g2mpre': ('d486b90c91b2af95b931c749fc625a5
 ap = argparse.ArgumentParser()
 ap.add_argument('--lams', nargs=3, type=float, required=True)
 ap.add_argument('--did', default='D-2026-12-01-14')
+ap.add_argument('--nums', nargs=2, type=int, default=[147, 148])   # child numbers of the c146-based and c145-based builds
+ap.add_argument('--suffix', default='e1')                            # slug suffix (child-149 / -150: e1w3)
 a = ap.parse_args()
 L = [round(x, 4) for x in a.lams]
+BASES = {b: (sha, f'enveda-exp002-c{n}-icegl514-{a.suffix}' + ('-ownq' if 'ownq' in b else ''), n)
+         for (b, (sha, _s, _n)), n in zip(BASES.items(), a.nums)}
 
 P1_OLD = "_gl_hits = sorted([p for p in Path('/kaggle/input').rglob('gl_runner.py') if 'glacier' in str(p).lower()], key=lambda p: len(str(p)))"
 P1_NEW = ("_gl_hits = sorted([p for p in Path('/kaggle/input').rglob('gl_runner.py') if 'glacier' in str(p).lower() and 'enveda-glacier-ft' not in str(p)], key=lambda p: len(str(p)))\n"
