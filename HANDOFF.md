@@ -19,13 +19,15 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
   Origin adityaraj0612 exp355 (= alexchilton 0.514, 109 / 97 votes); hardened v2 = kozykappa exp355 = ozertuu's updated
   0.511+ notebook (code identical). dennis6886 0.515 adds NLC + bounded shortlist rerankers. Notebooks in `tmp/nb1201b/`.
   ICE / GL weights = ms-pred MassSpecGym releases (MIT), no NIST.
-- **In flight (account 1, pushed 12:04 UTC):** P144B `rafiurrahman01/enveda-exp002-p144b-icegl514` (base unchanged, probe)
-  and child-144 `rafiurrahman01/enveda-exp002-c144-icegl514-g2m` (base + g2m last). Watcher task `scripts/wait_c144.sh`
-  (output `reports/val/wait_c144.out`, checks into `reports/val/p144b`, `reports/val/c144`). Then: `submit_gate.py`, append
-  both to the main checkout's `reports/submit_queue.txt` for 2 Dec. child-145 (`EXP/EXP002/kernels/enveda-exp002-c145-icegl514-ownq`,
-  own tier prior, eligible twin) is built and must be pushed on account 1 when a GPU slot frees (2-session cap).
-- **Reading rules:** D144 = c144 - P144B (>= 0 -> Pick A = child-144; -0.001 / -0.002 neutral; <= -0.003 g2m closed on this
-  base). c145 >= 0.510 -> Pick B = child-145, else child-137 stays.
+- **Queued for 2 Dec** (main checkout `reports/submit_queue.txt`, gate PASS, commits COMPLETE + checks OK 12:18 UTC):
+  P144B `rafiurrahman01/enveda-exp002-p144b-icegl514` (base unchanged, probe) and child-144
+  `rafiurrahman01/enveda-exp002-c144-icegl514-g2m` (base + g2m last).
+- **In flight (account 1, pushed 12:22 UTC):** child-146 `...-c146-icegl514-g2mpre` (g2m after the tier cell, before the
+  fusion = child-116's position; g2m needs > 1,500 s before 8.6 h, the fusion may run to 8.67 h, so g2m-last can be skipped)
+  and child-145 `...-c145-icegl514-ownq` (child-146 + own tier prior). Watcher `scripts/wait_c146.sh` (output
+  `reports/val/wait_c146.out`) checks them and appends each that passes to the queue (order child-146, child-145).
+- **Reading rules (D-2026-12-01-11):** Pick A = child-146 if c146 - P144B >= 0; else child-144 if c144 - P144B >= 0; else
+  Pick A stays child-138 / child-116. c145 >= 0.510 -> Pick B = child-145, else child-137 stays.
 
 ## 1 Dec 2026 ~18:05 Dhaka — update 10: expA231 FAIL, two-step tier closed (D-2026-12-01-08)
 
