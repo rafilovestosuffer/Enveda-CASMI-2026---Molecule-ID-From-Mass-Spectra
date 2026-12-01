@@ -55,6 +55,7 @@ if None not in (c146, c147, c149):
     else:
         dec['pickA'] = 'per D-2026-12-01-11 (child-146 if D146 >= 0, else child-138 / child-116); E1-in-fusion closed'
     dec['queue_child150_for_3Dec'] = bool(alive and dec['pickA'] == 'child-149')
+    dec['push_child151_152_W15'] = bool(alive and dec['pickA'] == 'child-147')   # D-2026-12-02-01 hedge
 else:
     dec['E1_line'] = 'incomplete: need c146, c147 and c149 scored'
 if None not in (c145, c148):
@@ -64,7 +65,7 @@ if None not in (c145, c148):
     else:
         dec['pickB'] = 'child-145' if c145 >= 0.510 else 'child-137 (per D-2026-12-01-10)'
 out['decisions'] = dec
-r150 = WT / 'reports' / 'val' / 'c150' / 'READY'
+r150 = WT / 'reports' / 'val' / 'c150n' / 'READY'   # fresh v1 after the stuck-QUEUED reset (wait_final1201.sh)
 if dec.get('queue_child150_for_3Dec'):
     out['child150_queue_line'] = r150.read_text().strip() if r150.exists() else 'child-150 not READY'
 print(json.dumps(dec, indent=1))

@@ -10,6 +10,24 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 2 Dec 2026 ~00:55 Dhaka — update 15: W15 hedge built; expA237 prior for W30; 2 Dec reading automated (D-2026-12-02-01..03)
+
+- **child-150 commit COMPLETE 17:49 UTC, READY** (E1 12/12, ICE+GL 12/12, g2m 10, check OK, gate PASS; `reports/val/c150n/READY`).
+- **Hedge pre-registered (D-2026-12-02-01):** child-151 / -152 = child-149 / -150 with E1 weight 1.5 (W15), E1 first; built
+  (sha e59203e3 / 375997e0; diff vs c149 / c150 = lams line + labels), **not pushed**. Pushed only if the 2 Dec reading says
+  alive and Pick A = child-147 (W30 lost to E5 by > 0.003); then 3 Dec reading: Pick A = c151 if c151 - c147 >= -0.003.
+- **expA237 (D-02 / D-03, dev 'h180' only, `reports/expA237/metrics.json`):** where the block's rank 1 is already right, W30
+  breaks only 4 / 358; the gain is all in the wrong-base molecules. Reweighted to test base strength p = 0.47: W30 - W15 +0.0147
+  [+0.0095, +0.0199]; break-even p = 0.86. Prior evidence FOR W30; no rule changed. Weights above 3.0 not tested (ICESWAP lesson,
+  'hold' used 3 times); revisit only if c149 beats c147 clearly on public, with a new pre-registration.
+- **Watcher `scripts/wait_read1202.sh`** (output `reports/val/wait_read1202.out`): polls own submissions every 10 min until the
+  five 2 Dec submissions are scored (gives up 20:00 UTC), runs `scripts/read_1202.py` (fixed: child-150 line from `c150n/READY`),
+  then only the pre-registered actions: append child-150 to the main queue, or push child-151 / -152 (account 1), run the D-20
+  commit gates, and append their READY lines. Never submits; the hourly submitter's 5/day cap keeps them for 3 Dec.
+- Submitter: its 18:04 UTC run logged "could not read submissions" = a network drop (`reports/.cli_err.txt`); CLI fine at 18:20.
+  `EnvedaDailySubmit` runs hourly; the 2 Dec queue (c146, c145, c147, c149 v2, c148 v2) goes at ~00:04 UTC.
+- GPU account 1 (18:30 UTC): 20.5 h left this week.
+
 ## 1 Dec 2026 ~21:10 Dhaka — update 14: E1 weight 3.0 (expA235 PASS); 2 Dec queue; stuck-QUEUED reset (D-2026-12-01-14..20)
 
 - **E1 in the block fusion is the live lever.** expA234 (E5 = ice / gl / e1 0.5 each) +0.047 over the block fusion on HOLD;
