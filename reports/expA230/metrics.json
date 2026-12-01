@@ -1,0 +1,155 @@
+{
+ "n_np": 250,
+ "n_lotus": 204,
+ "n_plant": 176,
+ "top_families": [
+  [
+   "Fabaceae",
+   93
+  ],
+  [
+   "Asteraceae",
+   76
+  ],
+  [
+   "Lamiaceae",
+   58
+  ],
+  [
+   "Solanaceae",
+   54
+  ],
+  [
+   "Rutaceae",
+   54
+  ],
+  [
+   "Brassicaceae",
+   51
+  ],
+  [
+   "Rosaceae",
+   48
+  ],
+  [
+   "Rubiaceae",
+   45
+  ],
+  [
+   "Apiaceae",
+   44
+  ],
+  [
+   "Apocynaceae",
+   44
+  ],
+  [
+   "Poaceae",
+   43
+  ],
+  [
+   "Euphorbiaceae",
+   37
+  ],
+  [
+   "Malvaceae",
+   35
+  ],
+  [
+   "Streptomycetaceae",
+   34
+  ],
+  [
+   "Myrtaceae",
+   32
+  ]
+ ],
+ "top_genera": [
+  [
+   "Arabidopsis",
+   36
+  ],
+  [
+   "Solanum",
+   36
+  ],
+  [
+   "Streptomyces",
+   34
+  ],
+  [
+   "Artemisia",
+   33
+  ],
+  [
+   "Salvia",
+   30
+  ],
+  [
+   "Phaseolus",
+   30
+  ],
+  [
+   "Vicia",
+   30
+  ],
+  [
+   "Prunus",
+   30
+  ],
+  [
+   "Punica",
+   27
+  ],
+  [
+   "Capsicum",
+   26
+  ],
+  [
+   "Homo",
+   26
+  ],
+  [
+   "Allium",
+   23
+  ],
+  [
+   "Euphorbia",
+   22
+  ],
+  [
+   "Pisum",
+   21
+  ],
+  [
+   "Camellia",
+   21
+  ]
+ ],
+ "top10_family_share": 0.7892156862745098,
+ "n_families": 452,
+ "n_genera": 2409,
+ "n_loo": 188,
+ "mrr_rand": 0.2303971669797646,
+ "mrr_fame": 0.7135705458843756,
+ "mrr_tax": 0.5314482798525352,
+ "mrr_tax_fame": 0.7340774554502653,
+ "mrr_plant_fame": 0.690362592490252,
+ "delta_tax_fame_vs_fame": [
+  0.020506909565889544,
+  -0.010097247252382577,
+  0.05051379438380768
+ ],
+ "n_low": 12,
+ "delta_low": [
+  0.14285830999066293,
+  0.05017613017429193,
+  0.25020139861500157
+ ],
+ "wins_losses": [
+  35,
+  25
+ ],
+ "verdict": "FAIL",
+ "runtime_s": 67
+}
