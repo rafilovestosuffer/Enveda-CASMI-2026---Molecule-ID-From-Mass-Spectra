@@ -10,6 +10,23 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 1 Dec 2026 ~16:10 Dhaka — update 9: research pass; two-step tier reachability lab running (D-2026-12-01-05..07)
+
+- **Closed today:** TIMA taxonomy (expA230 FAIL, D-2026-12-01-05); r2b in the tier (P136R 0.021, neutral, D-2026-12-01-06).
+- **Research facts (sources read 1 Dec):**
+  - "MassSpecGym in the Wild" (arXiv 2606.19624): on formula-known isomer retrieval the spectrum-blind PubChem order reaches
+    ~50 % hit@1; after the artefact fix MIST 4M-aug 40.3 %, GLACIER 39.5 %, ICEBERG 36.2 %. Popularity beats every spectral
+    model on known compounds, which matches our fame-bias history. GLACIER / ICEBERG are already in the lineage; MIST
+    same-formula re-rank lost -0.022 on public (goodpjw2008's table).
+  - ishankarnick's cut-list probes (0.509 notebook text): ~61 / 130 public molecules right at rank 1, ~9-10 at rank 2, ranks 3-25
+    worth 0.009 -> about half the public molecules have no truth in the list: **recall is the bottleneck**. Tier on 204 reachable
+    held-out structures: MRR 0.725, top-1 0.627 -> the tier's limit is reachability.
+  - The PubChem channel (frozen 0.465 engine) keeps the top 25 of all 10 ppm PubChem compounds by FPNet f.z (PC_N1 5000 first pass).
+  - Top-20 teams publish no notebooks; yangxiao1999's only public one (19 Nov) scored 0.496.
+- **Running:** expA231 (`EXP/EXP002/reach2/expA231/`, Kaggle CPU account 2, run `E:uns\enveda-reach231\expa231-reach2-1201-1523-s0`):
+  one-step vs two-step reachability of the 250 np-examples from the pool minus themselves. PASS (R2new >= 0.5 x R1, >= 0.10,
+  W2/W1 <= 30) -> a scored two-step experiment; FAIL -> two-step tier closed. Local run needs `LAB_SERIAL=1` (Windows has no fork).
+
 ## 1 Dec 2026 ~13:50 Dhaka — update 8: i1 neutral in all lines; TIMA lab running (D-2026-12-01-03 / -04)
 
 - **Readings (official CLI 07:21 UTC):** child-141 0.511, child-142 0.509, child-143 0.512 -> D141 = D142 = D143 = 0.000.
