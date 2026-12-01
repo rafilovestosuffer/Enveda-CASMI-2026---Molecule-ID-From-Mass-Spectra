@@ -1,0 +1,16 @@
+project: enveda-tima230
+name: expA230-tima-loo
+entry: lab.py
+args: ""
+code: .
+exclude: [outputs, __pycache__]
+gpu: false
+hours: 1
+internet: true
+pip: []
+kaggle_datasets: []
+competitions:
+  - enveda-CASMI26-molecule-id-mass-spectra
+models: []
+hf_datasets: []
+download: [metrics.json, tima_rows.csv, lotus_cols.txt]
