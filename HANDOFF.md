@@ -23,6 +23,11 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 - **Watcher `scripts/wait_c149.sh`** (output `reports/val/wait_c149.out`): pushes both when the c147 / c148 v2 commits free
   account 1's slots, runs the commit gates, writes `reports/val/c149/READY` / `c150/READY` (the queue line) on pass. No queueing.
 - **Not started (waits for the c147 public reading):** a second E1 seed / longer E1 fine-tune on account 2 (4.5-8 GPU h).
+- **Changed (D-2026-12-01-17, before any number):** child-149 replaces P144B in the **2 Dec** queue once `reports/val/c149/READY`
+  exists (`scripts/swap_p144b_c149.sh`, output `reports/val/swap_c149.out`; gives up at 23:55 UTC, then P144B stays). Queue:
+  c146, c147 v2, c149, c145, c148 v2. Rules: E1 line alive iff max(c147, c149) - c146 >= -0.003; alive -> Pick A = child-149 if
+  c149 - c147 >= -0.003 else child-147; D146 reference = 0.514 (source notebook's published score). child-150 -> 3 Dec queue
+  iff alive and Pick A = child-149.
 
 ## 1 Dec 2026 ~20:20 Dhaka — update 13: commits all COMPLETE; child-147 / -148 v2 with a guard fallback (D-2026-12-01-14)
 
