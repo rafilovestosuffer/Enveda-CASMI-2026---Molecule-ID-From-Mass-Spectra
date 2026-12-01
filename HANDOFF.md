@@ -10,7 +10,7 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
-## 1 Dec 2026 ~21:00 Dhaka — update 14: expA235 PASS (E1 weight 3.0); child-149 / -150 staged for 3 Dec (D-2026-12-01-15 / -16)
+## 1 Dec 2026 ~20:30 Dhaka — update 14: expA235 PASS (E1 weight 3.0); child-149 / -150 staged for 3 Dec (D-2026-12-01-15 / -16)
 
 - **expA235** (`reports/expA235/metrics.json`, local CPU 76 s, same panels / lists as expA234): MRR rises with the E1 weight;
   **W30 = ice / gl / e1 0.5 / 0.5 / 3.0** beats E5 (child-147's 0.5 / 0.5 / 0.5) by **+0.061 [+0.052, +0.071]** on 'hold'

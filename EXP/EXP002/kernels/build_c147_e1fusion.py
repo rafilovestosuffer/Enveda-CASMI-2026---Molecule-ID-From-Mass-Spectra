@@ -41,6 +41,7 @@ ap.add_argument('--lams', nargs=3, type=float, required=True)
 ap.add_argument('--did', default='D-2026-12-01-14')
 ap.add_argument('--nums', nargs=2, type=int, default=[147, 148])   # child numbers of the c146-based and c145-based builds
 ap.add_argument('--suffix', default='e1')                            # slug suffix (child-149 / -150: e1w3)
+ap.add_argument('--e1-first', action='store_true')   # D-2026-12-01-20: E1 runs before ICE / GL (the session guard then cuts ICE / GL, not E1)
 a = ap.parse_args()
 L = [round(x, 4) for x in a.lams]
 BASES = {b: (sha, f'enveda-exp002-c{n}-icegl514-{a.suffix}' + ('-ownq' if 'ownq' in b else ''), n)
@@ -71,6 +72,10 @@ P2_NEW = """            _e1_out = {}
             print(f"E1 finished (e1={len(_e1_out)}, scored {_FW['e1_mols']})", flush=True)
             if not isinstance(_ice_out, dict):
                 _ice_out = {}"""
+P2E_OLD = "            _dev = 'cuda' if torch.cuda.is_available() else 'cpu'" + chr(10)
+P2E_NEW = P2E_OLD + P2_NEW[:P2_NEW.index('            if not isinstance(_ice_out, dict):')]
+if a.e1_first:   # E1 block after the device line instead of after ICE / GL; the ICE / GL code is unchanged
+    P2_OLD, P2_NEW = P2E_OLD, P2E_NEW
 P25_OLD = """            _new_preds, _n_reranked, _n_r1_moved = [], 0, 0"""
 P25_NEW = """            _e1_guard = set()
             try:
