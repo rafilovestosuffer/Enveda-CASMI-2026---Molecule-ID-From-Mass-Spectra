@@ -13,13 +13,14 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 ## 1 Dec 2026 ~13:50 Dhaka — update 8: i1 neutral in all lines; TIMA lab running (D-2026-12-01-03 / -04)
 
 - **Readings (official CLI 07:21 UTC):** child-141 0.511, child-142 0.509, child-143 0.512 -> D141 = D142 = D143 = 0.000.
-  The i1 rank-3 analogue cell is **neutral** (not added to either final line, not closed). P136D 0.022; **P136R still pending**
-  (joint reading D-2026-12-01-02: best valid arm >= 0.027 -> child-146 / -147 via `build_dfz.py`; both <= 0.021 -> closed).
+  The i1 rank-3 analogue cell is **neutral** (not added to either final line, not closed). **P136D 0.022, P136R 0.021**
+  (D-2026-12-01-06): dose-response 0.023 / 0.022 / 0.021 for r2b weight 0 / 1/3 / 1 -> neutral by rule, no pass branch; child-146 / -147 not built.
 - **Closed without a build:** DiffMS de novo (2.3 % top-1 on MassSpecGym, ~4 min / 100 samples per spectrum); learned class-1
   library matching (library-visible top-1 already 0.944); CCS / ion mobility (not in test.parquet).
 - **Where the gap is:** class 1 near solved, class 3 = tier (~0.023 tier-only), so most loss is class-2 rank 1 (PubChem / LOTUS
   isomers). New evidence source under test: **TIMA** (taxonomic consensus of the test set; the lineage uses LOTUS only as an NP flag).
-  expA230 `EXP/EXP002/tima/expA230/` runs on Kaggle CPU account 1 (`E:uns\enveda-tima230\expa230-tima-loo-1201-1324-s0`);
+  expA230 `EXP/EXP002/tima/expA230/` runs on Kaggle CPU account 1 (`E:
+uns\enveda-tima230\expa230-tima-loo-1201-1324-s0`);
   PASS rule in D-2026-12-01-04 (plant share >= 0.6, LOO delta >= +0.05 with CI > 0, > 0 in the low-organism stratum).
 - **Board 07:05 UTC:** gold 0.529, rank 50 0.521, silver (rank 318) 0.512; ours 0.513 = rank 221 (580 teams >= 0.512). No new public
   notebook verified above 0.512 ("0.514" / "0.518" titles come from teams whose best is 0.504-0.511).
