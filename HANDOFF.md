@@ -34,7 +34,8 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 - **2 Dec queue final** (main checkout, 15:22 UTC, all commit gates passed): child-146 v1, child-145 v1, **child-147 v1**
   (re-pushed guard-fallback build; COMPLETE 15:21, E1 12/12, ICE+GL 12/12, outputs `reports/val/c147n`), **child-149 v2**
   (E1 first; COMPLETE 15:16, E1 12/12, ICE+GL 12/12, `reports/val/c149v2`), child-148 v2 (`reports/val/c148v2`). P144B removed.
-  child-150 fresh v1 (E1 first) pushed 15:18 UTC, checked by the watcher -> `reports/val/c150n/READY` (3 Dec only).
+  child-150 fresh v1 (E1 first) pushed 15:18 UTC; **COMPLETE 17:49 UTC, READY** (E1 12/12, ICE+GL 12/12, g2m inserted 10,
+  genchild_check OK, gate PASS; `reports/val/c150n/READY` holds its queue line). Not queued: 3 Dec only, per the 2 Dec reading.
 - **Reading (D-2026-12-01-17), `scripts/read_1202.py`:** E1 line alive iff max(c147, c149) - c146 >= -0.003; alive -> Pick A =
   child-149 if c149 - c147 >= -0.003, else child-147; dead -> Pick A per D-2026-12-01-11 (D146 vs the block's 0.514). Pick B =
   child-148 if c148 - c145 >= -0.003 and c148 >= 0.510. child-150 -> 3 Dec queue iff alive and Pick A = child-149.
