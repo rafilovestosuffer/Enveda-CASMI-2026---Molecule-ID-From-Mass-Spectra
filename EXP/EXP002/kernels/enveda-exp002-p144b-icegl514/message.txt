@@ -1,0 +1,1 @@
+exp002 probe P144B = public 0.514 block notebook (kozykappa exp355 v2) unchanged; calibration probe for child-144, never a final pick (D-2026-12-01-09)
