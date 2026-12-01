@@ -1,9 +1,9 @@
-"""child-145 = child-144 with our own virtual-tier prior instead of ishankarnick/casmi26-vtlp (D-2026-12-01-10).
+"""child-145 = child-146 with our own virtual-tier prior instead of ishankarnick/casmi26-vtlp (D-2026-12-01-10; base child-146 per D-2026-12-01-11).
 
-The eligible twin of child-144 on the 0.514 block base, built the way child-119 / child-137 were built from the 0.509 / 0.512
+The eligible twin of child-146 (0.514 block + g2m before the fusion) on the 0.514 block base, built the way child-119 / child-137 were built from the 0.509 / 0.512
 lines: the tier reads vt_lp_own.npy (our prior, kernel rafiurrahman01/g-enveda-vtlp-vtlp-train-1125-2025-s0, public code
 EXP/EXP002/vtlp) quantile-mapped onto the published prior's scale with child-119's knots, and the vtlp dataset is no longer
-attached. Changes to child-144 (pinned by sha256), nothing else:
+attached. Changes to child-146 (pinned by sha256), nothing else:
   1. tier cell VT_CFG: 'LP': 'vt_lp_e1.npy' -> 'LP': 'vt_lp_own.npy', 'LP_QMAP': child-119's knots (copied from child-119's
      VT_CFG line, byte-identical)
   2. tier cell: child-119's 9-line qmap block inserted right after the LP_PATH line (byte-identical)
@@ -22,8 +22,8 @@ import tokenize
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-C144 = HERE / 'enveda-exp002-c144-icegl514-g2m'
-C144_SHA = 'c8fd19e47a230e4abcbd4891cdb36221368d794ad23a7f631406c43419fa2767'
+C144 = HERE / 'enveda-exp002-c146-icegl514-g2mpre'   # base = child-146 (D-2026-12-01-11)
+C144_SHA = 'd486b90c91b2af95b931c749fc625a57bcf2b07d433a36d52fee8db49b80d533'
 C119 = HERE / 'enveda-exp002-c119-ownq'
 TIER_HEAD = '# ===== VIRTUAL NATURAL-PRODUCT TIER (casmi26-vt0) ====='
 OLD_LP = "'LP': 'vt_lp_e1.npy'}"
@@ -58,7 +58,7 @@ def cli_size(n):
 
 
 raw = (C144 / f'{C144.name}.ipynb').read_bytes()
-assert hashlib.sha256(raw).hexdigest() == C144_SHA, 'child-144 notebook changed'
+assert hashlib.sha256(raw).hexdigest() == C144_SHA, 'child-146 notebook changed'
 nb = json.loads(raw.decode('utf-8'))
 nb0 = json.loads(raw.decode('utf-8'))
 ti = tier_idx(nb)
@@ -89,7 +89,7 @@ nb['cells'][ti]['source'] = stripped.splitlines(keepends=True)
 for i, (a, b) in enumerate(zip(nb0['cells'], nb['cells'])):
     if i != ti:
         assert a == b, i
-nb['cells'][0]['source'] = [''.join(nb['cells'][0]['source']).replace('enveda-exp002-c144-icegl514-g2m', SLUG)
+nb['cells'][0]['source'] = [''.join(nb['cells'][0]['source']).replace('enveda-exp002-c146-icegl514-g2mpre', SLUG)
                             + ' child-145: + our own tier prior (vt_lp_own, child-119 quantile map) instead of ishankarnick/casmi26-vtlp.']
 
 dst = HERE / SLUG
@@ -107,8 +107,8 @@ meta['kernel_sources'] = meta['kernel_sources'] + [OWN_KS]
 m119 = json.loads((C119 / 'kernel-metadata.json').read_text(encoding='utf-8'))
 assert OWN_KS in m119['kernel_sources'] and 'ishankarnick/casmi26-vtlp' not in m119['dataset_sources']
 (dst / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
-msg = ('exp002 child-145 = child-144 (0.514 block + g2m) with our own virtual-tier prior (vt_lp_own, child-119 quantile map) '
-       'instead of ishankarnick/casmi26-vtlp: eligible twin (D-2026-12-01-10)')
+msg = ('exp002 child-145 = child-146 (0.514 block + g2m before the fusion) with our own virtual-tier prior (vt_lp_own, child-119 quantile map) '
+       'instead of ishankarnick/casmi26-vtlp: eligible twin (D-2026-12-01-10 / -11)')
 (dst / 'message.txt').write_text(msg + '\n', encoding='utf-8')
 b = (dst / f'{SLUG}.ipynb').read_bytes()
 cli = cli_size(json.loads(b.decode('utf-8')))

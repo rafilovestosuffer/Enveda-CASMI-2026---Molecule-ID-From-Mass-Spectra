@@ -1,1 +1,1 @@
-exp002 child-145 = child-144 (0.514 block + g2m) with our own virtual-tier prior (vt_lp_own, child-119 quantile map) instead of ishankarnick/casmi26-vtlp: eligible twin (D-2026-12-01-10)
+exp002 child-145 = child-146 (0.514 block + g2m before the fusion) with our own virtual-tier prior (vt_lp_own, child-119 quantile map) instead of ishankarnick/casmi26-vtlp: eligible twin (D-2026-12-01-10 / -11)

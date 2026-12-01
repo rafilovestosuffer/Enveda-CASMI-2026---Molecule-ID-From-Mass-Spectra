@@ -76,17 +76,26 @@ CREDIT = ('{slug}: built by EXP/EXP002/kernels/build_c144_icegl_g2m.py (D-2026-1
           '(hardened fusion cell), ishankarnick (0.509 notebook, virtual tier) and the authors they credit. Markdown dropped (push size). {extra}')
 
 
-def build(slug, with_g2m):
+def build(slug, with_g2m, g2m_before_fusion=False):
     nb = copy.deepcopy(nb0)
     extra = ("+ our g2m cell (child-116 cell 24, Tay et al. 2023 generator CC0) appended last." if with_g2m else 'Code cells unchanged.')
+    if g2m_before_fusion:
+        extra = "+ our g2m cell (child-116 cell 24, Tay et al. 2023 generator CC0) after the tier cell, before the fusion cell."
     nb['cells'] = [dict(cell_type='markdown', metadata={}, source=[CREDIT.format(slug=slug, extra=extra)])] + copy.deepcopy(code0)
     for k in ('casmi', 'papermill', 'kaggle'):
         nb['metadata'].pop(k, None)
     assert set(nb['metadata']) <= {'kernelspec', 'language_info'}, sorted(nb['metadata'])
-    if with_g2m:
+    if with_g2m and g2m_before_fusion:   # child-146: g2m in child-116's position (right after the tier cell), fusion last
+        nb['cells'].insert(len(nb['cells']) - 1, g2m)
+        code = [c for c in nb['cells'] if c['cell_type'] == 'code']
+        assert code[:-2] == code0[:-1] and code[-2] == g2m and code[-1] == code0[-1]
+        assert ''.join(code[-3]['source']).startswith('# ===== VIRTUAL NATURAL-PRODUCT TIER (casmi26-vt0) =====')
+    elif with_g2m:
         nb['cells'].append(g2m)
+        code = [c for c in nb['cells'] if c['cell_type'] == 'code']
+        assert code[:len(code0)] == code0
     code = [c for c in nb['cells'] if c['cell_type'] == 'code']
-    assert code[:len(code0)] == code0 and len(code) == len(code0) + int(with_g2m)
+    assert len(code) == len(code0) + int(with_g2m)
     assert '\r' not in ''.join(''.join(c['source']) for c in code)
     dst = HERE / slug
     if dst.exists():
@@ -113,6 +122,9 @@ def build(slug, with_g2m):
         tail = msg116.split(' + top 1 new MERGED', 1)[1]
         msg = ('exp002 child-144 = public 0.514 block notebook (0.511 bedrock + ICEBERG/GLACIER isomer fusion v2, kozykappa exp355) '
                'unchanged + child-116\'s g2m cell: top 1 new MERGED' + tail + ' (D-2026-12-01-09)')
+        if g2m_before_fusion:
+            msg = ('exp002 child-146 = public 0.514 block notebook (0.511 bedrock + ICEBERG/GLACIER isomer fusion v2, kozykappa exp355) '
+                   '+ child-116\'s g2m cell after the tier cell, before the fusion cell: top 1 new MERGED' + tail + ' (D-2026-12-01-11)')
     else:
         msg = ('exp002 probe P144B = public 0.514 block notebook (kozykappa exp355 v2) unchanged; calibration probe for child-144, '
                'never a final pick (D-2026-12-01-09)')
@@ -126,3 +138,4 @@ def build(slug, with_g2m):
 
 build('enveda-exp002-p144b-icegl514', with_g2m=False)
 build('enveda-exp002-c144-icegl514-g2m', with_g2m=True)
+build('enveda-exp002-c146-icegl514-g2mpre', with_g2m=True, g2m_before_fusion=True)   # D-2026-12-01-11
