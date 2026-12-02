@@ -1,0 +1,33 @@
+v4g / knowledge-table runtime-read audit, 3 Dec 2026 (read-only)
+
+Method
+- dump.py: notebook cells -> c153/, c113/ ; unpack.py: AST-decodes MODULES + FROZEN_B64 (both picks: FROZEN_SHA256 d1e757c2...,
+  identical 59-cell frozen pipeline) -> */pinned/ ; blobs.py: decodes other base64 blobs (c153 VT runner sources, c113 PNGs + LightGBM text).
+- refs.py: every basename/folder of both datasets (files.txt, v4g_files.txt from `kaggle datasets files`, paged) vs all decoded text.
+- Resolved paths from commit logs: reports/val/c153/{submission_pipeline,p5tail_runner}.log, c153/enveda-exp002-c153-exp375-g2m.log,
+  reports/val/c112/* (child-113 = child-112 + g2m cell; no child-113 log exists locally).
+
+Knowledge table, read at run time
+- natural_products.parquet: frozen cell 5 locator marker; frozen cell 18 display table (try/except, del nt) -> no effect;
+  NPX (c153 cell22 / c113 cell22: ik14, smiles), NPF (c153 cell23 only: ik14, smiles, np_pathway), E180X (c153 cell24 / c113 cell23: ik14, scorer_key).
+- candidate_joins.parquet: frozen cell 18 display only.
+- external_reference_spectra/{external_delta, external_record_quality, external_scorer_sid_links}.parquet: frozen cell 36
+  _build_external_reference_cache (sha-pinned), adds 751 spectra / 469 structures to the engine-1 library (log: 'external reference spectra: 751 added').
+- lotus_structure_genus.parquet: NOT read (frozen cell 17 is markdown; c153 VT TAX branch off: VT_CFG has no 'TAX').
+
+v4g, read at run time (both picks unless noted)
+- casmi26-v2-pool/* (7 files), casmi26-v3-models/code + fpnet_0.pt, fpnet_1.pt (ranker_0.pkl = locator only),
+  casmi26-v4b-models/code + all 64 MANIFEST files sha-checked; fe_A/B/D.pt, ranker_v4b.pkl, code/fe_v4/res/* used,
+  casmi26-fpnet-full1/fpnet_full1.pt, casmi26-fp-models-v2/{fp_merged_m1,fp_single_s2}.pt,
+  casmi26-ranker-features/rank_train.npz, casmi26-simulated-ranker-rows/sim_rank_rows_nofp.npz,
+  coconut-casmi26-candidates/{coco_fp,coco_mass,coco_meta,fp_bits}, casmi-chebi-lmsd-structures/bio_{fp,mass,meta},
+  casmi26-pubchemlite-cc0-candidate-fingerprints/pubchemlite_{fp,mass,meta}, rdkit wheels,
+  casmi26-iceberg + casmi26-glacier (child-113 only; child-153 resolves ahmedberatozer/casmi26-iceberg (log) and, by the same shortest-path rule, ahmedberatozer/casmi26-glacier).
+- Not read: casmi26-spec2mol*, hengck23-dreams (size table only), chebi-lipidmaps-casmi26, pubchem_tier__*.npy (PC tier comes from popularity-prior).
+
+Generating code found
+- ahmedberatozer/casmi26-training-code (CLI listing): scripts 01/02/05/05b/06/07/08, fe_v4/res_*.py, train_v4_ranker.py, build_v4v1.py, dreams_ft/*, logs/log_train_{a,b,full1}.
+- prvsiyan: github cubres/enveda-casmi-2026 reproduction/legacy-v2 (checkpoint_lineage, ranker_lineage/make_ranker3.py, public_source/build_coconut.py, train_fp.py); README states historical gaps.
+- knowledge table: build_np.py in dataset. external_reference_spectra: no script (DOWNLOADS.csv, INTEGRATION.json, LICENCES.md, SOURCE_MANIFESTS.json only).
+- megayak sim rows: dataset = README.md + npz + 2 .pt, empty description; builder not found (UNVERIFIED whether megayak/casmi26-two-rankers-one-engine contains it).
+- Gluzdov GitHub repo: README + figures only (API tree, 3 Dec).

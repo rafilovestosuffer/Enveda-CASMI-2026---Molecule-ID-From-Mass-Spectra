@@ -10,6 +10,20 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 3 Dec 2026 ~04:55 Dhaka — update 18: forensics round, x1own K2 running, eligibility audits (D-2026-12-03-01 / -02)
+
+- **Forensics** (`reports/GOLD_FORENSICS_2026-12-02.md`): picks unchanged (D-05 / D-06); gold stays closed; shake-up model
+  (low confidence) gives child-153 + child-113 P(bronze or better) ~0.52. No new score build. Unused slots stay empty.
+- **x1own K2** pushed 3 Dec ~22:40 UTC 2 Dec (account 1, `rafiurrahman01/enveda-x1own-train`) as eligibility evidence for
+  x1full (the only child-153 input without public / own generating code since ishankarnick published vt0 / vtlp / vtpid code on
+  1 Dec). PASS rule D-2026-11-29-02. Supervisor chain `x1own` (`scripts/wait_x1own.sh`) downloads `x1own_reading.json` to
+  `reports/val/x1own/`. If PASS: build child-153-x1own as a commit only; submit only if the host rules x1full out.
+- **NIST:** CLAUDE.md banner annotated (both checkouts): NIST-derived weights disqualify (D-2026-10-18-01(b)).
+- **v4g audit** (`reports/audit_1202/v4g/NOTES.txt`): both picks share two inputs with no public generating code (knowledge-table
+  external spectra; megayak sim ranker rows). Field-wide exposure; no pick change (D-02).
+- **Rafi:** post in forum 762314 (link `ishankarnick/casmi26-vt-training-code`, ask whether an own x1full retrain within a
+  reasonable delta keeps x1full eligible); select both finals by hand by 13 Dec (never leave slot 2 to auto-fill).
+
 ## 3 Dec 2026 ~01:55 Dhaka — update 17: child-153 / P153B gates PASS, 3 Dec queue set, frontier plan (D-2026-12-02-07)
 
 - **3 Dec queue** (main checkout `reports/submit_queue.txt`; submitter = supervisor 'subloop' -> main `scripts/daily_submit.sh`):
