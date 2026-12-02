@@ -10,6 +10,20 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 3 Dec 2026 ~01:55 Dhaka — update 17: child-153 / P153B gates PASS, 3 Dec queue set, frontier plan (D-2026-12-02-07)
+
+- **3 Dec queue** (main checkout `reports/submit_queue.txt`; submitter = supervisor 'subloop' -> main `scripts/daily_submit.sh`):
+  child-144, P153B, child-153 (commit gates `reports/val/wait_c153_rerun.out`: ICE+GL ok 12/12, g2m inserted 12, genchild OK,
+  submit_gate PASS). Two slots stay empty on purpose.
+- **Read ~08:00-10:00 UTC 3 Dec (reruns take 7-8 h), rule D-2026-12-02-05:** P153B < 0.508 -> Pick A = child-146; else Pick A =
+  child-153 if c153 >= P153B - 0.008, else child-146. child-144 is a sample only. Pick B = child-113 (D-06).
+- **Frontier plan** (`reports/FRONTIER_PLAN_2026-12-02.md`): no layer on top of child-153 passes the rule; gold side bet closed
+  (the absent-truth reservoir was probed in October: pcsub / pcdeep). Reserve R1 (own pre-VT top-5 guard) only if dennis6886
+  reaches >= 0.525. Correction: exp375 runs NPX_LAM 0.35.
+- **Daily:** `bash scripts/frontier_scan.sh` (official LB + kernels of the last 36 h). Board 19:30 UTC 2 Dec: gold 0.532,
+  silver ~0.515 (rank 328), bronze ~0.514 (rank 656); ours 0.513 rank 846. Lines rise ~0.001 / day.
+- **Laptop restart ~18:09 UTC 2 Dec** killed `wait_c153.sh` / `unstick_p153b.sh` (fork errors); gates were re-run by hand.
+
 ## 2 Dec 2026 ~17:40 Dhaka — update 16: state audit, new decision rule, child-153 (exp375 frontier), Pick B = child-113 (D-2026-12-02-04..06)
 
 - **2 Dec reading** (`reports/val/read_1202.json`): c146 0.512, c145 0.506, c147 0.507, **c149 0.474**, c148 0.504. E1-in-fusion
