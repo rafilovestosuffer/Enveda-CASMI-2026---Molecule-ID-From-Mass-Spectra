@@ -22,6 +22,8 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
   reaches >= 0.525. Correction: exp375 runs NPX_LAM 0.35.
 - **Daily:** `bash scripts/frontier_scan.sh` (official LB + kernels of the last 36 h). Board 19:30 UTC 2 Dec: gold 0.532,
   silver ~0.515 (rank 328), bronze ~0.514 (rank 656); ours 0.513 rank 846. Lines rise ~0.001 / day.
+- **Auto-reading:** supervisor chain `read1203` (`scripts/wait_read1203.sh` -> `scripts/read_1203.py`, read-only) polls every
+  10 min, writes `reports/val/read_1203.json` (Pick A per D-05) and runs `frontier_scan.sh` (`reports/val/frontier_scan_1203.txt`).
 - **Laptop restart ~18:09 UTC 2 Dec** killed `wait_c153.sh` / `unstick_p153b.sh` (fork errors); gates were re-run by hand.
 
 ## 2 Dec 2026 ~17:40 Dhaka — update 16: state audit, new decision rule, child-153 (exp375 frontier), Pick B = child-113 (D-2026-12-02-04..06)
