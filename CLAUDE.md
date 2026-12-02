@@ -2,6 +2,8 @@
 
 Rafi: "Everything is allowed. Do whatever it takes. We must update and go for a better score." Daily gated submits: up to Kaggle's 5 (`scripts/daily_submit.sh`, `submit_gate.py` still gates each). CC BY-NC and public NIST-trained pretrained weights are allowed (competition rules s.5-6: public, no cost; incompatible-licence models are exempt from the MIT winner licence). Still binding: official CLI only, no hidden-test exploitation, frozen CV, pre-registered gates, private-first final picks. D-2026-10-17-01.
 
+> **Correction (agent, 3 Dec 2026, D-2026-12-03-01):** the NIST part above is superseded by the host ruling of 18 Oct (D-2026-10-18-01(b), threads 744470 / 750330): NIST or NIST-derived weights **disqualify**; only the GNPS-NIST14-MATCHES library rows are allowed (763616). No NIST-trained checkpoint goes into any final pick.
+
 # 13 Oct 2026 — independent audit (read before new experiments)
 
 Read `reports/GM_REVIEW_2026-10-13.md` and the newest HANDOFF entry. The fold0_np caches have zero overlap with organizer NPX and the lib panel is a different molecule population. The old v18 replay is not production child-009 fusion. A new conditional replay and a true organizer-NPX manifest are prepared without changing frozen CV.
