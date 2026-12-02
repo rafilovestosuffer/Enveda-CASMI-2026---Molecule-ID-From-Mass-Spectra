@@ -14,7 +14,7 @@ Do **not** mark the Cursor Goal complete. Gold is not won.
 
 - **Forensics** (`reports/GOLD_FORENSICS_2026-12-02.md`): picks unchanged (D-05 / D-06); gold stays closed; shake-up model
   (low confidence) gives child-153 + child-113 P(bronze or better) ~0.52. No new score build. Unused slots stay empty.
-- **x1own K2** pushed 3 Dec ~22:40 UTC 2 Dec (account 1, `rafiurrahman01/enveda-x1own-train`) as eligibility evidence for
+- **x1own K2** pushed ~21:50 UTC 2 Dec (account 1, `rafiurrahman01/enveda-x1own-train`) as eligibility evidence for
   x1full (the only child-153 input without public / own generating code since ishankarnick published vt0 / vtlp / vtpid code on
   1 Dec). PASS rule D-2026-11-29-02. Supervisor chain `x1own` (`scripts/wait_x1own.sh`) downloads `x1own_reading.json` to
   `reports/val/x1own/`. If PASS: build child-153-x1own as a commit only; submit only if the host rules x1full out.
