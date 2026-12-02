@@ -1,0 +1,14 @@
+2026-12-02T18:47:57Z p153b: rafiurrahman01/enveda-exp002-p153b-exp375 has status "KernelWorkerStatus.COMPLETE"
+2026-12-02T18:50:05Z c153: rafiurrahman01/enveda-exp002-c153-exp375-g2m has status "KernelWorkerStatus.COMPLETE"
+=== p153b rafiurrahman01/enveda-exp002-p153b-exp375 has status "KernelWorkerStatus.COMPLETE"
+ICE+GL finished in 64.3s (ice=12, gl=12)
+ICE+GL rerank_multi complete: reranked=11/400, R1_isomer_swaps=0
+QUEUED p153b
+=== c153 rafiurrahman01/enveda-exp002-c153-exp375-g2m has status "KernelWorkerStatus.COMPLETE"
+ICE+GL finished in 65.4s (ice=12, gl=12)
+ICE+GL rerank_multi complete: reranked=11/400, R1_isomer_swaps=0
+OK {"variant": "g2m", "k": 3, "frag": true, "n_ins": 1, "with_formula": 400, "requested": 400, "chosen": 400, "inserted": 12, "inserted_items": 12, "arb_fired": null, "gen_smoke": {"molecules_with_products": 3, "products": 1347, "frag_head": 150, "frag_finite": 150, "frag_errors": 0}, "seconds": 167.0, "smoke": {"diag": {"molecules": 3, "no_logits": 0, "no_target": 0, "z_seconds": 2.8, "frag": {"b
+QUEUED c153
+rafiurrahman01/enveda-exp002-c144-icegl514-g2m|1|/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktrees/deep-research-scor
+rafiurrahman01/enveda-exp002-p153b-exp375|1|/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktrees/deep-research-scoring-a
+rafiurrahman01/enveda-exp002-c153-exp375-g2m|1|/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktrees/deep-research-scorin
