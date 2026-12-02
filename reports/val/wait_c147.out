@@ -1,0 +1,18 @@
+2026-12-01T13:51:53Z push c148: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-c148-icegl514-e1-ownq
+2026-12-01T13:56:02Z c147: rafiurrahman01/enveda-exp002-c147-icegl514-e1 has status "KernelWorkerStatus.COMPLETE"
+2026-12-01T14:08:57Z c148: rafiurrahman01/enveda-exp002-c148-icegl514-e1-ownq has status "KernelWorkerStatus.COMPLETE"
+=== c147 rafiurrahman01/enveda-exp002-c147-icegl514-e1 has status "KernelWorkerStatus.COMPLETE"
+E1 finished (e1=12, scored 12)
+[icegl2] commit dry run ok: {
+OK {"variant": "g2m", "k": 3, "frag": true, "n_ins": 1, "with_formula": 400, "requested": 400, "chosen": 11, "inserted": 11, "inserted_items": 11, "arb_fired": null, "gen_smoke": {"molecules_with_products": 3, "products": 1347, "frag_head": 150, "frag_finite": 150, "frag_errors": 0}, "seconds": 147.
+QUEUED c147
+=== c148 rafiurrahman01/enveda-exp002-c148-icegl514-e1-ownq has status "KernelWorkerStatus.COMPLETE"
+E1 finished (e1=12, scored 12)
+[icegl2] commit dry run ok: {
+OK {"variant": "g2m", "k": 3, "frag": true, "n_ins": 1, "with_formula": 400, "requested": 400, "chosen": 10, "inserted": 10, "inserted_items": 10, "arb_fired": null, "gen_smoke": {"molecules_with_products": 3, "products": 1347, "frag_head": 150, "frag_finite": 150, "frag_errors": 0}, "seconds": 156.
+QUEUED c148
+rafiurrahman01/enveda-exp002-p144b-icegl514|1|/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktrees/deep-resear
+rafiurrahman01/enveda-exp002-c146-icegl514-g2mpre|1|/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktrees/deep-
+rafiurrahman01/enveda-exp002-c145-icegl514-ownq|1|/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktrees/deep-re
+rafiurrahman01/enveda-exp002-c147-icegl514-e1|1|/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktrees/deep-rese
+rafiurrahman01/enveda-exp002-c148-icegl514-e1-ownq|1|/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktrees/deep

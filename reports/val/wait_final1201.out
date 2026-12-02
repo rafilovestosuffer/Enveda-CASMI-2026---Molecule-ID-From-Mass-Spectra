@@ -1,0 +1,23 @@
+2026-12-01T15:16:07Z c149: rafiurrahman01/enveda-exp002-c149-icegl514-e1w3 has status "KernelWorkerStatus.COMPLETE"
+E1 finished (e1=12, scored 12)
+ICE+GL finished in 102.7s (ice=12, gl=12)
+OK {"variant": "g2m", "k": 3, "frag": true, "n_ins": 1, "with_formula": 400, "requested": 400, "chosen": 11, "inserted": 11, "inserted_items": 11, "arb_fired": 
+=== c149 v2: rafiurrahman01/enveda-exp002-c149-icegl514-e1w3 has status "KernelWorkerStatus.COMPLETE" -> READY
+QUEUE swap149 rafiurrahman01/enveda-exp002-c149-icegl514-e1w3| ok
+2026-12-01T15:18:54Z push c150: Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/rafiurrahman01/enveda-exp002-c150-icegl514-e1w3-ownq
+2026-12-01T15:21:14Z c147: rafiurrahman01/enveda-exp002-c147-icegl514-e1 has status "KernelWorkerStatus.COMPLETE"
+E1 finished (e1=12, scored 12)
+ICE+GL finished in 100.6s (ice=12, gl=12)
+OK {"variant": "g2m", "k": 3, "frag": true, "n_ins": 1, "with_formula": 400, "requested": 400, "chosen": 11, "inserted": 11, "inserted_items": 11, "arb_fired": 
+=== c147 v1: rafiurrahman01/enveda-exp002-c147-icegl514-e1 has status "KernelWorkerStatus.COMPLETE" -> READY
+QUEUE replace rafiurrahman01/enveda-exp002-c147-icegl514-e1| ok
+2026-12-01T17:49:03Z c150: rafiurrahman01/enveda-exp002-c150-icegl514-e1w3-ownq has status "KernelWorkerStatus.COMPLETE"
+E1 finished (e1=12, scored 12)
+ICE+GL finished in 101.6s (ice=12, gl=12)
+OK {"variant": "g2m", "k": 3, "frag": true, "n_ins": 1, "with_formula": 400, "requested": 400, "chosen": 10, "inserted": 10, "inserted_items": 10, "arb_fired": 
+=== c150 v1: rafiurrahman01/enveda-exp002-c150-icegl514-e1w3-ownq has status "KernelWorkerStatus.COMPLETE" -> READY
+rafiurrahman01/enveda-exp002-c146-icegl514-g2mpre|1|/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/workt
+rafiurrahman01/enveda-exp002-c145-icegl514-ownq|1|/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktre
+rafiurrahman01/enveda-exp002-c147-icegl514-e1|1|/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktrees
+rafiurrahman01/enveda-exp002-c149-icegl514-e1w3|2|/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktre
+rafiurrahman01/enveda-exp002-c148-icegl514-e1-ownq|2|/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/work

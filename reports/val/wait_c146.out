@@ -1,0 +1,17 @@
+2026-12-01T12:36:45Z c145: rafiurrahman01/enveda-exp002-c145-icegl514-ownq has status "KernelWorkerStatus.COMPLETE"
+2026-12-01T13:53:18Z c146: rafiurrahman01/enveda-exp002-c146-icegl514-g2mpre has status "KernelWorkerStatus.COMPLETE"
+=== c146 rafiurrahman01/enveda-exp002-c146-icegl514-g2mpre has status "KernelWorkerStatus.COMPLETE"
+ICE+GL finished in 76.1s (ice=12, gl=12)
+ICE+GL rerank_multi complete: reranked=11/400, R1_isomer_swaps=0
+OK {"variant": "g2m", "k": 3, "frag": true, "n_ins": 1, "with_formula": 400, "requested": 400, "chosen": 11, "inserted": 11, "inserted_items": 11, "arb_fired": null, "gen_smoke": {"molecules_with_products": 3, "products": 1347, "frag_head": 150, "frag_finite": 150, "frag_errors": 0}, "seconds": 144.7, "smoke": {"diag": {"molecules": 3, "no_logits": 0, "no_target": 0, "z_seconds": 2.9, "frag": {"be
+QUEUED c146
+=== c145 rafiurrahman01/enveda-exp002-c145-icegl514-ownq has status "KernelWorkerStatus.COMPLETE"
+ICE+GL finished in 74.9s (ice=12, gl=12)
+ICE+GL rerank_multi complete: reranked=11/400, R1_isomer_swaps=0
+[vt] prior /kaggle/input/notebooks/rafiurrahman01/g-enveda-vtlp-vtlp-train-1125-2025-s0/outputs/vt_lp_own.npy
+[vt] prior qmap 335 knots, q50/q99/q999 [-7.672, 0.135, 2.561] /kaggle/working/vt_channel/vt_lp_qmap.npy
+OK {"variant": "g2m", "k": 3, "frag": true, "n_ins": 1, "with_formula": 400, "requested": 400, "chosen": 10, "inserted": 10, "inserted_items": 10, "arb_fired": null, "gen_smoke": {"molecules_with_products": 3, "products": 1347, "frag_head": 150, "frag_finite": 150, "frag_errors": 0}, "seconds": 138.2, "smoke": {"diag": {"molecules": 3, "no_logits": 0, "no_target": 0, "z_seconds": 2.9, "frag": {"be
+QUEUED c145
+rafiurrahman01/enveda-exp002-p144b-icegl514|1|/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktrees/deep-research-scoring
+rafiurrahman01/enveda-exp002-c146-icegl514-g2mpre|1|/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktrees/deep-research-s
+rafiurrahman01/enveda-exp002-c145-icegl514-ownq|1|/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktrees/deep-research-sco
