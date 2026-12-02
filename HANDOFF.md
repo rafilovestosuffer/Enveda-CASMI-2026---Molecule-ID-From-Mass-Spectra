@@ -10,6 +10,39 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 2 Dec 2026 ~17:40 Dhaka — update 16: state audit, new decision rule, child-153 (exp375 frontier), Pick B = child-113 (D-2026-12-02-04..06)
+
+- **2 Dec reading** (`reports/val/read_1202.json`): c146 0.512, c145 0.506, c147 0.507, **c149 0.474**, c148 0.504. E1-in-fusion
+  closed at every weight; child-150 / -151 / -152 are never queued. The HOLD panel said W30 +0.061; public said -0.033.
+- **State audit** (`reports/STATE_AUDIT_2026-12-02.md`; six audits, each checked by a skeptic): the main mistakes are
+  (1) final picks off the 0.514 block while the public frontier moved to 0.515-0.518 unnoticed for ~2 days;
+  (2) Pick B (child-137) is not clean (attaches x1full / vt0 / vtpid);
+  (3) offline panels approved rank-1 levers: public went 8 up / 26 down / 14 zero over 48 pairs, and the 11 moves of one
+  molecule or more all went against the offline sign;
+  (4) decisions taken on moves smaller than one molecule (public N ~127, one rank-1 molecule = 0.00787).
+- **Binding rule D-2026-12-02-04:**
+  - Offline panels may veto, never approve.
+  - |d| < 0.008 against a same-day own control means no information.
+  - A lever touching ranks >= 2 needs +0.008.
+  - A lever that can change rank 1 needs +0.016 and a one-candidate probe first.
+  - Gates are never relaxed before their reading.
+  - Final picks are chosen by composition, never by maximum public score.
+- **Board 2 Dec 10:57 UTC** (6,517 teams): gold (rank 22) 0.531; silver and bronze lines both **0.514** (block of 385 teams).
+  Frontier: josepedrosolano 0.518, alexchilton 0.517, shalukumari456 0.516. **Ours 0.513 = rank 737, outside every medal.**
+- **child-153 / P153B (D-2026-12-02-05)** were pushed 11:14 UTC on account 1 (`EXP/EXP002/kernels/build_c153_exp375.py`).
+  - P153B = public exp375 unchanged (same-day control, never a pick).
+  - child-153 = exp375 + child-116's g2m after the tier cell.
+  - Watcher `scripts/wait_c153.sh` (output `reports/val/wait_c153.out`) runs the commit gates and appends both to the main
+    queue.
+  - Reading: if P153B < 0.508 -> Pick A = child-146; else Pick A = child-153 if c153 >= P153B - 0.008, else child-146.
+- **3 Dec queue** (main checkout `reports/submit_queue.txt`): child-144 (block + g2m last; a sample, not a decision input),
+  then P153B and child-153 once their gates pass.
+- **Pick B = child-113** (ref 58801138, 0.507; D-2026-12-02-06): no x1full / vt0 / vtlp / vtpid / scorer-v2.
+  x1own K2 stays unpushed.
+- **Running:** workflow 'enveda-frontier-layers' mines the 0.516-0.518 notebooks for layers beyond exp375 and designs one
+  recall side-bet probe. The plan lands in the session scratch and is copied to `reports/` when read.
+- **Needs Rafi:** forum 762314 host answer (vtlp / x1full eligibility); final selection of both picks in the web UI on 13 Dec.
+
 ## 2 Dec 2026 ~00:55 Dhaka — update 15: W15 hedge built; expA237 prior for W30; 2 Dec reading automated (D-2026-12-02-01..03)
 
 - **child-150 commit COMPLETE 17:49 UTC, READY** (E1 12/12, ICE+GL 12/12, g2m 10, check OK, gate PASS; `reports/val/c150n/READY`).
