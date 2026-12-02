@@ -1,7 +1,7 @@
 """child-153 and probe P153B (D-2026-12-02-04).
 
 Base = public notebook shalukumari456/casmi26-exp375-parent512-0516-h1n1 (team best 0.516, official LB 2 Dec 10:57 UTC), pinned
-by sha256 in exp375_src/. Its code cells equal our child-138 base (ps512_src) except NPX_LAM 0.38 and three added layers:
+by sha256 in exp375_src/. Its code cells equal our child-138 base (ps512_src) except three added layers (cell 21 names NPX_LAM 0.38 only as a fallback; cell 0 sets 0.35 and the logs print lam 0.35, D-2026-12-02-07):
 NLC (neutral-loss consistency), bounded shortlist rerankers, ICEBERG/GLACIER v2 guarded fusion (audit 2 Dec, celldiff).
 
   P153B     = base code cells unchanged; markdown -> one credit header; notebook metadata trimmed. Same-day control, never a pick.
