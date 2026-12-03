@@ -1,0 +1,1 @@
+exp002 probe P154B = public kozykappa casmi26-0-517-nlc-overlay-ice-gl (V66AG 0.517 + overlay + ICE/GL; team 0.520) unchanged; calibration probe for the V66AG line, never a final pick (D-2026-12-03-03)
