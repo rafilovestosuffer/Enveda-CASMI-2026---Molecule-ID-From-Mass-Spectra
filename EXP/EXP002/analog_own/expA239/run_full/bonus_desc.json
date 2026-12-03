@@ -1,0 +1,20 @@
+{
+ "base": {
+  "truth_mean_bonus": 0.5957436937395373,
+  "other_mean_bonus": 0.028647472171316215,
+  "other_share_bonus": 0.054939591309103565,
+  "truth_in_top200": 0.9971098265895953
+ },
+ "F12": {
+  "truth_mean_bonus": 0.6181937201494501,
+  "other_mean_bonus": 0.025557886472702795,
+  "other_share_bonus": 0.04758175784017601,
+  "truth_in_top200": 0.9985549132947977
+ },
+ "F2": {
+  "truth_mean_bonus": 0.6346213188201253,
+  "other_mean_bonus": 0.02782874485219465,
+  "other_share_bonus": 0.052118680936222045,
+  "truth_in_top200": 0.9985549132947977
+ }
+}

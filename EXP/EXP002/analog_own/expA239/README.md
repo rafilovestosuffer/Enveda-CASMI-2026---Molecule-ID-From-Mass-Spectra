@@ -97,7 +97,7 @@ Smoke = kernel `rafiurrahman01/enveda-expa239-analog-feats` v1 (30 queries, all 
   Added descriptive check (not gating): base and F12 retrained locally with these 5 seed pairs on the full-run rows;
   if the primary reads PASS but the 5-seed mean delta (F12 - base) is below +0.005, the result is labelled fragile.
 
-## Leak stress test of F2 (added 3 Dec ~10:10 UTC after the full-run reading, before any stress number)
+## Leak stress test of F2 (added 3 Dec ~09:55 UTC after the full-run reading, before any stress number)
 Full run read PASS (numbers in the Result section below). F2 alone carries the gain, so the obvious risk is that the
 leave-one-out counts still see the truth's *relatives*: a known library compound has measured derivatives and
 siblings in the library that share its new environments; a class-3 test molecule's derivatives are not there.
@@ -111,3 +111,43 @@ Reading (fixed now): F2 is called **family-dependent** (gain mostly from the tru
 trusted on class-3 molecules) if at `t70` the F12 delta vs base is < +0.034 (half the full-run +0.068) or its CI
 lower bound is <= 0. Otherwise **robust to t70**. `t50` is descriptive (it also removes legitimate analog-series
 members that test molecules can have).
+
+## Result (full run = `rafiurrahman01/enveda-expa239-analog-feats-full` v1, 3 Dec 08:05-09:48 UTC, 6,180 s CPU): **PASS**
+Sources: `run_full/reading.json` (kernel), `run_full/reading_exact.json` (exact re-eval), `run_full/seed_check.json`,
+`run_full/stress_eval.json` (+ `stress_reading.json`, kernel `rafiurrahman01/enveda-expa239-stress` v2, 948 s),
+`run_full/bonus_desc.json`. Large files (not in git): `E:\runs\enveda\expA239_full\rows.parquet` (sha256 b1271fd8...),
+`E:\runs\enveda\expA239_stress\stress_rows.parquet` (sha256 84a4a329...).
+- Queries 2,347, all ok, all with a positive; train 1,655 / held-out 692 (same as expA238); 601,121 train rows,
+  259,346 eval rows. F1 NaN on 12.1% of eval rows, F2 on 1.1%.
+- Held-out MRR (692 queries): original analog_ranker3 0.6334; base 0.6465 (expA238 0.6441, within +-0.01);
+  F1 0.6533 (delta +0.0068, CI [-0.0062, +0.0194]); F2 0.7228 (+0.0763, [+0.0567, +0.0964]);
+  **F12 0.7143 (+0.0678, CI [+0.0470, +0.0885]) -> PASS** (bar +0.010 and CI lower > 0). Top-1 0.520 -> 0.595,
+  top-3 0.734 -> 0.792, MRR@25 0.6454 -> 0.7137; queries better / worse / same 234 / 83 / 375.
+  NP subset (62, descriptive): base 0.604, F1 0.643, F2 0.715, F12 0.708.
+- Exact re-eval (expA238's FEATS19 / orig_pred joined, 860,467 rows, local LightGBM 4.7.0): base 0.6452 (= the local
+  retrain of expA238), F2 +0.0680 [+0.0474, +0.0887], F12 +0.0699 [+0.0494, +0.0903] -> PASS reproduced.
+- 5-seed check (local 4.7.0, kernel rows): mean delta F1 +0.0033, F2 +0.0708, F12 +0.0676 -> not fragile.
+  (Local base with seeds (3,2) is 0.6421 vs Kaggle 0.6465 while F1 / F2 reproduce to 1e-12; version effect on base only,
+  not investigated further.)
+- Leak stress test (trained models, env counts with the query's relatives removed): r0 reproduces the full run
+  (MRR identical; 4 of 259,346 rows differ in env columns, 1 query has no new envs); median structures removed
+  t70 5, t50 50.5. F12 delta vs base: r0 +0.0678, **t70 +0.0616 [+0.0407, +0.0824] -> "robust to t70"**,
+  t50 +0.0564 [+0.0351, +0.0782]. F2: t70 +0.0674, t50 +0.0564.
+- What cell 33 sees (held-out, top-200 dump): mean agree bonus of the truth 0.596 (base) -> 0.618 (F12), of other
+  candidates 0.029 -> 0.026; truth pred >= -1 share 0.783 -> 0.795.
+- Inference cost: F1 0.140 s + F2 0.322 s mean per molecule on one CPU (p90 0.33 / 0.87 s) -> ~2.2 min for 290
+  molecules, plus 33 s for the env table. Inside the 30 min budget.
+- Feature importance (split): F12 top = env_min, fp_ab_z, env_mean, frag_gap, n_alt.
+- Models: `analog_ranker_F12.txt` sha256 63c7f44dd3e4b287b0d134c3b96c48742b6beaa9376873cd03907b8625300cf5,
+  `analog_ranker_F2.txt` sha256 b85c1a9441659de18c507dd5edd76a627198712708a97545ae6315eac6ca1890 (both LightGBM
+  4.6.0, trained with fp inputs from fpnet_fold0 for both channels, as child-155).
+
+### Limits (read before any use)
+- Offline only. Held-out queries are known library compounds; class-3 test molecules are not. The stress test
+  removes Tanimoto >= 0.7 / 0.5 relatives, not the "known compound" property itself.
+- F2 is a structural-plausibility prior (how common the created environments are among library structures). The
+  memory note on fame bias (priors that win on library panels and lose on public) applies in kind; t70 / t50 make a
+  pure relative-lookup unlikely, not impossible.
+- Under D-2026-12-02-04 this is an offline panel: it can veto, not approve. The ranker reaches the submission only
+  through the cell-33 agree bonus (commit run: `[agree] {'no_overlap': 4}`); the whole analog + agree layer is put at
+  ~+0.005 public (UNVERIFIED). Expected public move of swapping the model: below 0.008 = no information.

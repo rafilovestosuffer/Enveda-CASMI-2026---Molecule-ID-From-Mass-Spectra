@@ -585,10 +585,10 @@ def add_f2_sub(f, cands, lib, sub):
 
 def stress_main():
     import multiprocessing as mp
-    from rdkit import Chem
-    from rdkit.Chem import rdFingerprintGenerator as rg
 
     ensure_rdkit()
+    from rdkit import Chem
+    from rdkit.Chem import rdFingerprintGenerator as rg
     src = os.path.join(WORK, "analog_src")
     write_channel_files(src)
     import analog_core as ac
