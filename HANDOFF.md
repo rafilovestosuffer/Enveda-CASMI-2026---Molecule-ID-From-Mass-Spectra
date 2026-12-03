@@ -10,6 +10,10 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+
+## Update 22 (3 Dec ~18:00 Dhaka)
+child-155 scored **0.520** (= P154B). D-2026-12-03-08: **Pick A = child-155** (twin child-156), Pick B = child-113. Next: pre-register + push PAT1 probe for 4 Dec per reports/ANALOG_PLAN_2026-12-03.md; child-157 now optional.
+
 ## 3 Dec 2026 ~14:00 Dhaka — update 21: child-153 = 0.518 (rank 174); Pick A = child-153 for now (D-2026-12-03-06 / -07)
 
 - **3 Dec reading:** child-153 **0.518** (new best), P153B 0.516, child-144 0.513. Board 07:50 UTC: rank 174 / 6,618;
