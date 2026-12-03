@@ -10,6 +10,18 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 3 Dec 2026 ~10:30 Dhaka — update 20: x1own PASS, expA238 PASS, child-155 pushed (D-2026-12-03-04 / -05)
+
+- **x1own PASS** (loss 1.3271 vs 1.3295, Spearman 0.867; `reports/val/x1own/`): x1full is reproducible from public code.
+  Cite in forum 762314.
+- **expA238 PASS** (`EXP/EXP002/analog_own/expA238/`): own analog ranker MRR 0.644 vs original 0.633 on 692 held-out
+  queries; Spearman 0.778. fp features of the training rows come from fold0 (A+B leaked on library molecules).
+- **child-155** `rafiurrahman01/enveda-exp002-c155-koz520-ownrank` = koz520 + our ranker + fp_ab from fold0 (two diffs
+  vs P154B). Pushed 04:21 UTC 3 Dec; chain `c155` (`scripts/wait_c155.sh`) gates it and queues it (3 Dec last slot if in
+  time, else 4 Dec). **Pick A = child-155 iff P154B >= 0.512 and c155 >= max(c153, P154B) - 0.008** (D-03); else D-05 ladder.
+- **3 Dec submissions:** child-144, P153B, child-153 (00:04 UTC), P154B (01:04 UTC). 1 slot left today.
+- Next: build the x1own twin of whichever line becomes Pick A (commit only; submit only if the host rules x1full out).
+
 ## 3 Dec 2026 ~06:40 Dhaka — update 19: 3 Dec submitted; frontier moved to V66AG (0.520); P154B + expA238 (D-2026-12-03-03)
 
 - **Submitted 00:04-00:05 UTC 3 Dec:** child-144, P153B, child-153 (2 slots left today). Scores ~08:00-10:00 UTC; chain
