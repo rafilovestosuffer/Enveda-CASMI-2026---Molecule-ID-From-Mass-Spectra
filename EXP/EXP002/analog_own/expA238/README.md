@@ -72,3 +72,17 @@ Kaggle CPU kernel `rafiurrahman01/enveda-expa238-analog-own` (account 1, officia
 rdkit from `metric/rdkit-2026-3-3-wheel` if the image lacks it). Built by `build_kernel.py` (embeds the five
 channel files lzma+b85 with sha256 checks; push < 1 MiB). Outputs: `rows.parquet`, `queries.csv`,
 `analog_ranker_own.txt`, `reading.json`.
+
+## Change after smoke v1 (3 Dec 2026 ~00:25 UTC, before the full run; the rule is unchanged)
+Smoke v1 (30 queries, code-path test) confirmed the leak named above as a "known limitation": with the A+B bank's
+logits the own model's top features were `fp_ab_z` / `fp_ab_rank` (the original's are frag / n_cands, fp features
+last). With leaky fp_ab in the held-out rows as well, the MRR gate could be passed through leakage, so the A+B bank
+is no longer used for these rows. **Both fp channels now come from `fpnet_fold0.pt`** (never trained on fold-0 / NP
+molecules), computed with `analog_fpnet.spectra_of` / `molecule_logits` unchanged (wrapper `fpnet_f0_only.py`
+written by the kernel); `z_ab = z_f0`. Both rankers are scored on the same rows. Consequence: in training
+`fp_ab_* == fp_f0_*`; at inference fp_ab comes from the A+B bank (a different but correlated model; the
+features are within-query z-scores and ranks, so scale does not carry over).
+Sizing from smoke v1 (seconds and positive share only): 2.4 s/query per worker on 4 CPUs, 12/30 queries with a
+positive -> full run N = 8,000 queries (all 265 'np' + random fold-0), expected ~950 held-out queries with a
+positive. (The smoke log also printed train/eval numbers on 8 train / 4 held-out queries; they are a code-path test
+only and played no role.)

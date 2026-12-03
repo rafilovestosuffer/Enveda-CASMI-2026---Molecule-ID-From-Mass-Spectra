@@ -126,16 +126,50 @@ def fpnet_logits(src_dir, spec):
     pq_path = os.path.join(WORK, "query_spectra.parquet")
     spec.sort_values("file_order").assign(molecule_id=lambda d: d.inchikey14).to_parquet(pq_path)
     out_npz = os.path.join(WORK, "query_logits.npz")
+    # Honest logits only: the A+B bank (casmi26-v3-models) was trained on these library molecules, so its fp_ab
+    # features would leak the answer. fpnet_fold0.pt never saw fold-0 / NP molecules; its logits feed BOTH fp
+    # channels (z_ab = z_f0), computed with analog_fpnet's own spectra_of / molecule_logits (unchanged).
+    wrapper = os.path.join(WORK, "fpnet_f0_only.py")
+    open(wrapper, "w").write(FPNET_WRAPPER)
     t = time.time()
-    r = subprocess.run([sys.executable, os.path.join(src_dir, "analog_fpnet.py"), pq_path, out_npz, code, fold0, *ab],
-                       capture_output=True, text=True, timeout=4 * 3600)
+    r = subprocess.run([sys.executable, wrapper, src_dir, pq_path, out_npz, code, fold0],
+                       capture_output=True, text=True, timeout=6 * 3600)
     txt = (r.stdout + r.stderr).strip().splitlines()
     log("fpnet subprocess rc", r.returncode, "in %.0fs:" % (time.time() - t), txt[-3:])
     z = np.load(out_npz)
     logits = {k: (a.astype(np.float32), b.astype(np.float32)) for k, a, b in zip(z["keys"], z["ab"], z["f0"])}
     os.remove(pq_path)
-    return logits, bits, dict(fpnet_rc=r.returncode, fpnet_seconds=round(time.time() - t), n_logits=len(logits),
+    return logits, bits, dict(fp_ab_source="fpnet_fold0.pt (honest stand-in for the A+B bank; z_ab = z_f0)",
+                              fpnet_rc=r.returncode, fpnet_seconds=round(time.time() - t), n_logits=len(logits),
                               fpnet_inputs=dict(code=code, ab=ab, fold0=fold0))
+
+
+FPNET_WRAPPER = """import sys
+import numpy as np
+import pandas as pd
+src, pq_path, out, code, fold0 = sys.argv[1:6]
+sys.path.insert(0, code)
+sys.path.insert(0, src)
+from casmi import chem, fpnet
+from casmi.spectra import merge_spectra
+import analog_fpnet as af
+bank = fpnet.ModelBank([fold0], device="cpu")
+df = pd.read_parquet(pq_path)
+keys, zs = [], []
+for mid, sub in df.groupby("molecule_id", sort=False):
+    sp = af.spectra_of(sub)
+    try:
+        z = af.molecule_logits(bank, sp, chem, fpnet, merge_spectra)
+    except Exception as exc:
+        print("logits failed", mid, repr(exc), flush=True)
+        continue
+    if z is None:
+        continue
+    keys.append(str(mid))
+    zs.append(z.astype(np.float16))
+np.savez(out, keys=np.array(keys), ab=np.stack(zs), f0=np.stack(zs))
+print("fpnet fold0 logits", len(keys), "molecules on cpu", flush=True)
+"""
 
 
 # ---------------------------------------------------------------- per-query rows (forked workers share globals)
