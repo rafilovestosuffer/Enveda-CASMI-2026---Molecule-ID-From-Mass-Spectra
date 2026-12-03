@@ -96,3 +96,18 @@ Smoke = kernel `rafiurrahman01/enveda-expa239-analog-feats` v1 (30 queries, all 
   0.6417, 0.6421, 0.6484, 0.6502 (SD 0.0037, range 0.0085). The query bootstrap does not include this source.
   Added descriptive check (not gating): base and F12 retrained locally with these 5 seed pairs on the full-run rows;
   if the primary reads PASS but the 5-seed mean delta (F12 - base) is below +0.005, the result is labelled fragile.
+
+## Leak stress test of F2 (added 3 Dec ~10:10 UTC after the full-run reading, before any stress number)
+Full run read PASS (numbers in the Result section below). F2 alone carries the gain, so the obvious risk is that the
+leave-one-out counts still see the truth's *relatives*: a known library compound has measured derivatives and
+siblings in the library that share its new environments; a class-3 test molecule's derivatives are not there.
+Test (kernel `rafiurrahman01/enveda-expa239-stress`, mode `stress`): for the 692 held-out queries, regenerate
+candidates (same code) and recompute F2 with more structures removed from the counts: `r0` = query only (must equal
+the full-run columns), `t70` / `t50` = query + every library structure with Morgan-r2 2048-bit Tanimoto >= 0.70 / 0.50
+to the query, except the query's spectral neighbours (they exist at test time). The **trained** F2 / F12 / base
+models from the full run are applied to rows whose env columns are replaced by each regime; MRR and paired bootstrap
+deltas vs base as before (`stress_eval.py`).
+Reading (fixed now): F2 is called **family-dependent** (gain mostly from the truth's library relatives; not to be
+trusted on class-3 molecules) if at `t70` the F12 delta vs base is < +0.034 (half the full-run +0.068) or its CI
+lower bound is <= 0. Otherwise **robust to t70**. `t50` is descriptive (it also removes legitimate analog-series
+members that test molecules can have).

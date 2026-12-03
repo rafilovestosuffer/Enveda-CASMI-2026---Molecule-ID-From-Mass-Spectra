@@ -518,11 +518,121 @@ def main():
     log("READING", json.dumps(reading.get("result", {}), default=str)[:4000])
 
 
+# ---------------------------------------------------------------- stress test of F2 (README section "Leak stress test")
+STRESS_T = (0.7, 0.5)          # Tanimoto (Morgan r2, 2048 bits) thresholds for removing the query's relatives
+
+
+def stress_one(args):
+    key = args
+    ac, lib = G["ac"], G["lib"]
+    from rdkit import Chem, DataStructs
+    t = time.time()
+    try:
+        q = G["qspecs"].get(key, [])
+        s = G["sidx"][key]
+        nb = ac.neighbours(lib, q, exclude_struct=s) if q else []
+        if not nb:
+            return dict(ik14=key, status="no_nb"), None
+        cands = ac.generate_candidates(lib, nb)
+        if cands.empty:
+            return dict(ik14=key, status="no_cands"), None
+        f = cands.groupby("ik14").agg(smiles=("smiles", "first")).reset_index()
+        qfp = G["fpgen"].GetFingerprint(Chem.MolFromSmiles(lib.structs.smiles[s]))
+        sims = np.array(DataStructs.BulkTanimotoSimilarity(qfp, G["libfps"]))
+        nbset = {int(x[0]) for x in nb}
+        out = f[["ik14"]].copy()
+        rec = dict(ik14=key, status="ok")
+        for tag, thr in [("r0", None)] + [("t%02d" % int(round(100 * x)), x) for x in STRESS_T]:
+            rem = {s} if thr is None else ({s} | {int(i) for i in np.where(sims >= thr)[0]}) - nbset
+            rec["n_removed_" + tag] = len(rem)
+            sub = {}
+            for i in rem:
+                e = env_ids(lib.structs.smiles[i])
+                if e is not None:
+                    for x in e.tolist():
+                        sub[x] = sub.get(x, 0) + 1
+            g = add_f2_sub(f, cands, lib, sub)
+            for c in F2:
+                out[c + "_" + tag] = g[c].to_numpy()
+        out["query"] = key
+        rec["seconds"] = round(time.time() - t, 2)
+        return rec, out
+    except Exception as exc:  # noqa: BLE001
+        return dict(ik14=key, status="error:" + repr(exc)[:200]), None
+
+
+def add_f2_sub(f, cands, lib, sub):
+    """add_f2 with an arbitrary removal Counter (env id -> number of removed structures having it)."""
+    parent = cands.sort_values("nb_rank", kind="mergesort").drop_duplicates("ik14").set_index("ik14").nb
+    penv = {}
+    emin, emean, en0 = [], [], []
+    for k, smi in zip(f.ik14, f.smiles):
+        ns = int(parent[k])
+        if ns not in penv:
+            pe = env_ids(lib.structs.smiles[ns])
+            penv[ns] = set(pe.tolist()) if pe is not None else set()
+        ce = env_ids(smi)
+        new = [e for e in (ce.tolist() if ce is not None else []) if e not in penv[ns]]
+        if not new:
+            emin.append(np.nan); emean.append(np.nan); en0.append(np.nan)
+            continue
+        cnt = env_counts(np.array(new, np.uint64)) - np.array([sub.get(e, 0) for e in new], np.int64)
+        assert cnt.min() >= 0
+        lc = np.log1p(cnt)
+        emin.append(float(lc.min())); emean.append(float(lc.mean())); en0.append(float((cnt == 0).sum()))
+    return pd.DataFrame(dict(env_min=emin, env_mean=emean, env_n0=en0))
+
+
+def stress_main():
+    import multiprocessing as mp
+    from rdkit import Chem
+    from rdkit.Chem import rdFingerprintGenerator as rg
+
+    ensure_rdkit()
+    src = os.path.join(WORK, "analog_src")
+    write_channel_files(src)
+    import analog_core as ac
+    reading = dict(experiment="expA239-stress", mode=MODE, thresholds=STRESS_T, cpus=os.cpu_count())
+    train_path = [p for p in find("train.parquet") if "enveda" in p.lower() or "casmi" in p.lower()][0]
+    lib = ac.library_from_parquet(train_path)
+    u, c, bad = build_env_df(lib)
+    fpgen = rg.GetMorganGenerator(radius=2, fpSize=2048)
+    libfps = [fpgen.GetFingerprint(Chem.MolFromSmiles(x)) for x in lib.structs.smiles]
+    log("library + env df + fps ready")
+    q = pd.read_csv(io.BytesIO(lzma.decompress(base64.b85decode(EMBED_QUERIES))))
+    q = q[q.held.astype(bool)].reset_index(drop=True)
+    spec = load_query_spectra(train_path, q.ik14)
+    qspecs = build_qspecs(ac, spec)
+    del spec
+    G.update(ac=ac, lib=lib, qspecs=qspecs, sidx={k: i for i, k in enumerate(lib.structs.ik14)},
+             env_df=(u, c), fpgen=fpgen, libfps=libfps)
+    ac.modcos(np.ones(3, np.float32), np.ones(3, np.float32), np.ones(3, np.float32), np.ones(3, np.float32), 0.0, 0.02)
+    recs, parts = [], []
+    with mp.get_context("fork").Pool(os.cpu_count()) as pool:
+        for n, (rec, f) in enumerate(pool.imap_unordered(stress_one, list(q.ik14), chunksize=1), 1):
+            recs.append(rec)
+            if f is not None:
+                parts.append(f)
+            if n % 100 == 0 or n == len(q):
+                log(n, "of", len(q))
+    recs = pd.DataFrame(recs)
+    recs.to_csv(os.path.join(WORK, "stress_queries.csv"), index=False)
+    pd.concat(parts, ignore_index=True).to_parquet(os.path.join(WORK, "stress_rows.parquet"), index=False)
+    reading["status"] = recs.status.str.split(":").str[0].value_counts().to_dict()
+    for col in [c for c in recs.columns if c.startswith("n_removed_")]:
+        reading[col] = recs[col].describe().to_dict()
+    reading["total_seconds"] = round(time.time() - T0)
+    json.dump(reading, open(os.path.join(WORK, "stress_reading.json"), "w"), indent=1, default=str)
+    log("STRESS", reading)
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "--eval":
         d = sys.argv[2]
         WORK = d
         r = pd.read_parquet(os.path.join(d, "rows.parquet"))
         print(json.dumps(train_eval(r, os.path.join(d, "analog_ranker3.txt"), d), indent=1, default=str))
+    elif MODE == "stress":
+        stress_main()
     else:
         main()

@@ -14,7 +14,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 SRC = os.path.join(ROOT, "tmp", "nb1203", "koz520_files")
-SLUG = {"smoke": "enveda-expa239-analog-feats", "full": "enveda-expa239-analog-feats-full"}
+SLUG = {"smoke": "enveda-expa239-analog-feats", "full": "enveda-expa239-analog-feats-full", "stress": "enveda-expa239-stress"}
 OUT = None
 SHA = {  # koz520 code cell 30 (V66AG public Output files)
     "analog_core.py": "ea75f345732cf410375297706ce54bf1206b7472360af5e9f42347bf02a52f0c",
