@@ -86,3 +86,19 @@ Sizing from smoke v1 (seconds and positive share only): 2.4 s/query per worker o
 positive -> full run N = 8,000 queries (all 265 'np' + random fold-0), expected ~950 held-out queries with a
 positive. (The smoke log also printed train/eval numbers on 8 train / 4 held-out queries; they are a code-path test
 only and played no role.)
+
+## Result (full run = kernel v3, 3 Dec 2026 00:31-04:15 UTC, 13,065 s): **PASS**
+Source: `reading.json` (kernel output; re-verified locally from `rows.parquet` with the downloaded models: same
+numbers, train/held-out query overlap 0, original preds reproduce exactly, max 1 positive per query).
+- Queries 8,000 (265 'np'): ok 6,144, no_cands 978, no_nb 878; with a positive 2,347 (train 1,655 / held-out 692);
+  held-out ok without a positive 1,109. FPNet fold-0 logits for all 8,000.
+- Held-out (692 queries with a positive, 259,346 rows): MRR own **0.6441** vs original **0.6334** (ratio 1.017 >= 0.9);
+  median per-query Spearman(own, original) **0.778** (n 678; 14 with < 3 candidates excluded) >= 0.70. MRR@25
+  0.6430 / 0.6321; top-1 0.516 / 0.501. NP subset (62 queries, not gating): 0.590 own vs 0.629 original.
+  Spearman over all 1,694 held-out queries with >= 3 candidates: median 0.776.
+- Header parameters equal to the original's (only diff: `gpu_device_id_list` line absent in LightGBM 4.6.0 output).
+- Caveat for use at inference: the own model splits most on `fp_ab_z` (trained with z_ab = z_f0), the original
+  least on fp features. At inference fp_ab comes from the A+B bank, which these rows never contained, so the
+  agreement measured here holds for fold-0-model fp inputs only.
+- Large outputs (not in git): `E:\runs\enveda\expA238_v3\rows.parquet` (sha256 72f8d0e9...),
+  `query_logits.npz`. Model `analog_ranker_own.txt` sha256 dbfd3054fe9e9845c3829b5636ec929366cafae9f4e82bea9264c4625d421213.

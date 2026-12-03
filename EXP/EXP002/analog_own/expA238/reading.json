@@ -1,0 +1,109 @@
+{
+ "experiment": "expA238",
+ "rule": "D-2026-12-03-03",
+ "mode": "full",
+ "n_queries_requested": 8000,
+ "seed": 238,
+ "held_frac": 0.3,
+ "lightgbm": "4.6.0",
+ "cpus": 4,
+ "train_parquet": "/kaggle/input/competitions/enveda-CASMI26-molecule-id-mass-spectra/train.parquet",
+ "library": {
+  "spectra": 1222450,
+  "structures": 94550,
+  "seconds": 135
+ },
+ "split_parquet": "/kaggle/input/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet/split.parquet",
+ "fpnet": {
+  "fp_ab_source": "fpnet_fold0.pt (honest stand-in for the A+B bank; z_ab = z_f0)",
+  "fpnet_rc": 0,
+  "fpnet_seconds": 4488,
+  "n_logits": 8000,
+  "fpnet_inputs": {
+   "code": "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v3-models/code",
+   "ab": [
+    "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v3-models/fpnet_0.pt",
+    "/kaggle/input/datasets/dmitriigluzdov/casmi26-attributed-v4g-reproduction-assets/casmi26-v3-models/fpnet_1.pt"
+   ],
+   "fold0": "/kaggle/input/datasets/dmitriigluzdov/casmi26-fold-safe-fpnet/fpnet_fold0.pt"
+  }
+ },
+ "queries": {
+  "n": 8000,
+  "n_run": 8000,
+  "status": {
+   "ok": 6144,
+   "no_cands": 978,
+   "no_nb": 878
+  },
+  "with_pos": 2347,
+  "held": 2329,
+  "held_with_pos": 692,
+  "held_ok_without_pos": 1109,
+  "train_with_pos": 1655,
+  "mean_seconds_per_query": 4.16907125,
+  "wall_seconds_generation": 13028,
+  "np_queries": 265,
+  "queries_without_fp_logits": 0
+ },
+ "result": {
+  "n_train_queries_with_pos": 1655,
+  "n_train_rows": 601121,
+  "n_eval_queries": 692,
+  "n_eval_rows": 259346,
+  "param_diff_vs_original": {
+   "gpu_device_id_list": [
+    "",
+    null
+   ]
+  },
+  "mrr_orig": 0.63342502943709,
+  "mrr_own": 0.644139981110189,
+  "mrr_ratio": 1.0169158956074424,
+  "median_spearman": 0.7784848786819395,
+  "n_spearman": 678,
+  "n_spearman_excluded_lt3": 14,
+  "n_spearman_excluded_nan": 0,
+  "mrr25_orig": 0.6320901256664916,
+  "mrr25_own": 0.6429828123171888,
+  "top1_orig": 0.5014450867052023,
+  "top1_own": 0.5158959537572254,
+  "np_subset": {
+   "n": 62,
+   "mrr_orig": 0.6293034026904994,
+   "mrr_own": 0.5895868005254729
+  },
+  "all_heldout_spearman": {
+   "n": 1694,
+   "median": 0.7764016662788416
+  },
+  "own_feature_importance_split": {
+   "fp_ab_z": 1086,
+   "frag_gap": 883,
+   "n_alt": 712,
+   "fp_ab_rank": 710,
+   "sum_sc": 645,
+   "frag_rank": 629,
+   "frag": 580,
+   "max_sc": 480,
+   "sc_gap": 472,
+   "q_best_sc": 471,
+   "atoms": 438,
+   "path_code": 406,
+   "n_cands": 391,
+   "max_nm": 315,
+   "min_rank": 232,
+   "fp_f0_z": 216,
+   "fp_f0_rank": 160,
+   "min_steps": 97,
+   "n_nb": 77
+  },
+  "verdict": "PASS",
+  "gates": {
+   "n_eval_ge_200": true,
+   "mrr_ratio_ge_0p9": true,
+   "median_spearman_ge_0p70": true
+  }
+ },
+ "total_seconds": 13065
+}
