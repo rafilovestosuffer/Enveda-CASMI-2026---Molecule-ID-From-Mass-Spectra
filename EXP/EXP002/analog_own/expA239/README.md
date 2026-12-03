@@ -70,3 +70,24 @@ count 0. NaN when there are no new envs.
 Kaggle CPU kernel `rafiurrahman01/enveda-expa239-analog-feats` (account 1, official CLI, private, internet off).
 Smoke: 30 queries (code path, timing). Full: 2,347 queries (expA238 timing on these queries: 1.3 h on 4 CPUs plus
 ~22 min FPNet).
+
+## Amendment after smoke (3 Dec 2026 ~08:20 UTC, before any full-run number)
+Smoke = kernel `rafiurrahman01/enveda-expa239-analog-feats` v1 (30 queries, all ok, all with a positive; outputs in
+`E:\runs\enveda\expA239_smoke\`; model numbers there are a code-path test on 17 training queries and play no role).
+- Timing: F1 0.089 s and F2 0.151 s mean per query (p90 0.22 / 0.48 s) on one CPU -> ~1.2 min extra for 290 test
+  molecules; env table 22 s, 124,786 env ids. Inside the 30 min budget.
+- `verify_rows.py` vs expA238 rows on the same 30 queries: same 10,518 (query, ik14) rows; all 15 channel features,
+  labels identical. The 4 fp features differ by at most 1.7e-4 in z (FPNet recomputed; float16 logits), which flips
+  60 tied fp ranks and 2 `orig_pred` values. So the README's bit-exact reproduction of 0.6441 cannot hold.
+- Change (reproduction check only; the PASS rule is unchanged): (a) primary reading stays on the kernel's own rows
+  (all four models see the same rows, so the comparison is paired and fair); `base` is reported next to 0.6441 and
+  must lie within +-0.01 of it. (b) Added exact check: `reeval_exact.py` replaces FEATS19 / orig_pred / label of the
+  full-run rows with expA238's values (join on query, ik14), retrains the four models locally with the same params
+  (LightGBM 4.6.0 on Kaggle vs 4.7.0 locally is reported), reports `base` vs 0.6441 and the same deltas / CIs.
+- Full run pushed as a separate slug `rafiurrahman01/enveda-expa239-analog-feats-full` v1 (08:05 UTC) so the smoke
+  output stays readable. Output download: the CLI 2.2.4 `kernels output` returns 404 on ListKernelSessionOutput
+  (also for expA238); the legacy CLI works: `KAGGLE_CONFIG_DIR=C:\Users\Rafi\.kaggle
+  C:\Users\Rafi\tools\gpu\.venv-legacy\Scripts\kaggle.exe kernels output <ref> -p <dir>`.
+- Local LightGBM 4.7.0 retrain of expA238's own model on expA238's rows gives held-out MRR 0.6452 (Kaggle 4.6.0:
+  0.6441; same rows, same params): the version alone moves MRR by ~0.001. `reeval_exact.py` therefore reproduces
+  0.6441 only to ~0.001 locally; that is the expected size, not a failure.

@@ -14,7 +14,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 SRC = os.path.join(ROOT, "tmp", "nb1203", "koz520_files")
-OUT = os.path.join(HERE, "..", "kernels", "enveda-expa239-analog-feats")
+SLUG = {"smoke": "enveda-expa239-analog-feats", "full": "enveda-expa239-analog-feats-full"}
+OUT = None
 SHA = {  # koz520 code cell 30 (V66AG public Output files)
     "analog_core.py": "ea75f345732cf410375297706ce54bf1206b7472360af5e9f42347bf02a52f0c",
     "analog_fpnet.py": "113f310d7c9e85258eaab6ae92515de664792decb7b0d730f8d43bdcf5d4b420",
@@ -25,6 +26,7 @@ SHA = {  # koz520 code cell 30 (V66AG public Output files)
 
 
 def main(mode, n):
+    out = os.path.join(HERE, "..", "kernels", SLUG[mode])
     cell30 = os.path.join(os.environ.get("CELL30", ""))
     embed = {}
     for name in SHA:
@@ -44,11 +46,11 @@ def main(mode, n):
                       "EMBED_QUERIES = " + json.dumps(base64.b85encode(lzma.compress(qb, preset=9)).decode("ascii")), 1)
     assert "EMBED = {}" not in src and 'EMBED_QUERIES = ""' not in src
     print("queries_pos.csv sha256", hashlib.sha256(qb).hexdigest()[:16])
-    os.makedirs(OUT, exist_ok=True)
-    open(os.path.join(OUT, "expa239_kernel.py"), "w", encoding="utf-8", newline="\n").write(src)
+    os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, "expa239_kernel.py"), "w", encoding="utf-8", newline="\n").write(src)
     meta = {
-        "id": "rafiurrahman01/enveda-expa239-analog-feats",
-        "title": "enveda-expa239-analog-feats",
+        "id": "rafiurrahman01/" + SLUG[mode],
+        "title": SLUG[mode],
         "code_file": "expa239_kernel.py",
         "language": "python",
         "kernel_type": "script",
@@ -63,7 +65,7 @@ def main(mode, n):
         "kernel_sources": [],
         "model_sources": [],
     }
-    json.dump(meta, open(os.path.join(OUT, "kernel-metadata.json"), "w"), indent=2)
+    json.dump(meta, open(os.path.join(out, "kernel-metadata.json"), "w"), indent=2)
     # the CLI uploads json.dumps(source) (ASCII-escaped); keep it under 1 MiB
     size = len(json.dumps(src))
     print("mode", mode, "n", n, "push size (json-escaped)", size, "bytes; sha256",
