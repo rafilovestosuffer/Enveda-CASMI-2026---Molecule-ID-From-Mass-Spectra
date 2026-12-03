@@ -10,6 +10,20 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 3 Dec 2026 ~06:40 Dhaka — update 19: 3 Dec submitted; frontier moved to V66AG (0.520); P154B + expA238 (D-2026-12-03-03)
+
+- **Submitted 00:04-00:05 UTC 3 Dec:** child-144, P153B, child-153 (2 slots left today). Scores ~08:00-10:00 UTC; chain
+  `read1203` writes `reports/val/read_1203.json` (D-05 ladder).
+- **Board 00:05 UTC:** silver ~0.516 (rank 329), bronze 0.514, gold 0.533; 295 teams >= 0.517. kozykappa **0.520** from public
+  `kozykappa/casmi26-0-517-nlc-overlay-ice-gl` (= V66AG 0.517 + overlay + ICE/GL). Its analog_ranker3.txt has no training code
+  -> ineligible as a pick.
+- **P154B** (= koz520 unchanged, probe only) pushed 00:15 UTC account 1; chain `p154b` (`scripts/wait_p154b.sh`) gates it and
+  queues it for 3 Dec if it passes before 22:00 UTC.
+- **expA238** (own retrain of the analog ranker, public code, PASS rule in D-03) is being built by a background agent:
+  code in `EXP/EXP002/analog_own/`, Kaggle CPU kernel `enveda-expa238-analog-own` (account 1). PASS -> child-155 = koz520 with
+  our ranker; Pick A = child-155 iff P154B >= 0.512 and c155 >= max(c153, P154B) - 0.008.
+- x1own was stuck QUEUED 2 h -> deleted and re-pushed 00:10 UTC 3 Dec (chain `x1own` still watches it).
+
 ## 3 Dec 2026 ~04:55 Dhaka — update 18: forensics round, x1own K2 running, eligibility audits (D-2026-12-03-01 / -02)
 
 - **Forensics** (`reports/GOLD_FORENSICS_2026-12-02.md`): picks unchanged (D-05 / D-06); gold stays closed; shake-up model
