@@ -91,3 +91,8 @@ Smoke = kernel `rafiurrahman01/enveda-expa239-analog-feats` v1 (30 queries, all 
 - Local LightGBM 4.7.0 retrain of expA238's own model on expA238's rows gives held-out MRR 0.6452 (Kaggle 4.6.0:
   0.6441; same rows, same params): the version alone moves MRR by ~0.001. `reeval_exact.py` therefore reproduces
   0.6441 only to ~0.001 locally; that is the expected size, not a failure.
+- Model-seed noise (descriptive, measured before the full result): expA238 rows, base model, 5 (bagging_seed,
+  feature_fraction_seed) pairs (3,2) (11,12) (21,22) (31,32) (41,42), local LightGBM 4.7.0: held-out MRR 0.6452,
+  0.6417, 0.6421, 0.6484, 0.6502 (SD 0.0037, range 0.0085). The query bootstrap does not include this source.
+  Added descriptive check (not gating): base and F12 retrained locally with these 5 seed pairs on the full-run rows;
+  if the primary reads PASS but the 5-seed mean delta (F12 - base) is below +0.005, the result is labelled fragile.
