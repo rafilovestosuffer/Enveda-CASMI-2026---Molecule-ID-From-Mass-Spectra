@@ -5,6 +5,12 @@ WT=/c/Users/Rafi/Desktop/ENVEDA-CASMI/.claude/worktrees/deep-research-scoring-an
 cd "$WT" || exit 1
 export PATH="/c/Users/Rafi/AppData/Local/hermes/hermes-agent/venv/Scripts:/usr/bin:/bin:$PATH" PYTHONIOENCODING=utf-8 PYTHONUTF8=1
 PY=$MAIN/.venv/Scripts/python.exe; slug=enveda-exp002-c157-exp375-g2m-x1own; D=reports/val/c157; mkdir -p $D
+# push when an account-1 GPU session is free (2-session cap); state file guards against a second push after a restart
+P=$D/pushed.txt
+while [ ! -s $P ] && [ "$(date -u +%Y%m%d%H)" -lt 2026120420 ]; do
+  r=$(timeout 300 kaggle kernels push -p EXP/EXP002/kernels/$slug 2>&1 | tail -1); echo "$(date -u +%FT%TZ) push: $r"
+  case "$r" in *successfully*) echo "$r" > $P ;; *) sleep 600 ;; esac
+done
 while [ "$(date -u +%Y%m%d%H)" -lt 2026120420 ]; do
   s=$(timeout 60 kaggle kernels status rafiurrahman01/$slug 2>&1 | tail -1); echo "$(date -u +%FT%TZ) $s"
   case "$s" in *COMPLETE*|*ERROR*|*CANCEL*) break ;; esac; sleep 300
