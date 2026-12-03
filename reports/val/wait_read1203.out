@@ -1,0 +1,87 @@
+2026-12-02T20:23:39Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T20:34:34Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T20:45:26Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T20:55:40Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T21:06:24Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T21:31:48Z rc=124 Traceback (most recent call last):
+2026-12-02T21:42:21Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T21:52:41Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T22:02:46Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T22:12:51Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T22:22:55Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T22:33:00Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T22:43:06Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T22:53:13Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T23:03:18Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T23:13:22Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T23:23:31Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T23:33:36Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T23:43:41Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-02T23:53:45Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-03T00:03:50Z rc=3 {"c144": ["missing", null, null], "p153b": ["missing", null, null], "c153": ["missing", null, null]}
+2026-12-03T00:13:54Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T00:23:59Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T00:34:03Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T00:44:09Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T00:54:13Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T01:04:24Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T01:14:29Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T01:24:34Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T01:34:39Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T01:44:45Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T01:54:51Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T02:04:56Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T02:15:00Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T02:25:08Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T02:35:14Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T02:45:20Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T02:55:25Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T03:05:29Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T03:15:35Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T03:25:39Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T03:35:43Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T03:45:48Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T03:55:54Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T04:05:58Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T04:16:03Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T04:26:07Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T04:36:11Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T04:46:15Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T04:56:20Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T05:06:25Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T05:16:32Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T05:26:37Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T05:36:41Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T05:46:49Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T05:56:55Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T06:07:00Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T06:17:06Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T06:27:12Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T06:37:18Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T06:47:20Z rc=1 Traceback (most recent call last):
+2026-12-03T06:57:25Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T07:07:30Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T07:17:46Z rc=3 {"c144": ["PENDING", null, "59276312"], "p153b": ["PENDING", null, "59276339"], "c153": ["PENDING", null, "59276385"]}
+2026-12-03T07:30:30Z rc=0 {"c144": ["COMPLETE", 0.513, "59276312"], "p153b": ["COMPLETE", 0.516, "59276339"], "c153": ["COMPLETE", 0.518, "59276385"]}
+{"c144": ["COMPLETE", 0.513, "59276312"], "p153b": ["COMPLETE", 0.516, "59276339"], "c153": ["COMPLETE", 0.518, "59276385"]}
+{
+ "scores": {
+  "c144": 0.513,
+  "p153b": 0.516,
+  "c153": 0.518
+ },
+ "status": {
+  "c144": "COMPLETE",
+  "p153b": "COMPLETE",
+  "c153": "COMPLETE"
+ },
+ "refs": {
+  "c144": "59276312",
+  "p153b": "59276339",
+  "c153": "59276385"
+ },
+ "pickA": "child-153",
+ "why": "c153 0.518 >= P153B 0.516 - 0.008",
+ "pickB": "child-113 (ref 58801138)",
+ "rule": "D-2026-12-02-05"
+}

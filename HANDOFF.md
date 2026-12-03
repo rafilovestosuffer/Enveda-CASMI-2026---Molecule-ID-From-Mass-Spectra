@@ -10,6 +10,17 @@ A later agent should be able to resume from **this file alone**.
 
 Do **not** mark the Cursor Goal complete. Gold is not won.
 
+## 3 Dec 2026 ~14:00 Dhaka — update 21: child-153 = 0.518 (rank 174); Pick A = child-153 for now (D-2026-12-03-06 / -07)
+
+- **3 Dec reading:** child-153 **0.518** (new best), P153B 0.516, child-144 0.513. Board 07:50 UTC: rank 174 / 6,618;
+  silver ~0.517, bronze 0.514, gold 0.533.
+- **Pending:** P154B (koz520 unchanged) and child-155 (koz520 + own ranker) scores (~09:00-13:30 UTC). D-03: Pick A =
+  child-155 iff P154B >= 0.512 and c155 >= max(0.518, P154B) - 0.008; else child-153.
+- **Eligibility twins (commit only, never queued unless the host rules x1full out):** child-156 (= child-155 + x1own,
+  chain `c156`) and child-157 (= child-153 + x1own, chain `c157`).
+- **Running:** workflow 'enveda-analog-levers' (rank-1 promotion value + one-candidate probe design, own-ranker feature lab
+  expA239 on Kaggle, frontier > 0.520). Plan lands in the session scratch and `reports/ANALOG_PLAN_2026-12-03.md`.
+
 ## 3 Dec 2026 ~10:30 Dhaka — update 20: x1own PASS, expA238 PASS, child-155 pushed (D-2026-12-03-04 / -05)
 
 - **x1own PASS** (loss 1.3271 vs 1.3295, Spearman 0.867; `reports/val/x1own/`): x1full is reproducible from public code.
