@@ -52,13 +52,22 @@ for node in ast.walk(ast.parse(new_src)):
 assert set(d2) == set(d) and all(d2[k] == d[k] for k in d if k != 'analog_ranker3.txt')
 assert d2['analog_ranker3.txt'] == (new_sha, new_payload)
 
+# D-2026-12-03-05: feed the fp_ab channel from the fold-safe fold0 bank, as in expA238's training rows (z_ab = z_f0).
+FP_OLD = "r = subprocess.run([sys.executable, os.path.join(dst, 'analog_fpnet.py'), src, dst_npz, code, fold0, *ab],"
+FP_NEW = "r = subprocess.run([sys.executable, os.path.join(dst, 'analog_fpnet.py'), src, dst_npz, code, fold0, fold0],"
+fi = [i for i, c in enumerate(cells) if ''.join(c['source']).count(FP_OLD) == 1]
+assert len(fi) == 1, 'fpnet call line not found exactly once'
+
 slug = 'enveda-exp002-c155-koz520-ownrank'
 nb = copy.deepcopy(nb0)
 code_cells = [c for c in nb['cells'] if c['cell_type'] == 'code']
 code_cells[idx[0]]['source'] = new_src.splitlines(keepends=True)
+fs = ''.join(code_cells[fi[0]]['source'])
+code_cells[fi[0]]['source'] = fs.replace(FP_OLD, FP_NEW).splitlines(keepends=True)
+assert ''.join(code_cells[fi[0]]['source']).count(FP_NEW) == 1
 credit = (f'{slug}: built by EXP/EXP002/kernels/build_c155_koz520_own.py (D-2026-12-03-03) from the public notebook '
           'kozykappa/casmi26-0-517-nlc-overlay-ice-gl (sha256 f7c0e515faacfb75). Only change: the embedded analog_ranker3.txt '
-          f'is our own retrain (expA238, sha256 {new_sha[:16]}; training code public in our repo, EXP/EXP002/analog_own/). '
+          f'is our own retrain (expA238, sha256 {new_sha[:16]}; training code public in our repo, EXP/EXP002/analog_own/), and its fp_ab input comes from the fold-safe fold0 bank as in training (one argument in the fpnet call). '
           'Credit: kozykappa, josepedrosolano (V66AG analog channel code), dennis6886, adityaraj0612 (ICE+GL), shalukumari456 '
           '(overlay / exp375) and the authors they credit.')
 nb['cells'] = [dict(cell_type='markdown', metadata={}, source=[credit])] + code_cells
@@ -75,7 +84,7 @@ meta.update(id=f'rafiurrahman01/{slug}', title=slug.replace('-', ' '), code_file
 assert meta['enable_gpu'] is True and meta['enable_internet'] is False and meta['machine_shape'] == 'NvidiaTeslaT4'
 (dst / 'kernel-metadata.json').write_text(json.dumps(meta, indent=2), encoding='utf-8')
 msg = ('exp002 child-155 = public kozykappa casmi26-0-517-nlc-overlay-ice-gl (V66AG 0.517 + overlay + ICE/GL; team 0.520) with '
-       f'the analog ranker replaced by our own retrain (expA238, public training code, model sha256 {new_sha[:12]}) '
+       f'the analog ranker replaced by our own retrain (expA238, public training code, model sha256 {new_sha[:12]}; fp_ab from fold0 as in training) '
        '(D-2026-12-03-03)')
 (dst / 'message.txt').write_text(msg + '\n', encoding='utf-8')
 n = json.loads(json.dumps(nb))

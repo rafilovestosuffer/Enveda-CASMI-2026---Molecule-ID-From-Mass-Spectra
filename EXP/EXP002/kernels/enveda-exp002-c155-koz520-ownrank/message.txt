@@ -1,0 +1,1 @@
+exp002 child-155 = public kozykappa casmi26-0-517-nlc-overlay-ice-gl (V66AG 0.517 + overlay + ICE/GL; team 0.520) with the analog ranker replaced by our own retrain (expA238, public training code, model sha256 dbfd3054fe9e; fp_ab from fold0 as in training) (D-2026-12-03-03)
