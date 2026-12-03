@@ -1,0 +1,146 @@
+orig_pred reproduces: 0.0
+held-out queries with candidates: 1801  with truth among candidates: 692  np: 86
+held-out queries in queries.csv: 2329 {'ok': 1801, 'no_cands': 288, 'no_nb': 240}
+
+==== ranker own: overall top-1 precision 0.1982 (357/1801); top-3 0.2815; top-1 given truth among cands 0.5159
+-- by top ranker score (deciles)
+                    n   hit1  hit1_n   hit3    pos
+own_top                                           
+(-4.527, -1.839]  181  0.006       1  0.017  0.050
+(-1.839, -1.193]  180  0.022       4  0.056  0.128
+(-1.193, -0.677]  180  0.039       7  0.044  0.117
+(-0.677, -0.234]  180  0.044       8  0.094  0.228
+(-0.234, 0.276]   180  0.067      12  0.144  0.250
+(0.276, 0.77]     180  0.133      24  0.267  0.372
+(0.77, 1.266]     180  0.206      37  0.322  0.439
+(1.266, 1.955]    180  0.278      50  0.394  0.556
+(1.955, 2.796]    180  0.461      83  0.617  0.794
+(2.796, 4.893]    180  0.728     131  0.861  0.911
+-- by top ranker score (fixed thresholds, cumulative >= x)
+  pred>=  -1: n= 1382 prec1=0.255 prec3=0.357 np_n=79 np_prec1=0.354
+  pred>=   0: n= 1007 prec1=0.330 prec3=0.454 np_n=63 np_prec1=0.413
+  pred>= 0.5: n=  814 prec1=0.389 prec3=0.518 np_n=53 np_prec1=0.491
+  pred>=   1: n=  626 prec1=0.441 prec3=0.575 np_n=42 np_prec1=0.571
+  pred>= 1.5: n=  480 prec1=0.512 prec3=0.650 np_n=39 np_prec1=0.538
+  pred>=   2: n=  344 prec1=0.608 prec3=0.744 np_n=29 np_prec1=0.621
+  pred>= 2.5: n=  234 prec1=0.671 prec3=0.812 np_n=19 np_prec1=0.684
+  pred>=   3: n=  152 prec1=0.743 prec3=0.855 np_n=13 np_prec1=0.769
+  pred>= 3.5: n=  104 prec1=0.798 prec3=0.913 np_n=7 np_prec1=0.857
+  pred>=   4: n=   50 prec1=0.820 prec3=0.940 np_n=2 np_prec1=0.500
+-- by gap top1-top2
+                   n   hit1  hit1_n   hit3    pos
+own_gap                                          
+(-1e-09, 0.138]  348  0.057      20  0.138  0.241
+(0.138, 0.349]   347  0.115      40  0.216  0.340
+(0.349, 0.726]   347  0.127      44  0.242  0.363
+(0.726, 1.396]   347  0.205      71  0.294  0.432
+(1.396, 6.506]   347  0.493     171  0.539  0.585
+-- by top candidate's max_sc
+                 n   hit1  hit1_n   hit3    pos
+own_top_maxsc                                  
+(0.49, 0.6]    209  0.014       3  0.038  0.086
+(0.6, 0.7]     240  0.050      12  0.083  0.138
+(0.7, 0.8]     258  0.120      31  0.171  0.287
+(0.8, 0.9]     363  0.209      76  0.309  0.421
+(0.9, 1.01]    731  0.321     235  0.442  0.566
+-- by query n_nb
+           n   hit1  hit1_n   hit3    pos
+n_nb                                     
+(0, 1]  1097  0.065      71  0.103  0.147
+(1, 2]   330  0.270      89  0.415  0.618
+(2, 4]   298  0.487     145  0.654  0.859
+(4, 8]    76  0.684      52  0.816  0.934
+-- by top candidate steps
+                  n   hit1  hit1_n   hit3    pos
+own_top_steps                                   
+(0, 1]         1001  0.318     318  0.439  0.567
+(1, 2]          800  0.049      39  0.085  0.155
+-- np subset
+  n=86 prec1=0.326 pos=0.721
+-- top path codes (n >= 30)
+                n  prec1
+own_top_path            
++Me           463  0.199
++OH           268  0.075
+-Me           263  0.365
+-H2           127  0.205
+-OH           113  0.292
++OMe          107  0.093
+nan            98  0.357
++H2            80  0.338
++Prenyl        47  0.021
+-OMe           38  0.184
++Ac            31  0.097
+
+==== ranker orig: overall top-1 precision 0.1921 (346/1801); top-3 0.2810; top-1 given truth among cands 0.5000
+-- by top ranker score (deciles)
+                    n   hit1  hit1_n   hit3    pos
+orig_top                                          
+(-6.694, -3.322]  181  0.022       4  0.050  0.160
+(-3.322, -2.533]  180  0.028       5  0.056  0.122
+(-2.533, -1.982]  180  0.033       6  0.067  0.167
+(-1.982, -1.453]  180  0.044       8  0.139  0.244
+(-1.453, -0.909]  180  0.061      11  0.083  0.189
+(-0.909, -0.322]  180  0.106      19  0.211  0.361
+(-0.322, 0.27]    180  0.183      33  0.322  0.417
+(0.27, 1.003]     180  0.300      54  0.467  0.611
+(1.003, 1.95]     180  0.417      75  0.556  0.661
+(1.95, 4.344]     180  0.728     131  0.861  0.911
+-- by top ranker score (fixed thresholds, cumulative >= x)
+  pred>=  -1: n=  932 prec1=0.339 prec3=0.472 np_n=64 np_prec1=0.422
+  pred>=   0: n=  623 prec1=0.445 prec3=0.587 np_n=46 np_prec1=0.500
+  pred>= 0.5: n=  476 prec1=0.502 prec3=0.647 np_n=39 np_prec1=0.564
+  pred>=   1: n=  362 prec1=0.569 prec3=0.704 np_n=29 np_prec1=0.690
+  pred>= 1.5: n=  255 prec1=0.663 prec3=0.796 np_n=22 np_prec1=0.773
+  pred>=   2: n=  169 prec1=0.734 prec3=0.870 np_n=18 np_prec1=0.722
+  pred>= 2.5: n=  109 prec1=0.734 prec3=0.862 np_n=10 np_prec1=0.700
+  pred>=   3: n=   53 prec1=0.774 prec3=0.868 np_n=8 np_prec1=0.625
+  pred>= 3.5: n=   20 prec1=0.750 prec3=0.850 np_n=5 np_prec1=0.600
+  pred>=   4: n=    3 prec1=0.667 prec3=1.000 np_n=1 np_prec1=1.000
+-- by gap top1-top2
+                   n   hit1  hit1_n   hit3    pos
+orig_gap                                         
+(-1e-09, 0.172]  348  0.057      20  0.172  0.342
+(0.172, 0.455]   347  0.089      31  0.196  0.291
+(0.455, 0.853]   347  0.141      49  0.248  0.380
+(0.853, 1.611]   347  0.199      69  0.280  0.380
+(1.611, 6.34]    347  0.478     166  0.530  0.568
+-- by top candidate's max_sc
+                  n   hit1  hit1_n   hit3    pos
+orig_top_maxsc                                  
+(0.49, 0.6]     222  0.027       6  0.050  0.090
+(0.6, 0.7]      238  0.038       9  0.088  0.143
+(0.7, 0.8]      255  0.137      35  0.188  0.298
+(0.8, 0.9]      360  0.197      71  0.300  0.417
+(0.9, 1.01]     726  0.310     225  0.438  0.567
+-- by query n_nb
+           n   hit1  hit1_n   hit3    pos
+n_nb                                     
+(0, 1]  1097  0.063      69  0.102  0.147
+(1, 2]   330  0.252      83  0.424  0.618
+(2, 4]   298  0.466     139  0.644  0.859
+(4, 8]    76  0.724      55  0.816  0.934
+-- by top candidate steps
+                   n   hit1  hit1_n   hit3    pos
+orig_top_steps                                   
+(0, 1]          1029  0.301     310  0.431  0.561
+(1, 2]           772  0.047      36  0.080  0.149
+-- np subset
+  n=86 prec1=0.337 pos=0.721
+-- top path codes (n >= 30)
+                 n  prec1
+orig_top_path            
++Me            445  0.191
+-Me            282  0.340
++OH            262  0.076
+-H2            136  0.221
+-OH            113  0.310
++OMe            95  0.053
++H2             86  0.326
+nan             84  0.333
++Prenyl         42  0.000
++Ac             35  0.057
+-OMe            34  0.176
+
+own vs orig top-1 hit agreement: 0.9439200444197668
+both top >= 1: 331 0.5891238670694864

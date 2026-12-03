@@ -1,0 +1,17 @@
+[c155] molecules 400; pipeline rank-1 hits 0; pipeline truth in list 4
+analog dumped 290; direct >= 0.8: 9; truth among analog cands 1; analog top-1 hits 0.0
+-- direct<0.8: n=281 top1 hits=0.0 truth among cands=1 pipe rank-1 hits=0 analog top == pipe rank1: 0.0 top in pipe list: 0.0
+   pred>=-1: n=166 a_hit1=0.0 prec=0.000 pipe_hit1=0
+   pred>=0: n=77 a_hit1=0.0 prec=0.000 pipe_hit1=0
+   pred>=1: n=25 a_hit1=0.0 prec=0.000 pipe_hit1=0
+   pred>=2: n=6 a_hit1=0.0 prec=0.000 pipe_hit1=0
+   pred>=3: n=1 a_hit1=0.0 prec=0.000 pipe_hit1=0
+-- direct>=0.8: n=9 top1 hits=0.0 truth among cands=0 pipe rank-1 hits=0 analog top == pipe rank1: 0.0 top in pipe list: 0.0
+   pred>=-1: n=8 a_hit1=0.0 prec=0.000 pipe_hit1=0
+   pred>=0: n=3 a_hit1=0.0 prec=0.000 pipe_hit1=0
+   pred>=1: n=1 a_hit1=0.0 prec=0.000 pipe_hit1=0
+   pred>=2: n=0 a_hit1=0.0 prec=nan pipe_hit1=0
+   pred>=3: n=0 a_hit1=0.0 prec=nan pipe_hit1=0
+Empty DataFrame
+Columns: [molecule_id, direct, top_pred, gap, pipe_rank]
+Index: []
