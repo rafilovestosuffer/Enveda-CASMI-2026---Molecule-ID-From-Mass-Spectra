@@ -1,0 +1,10 @@
+{
+ "epochs": 210,
+ "loss_last": 1.3271267251968384,
+ "loss_x1full": 1.32945028591156,
+ "seconds_train": 4764,
+ "molecules": 1000,
+ "spearman_median": 0.8674596589608604,
+ "spearman_q10": 0.793397874227512,
+ "PASS": true
+}
