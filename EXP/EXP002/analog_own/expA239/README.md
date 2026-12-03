@@ -1,0 +1,72 @@
+# expA239 — two cheap feature families for our own analog ranker (plan written 3 Dec 2026, before any number)
+
+Stream B question: can our own analog ranker (expA238, `analog_ranker_own.txt`) get materially better with features
+that are cheap at inference, trained in the expA238 framework (same rows, same split, same LightGBM params)?
+This file is the pre-registration. It is not a DECISION_LOG entry (this session may not edit DECISION_LOG.md); the
+orchestrating session decides whether anything here becomes a child.
+
+## Where the ranker acts in koz520 / child-155 (read from the notebook, so the stakes are clear)
+- Code cell 31 runs with `ANALOG_MODE = 'dump'`: it never edits the submission. It writes `analog_cands.json`
+  (top 200 candidates per molecule with the ranker's `pred`, plus the direct-match score).
+- Code cell 33 (VT x ANALOG agreement) is the only consumer: for molecules where the VT tier acted and
+  direct < 0.80, a VT candidate also proposed by the analog channel with `pred >= -1` gets
+  `s += 0.5 * (1 + clip(pred, -3, 3) / 3)` and the VT merge is redone. This can change rank 1.
+- Commit run (visible test, 400 enveda-180 molecules): `[agree] {'no_overlap': 4}` in both
+  `reports/val/p154b/enveda-exp002-p154b-koz520.log` and `reports/val/c155/enveda-exp002-c155-koz520-ownrank.log`;
+  the hidden-test effect is unknown. FRONTIER_PLAN_2026-12-02.md puts the whole analog + agree layer at about
+  +0.005 public (UNVERIFIED). A ranker improvement moves only part of that, so **expected public effect of any result
+  here is below the 0.008 no-information band of D-2026-12-02-04**. The value of a PASS is a better-founded own
+  ranker for the child-155 line (expA238's NP subset was 0.590 own vs 0.629 original), not a measurable public lever.
+
+## Candidates considered and why two were picked
+| Candidate | Verdict | Reason |
+|---|---|---|
+| ICEBERG / GLACIER similarity of each analog | rejected | cost: ~375 candidates per query (expA238: 259,346 rows / 692 queries); 290 test molecules with candidates -> ~110k predictions; the c155 commit log shows ICEBERG 39.9 pred/s and GLACIER 70.5 pred/s on a T4 -> ~46 min + ~26 min (> 30 min budget); training rows ~880k candidates. Leak: both forward models were trained on competition train spectra, which include these library query molecules (same problem that made the A+B FPNet bank leak in expA238 smoke v1). |
+| VT agreement as a feature | rejected | the VT tier exists only inside the test pipeline (PubChem pool of the test molecule); no training rows can be built for library queries. |
+| A+B fingerprint channel scored without leakage | rejected | the A+B bank was trained on all train structures; there are no library queries outside its training set. |
+| 2-step paths | already in | `generate_candidates` already enumerates multi-step `edit_paths` (`min_steps`, `path_code`). |
+| **F1 shifted-peak site localisation** | **picked** | uses the neighbour's own library spectra (ModiFinder idea): query peaks that match the neighbour only after the precursor shift carry the modification, so the right site's fragments must explain them. frag_rescore's fragment cache is reused, so it costs only peak matching. |
+| **F2 edit-environment frequency (leave-one-out)** | **picked** | how often the Morgan environments created by the edit occur among the library's 94,550 structures; site plausibility. Leave-one-out removes the query's own structure, so the truth gets no self-count. |
+
+## Feature definitions (fixed now)
+**F1** (4 columns). For each neighbour structure `ns` of the query (from `ac.neighbours`, query excluded) and each of
+the query's first 6 spectra: library spectra of `ns` with the same adduct (at most 30, file order); a query peak is
+*shifted* when it lies within `FRAG_TOL` (0.02) of some neighbour peak + (query precursor - neighbour precursor) and of
+no neighbour peak at +0. The shifted peaks form a sub-spectrum (intensity = sqrt-intensity squared, as
+`frag_spectra`). `frag_sh` = `frag_rescore.score_molecule` (default cfg, shared cache) on these sub-spectra = share of
+shifted intensity the candidate's <= 2-cleavage fragments explain; for a candidate generated from several neighbours
+the max is taken. `n_sh` = number of shifted peaks behind that value. `frag_sh_rank` (descending, within the query),
+`frag_sh_gap` = frag_sh - max over the query. NaN when no neighbour of the candidate has shifted peaks.
+**F2** (3 columns). Env ids = keys of RDKit `GetMorganGenerator(radius=2).GetSparseCountFingerprint` (radius 0-2).
+Document frequency over `lib.structs.smiles` (one structure per InChIKey14). For a candidate, its parent = the source
+neighbour with the lowest `nb_rank`; new envs = candidate envs not in the parent. Counts are leave-one-out in training
+(minus 1 for envs of the query's own library structure; at inference no subtraction, test molecules are not in the
+library). `env_min` = log1p(min count over new envs), `env_mean` = mean log1p(count), `env_n0` = number of new envs with
+count 0. NaN when there are no new envs.
+
+## Rows, split, model (identical to expA238)
+- Queries = the 2,347 expA238 queries that had a positive (`queries_pos.csv`, from `expA238/run_v3/queries.csv`;
+  692 held-out). Selecting on `has_pos` uses candidate generation only (no model output), so train / eval sets are the
+  expA238 ones. Queries without a positive give no lambdarank gradient and are not in the evaluation set.
+- Generation, neighbour exclusion, labels, FPNet fold-0 logits for both fp channels: expA238 code unchanged.
+- LightGBM: expA238 PARAMS, 300 rounds, path_code categorical; four models on the same training groups:
+  `base` (FEATS19), `F1` (FEATS19 + F1), `F2` (FEATS19 + F2), `F12` (all).
+- Reproduction check: `base` must reproduce expA238 held-out MRR 0.6441 on 692 queries (same rows -> same model).
+  If it does not, results are reported but not read.
+
+## Metrics and reading (fixed now)
+- Evaluation set: held-out queries with a positive (expected 692). Rank = 1 + number of candidates with a strictly
+  higher prediction. MRR untruncated (as expA238); MRR@25, top-1, top-3 and the NP subset reported.
+- Paired bootstrap over queries (10,000 resamples, numpy default_rng(239)) of the MRR difference vs `base`.
+- **Primary: F12 vs base. PASS iff delta MRR >= +0.010 and the bootstrap 95% CI lower bound > 0.** F1 / F2 alone are
+  ablations, descriptive only. NP subset (~62 queries) descriptive only.
+- Also reported (not gating): truth `pred >= -1` share and the median truth bonus `0.5 * (1 + clip(pred, -3, 3) / 3)`
+  per model (the quantity cell 33 uses), extra seconds per query for F1 and F2 (inference cost estimate for 290
+  molecules), feature importances.
+- FAIL -> report; no retry with other feature sets. PASS -> report only; whether to build a child-155 variant is the
+  orchestrator's call under D-2026-12-02-04 (expected public move < 0.008, i.e. no information).
+
+## Compute
+Kaggle CPU kernel `rafiurrahman01/enveda-expa239-analog-feats` (account 1, official CLI, private, internet off).
+Smoke: 30 queries (code path, timing). Full: 2,347 queries (expA238 timing on these queries: 1.3 h on 4 CPUs plus
+~22 min FPNet).
